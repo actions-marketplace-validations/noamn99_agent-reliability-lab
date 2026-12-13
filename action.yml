@@ -1,6 +1,6 @@
 name: MCP client compatibility check
 description: >-
-  Check MCP tool schemas against measured behavior of real MCP clients (fastmcp, mcporter)
+  Check MCP tool schemas against measured behavior of real MCP clients (fastmcp, mcporter, MCP Inspector CLI)
   and report parameters that those clients are known to mishandle.
 author: noamn99
 branding:
@@ -17,7 +17,7 @@ inputs:
     required: false
     default: ""
   clients:
-    description: "Space-separated client targets, for example latest (default), all, fastmcp@all or mcporter@0.17.2."
+    description: "Space-separated client targets, for example latest (default), all, fastmcp@all, inspector@all or mcporter@0.17.2."
     required: false
     default: latest
   fail-on:

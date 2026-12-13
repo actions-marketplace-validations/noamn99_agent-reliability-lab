@@ -102,7 +102,12 @@
       "expect": {
         "label": "123"
       },
-      "basis": "The schema declares a string, so numeric-looking text must stay a string. Both CLIs document schema-driven coercion of key=value input (FastMCP: \"Type coercion is schema-driven\"; mcporter: numbers and booleans are coerced and values are restored to strings when the schema declares a string)."
+      "basis": "The schema declares a string, so numeric-looking text must stay a string. Both CLIs document schema-driven coercion of key=value input (FastMCP: \"Type coercion is schema-driven\"; mcporter: numbers and booleans are coerced and values are restored to strings when the schema declares a string).",
+      "known_issues": {
+        "inspector": [
+          "https://github.com/modelcontextprotocol/inspector/issues/3075"
+        ]
+      }
     },
     {
       "id": "string-boolean-text",
@@ -117,6 +122,9 @@
       "known_issues": {
         "mcporter": [
           "https://github.com/openclaw/mcporter/pull/477"
+        ],
+        "inspector": [
+          "https://github.com/modelcontextprotocol/inspector/issues/3075"
         ]
       }
     },
@@ -133,6 +141,9 @@
       "known_issues": {
         "mcporter": [
           "https://github.com/openclaw/mcporter/pull/477"
+        ],
+        "inspector": [
+          "https://github.com/modelcontextprotocol/inspector/issues/3075"
         ]
       }
     },
@@ -156,7 +167,12 @@
       "expect": {
         "label": "1234567890.123456"
       },
-      "basis": "Timestamp-like IDs (for example Slack thread_ts) must keep their exact spelling when the schema declares a string."
+      "basis": "Timestamp-like IDs (for example Slack thread_ts) must keep their exact spelling when the schema declares a string.",
+      "known_issues": {
+        "inspector": [
+          "https://github.com/modelcontextprotocol/inspector/issues/3075"
+        ]
+      }
     },
     {
       "id": "mixed",

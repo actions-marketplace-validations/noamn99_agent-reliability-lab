@@ -34,8 +34,10 @@ def test_every_result_has_evidence(results):
         if r["status"] == "PASS":
             assert r["wire"]["tools_call_count"] == 1
         if r["status"] == "FAIL":
-            # Either a concrete argument diff, or a client failure after it talked to the fixture.
-            assert r["diff"] or (r["wire"]["tools_call_count"] == 0 and r["wire"]["methods"])
+            # A concrete argument diff, a client failure after it talked to the fixture, or a rejection in the
+            # client's argument parser that the scenario links to a known upstream issue.
+            assert r["diff"] or (r["wire"]["tools_call_count"] == 0 and r["wire"]["methods"]) or \
+                (r["wire"]["tools_call_count"] == 0 and r["known_issues"] and r["exit_code"] not in (0, None))
 
 
 def test_reported_versions_match_pins(results):

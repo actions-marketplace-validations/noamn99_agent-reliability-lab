@@ -1,4 +1,4 @@
-"""Release-aware scheduling: detect new fastmcp (PyPI) and mcporter (npm) releases."""
+"""Release-aware scheduling: detect new fastmcp (PyPI), mcporter and MCP Inspector (npm) releases."""
 from __future__ import annotations
 
 import json
@@ -12,6 +12,7 @@ from .evidence import version_key
 SOURCES = {
     "fastmcp": "https://pypi.org/pypi/fastmcp/json",
     "mcporter": "https://registry.npmjs.org/mcporter/latest",
+    "inspector": "https://registry.npmjs.org/@modelcontextprotocol%2Finspector/latest",
 }
 MATRIX_WINDOW = 4  # keep CI cost flat: the newest N releases per client
 

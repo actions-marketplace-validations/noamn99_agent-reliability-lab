@@ -142,6 +142,9 @@ def classify(client: ClientInstall, case: Case, run: Execution, wire: dict[str, 
         if documented and documented.get("observed") == "rejected":
             return DOCUMENTED, f"{reason}; documented: {documented['reason']}", []
         if not wire["methods"]:
+            if case.known_issues.get(client.name) and run.exit_code not in (0, None):
+                # The client rejected the arguments before connecting, and the scenario links the upstream issue.
+                return FAIL, f"{reason}: the client rejected the arguments before connecting (see known issues)", []
             # Never reached the fixture: most likely an invocation problem, so do not blame the client.
             return ERROR, f"{reason} and never contacted the fixture server; check the invocation", []
         return FAIL, reason, []

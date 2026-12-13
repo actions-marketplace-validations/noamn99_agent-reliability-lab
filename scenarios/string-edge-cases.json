@@ -43,6 +43,9 @@
       "known_issues": {
         "mcporter": [
           "https://github.com/openclaw/mcporter/pull/477"
+        ],
+        "inspector": [
+          "https://github.com/modelcontextprotocol/inspector/issues/3075"
         ]
       }
     },
@@ -59,6 +62,9 @@
       "known_issues": {
         "mcporter": [
           "https://github.com/openclaw/mcporter/pull/477"
+        ],
+        "inspector": [
+          "https://github.com/modelcontextprotocol/inspector/issues/3075"
         ]
       }
     },
@@ -75,6 +81,9 @@
       "known_issues": {
         "mcporter": [
           "https://github.com/openclaw/mcporter/pull/477"
+        ],
+        "inspector": [
+          "https://github.com/modelcontextprotocol/inspector/issues/3075"
         ]
       }
     },
@@ -103,7 +112,12 @@
       "expect": {
         "text": ""
       },
-      "basis": "An explicit empty string is a valid string value."
+      "basis": "An explicit empty string is a valid string value.",
+      "known_issues": {
+        "inspector": [
+          "https://github.com/modelcontextprotocol/inspector/issues/3069"
+        ]
+      }
     },
     {
       "id": "separators",
@@ -136,7 +150,12 @@
       "expect": {
         "id": "12345678901234567890"
       },
-      "basis": "A numeric ID beyond 2^64 must stay a string when the schema says string."
+      "basis": "A numeric ID beyond 2^64 must stay a string when the schema says string.",
+      "known_issues": {
+        "inspector": [
+          "https://github.com/modelcontextprotocol/inspector/issues/3075"
+        ]
+      }
     },
     {
       "id": "nullable-text",

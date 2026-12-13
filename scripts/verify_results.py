@@ -41,17 +41,21 @@ def main() -> int:
         for c in d["cases"]:
             exp = c.get("expect", c.get("payload"))
             acc = ([exp] if exp is not None else []) + c.get("accept", [])
-            cases[(d["id"], c["id"])] = (acc, c.get("documented", {}))
+            cases[(d["id"], c["id"])] = (acc, c.get("documented", {}), c.get("known_issues", {}))
     disagreements = []
     counts = collections.Counter()
     for r in data["results"]:
-        acc, doc = cases[(r["scenario"], r["case"])]
+        acc, doc, issues = cases[(r["scenario"], r["case"])]
         wire, pinned = r["wire"], doc.get(r["client"])
-        if wire["tools_call_count"] == 0:
+        if r.get("command") is None:
+            verdict = "UNSUPPORTED"  # the client has no way to express this invocation style
+        elif wire["tools_call_count"] == 0:
             if pinned and pinned.get("observed") == "rejected":
                 verdict = "DOCUMENTED_LIMITATION"
+            elif wire["methods"] or (issues.get(r["client"]) and r["exit_code"] not in (0, None)):
+                verdict = "FAIL"
             else:
-                verdict = "FAIL" if wire["methods"] else "ERROR"
+                verdict = "ERROR"
         else:
             got = tag(wire["arguments"] or {})
             if any(tag(x) == got for x in acc):
@@ -64,7 +68,7 @@ def main() -> int:
         if verdict != r["status"]:
             disagreements.append((r["client"], r["client_version"], r["scenario"], r["case"], r["status"], verdict))
     totals = data["summary"]["totals"]
-    summary_ok = all(totals[s] == counts.get(s, 0) for s in ("PASS", "FAIL", "DOCUMENTED_LIMITATION", "ERROR"))
+    summary_ok = all(totals[s] == counts.get(s, 0) for s in ("PASS", "FAIL", "DOCUMENTED_LIMITATION", "UNSUPPORTED", "ERROR"))
     print(f"{len(data['results'])} results re-derived from wire captures: " + ", ".join(f"{k}={v}" for k, v in sorted(counts.items())))
     print(f"disagreements with recorded status: {len(disagreements)}; summary totals consistent: {summary_ok}")
     for d in disagreements:

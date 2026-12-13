@@ -11,6 +11,8 @@ from .scenarios import Case
 
 ROOT = Path(__file__).resolve().parent.parent
 CLIENTS_DIR = ROOT / ".clients"
+# npm package behind each Node-based client.
+NPM_PACKAGES = {"mcporter": "mcporter", "inspector": "@modelcontextprotocol/inspector"}
 
 
 @dataclass(frozen=True)
@@ -32,6 +34,8 @@ class ClientInstall:
             return self.prefix / "bin" / "fastmcp"
         if self.name == "mcporter":
             return self.prefix / "node_modules" / ".bin" / "mcporter"
+        if self.name == "inspector":
+            return self.prefix / "node_modules" / ".bin" / "mcp-inspector"
         raise ValueError(f"unknown client {self.name}")
 
     def installed(self) -> bool:
@@ -51,11 +55,11 @@ def install(client: ClientInstall, python: str = sys.executable) -> None:
             subprocess.run([python, "-m", "venv", str(client.prefix)], check=True)
             subprocess.run([str(client.prefix / "bin" / "pip"), "install", "-q",
                             f"fastmcp=={client.version}"], check=True)
-    elif client.name == "mcporter":
+    elif client.name in NPM_PACKAGES:
         client.prefix.mkdir(parents=True, exist_ok=True)
         (client.prefix / "package.json").write_text('{"private": true}\n')
         subprocess.run(["npm", "install", "--silent", "--no-fund", "--no-audit", "--prefix", str(client.prefix),
-                        f"mcporter@{client.version}"], check=True)
+                        f"{NPM_PACKAGES[client.name]}@{client.version}"], check=True)
     else:
         raise ValueError(f"unknown client {client.name}")
 
@@ -67,12 +71,16 @@ def _which(name: str) -> str | None:
 
 def detect_version(client: ClientInstall) -> dict[str, str]:
     """Ask the installed client for its version instead of trusting the config."""
-    info: dict[str, str] = {}
-    try:
-        out = subprocess.run([str(client.executable), "--version"], capture_output=True, text=True, timeout=60)
-        info["reported_version"] = (out.stdout or out.stderr).strip().splitlines()[0] if (out.stdout or out.stderr) else ""
-    except Exception as exc:  # pragma: no cover - environment dependent
-        info["reported_version"] = f"error: {exc}"
+    info: dict[str, str] = {"reported_version": ""}
+    # Inspector 1.x has no --version flag (it would start the web UI), so it is identified by its package metadata.
+    if not (client.name == "inspector" and _major(client.version) < 2):
+        try:
+            out = subprocess.run([str(client.executable), "--version"], capture_output=True, text=True, timeout=60,
+                                 stdin=subprocess.DEVNULL)
+            text = (out.stdout or out.stderr).strip()
+            info["reported_version"] = text.splitlines()[0] if text else ""
+        except Exception as exc:  # pragma: no cover - environment dependent
+            info["reported_version"] = f"error: {exc}"
     if client.name == "fastmcp":
         py = client.prefix / "bin" / "python"
         code = ("import importlib.metadata as m, json\n"
@@ -87,11 +95,14 @@ def detect_version(client: ClientInstall) -> dict[str, str]:
                 info[f"package:{k}"] = v
         except Exception:  # pragma: no cover
             pass
-    elif client.name == "mcporter":
-        pkg = client.prefix / "node_modules" / "mcporter" / "package.json"
+    elif client.name in NPM_PACKAGES:
+        package = NPM_PACKAGES[client.name]
+        pkg = client.prefix / "node_modules" / package / "package.json"
         if pkg.exists():
             data = json.loads(pkg.read_text())
-            info["package:mcporter"] = data.get("version", "")
+            info[f"package:{package}"] = data.get("version", "")
+            if not info["reported_version"]:
+                info["reported_version"] = data.get("version", "")
             sdk = client.prefix / "node_modules" / "@modelcontextprotocol" / "sdk" / "package.json"
             if sdk.exists():
                 info["package:@modelcontextprotocol/sdk"] = json.loads(sdk.read_text()).get("version", "")
@@ -126,4 +137,19 @@ def build_command(client: ClientInstall, server_cmd: list[str], case: Case, conf
             return base + list(case.args) + ["--output", "json"]
         if case.style == "json":
             return base + ["--args", json.dumps(case.payload, ensure_ascii=False), "--output", "json"]
+    if client.name == "inspector":
+        # MCP Inspector CLI mode: server command as positional target, arguments via --tool-arg key=value
+        # (typed by the tool's inputSchema). Raw JSON arguments (--tool-args-json) exist from 2.x only.
+        base = [exe, "--cli", *server_cmd, "--method", "tools/call", "--tool-name", case.tool]
+        if case.style == "kv":
+            return base + (["--tool-arg", *case.args] if case.args else [])
+        if case.style == "json":
+            if _major(client.version) < 2:
+                return None
+            return base + ["--tool-args-json", json.dumps(case.payload, ensure_ascii=False)]
     return None
+
+
+def _major(version: str) -> int:
+    head = version.split(".", 1)[0]
+    return int(head) if head.isdigit() else 0

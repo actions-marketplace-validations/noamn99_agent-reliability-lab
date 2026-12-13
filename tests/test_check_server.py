@@ -87,6 +87,13 @@ def test_arl002_only_boolean_true():
     ({"type": ["integer", "boolean", "null"]}, "ARL006", True),
     ({"type": ["integer", "string"]}, "ARL006", False),
     ({"type": ["integer", "number"]}, "ARL006", False),                         # combination not measured
+    ({"type": ["array", "object"]}, "ARL006", False),                           # containers: ARL007
+    ({"type": ["array", "object"]}, "ARL007", True),
+    ({"type": ["integer", "array"]}, "ARL007", True),
+    ({"type": ["object", "number", "null"]}, "ARL007", True),
+    ({"type": ["array", "null"]}, "ARL007", False),                             # single non-null type: decoded
+    ({"type": ["string", "array"]}, "ARL007", False),                           # string-capable: raw text is valid
+    ({"anyOf": [{"type": "array"}, {"type": "object"}]}, "ARL007", False),      # the recommended form
 ])
 def test_scalar_union_rules(schema, rule, expected):
     assert (detect(rule, "p", schema) is not None) is expected
@@ -145,7 +152,8 @@ def test_every_rule_has_measured_failing_evidence():
 def test_detector_case_selection_points_at_existing_cases():
     root = {**DEFS, "properties": {}}
     probes = [("ARL001", "p", {"$ref": "#/$defs/Node"}), ("ARL003", "p", {"anyOf": [{"type": "integer"}, {"type": "boolean"}]}),
-              ("ARL004", "p", {"type": ["number", "null"]}), ("ARL006", "p", {"type": ["integer", "boolean"]})]
+              ("ARL004", "p", {"type": ["number", "null"]}), ("ARL006", "p", {"type": ["integer", "boolean"]}),
+              ("ARL007", "p", {"type": ["array", "object"]}), ("ARL007", "p", {"type": ["integer", "array"]})]
     for rid, name, schema in probes:
         detail, cases = rules.RULES_BY_ID[rid].detect(name, schema, root)
         assert cases and all(c in EV["cases"] and c in rules.RULES_BY_ID[rid].cases for c in cases)
@@ -163,12 +171,23 @@ def test_clean_control_has_no_findings_for_any_version():
 
 def test_risky_control_findings_cite_measured_cases():
     report = evaluate(RISKY)
-    assert report["summary"] == {"error": 1, "warning": 2, "info": 2}
+    assert report["summary"] == {"error": 1, "warning": 3, "info": 3}
     for f in report["findings"]:
         assert f["affected"] and f["evidence_cases"]
         for a in f["affected"]:
             assert a["version"] in EV["clients"][a["client"]]
             assert all(c["case"] in f["evidence_cases"] for c in a["cases"])
+
+
+def test_type_array_findings_follow_measured_fastmcp_behavior():
+    findings = {(f["rule"], f["parameter"]): f for f in evaluate(RISKY)["findings"]}
+    # Scalar type arrays match FastMCP's tested union design: informational only.
+    assert findings[("ARL006", "nb2")]["severity"] == "info"
+    # Containers in a type array are decoded for anyOf but sent as a string for the type-array form.
+    ao = findings[("ARL007", "ao")]
+    assert ao["severity"] == "warning"
+    assert {a["client"] for a in ao["affected"]} == {"fastmcp"}
+    assert "anyof-array-object-array" in (ao.get("fix_evidence") or ao.get("fix_note") or str(ao))
 
 
 def test_older_only_problems_are_reported_only_when_targeted():

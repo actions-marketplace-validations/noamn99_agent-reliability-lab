@@ -24,9 +24,11 @@ EXPECTED_CONTROLS = {
     "controls/clean.json": {"latest": [], "all": []},
     "controls/risky.json": {
         "latest": [("ARL001", "tree", "warning"), ("ARL002", "anything", "error"), ("ARL003", "nb", "info"),
-                   ("ARL005", "user_id", "info"), ("ARL006", "nb2", "warning")],
+                   ("ARL005", "user_id", "info"), ("ARL006", "nb2", "info"), ("ARL007", "ao", "warning"),
+                   ("ARL007", "ia", "warning")],
         "all": [("ARL001", "tree", "warning"), ("ARL002", "anything", "error"), ("ARL003", "nb", "info"),
-                ("ARL004", "maybe", "error"), ("ARL005", "user_id", "warning"), ("ARL006", "nb2", "warning")],
+                ("ARL004", "maybe", "error"), ("ARL005", "user_id", "warning"), ("ARL006", "nb2", "info"),
+                ("ARL007", "ao", "warning"), ("ARL007", "ia", "warning")],
     },
 }
 

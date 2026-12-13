@@ -112,7 +112,7 @@ def test_release_apply_keeps_rolling_window_and_toml_roundtrip(tmp_path):
 
 def test_committed_clients_toml():
     cfg = tomllib.loads((ROOT / "clients.toml").read_text())
-    assert set(cfg) == {"fastmcp", "mcporter"}
+    assert set(cfg) == {"fastmcp", "mcporter", "inspector"}
     for spec in cfg.values():
         assert spec["default"] == spec["matrix"][-1]
 
@@ -158,7 +158,7 @@ def test_action_run_script_end_to_end(tmp_path):
     proc = subprocess.run(["bash", str(script)], env=env, capture_output=True, text=True)
     assert proc.returncode == 1, proc.stderr
     outputs = dict(line.split("=", 1) for line in (tmp_path / "out").read_text().split())
-    assert outputs == {"errors": "2", "warnings": "2"}
+    assert outputs == {"errors": "2", "warnings": "3"}
     assert (tmp_path / "summary.md").read_text().startswith("###")
     env["ARL_SCHEMA"] = str(ROOT / "validation/controls/clean.json")
     assert subprocess.run(["bash", str(script)], env=env, capture_output=True).returncode == 0

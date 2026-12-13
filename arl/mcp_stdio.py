@@ -89,7 +89,7 @@ def list_tools(command: str | list[str], timeout: float = 30.0, cwd: str | None 
 
     try:
         init = request(1, "initialize", {"protocolVersion": PROTOCOL_VERSION, "capabilities": {},
-                                         "clientInfo": {"name": "arl-check-server", "version": "0.2.0"}})
+                                         "clientInfo": {"name": "arl-check-server", "version": "0.3.0"}})
         send({"jsonrpc": "2.0", "method": "notifications/initialized"})
         tools: list[dict[str, Any]] = []
         cursor = None

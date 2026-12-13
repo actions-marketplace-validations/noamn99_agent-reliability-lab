@@ -32,11 +32,19 @@
           "reason": "mcporter rejects integers outside the IEEE-754 safe range instead of rounding them (UNSUPPORTED_NUMERIC_PRECISION); its docs say to keep large identifiers as strings.",
           "source": "https://github.com/openclaw/mcporter/blob/main/docs/call-syntax.md",
           "observed": "rejected"
+        },
+        "inspector": {
+          "reason": "MCP Inspector 2.x rejects integers beyond +/-2^53 with a usage error that asks to quote them, instead of rounding them (fix for #3068, merged in #3088).",
+          "source": "https://github.com/modelcontextprotocol/inspector/pull/3088",
+          "observed": "rejected"
         }
       },
       "known_issues": {
         "mcporter": [
           "https://github.com/openclaw/mcporter/issues/515"
+        ],
+        "inspector": [
+          "https://github.com/modelcontextprotocol/inspector/issues/3068"
         ]
       }
     },
@@ -53,11 +61,19 @@
           "reason": "mcporter rejects integers outside the IEEE-754 safe range instead of rounding them (UNSUPPORTED_NUMERIC_PRECISION); its docs say to keep large identifiers as strings.",
           "source": "https://github.com/openclaw/mcporter/blob/main/docs/call-syntax.md",
           "observed": "rejected"
+        },
+        "inspector": {
+          "reason": "MCP Inspector 2.x rejects integers beyond +/-2^53 with a usage error that asks to quote them, instead of rounding them (fix for #3068, merged in #3088).",
+          "source": "https://github.com/modelcontextprotocol/inspector/pull/3088",
+          "observed": "rejected"
         }
       },
       "known_issues": {
         "mcporter": [
           "https://github.com/openclaw/mcporter/issues/515"
+        ],
+        "inspector": [
+          "https://github.com/modelcontextprotocol/inspector/issues/3068"
         ]
       }
     }

@@ -95,6 +95,38 @@
               "integer",
               "boolean"
             ]
+          },
+          "arr_or_obj_list": {
+            "type": [
+              "array",
+              "object"
+            ]
+          },
+          "arr_or_obj_any": {
+            "anyOf": [
+              {
+                "type": "array"
+              },
+              {
+                "type": "object"
+              }
+            ]
+          },
+          "int_or_arr_list": {
+            "type": [
+              "integer",
+              "array"
+            ]
+          },
+          "int_or_arr_any": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "array"
+              }
+            ]
           }
         }
       }
@@ -237,7 +269,16 @@
       "expect": {
         "num_or_bool_list": true
       },
-      "basis": "Type-array form of the number|boolean union; neither type accepts a string. FastMCP's coerce_value() only handles a string-valued 'type'; a type list falls through to the string default (not the documented union pass-through)."
+      "basis": "Type-array form of a non-string scalar union; neither type accepts a string.",
+      "documented": {
+        "fastmcp": {
+          "reason": "FastMCP passes scalar values for non-string unions through as raw strings for the server to validate; only JSON arrays and objects are decoded. Upstream tests assert this for anyOf unions (test_non_string_union_parses_json: \"plain integer in a non-string union ... falls back to the raw string\"). A type list reaches the same raw-string result through coerce_value()'s string default, so this case is consistent with the intended union behavior rather than a separate defect. Not stated in the user-facing CLI docs.",
+          "source": "https://github.com/PrefectHQ/fastmcp/blob/v4.2.9/tests/cli/test_client_commands.py#L150-L181",
+          "observed_arguments": {
+            "num_or_bool_list": "true"
+          }
+        }
+      }
     },
     {
       "id": "array-or-null-array",
@@ -315,7 +356,134 @@
       "expect": {
         "int_or_bool_list": 7
       },
-      "basis": "Type-array form of the integer|boolean union. FastMCP's coerce_value() only handles a string-valued 'type'; a type list falls through to the string default (not the documented union pass-through)."
+      "basis": "Type-array form of a non-string scalar union; neither type accepts a string.",
+      "documented": {
+        "fastmcp": {
+          "reason": "FastMCP passes scalar values for non-string unions through as raw strings for the server to validate; only JSON arrays and objects are decoded. Upstream tests assert this for anyOf unions (test_non_string_union_parses_json: \"plain integer in a non-string union ... falls back to the raw string\"). A type list reaches the same raw-string result through coerce_value()'s string default, so this case is consistent with the intended union behavior rather than a separate defect. Not stated in the user-facing CLI docs.",
+          "source": "https://github.com/PrefectHQ/fastmcp/blob/v4.2.9/tests/cli/test_client_commands.py#L150-L181",
+          "observed_arguments": {
+            "int_or_bool_list": "7"
+          }
+        }
+      }
+    },
+    {
+      "id": "type-array-array-object-array",
+      "title": "type [array, object] ← [1]",
+      "args": [
+        "arr_or_obj_list=[1]"
+      ],
+      "expect": {
+        "arr_or_obj_list": [
+          1
+        ]
+      },
+      "basis": "JSON Schema type-array form; neither type accepts a string. Inconsistent with the equivalent anyOf form: FastMCP's coerce_value() only takes the union path when the schema has anyOf/oneOf and no 'type' key, so a type list such as [\"integer\", \"array\"] falls through to the string default and the JSON text is sent as a string. Upstream tests require the anyOf form to decode JSON arrays and objects (test_non_string_union_parses_json)."
+    },
+    {
+      "id": "type-array-array-object-object",
+      "title": "type [array, object] ← {\"a\":1}",
+      "args": [
+        "arr_or_obj_list={\"a\":1}"
+      ],
+      "expect": {
+        "arr_or_obj_list": {
+          "a": 1
+        }
+      },
+      "basis": "JSON Schema type-array form; neither type accepts a string. Inconsistent with the equivalent anyOf form: FastMCP's coerce_value() only takes the union path when the schema has anyOf/oneOf and no 'type' key, so a type list such as [\"integer\", \"array\"] falls through to the string default and the JSON text is sent as a string. Upstream tests require the anyOf form to decode JSON arrays and objects (test_non_string_union_parses_json)."
+    },
+    {
+      "id": "anyof-array-object-array",
+      "title": "anyOf [array, object] ← [1]",
+      "args": [
+        "arr_or_obj_any=[1]"
+      ],
+      "expect": {
+        "arr_or_obj_any": [
+          1
+        ]
+      },
+      "basis": "anyOf form; equivalent to the type-array form measured in the paired case."
+    },
+    {
+      "id": "anyof-array-object-object",
+      "title": "anyOf [array, object] ← {\"a\":1}",
+      "args": [
+        "arr_or_obj_any={\"a\":1}"
+      ],
+      "expect": {
+        "arr_or_obj_any": {
+          "a": 1
+        }
+      },
+      "basis": "anyOf form; equivalent to the type-array form measured in the paired case."
+    },
+    {
+      "id": "type-array-integer-array-array",
+      "title": "type [integer, array] ← [1]",
+      "args": [
+        "int_or_arr_list=[1]"
+      ],
+      "expect": {
+        "int_or_arr_list": [
+          1
+        ]
+      },
+      "basis": "JSON Schema type-array form; neither type accepts a string. Inconsistent with the equivalent anyOf form: FastMCP's coerce_value() only takes the union path when the schema has anyOf/oneOf and no 'type' key, so a type list such as [\"integer\", \"array\"] falls through to the string default and the JSON text is sent as a string. Upstream tests require the anyOf form to decode JSON arrays and objects (test_non_string_union_parses_json)."
+    },
+    {
+      "id": "type-array-integer-array-integer",
+      "title": "type [integer, array] ← 42",
+      "args": [
+        "int_or_arr_list=42"
+      ],
+      "expect": {
+        "int_or_arr_list": 42
+      },
+      "basis": "JSON Schema type-array form; equivalent to the anyOf form measured in the paired case.",
+      "documented": {
+        "fastmcp": {
+          "reason": "FastMCP passes scalar values for non-string unions through as raw strings for the server to validate; only JSON arrays and objects are decoded. Upstream tests assert this for anyOf unions (test_non_string_union_parses_json: \"plain integer in a non-string union ... falls back to the raw string\"). A type list reaches the same raw-string result through coerce_value()'s string default, so this case is consistent with the intended union behavior rather than a separate defect. Not stated in the user-facing CLI docs.",
+          "source": "https://github.com/PrefectHQ/fastmcp/blob/v4.2.9/tests/cli/test_client_commands.py#L150-L181",
+          "observed_arguments": {
+            "int_or_arr_list": "42"
+          }
+        }
+      }
+    },
+    {
+      "id": "anyof-integer-array-array",
+      "title": "anyOf [integer, array] ← [1]",
+      "args": [
+        "int_or_arr_any=[1]"
+      ],
+      "expect": {
+        "int_or_arr_any": [
+          1
+        ]
+      },
+      "basis": "anyOf form; equivalent to the type-array form measured in the paired case."
+    },
+    {
+      "id": "anyof-integer-array-integer",
+      "title": "anyOf [integer, array] ← 42",
+      "args": [
+        "int_or_arr_any=42"
+      ],
+      "expect": {
+        "int_or_arr_any": 42
+      },
+      "basis": "anyOf form; equivalent to the type-array form measured in the paired case.",
+      "documented": {
+        "fastmcp": {
+          "reason": "FastMCP passes scalar values for non-string unions through as raw strings for the server to validate; only JSON arrays and objects are decoded. Upstream tests assert this for anyOf unions (test_non_string_union_parses_json: \"plain integer in a non-string union ... falls back to the raw string\"). A type list reaches the same raw-string result through coerce_value()'s string default, so this case is consistent with the intended union behavior rather than a separate defect. Not stated in the user-facing CLI docs.",
+          "source": "https://github.com/PrefectHQ/fastmcp/blob/v4.2.9/tests/cli/test_client_commands.py#L150-L181",
+          "observed_arguments": {
+            "int_or_arr_any": "42"
+          }
+        }
+      }
     }
   ]
 }

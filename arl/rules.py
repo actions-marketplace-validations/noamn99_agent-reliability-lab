@@ -122,6 +122,25 @@ NULLABLE_CASES = {
 }
 
 
+def _container_type_array(name: str, schema: Any, root: dict[str, Any]) -> str | tuple[str, tuple[str, ...]] | None:
+    if not isinstance(schema, dict):
+        return None
+    t = schema.get("type")
+    if not isinstance(t, list):
+        return None
+    rest = [x for x in t if x != "null"]
+    if len(rest) < 2 or "string" in rest or not ({"array", "object"} & set(rest)):
+        return None
+    cases: list[str] = []
+    if "array" in rest:
+        cases.append(_U + ("type-array-integer-array-array" if "object" not in rest else "type-array-array-object-array"))
+    if "object" in rest:
+        cases.append(_U + "type-array-array-object-object")
+    if set(rest) & SCALARS:
+        cases.append(_U + "type-array-integer-array-integer")
+    return "type [" + ", ".join(t) + "]", tuple(cases)
+
+
 def _nullable_non_string(name: str, schema: Any, root: dict[str, Any]) -> str | None:
     if not isinstance(schema, dict):
         return None
@@ -232,12 +251,28 @@ RULES = RULES + (
     Rule(
         id="ARL006",
         title="Type array of several non-string scalar types",
-        summary=("Some CLI clients send key=value input for parameters typed as an array of several non-string "
-                 "scalar types (for example [\"number\", \"boolean\"]) as a raw string."),
+        summary=("FastMCP's CLI sends key=value input for parameters typed as an array of several non-string scalar "
+                 "types (for example [\"number\", \"boolean\"]) as the raw string. This matches FastMCP's tested "
+                 "design for scalar unions (the server validates the text); other measured clients send typed values."),
         cases=("unions-and-nullables/type-array-number-boolean", "unions-and-nullables/type-array-integer-boolean"),
         recommendation=("Prefer a single type where possible, or accept the string form on the server. CLI users can "
-                        "pass typed values through a JSON payload (fastmcp --input-json, mcporter --args)."),
+                        "pass typed values through a JSON payload (fastmcp --input-json, mcporter --args, "
+                        "inspector --tool-args-json)."),
         detect=_scalar_type_array,
+    ),
+    Rule(
+        id="ARL007",
+        title="Type array that includes array or object",
+        summary=("FastMCP's CLI decodes JSON arrays and objects for an anyOf union but not for the equivalent JSON "
+                 "Schema type array: with {\"type\": [\"array\", \"object\"]} or [\"integer\", \"array\"], "
+                 "key=value input such as [1] or {\"a\":1} reaches the server as a string."),
+        cases=(_U + "type-array-array-object-array", _U + "type-array-array-object-object",
+               _U + "type-array-integer-array-array", _U + "type-array-integer-array-integer"),
+        recommendation=("Express the union with anyOf, for example {\"anyOf\": [{\"type\": \"array\"}, "
+                        "{\"type\": \"object\"}]}: FastMCP 4.2 and later decode JSON arrays and objects for that "
+                        "form. CLI users can also pass a JSON payload (fastmcp --input-json)."),
+        fix_evidence=(_U + "anyof-array-object-array", _U + "anyof-array-object-object", _U + "anyof-integer-array-array"),
+        detect=_container_type_array,
     ),
 )
 

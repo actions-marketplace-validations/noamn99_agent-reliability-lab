@@ -37,6 +37,15 @@ def test_exit_before_contacting_server_is_error():
     assert classify(CLIENT, _case(), run, _wire([]))[0] == ERROR
 
 
+def test_known_issue_rejection_before_connecting_fails():
+    # Linked upstream issue: the client rejected valid input in its argument parser, so it is a client failure.
+    case = _case(known_issues={"fastmcp": ("https://example.invalid/issue/1",)})
+    run = Execution(["fastmcp"], 1, 0.1, "", "Invalid parameter format", False, [])
+    assert classify(CLIENT, case, run, _wire([]))[0] == FAIL
+    ok = Execution(["fastmcp"], 0, 0.1, "", "", False, [])
+    assert classify(CLIENT, case, ok, _wire([]))[0] == ERROR
+
+
 def test_crash_without_call_fails():
     run, wire = _run(exit_code=1, called=False)
     assert classify(CLIENT, _case(), run, wire)[0] == FAIL

@@ -1,6 +1,6 @@
 name: Compatibility matrix
 
-# Cheap daily release check; the full matrix only runs when fastmcp (PyPI) or mcporter (npm)
+# Cheap daily release check; the full matrix only runs when fastmcp (PyPI), mcporter or MCP Inspector (npm)
 # publishes a new stable release, or when started by hand.
 on:
   schedule:
