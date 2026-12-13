@@ -56,10 +56,10 @@ Comparison is type-strict. Booleans are never numbers, and integers equal floats
 
 ## Verification performed
 
-- **Tests (118):** these cover several areas.
+- **Tests (124):** these cover several areas.
   - The harness: the fixture protocol, strict comparison, scenario validation, classification including documented-limitation pinning, command construction, the results schema and HTML escaping.
   - `check-server`: every rule, positive and negative, including shapes that are deliberately not reported because they were never measured. Also targets, exit codes, every output format, annotation escaping and a live stdio round trip.
-  - `diff`, history snapshots, release detection, and `action.yml`, whose step is executed as a script.
+  - `diff`, history snapshots, release detection, and `action.yml`, whose step is executed as a script for every `fail-on` policy, a live `cmd` server and an unknown target.
   - One real round trip per installed client.
 - **Independent verifier:** `scripts/verify_results.py` re-derives every status from the raw wire capture without using the runner's comparison code. All 710 current results, both pull-request runs and a run of FastMCP `main` agree. It also recognizes UNSUPPORTED results and known-issue rejections.
 - **Clean-room reproduction:** a fresh clone with fresh client installs reproduced all 408 results of the 51-case suite, with identical status, wire arguments and diff. A second run in place was also identical.
