@@ -1,23 +1,41 @@
 name: Compatibility matrix
 
+# Cheap daily release check; the full matrix only runs when fastmcp (PyPI) or mcporter (npm)
+# publishes a new stable release, or when started by hand.
 on:
   schedule:
-    - cron: "17 6 * * 1" # weekly, Monday 06:17 UTC
+    - cron: "17 6 * * *" # daily, 06:17 UTC
   workflow_dispatch:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
-  group: pages
+  group: compatibility-matrix
   cancel-in-progress: false
 
 jobs:
+  releases:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      changed: ${{ steps.check.outputs.changed }}
+      new: ${{ steps.check.outputs.new }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - id: check
+        run: python -m arl check-releases --github-output
+
   matrix:
+    needs: releases
+    if: needs.releases.outputs.changed == 'true' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     timeout-minutes: 40
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -27,17 +45,40 @@ jobs:
         with:
           node-version: "24"
       - uses: astral-sh/setup-uv@v6
-      - name: Install, run the full version matrix, render the report, test
-        run: ./scripts/reproduce.sh
-      - name: Publish machine-readable results next to the report
-        run: cp results/latest.json report/results.json
-      - uses: actions/upload-artifact@v4
-        with:
-          name: compatibility-matrix
-          path: |
-            results/latest.json
-            report/index.html
-      - uses: actions/configure-pages@v5
+      - name: Add new releases to clients.toml (rolling window)
+        run: python -m arl check-releases --update
+      - name: Install pinned clients and test dependencies
+        run: |
+          uv venv .venv
+          uv pip install --python .venv/bin/python -r requirements-dev.lock
+          .venv/bin/python -m arl install --matrix
+      - name: Run the full matrix and verify every status from the wire capture
+        run: |
+          .venv/bin/python -m arl run --matrix --jobs 8
+          .venv/bin/python scripts/verify_results.py
+      - name: Summarize changes against the previous snapshot
+        run: |
+          prev="$(ls results/history/*.json | sort | tail -n 1)"
+          .venv/bin/python -m arl diff "$prev" results/latest.json --output /tmp/changes.md
+          cat /tmp/changes.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Snapshot, rebuild evidence and report, re-validate
+        run: |
+          .venv/bin/python -m arl snapshot
+          .venv/bin/python -m arl build-evidence
+          .venv/bin/python -m arl report
+          .venv/bin/python scripts/validate_corpus.py
+          .venv/bin/python -m pytest -q
+      - name: Commit results
+        env:
+          NEW_RELEASES: ${{ needs.releases.outputs.new }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add clients.toml results/ arl/data/evidence.json report/ validation/RESULTS.md validation/results.json
+          if git diff --cached --quiet; then echo "Nothing to commit"; exit 0; fi
+          git commit -m "Compatibility matrix: ${NEW_RELEASES:-manual run}"
+          git push
+      - run: cp results/latest.json report/results.json
       - uses: actions/upload-pages-artifact@v3
         with:
           path: report
@@ -45,6 +86,9 @@ jobs:
   deploy:
     needs: matrix
     runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}

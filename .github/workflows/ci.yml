@@ -25,8 +25,11 @@ jobs:
         run: |
           uv venv .venv
           uv pip install --python .venv/bin/python -r requirements-dev.lock
-      - name: Unit tests and committed-results checks
-        run: .venv/bin/python -m pytest -q
+      - name: Unit tests, committed-results checks, check-server validation
+        run: |
+          .venv/bin/python -m pytest -q
+          .venv/bin/python scripts/verify_results.py
+          .venv/bin/python scripts/validate_corpus.py --check
       - name: Install default client versions
         run: .venv/bin/python -m arl install
       - name: Run scenarios against default client versions
@@ -37,3 +40,45 @@ jobs:
         with:
           name: ci-results
           path: /tmp/arl-ci.json
+
+  package:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: pip install . in a clean venv and run the installed CLI
+        run: |
+          python -m venv /tmp/venv
+          /tmp/venv/bin/pip install .
+          cd /tmp
+          /tmp/venv/bin/arl check-server --schema "$GITHUB_WORKSPACE/validation/controls/clean.json" --fail-on warning
+          /tmp/venv/bin/arl check-server --schema "$GITHUB_WORKSPACE/validation/controls/risky.json" --format json --fail-on none > /tmp/risky.json
+          python -c "import json; s=json.load(open('/tmp/risky.json'))['summary']; assert s == {'error': 1, 'warning': 2, 'info': 2}, s"
+
+  action:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Clean schema passes
+        uses: ./
+        with:
+          schema: validation/controls/clean.json
+          fail-on: warning
+      - name: Risky schema is reported
+        id: risky
+        uses: ./
+        with:
+          schema: validation/controls/risky.json
+          clients: all
+          fail-on: none
+          json-report: risky.json
+          upload-artifact: "true"
+      - name: Check action outputs
+        env:
+          ERRORS: ${{ steps.risky.outputs.errors }}
+          WARNINGS: ${{ steps.risky.outputs.warnings }}
+        run: test "$ERRORS" = 2 && test "$WARNINGS" = 3

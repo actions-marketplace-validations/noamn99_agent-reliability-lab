@@ -1,0 +1,90 @@
+name: MCP client compatibility check
+description: >-
+  Check MCP tool schemas against measured behavior of real MCP clients (fastmcp, mcporter)
+  and report parameters that those clients are known to mishandle.
+author: noamn99
+branding:
+  icon: check-circle
+  color: blue
+
+inputs:
+  schema:
+    description: "Path to a tools/list dump: a list of tools, an object with a tools key, or a JSON-RPC tools/list response."
+    required: false
+    default: ""
+  cmd:
+    description: "Command that starts your MCP server over stdio, for example python server.py. Used when schema is empty."
+    required: false
+    default: ""
+  clients:
+    description: "Space-separated client targets, for example latest (default), all, fastmcp@all or mcporter@0.17.2."
+    required: false
+    default: latest
+  fail-on:
+    description: "Fail the step on findings of this severity or higher: error, warning or none."
+    required: false
+    default: error
+  json-report:
+    description: Path to write the machine-readable JSON report.
+    required: false
+    default: arl-check-server.json
+  upload-artifact:
+    description: "Upload the JSON report as a workflow artifact (true or false)."
+    required: false
+    default: "false"
+  python-version:
+    description: Python version used to run the checker.
+    required: false
+    default: "3.12"
+
+outputs:
+  errors:
+    description: Number of error findings.
+    value: ${{ steps.check.outputs.errors }}
+  warnings:
+    description: Number of warning findings.
+    value: ${{ steps.check.outputs.warnings }}
+  report:
+    description: Path of the JSON report.
+    value: ${{ inputs.json-report }}
+
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-python@v5
+      with:
+        python-version: ${{ inputs.python-version }}
+    - id: check
+      shell: bash
+      env:
+        PYTHONPATH: ${{ github.action_path }}
+        ARL_SCHEMA: ${{ inputs.schema }}
+        ARL_CMD: ${{ inputs.cmd }}
+        ARL_CLIENTS: ${{ inputs.clients }}
+        ARL_FAIL_ON: ${{ inputs.fail-on }}
+        ARL_JSON: ${{ inputs.json-report }}
+      run: |
+        set -euo pipefail
+        args=(check-server --json-output "$ARL_JSON" --fail-on "$ARL_FAIL_ON" --github-summary --github-annotations)
+        if [ -n "$ARL_SCHEMA" ]; then
+          args+=(--schema "$ARL_SCHEMA")
+        elif [ -n "$ARL_CMD" ]; then
+          args+=(--cmd "$ARL_CMD")
+        else
+          echo "::error title=arl check-server::Set either the 'schema' or the 'cmd' input."
+          exit 2
+        fi
+        read -r -a targets <<< "$ARL_CLIENTS"
+        for t in "${targets[@]}"; do args+=(--clients "$t"); done
+        status=0
+        python -m arl "${args[@]}" || status=$?
+        if [ -f "$ARL_JSON" ]; then
+          python -c "import json,sys; s=json.load(open(sys.argv[1]))['summary']; print(f\"errors={s['error']}\"); print(f\"warnings={s['warning']}\")" "$ARL_JSON" >> "$GITHUB_OUTPUT"
+        fi
+        exit $status
+    - if: always() && inputs.upload-artifact == 'true'
+      uses: actions/upload-artifact@v4
+      with:
+        name: arl-check-server
+        path: ${{ inputs.json-report }}
+        if-no-files-found: ignore
