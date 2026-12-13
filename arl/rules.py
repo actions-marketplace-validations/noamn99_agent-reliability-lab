@@ -213,7 +213,7 @@ RULES: tuple[Rule, ...] = (
         summary="Some CLI clients crash while building arguments for a property whose schema is the boolean 'true'.",
         cases=("boolean-subschemas/true-schema-text",),
         recommendation="Use the equivalent empty schema {} instead of true for unconstrained parameters.",
-        fix_evidence=("boolean-subschemas/empty-schema-text",),
+        fix_evidence=("empty-subschemas/empty-schema-text",),
         detect=_boolean_property,
     ),
     Rule(

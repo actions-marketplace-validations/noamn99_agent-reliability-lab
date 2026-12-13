@@ -1,0 +1,33 @@
+{
+  "id": "empty-subschemas",
+  "title": "Empty subschema in isolation",
+  "description": "The empty schema {} (any value) served without any boolean-schema sibling, so clients that reject boolean subschemas while listing tools cannot mask the result. This is the recommended replacement measured for rule ARL002.",
+  "related": [
+    "https://github.com/PrefectHQ/fastmcp/issues/6954"
+  ],
+  "tools": [
+    {
+      "name": "loose_empty",
+      "description": "Echo an unconstrained value.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "anything": {}
+        }
+      }
+    }
+  ],
+  "cases": [
+    {
+      "id": "empty-schema-text",
+      "title": "property: {} ← hello (isolated)",
+      "args": [
+        "anything=hello"
+      ],
+      "expect": {
+        "anything": "hello"
+      },
+      "basis": "'hello' is not valid JSON, so the only faithful value is the string. Same input as boolean-subschemas/empty-schema-text, without the boolean-schema sibling in the same tools/list."
+    }
+  ]
+}
