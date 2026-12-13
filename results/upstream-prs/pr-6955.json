@@ -2,11 +2,11 @@
   "schema_version": "1.0",
   "tool": {
     "name": "agent-reliability-lab",
-    "version": "0.1.0"
+    "version": "0.2.0"
   },
-  "started_at": "2026-12-13T12:08:01+00:00",
-  "finished_at": "2026-12-13T12:08:11+00:00",
-  "duration_s": 9.3,
+  "started_at": "2026-12-13T13:00:30+00:00",
+  "finished_at": "2026-12-13T13:01:03+00:00",
+  "duration_s": 32.5,
   "environment": {
     "os": "Linux-6.12.115+-x86_64-with-glibc2.41",
     "machine": "x86_64",
@@ -15,8 +15,8 @@
     "node": "v24.22.3",
     "npm": "11.21.1",
     "uv": "uv 0.13.8 (x86_64-unknown-linux-gnu)",
-    "git_commit": "312536c0b35eee4e1dc99ea5a7e4f788139cba96",
-    "git_dirty": true
+    "git_commit": "f5aa88be3e454c31360e66886b7279bd8a73535e",
+    "git_dirty": false
   },
   "clients": [
     {
@@ -211,6 +211,19 @@
               },
               "mode": {
                 "$ref": "#/$defs/Mode"
+              },
+              "typed_tree": {
+                "$ref": "#/$defs/Node",
+                "type": "object"
+              },
+              "tags": {
+                "$ref": "#/$defs/Tags"
+              },
+              "ratio": {
+                "$ref": "#/$defs/Ratio"
+              },
+              "flag": {
+                "$ref": "#/$defs/Flag"
               }
             },
             "$defs": {
@@ -242,6 +255,18 @@
                   "fast",
                   "safe"
                 ]
+              },
+              "Tags": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "Ratio": {
+                "type": "number"
+              },
+              "Flag": {
+                "type": "boolean"
               }
             }
           }
@@ -251,7 +276,11 @@
         "ref-object",
         "ref-nullable-object",
         "ref-integer",
+        "ref-array",
+        "ref-number",
+        "ref-boolean",
         "ref-enum",
+        "ref-with-type-sibling",
         "json-payload"
       ]
     },
@@ -390,6 +419,57 @@
                     "type": "string"
                   }
                 ]
+              },
+              "num_or_bool_list": {
+                "type": [
+                  "number",
+                  "boolean"
+                ]
+              },
+              "arr_or_null": {
+                "anyOf": [
+                  {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "maybe_num": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "maybe_bool": {
+                "anyOf": [
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "int_or_bool": {
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "boolean"
+                  }
+                ]
+              },
+              "int_or_bool_list": {
+                "type": [
+                  "integer",
+                  "boolean"
+                ]
               }
             }
           }
@@ -402,27 +482,34 @@
         "object-or-null-null",
         "number-or-boolean-true",
         "number-or-boolean-number",
-        "int-or-string"
+        "int-or-string",
+        "type-array-number-boolean",
+        "array-or-null-array",
+        "array-or-null-null",
+        "nullable-number-value",
+        "nullable-boolean-value",
+        "integer-or-boolean-int",
+        "type-array-integer-boolean"
       ]
     }
   ],
   "summary": {
     "totals": {
-      "PASS": 46,
-      "FAIL": 3,
-      "DOCUMENTED_LIMITATION": 2,
+      "PASS": 51,
+      "FAIL": 8,
+      "DOCUMENTED_LIMITATION": 3,
       "UNSUPPORTED": 0,
       "ERROR": 0,
-      "total": 51
+      "total": 62
     },
     "by_client": {
       "fastmcp@pr6955": {
-        "PASS": 46,
-        "FAIL": 3,
-        "DOCUMENTED_LIMITATION": 2,
+        "PASS": 51,
+        "FAIL": 8,
+        "DOCUMENTED_LIMITATION": 3,
         "UNSUPPORTED": 0,
         "ERROR": 0,
-        "total": 51
+        "total": 62
       }
     }
   },
@@ -435,7 +522,7 @@
       "title": "array of strings",
       "style": "kv",
       "informational": false,
-      "started_at": "2026-12-13T12:08:01+00:00",
+      "started_at": "2026-12-13T13:00:30+00:00",
       "status": "PASS",
       "reason": "received arguments match the expected wire values",
       "diff": [],
@@ -458,7 +545,7 @@
         "--json"
       ],
       "exit_code": 0,
-      "duration_s": 1.38,
+      "duration_s": 4.8,
       "stdout": "{\n  \"content\": [\n    {\n      \"type\": \"text\",\n      \"text\": \"{\\\"received\\\": {\\\"tags\\\": [\\\"a\\\", \\\"b\\\"]}, \\\"tool\\\": \\\"collect\\\"}\"\n    }\n  ],\n  \"is_error\": false\n}\n",
       "stderr": "",
       "wire": {
@@ -510,7 +597,7 @@
       "title": "array of numbers",
       "style": "kv",
       "informational": false,
-      "started_at": "2026-12-13T12:08:01+00:00",
+      "started_at": "2026-12-13T13:00:30+00:00",
       "status": "PASS",
       "reason": "received arguments match the expected wire values",
       "diff": [],
@@ -534,7 +621,7 @@
         "--json"
       ],
       "exit_code": 0,
-      "duration_s": 1.412,
+      "duration_s": 4.853,
       "stdout": "{\n  \"content\": [\n    {\n      \"type\": \"text\",\n      \"text\": \"{\\\"received\\\": {\\\"nums\\\": [1, 2.5, -3]}, \\\"tool\\\": \\\"collect\\\"}\"\n    }\n  ],\n  \"is_error\": false\n}\n",
       "stderr": "",
       "wire": {
@@ -588,7 +675,7 @@
       "title": "array of objects",
       "style": "kv",
       "informational": false,
-      "started_at": "2026-12-13T12:08:01+00:00",
+      "started_at": "2026-12-13T13:00:30+00:00",
       "status": "PASS",
       "reason": "received arguments match the expected wire values",
       "diff": [],
@@ -615,7 +702,7 @@
         "--json"
       ],
       "exit_code": 0,
-      "duration_s": 1.376,
+      "duration_s": 4.409,
       "stdout": "{\n  \"content\": [\n    {\n      \"type\": \"text\",\n      \"text\": \"{\\\"received\\\": {\\\"items\\\": [{\\\"id\\\": 1}, {\\\"id\\\": 2}]}, \\\"tool\\\": \\\"collect\\\"}\"\n    }\n  ],\n  \"is_error\": false\n}\n",
       "stderr": "",
       "wire": {
@@ -675,7 +762,7 @@
       "title": "empty array",
       "style": "kv",
       "informational": false,
-      "started_at": "2026-12-13T12:08:01+00:00",
+      "started_at": "2026-12-13T13:00:30+00:00",
       "status": "PASS",
       "reason": "received arguments match the expected wire values",
       "diff": [],
@@ -695,7 +782,7 @@
         "--json"
       ],
       "exit_code": 0,
-      "duration_s": 1.432,
+      "duration_s": 4.961,
       "stdout": "{\n  \"content\": [\n    {\n      \"type\": \"text\",\n      \"text\": \"{\\\"received\\\": {\\\"tags\\\": []}, \\\"tool\\\": \\\"collect\\\"}\"\n    }\n  ],\n  \"is_error\": false\n}\n",
       "stderr": "",
       "wire": {
@@ -741,7 +828,7 @@
       "title": "string members that look like other types",
       "style": "kv",
       "informational": false,
-      "started_at": "2026-12-13T12:08:01+00:00",
+      "started_at": "2026-12-13T13:00:30+00:00",
       "status": "PASS",
       "reason": "received arguments match the expected wire values",
       "diff": [],
@@ -765,7 +852,7 @@
         "--json"
       ],
       "exit_code": 0,
-      "duration_s": 1.408,
+      "duration_s": 4.805,
       "stdout": "{\n  \"content\": [\n    {\n      \"type\": \"text\",\n      \"text\": \"{\\\"received\\\": {\\\"tags\\\": [\\\"1\\\", \\\"true\\\", \\\"null\\\"]}, \\\"tool\\\": \\\"collect\\\"}\"\n    }\n  ],\n  \"is_error\": false\n}\n",
       "stderr": "",
       "wire": {
@@ -819,7 +906,7 @@
       "title": "items: true (boolean subschema)",
       "style": "kv",
       "informational": false,
-      "started_at": "2026-12-13T12:08:01+00:00",
+      "started_at": "2026-12-13T13:00:30+00:00",
       "status": "PASS",
       "reason": "received arguments match the expected wire values",
       "diff": [],
@@ -844,7 +931,7 @@
         "--json"
       ],
       "exit_code": 0,
-      "duration_s": 1.375,
+      "duration_s": 4.761,
       "stdout": "{\n  \"content\": [\n    {\n      \"type\": \"text\",\n      \"text\": \"{\\\"received\\\": {\\\"anything\\\": [1, \\\"ok\\\", true, null]}, \\\"tool\\\": \\\"collect\\\"}\"\n    }\n  ],\n  \"is_error\": false\n}\n",
       "stderr": "",
       "wire": {
@@ -900,7 +987,7 @@
       "title": "full JSON payload",
       "style": "json",
       "informational": false,
-      "started_at": "2026-12-13T12:08:01+00:00",
+      "started_at": "2026-12-13T13:00:30+00:00",
       "status": "PASS",
       "reason": "received arguments match the expected wire values",
       "diff": [],
@@ -935,7 +1022,7 @@
         "--json"
       ],
       "exit_code": 0,
-      "duration_s": 1.418,
+      "duration_s": 4.899,
       "stdout": "{\n  \"content\": [\n    {\n      \"type\": \"text\",\n      \"text\": \"{\\\"received\\\": {\\\"anything\\\": [{}, [], \\\"x\\\"], \\\"items\\\": [{\\\"id\\\": 1}], \\\"nums\\\": [0, -0.5], \\\"tags\\\": []}, \\\"tool\\\": \\\"collect\\\"}\"\n    }\n  ],\n  \"is_error\": false\n}\n",
       "stderr": "",
       "wire": {
@@ -1009,7 +1096,7 @@
       "title": "property: true ← hello",
       "style": "kv",
       "informational": false,
-      "started_at": "2026-12-13T12:08:01+00:00",
+      "started_at": "2026-12-13T13:00:30+00:00",
       "status": "PASS",
       "reason": "received arguments match the expected wire values",
       "diff": [],
@@ -1031,7 +1118,7 @@
         "--json"
       ],
       "exit_code": 0,
-      "duration_s": 1.404,
+      "duration_s": 4.757,
       "stdout": "{\n  \"content\": [\n    {\n      \"type\": \"text\",\n      \"text\": \"{\\\"received\\\": {\\\"value\\\": \\\"hello\\\"}, \\\"tool\\\": \\\"loose\\\"}\"\n    }\n  ],\n  \"is_error\": false\n}\n",
       "stderr": "",
       "wire": {
@@ -1077,7 +1164,7 @@
       "title": "property: {} ← hello (control)",
       "style": "kv",
       "informational": false,
-      "started_at": "2026-12-13T12:08:03+00:00",
+      "started_at": "2026-12-13T13:00:35+00:00",
       "status": "PASS",
       "reason": "received arguments match the expected wire values",
       "diff": [],
@@ -1097,7 +1184,7 @@
         "--json"
       ],
       "exit_code": 0,
-      "duration_s": 1.296,
+      "duration_s": 3.551,
       "stdout": "{\n  \"content\": [\n    {\n      \"type\": \"text\",\n      \"text\": \"{\\\"received\\\": {\\\"anything\\\": \\\"hello\\\"}, \\\"tool\\\": \\\"loose\\\"}\"\n    }\n  ],\n  \"is_error\": false\n}\n",
       "stderr": "",
       "wire": {
@@ -1143,7 +1230,7 @@
       "title": "property: true, full JSON payload",
       "style": "json",
       "informational": false,
-      "started_at": "2026-12-13T12:08:03+00:00",
+      "started_at": "2026-12-13T13:00:35+00:00",
       "status": "PASS",
       "reason": "received arguments match the expected wire values",
       "diff": [],
@@ -1169,7 +1256,7 @@
         "--json"
       ],
       "exit_code": 0,
-      "duration_s": 1.322,
+      "duration_s": 3.121,
       "stdout": "{\n  \"content\": [\n    {\n      \"type\": \"text\",\n      \"text\": \"{\\\"received\\\": {\\\"value\\\": {\\\"nested\\\": [1, 2]}}, \\\"tool\\\": \\\"loose\\\"}\"\n    }\n  ],\n  \"is_error\": false\n}\n",
       "stderr": "",
       "wire": {
@@ -1225,7 +1312,7 @@
       "title": "integer ← 9007199254740993 (key=value)",
       "style": "kv",
       "informational": false,
-      "started_at": "2026-12-13T12:08:03+00:00",
+      "started_at": "2026-12-13T13:00:35+00:00",
       "status": "PASS",
       "reason": "received arguments match the expected wire values",
       "diff": [],
@@ -1245,7 +1332,7 @@
         "--json"
       ],
       "exit_code": 0,
-      "duration_s": 1.317,
+      "duration_s": 3.231,
       "stdout": "{\n  \"content\": [\n    {\n      \"type\": \"text\",\n      \"text\": \"{\\\"received\\\": {\\\"big\\\": 9007199254740993}, \\\"tool\\\": \\\"bigint\\\"}\"\n    }\n  ],\n  \"is_error\": false\n}\n",
       "stderr": "",
       "wire": {
@@ -1291,7 +1378,7 @@
       "title": "integer ← 9007199254740993 (JSON payload)",
       "style": "json",
       "informational": false,
-      "started_at": "2026-12-13T12:08:03+00:00",
+      "started_at": "2026-12-13T13:00:35+00:00",
       "status": "PASS",
       "reason": "received arguments match the expected wire values",
       "diff": [],
@@ -1312,7 +1399,7 @@
         "--json"
       ],
       "exit_code": 0,
-      "duration_s": 1.352,
+      "duration_s": 3.441,
       "stdout": "{\n  \"content\": [\n    {\n      \"type\": \"text\",\n      \"text\": \"{\\\"received\\\": {\\\"big\\\": 9007199254740993}, \\\"tool\\\": \\\"bigint\\\"}\"\n    }\n  ],\n  \"is_error\": false\n}\n",
       "stderr": "",
       "wire": {
@@ -1358,7 +1445,7 @@
       "title": "three-level object",
       "style": "kv",
       "informational": false,
-      "started_at": "2026-12-13T12:08:03+00:00",
+      "started_at": "2026-12-13T13:00:35+00:00",
       "status": "PASS",
       "reason": "received arguments match the expected wire values",
       "diff": [],
@@ -1384,7 +1471,7 @@
         "--json"
       ],
       "exit_code": 0,
-      "duration_s": 1.337,
+      "duration_s": 3.211,
       "stdout": "{\n  \"content\": [\n    {\n      \"type\": \"text\",\n      \"text\": \"{\\\"received\\\": {\\\"options\\\": {\\\"a\\\": {\\\"b\\\": {\\\"c\\\": 1}}}}, \\\"tool\\\": \\\"configure\\\"}\"\n    }\n  ],\n  \"is_error\": false\n}\n",
       "stderr": "",
       "wire": {
@@ -1442,7 +1529,7 @@
       "title": "empty object",
       "style": "kv",
       "informational": false,
-      "started_at": "2026-12-13T12:08:03+00:00",
+      "started_at": "2026-12-13T13:00:35+00:00",
       "status": "PASS",
       "reason": "received arguments match the expected wire values",
       "diff": [],
@@ -1462,7 +1549,7 @@
         "--json"
       ],
       "exit_code": 0,
-      "duration_s": 1.371,
+      "duration_s": 2.968,
       "stdout": "{\n  \"content\": [\n    {\n      \"type\": \"text\",\n      \"text\": \"{\\\"received\\\": {\\\"options\\\": {}}, \\\"tool\\\": \\\"configure\\\"}\"\n    }\n  ],\n  \"is_error\": false\n}\n",
       "stderr": "",
       "wire": {
@@ -1508,7 +1595,7 @@
       "title": "__proto__, constructor, dotted, empty and non-ASCII keys",
       "style": "kv",
       "informational": false,
-      "started_at": "2026-12-13T12:08:03+00:00",
+      "started_at": "2026-12-13T13:00:35+00:00",
       "status": "PASS",
       "reason": "received arguments match the expected wire values",
       "diff": [],
@@ -1536,7 +1623,7 @@
         "--json"
       ],
       "exit_code": 0,
-      "duration_s": 1.336,
+      "duration_s": 3.504,
       "stdout": "{\n  \"content\": [\n    {\n      \"type\": \"text\",\n      \"text\": \"{\\\"received\\\": {\\\"options\\\": {\\\"\\\": \\\"empty\\\", \\\"__proto__\\\": {\\\"polluted\\\": true}, \\\"a.b\\\": 1, \\\"constructor\\\": \\\"x\\\", \\\"ünï\\\": \\\"ok\\\"}}, \\\"tool\\\": \\\"configure\\\"}\"\n    }\n  ],\n  \"is_error\": false\n}\n",
       "stderr": "",
       "wire": {
@@ -1598,7 +1685,7 @@
       "title": "object with declared nested integer",
       "style": "kv",
       "informational": false,
-      "started_at": "2026-12-13T12:08:03+00:00",
+      "started_at": "2026-12-13T13:00:35+00:00",
       "status": "PASS",
       "reason": "received arguments match the expected wire values",
       "diff": [],
@@ -1622,7 +1709,7 @@
         "--json"
       ],
       "exit_code": 0,
-      "duration_s": 1.328,
+      "duration_s": 3.213,
       "stdout": "{\n  \"content\": [\n    {\n      \"type\": \"text\",\n      \"text\": \"{\\\"received\\\": {\\\"settings\\\": {\\\"retry\\\": {\\\"max\\\": 3}}}, \\\"tool\\\": \\\"configure\\\"}\"\n    }\n  ],\n  \"is_error\": false\n}\n",
       "stderr": "",
       "wire": {
@@ -1676,7 +1763,7 @@
       "title": "full JSON payload",
       "style": "json",
       "informational": false,
-      "started_at": "2026-12-13T12:08:04+00:00",
+      "started_at": "2026-12-13T13:00:38+00:00",
       "status": "PASS",
       "reason": "received arguments match the expected wire values",
       "diff": [],
@@ -1712,7 +1799,7 @@
         "--json"
       ],
       "exit_code": 0,
-      "duration_s": 1.287,
+      "duration_s": 4.105,
       "stdout": "{\n  \"content\": [\n    {\n      \"type\": \"text\",\n      \"text\": \"{\\\"received\\\": {\\\"options\\\": {\\\"__proto__\\\": {\\\"x\\\": 1}, \\\"a\\\": [1, {\\\"b\\\": null}]}, \\\"settings\\\": {\\\"retry\\\": {\\\"max\\\": 0}}}, \\\"tool\\\": \\\"configure\\\"}\"\n    }\n  ],\n  \"is_error\": false\n}\n",
       "stderr": "",
       "wire": {
@@ -1788,7 +1875,7 @@
       "title": "$ref → recursive object",
       "style": "kv",
       "informational": false,
-      "started_at": "2026-12-13T12:08:04+00:00",
+      "started_at": "2026-12-13T13:00:38+00:00",
       "status": "FAIL",
       "reason": "received arguments differ from the expected wire values",
       "diff": [
@@ -1819,7 +1906,7 @@
         "--json"
       ],
       "exit_code": 0,
-      "duration_s": 1.315,
+      "duration_s": 3.879,
       "stdout": "{\n  \"content\": [\n    {\n      \"type\": \"text\",\n      \"text\": \"{\\\"received\\\": {\\\"tree\\\": \\\"{\\\\\\\"name\\\\\\\":\\\\\\\"a\\\\\\\",\\\\\\\"children\\\\\\\":[{\\\\\\\"name\\\\\\\":\\\\\\\"b\\\\\\\"}]}\\\"}, \\\"tool\\\": \\\"tree_ops\\\"}\"\n    }\n  ],\n  \"is_error\": false\n}\n",
       "stderr": "",
       "wire": {
@@ -1865,7 +1952,7 @@
       "title": "anyOf[$ref, null] → object",
       "style": "kv",
       "informational": false,
-      "started_at": "2026-12-13T12:08:04+00:00",
+      "started_at": "2026-12-13T13:00:38+00:00",
       "status": "FAIL",
       "reason": "received arguments differ from the expected wire values",
       "diff": [
@@ -1891,7 +1978,7 @@
         "--json"
       ],
       "exit_code": 0,
-      "duration_s": 1.409,
+      "duration_s": 3.918,
       "stdout": "{\n  \"content\": [\n    {\n      \"type\": \"text\",\n      \"text\": \"{\\\"received\\\": {\\\"maybe_tree\\\": \\\"{\\\\\\\"name\\\\\\\":\\\\\\\"x\\\\\\\"}\\\"}, \\\"tool\\\": \\\"tree_ops\\\"}\"\n    }\n  ],\n  \"is_error\": false\n}\n",
       "stderr": "",
       "wire": {
@@ -1937,7 +2024,7 @@
       "title": "$ref → integer",
       "style": "kv",
       "informational": false,
-      "started_at": "2026-12-13T12:08:04+00:00",
+      "started_at": "2026-12-13T13:00:38+00:00",
       "status": "FAIL",
       "reason": "received arguments differ from the expected wire values",
       "diff": [
@@ -1961,7 +2048,7 @@
         "--json"
       ],
       "exit_code": 0,
-      "duration_s": 1.314,
+      "duration_s": 3.595,
       "stdout": "{\n  \"content\": [\n    {\n      \"type\": \"text\",\n      \"text\": \"{\\\"received\\\": {\\\"count\\\": \\\"5\\\"}, \\\"tool\\\": \\\"tree_ops\\\"}\"\n    }\n  ],\n  \"is_error\": false\n}\n",
       "stderr": "",
       "wire": {
@@ -2003,11 +2090,224 @@
       "client": "fastmcp",
       "client_version": "pr6955",
       "scenario": "schema-refs",
+      "case": "ref-array",
+      "title": "$ref → array",
+      "style": "kv",
+      "informational": false,
+      "started_at": "2026-12-13T13:00:38+00:00",
+      "status": "FAIL",
+      "reason": "received arguments differ from the expected wire values",
+      "diff": [
+        "$.tags: expected array [\"a\", \"b\"], received string \"[\\\"a\\\",\\\"b\\\"]\""
+      ],
+      "expected": {
+        "tags": [
+          "a",
+          "b"
+        ]
+      },
+      "accepted_alternatives": [],
+      "basis": "The $ref resolves to type: array.",
+      "documented": null,
+      "known_issues": [
+        "https://github.com/PrefectHQ/fastmcp/issues/6929"
+      ],
+      "command": [
+        "fastmcp",
+        "call",
+        "<tmp>/mcp.json",
+        "tree_ops",
+        "tags=[\"a\",\"b\"]",
+        "--json"
+      ],
+      "exit_code": 0,
+      "duration_s": 4.601,
+      "stdout": "{\n  \"content\": [\n    {\n      \"type\": \"text\",\n      \"text\": \"{\\\"received\\\": {\\\"tags\\\": \\\"[\\\\\\\"a\\\\\\\",\\\\\\\"b\\\\\\\"]\\\"}, \\\"tool\\\": \\\"tree_ops\\\"}\"\n    }\n  ],\n  \"is_error\": false\n}\n",
+      "stderr": "",
+      "wire": {
+        "methods": [
+          "server/discover",
+          "initialize",
+          "notifications/initialized",
+          "tools/list",
+          "tools/call"
+        ],
+        "initialize": {
+          "protocolVersion": "2025-11-25",
+          "clientInfo": {
+            "name": "fastmcp",
+            "version": "4.2.7a3.dev14+3c4c526"
+          }
+        },
+        "tools_call_count": 1,
+        "tools_call": {
+          "jsonrpc": "2.0",
+          "id": 4,
+          "method": "tools/call",
+          "params": {
+            "name": "tree_ops",
+            "arguments": {
+              "tags": "[\"a\",\"b\"]"
+            },
+            "_meta": {
+              "progressToken": 4
+            }
+          }
+        },
+        "arguments": {
+          "tags": "[\"a\",\"b\"]"
+        }
+      }
+    },
+    {
+      "client": "fastmcp",
+      "client_version": "pr6955",
+      "scenario": "schema-refs",
+      "case": "ref-number",
+      "title": "$ref → number",
+      "style": "kv",
+      "informational": false,
+      "started_at": "2026-12-13T13:00:39+00:00",
+      "status": "FAIL",
+      "reason": "received arguments differ from the expected wire values",
+      "diff": [
+        "$.ratio: expected number 2.5, received string \"2.5\""
+      ],
+      "expected": {
+        "ratio": 2.5
+      },
+      "accepted_alternatives": [],
+      "basis": "The $ref resolves to type: number.",
+      "documented": null,
+      "known_issues": [
+        "https://github.com/PrefectHQ/fastmcp/issues/6929"
+      ],
+      "command": [
+        "fastmcp",
+        "call",
+        "<tmp>/mcp.json",
+        "tree_ops",
+        "ratio=2.5",
+        "--json"
+      ],
+      "exit_code": 0,
+      "duration_s": 3.51,
+      "stdout": "{\n  \"content\": [\n    {\n      \"type\": \"text\",\n      \"text\": \"{\\\"received\\\": {\\\"ratio\\\": \\\"2.5\\\"}, \\\"tool\\\": \\\"tree_ops\\\"}\"\n    }\n  ],\n  \"is_error\": false\n}\n",
+      "stderr": "",
+      "wire": {
+        "methods": [
+          "server/discover",
+          "initialize",
+          "notifications/initialized",
+          "tools/list",
+          "tools/call"
+        ],
+        "initialize": {
+          "protocolVersion": "2025-11-25",
+          "clientInfo": {
+            "name": "fastmcp",
+            "version": "4.2.7a3.dev14+3c4c526"
+          }
+        },
+        "tools_call_count": 1,
+        "tools_call": {
+          "jsonrpc": "2.0",
+          "id": 4,
+          "method": "tools/call",
+          "params": {
+            "name": "tree_ops",
+            "arguments": {
+              "ratio": "2.5"
+            },
+            "_meta": {
+              "progressToken": 4
+            }
+          }
+        },
+        "arguments": {
+          "ratio": "2.5"
+        }
+      }
+    },
+    {
+      "client": "fastmcp",
+      "client_version": "pr6955",
+      "scenario": "schema-refs",
+      "case": "ref-boolean",
+      "title": "$ref → boolean",
+      "style": "kv",
+      "informational": false,
+      "started_at": "2026-12-13T13:00:39+00:00",
+      "status": "FAIL",
+      "reason": "received arguments differ from the expected wire values",
+      "diff": [
+        "$.flag: expected boolean true, received string \"true\""
+      ],
+      "expected": {
+        "flag": true
+      },
+      "accepted_alternatives": [],
+      "basis": "The $ref resolves to type: boolean.",
+      "documented": null,
+      "known_issues": [
+        "https://github.com/PrefectHQ/fastmcp/issues/6929"
+      ],
+      "command": [
+        "fastmcp",
+        "call",
+        "<tmp>/mcp.json",
+        "tree_ops",
+        "flag=true",
+        "--json"
+      ],
+      "exit_code": 0,
+      "duration_s": 4.261,
+      "stdout": "{\n  \"content\": [\n    {\n      \"type\": \"text\",\n      \"text\": \"{\\\"received\\\": {\\\"flag\\\": \\\"true\\\"}, \\\"tool\\\": \\\"tree_ops\\\"}\"\n    }\n  ],\n  \"is_error\": false\n}\n",
+      "stderr": "",
+      "wire": {
+        "methods": [
+          "server/discover",
+          "initialize",
+          "notifications/initialized",
+          "tools/list",
+          "tools/call"
+        ],
+        "initialize": {
+          "protocolVersion": "2025-11-25",
+          "clientInfo": {
+            "name": "fastmcp",
+            "version": "4.2.7a3.dev14+3c4c526"
+          }
+        },
+        "tools_call_count": 1,
+        "tools_call": {
+          "jsonrpc": "2.0",
+          "id": 4,
+          "method": "tools/call",
+          "params": {
+            "name": "tree_ops",
+            "arguments": {
+              "flag": "true"
+            },
+            "_meta": {
+              "progressToken": 4
+            }
+          }
+        },
+        "arguments": {
+          "flag": "true"
+        }
+      }
+    },
+    {
+      "client": "fastmcp",
+      "client_version": "pr6955",
+      "scenario": "schema-refs",
       "case": "ref-enum",
       "title": "$ref → string enum",
       "style": "kv",
       "informational": false,
-      "started_at": "2026-12-13T12:08:04+00:00",
+      "started_at": "2026-12-13T13:00:39+00:00",
       "status": "PASS",
       "reason": "received arguments match the expected wire values",
       "diff": [],
@@ -2027,7 +2327,7 @@
         "--json"
       ],
       "exit_code": 0,
-      "duration_s": 1.353,
+      "duration_s": 2.65,
       "stdout": "{\n  \"content\": [\n    {\n      \"type\": \"text\",\n      \"text\": \"{\\\"received\\\": {\\\"mode\\\": \\\"fast\\\"}, \\\"tool\\\": \\\"tree_ops\\\"}\"\n    }\n  ],\n  \"is_error\": false\n}\n",
       "stderr": "",
       "wire": {
@@ -2069,11 +2369,98 @@
       "client": "fastmcp",
       "client_version": "pr6955",
       "scenario": "schema-refs",
+      "case": "ref-with-type-sibling",
+      "title": "$ref with sibling type: object → object",
+      "style": "kv",
+      "informational": false,
+      "started_at": "2026-12-13T13:00:41+00:00",
+      "status": "PASS",
+      "reason": "received arguments match the expected wire values",
+      "diff": [],
+      "expected": {
+        "typed_tree": {
+          "name": "a",
+          "children": [
+            {
+              "name": "b"
+            }
+          ]
+        }
+      },
+      "accepted_alternatives": [],
+      "basis": "Same definition as ref-object, plus an explicit sibling \"type\": \"object\" (allowed next to $ref in JSON Schema 2019-09+). Measures whether the sibling type is enough for CLI coercion.",
+      "documented": null,
+      "known_issues": [],
+      "command": [
+        "fastmcp",
+        "call",
+        "<tmp>/mcp.json",
+        "tree_ops",
+        "typed_tree={\"name\":\"a\",\"children\":[{\"name\":\"b\"}]}",
+        "--json"
+      ],
+      "exit_code": 0,
+      "duration_s": 3.405,
+      "stdout": "{\n  \"content\": [\n    {\n      \"type\": \"text\",\n      \"text\": \"{\\\"received\\\": {\\\"typed_tree\\\": {\\\"children\\\": [{\\\"name\\\": \\\"b\\\"}], \\\"name\\\": \\\"a\\\"}}, \\\"tool\\\": \\\"tree_ops\\\"}\"\n    }\n  ],\n  \"is_error\": false\n}\n",
+      "stderr": "",
+      "wire": {
+        "methods": [
+          "server/discover",
+          "initialize",
+          "notifications/initialized",
+          "tools/list",
+          "tools/call"
+        ],
+        "initialize": {
+          "protocolVersion": "2025-11-25",
+          "clientInfo": {
+            "name": "fastmcp",
+            "version": "4.2.7a3.dev14+3c4c526"
+          }
+        },
+        "tools_call_count": 1,
+        "tools_call": {
+          "jsonrpc": "2.0",
+          "id": 4,
+          "method": "tools/call",
+          "params": {
+            "name": "tree_ops",
+            "arguments": {
+              "typed_tree": {
+                "name": "a",
+                "children": [
+                  {
+                    "name": "b"
+                  }
+                ]
+              }
+            },
+            "_meta": {
+              "progressToken": 4
+            }
+          }
+        },
+        "arguments": {
+          "typed_tree": {
+            "name": "a",
+            "children": [
+              {
+                "name": "b"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "client": "fastmcp",
+      "client_version": "pr6955",
+      "scenario": "schema-refs",
       "case": "json-payload",
       "title": "full JSON payload",
       "style": "json",
       "informational": false,
-      "started_at": "2026-12-13T12:08:04+00:00",
+      "started_at": "2026-12-13T13:00:42+00:00",
       "status": "PASS",
       "reason": "received arguments match the expected wire values",
       "diff": [],
@@ -2105,7 +2492,7 @@
         "--json"
       ],
       "exit_code": 0,
-      "duration_s": 1.319,
+      "duration_s": 3.64,
       "stdout": "{\n  \"content\": [\n    {\n      \"type\": \"text\",\n      \"text\": \"{\\\"received\\\": {\\\"count\\\": 0, \\\"maybe_tree\\\": null, \\\"mode\\\": \\\"safe\\\", \\\"tree\\\": {\\\"children\\\": [{\\\"children\\\": [], \\\"name\\\": \\\"leaf\\\"}], \\\"name\\\": \\\"root\\\"}}, \\\"tool\\\": \\\"tree_ops\\\"}\"\n    }\n  ],\n  \"is_error\": false\n}\n",
       "stderr": "",
       "wire": {
@@ -2173,7 +2560,7 @@
       "title": "string ← {}",
       "style": "kv",
       "informational": false,
-      "started_at": "2026-12-13T12:08:04+00:00",
+      "started_at": "2026-12-13T13:00:42+00:00",
       "status": "PASS",
       "reason": "received arguments match the expected wire values",
       "diff": [],
@@ -2193,7 +2580,7 @@
         "--json"
       ],
       "exit_code": 0,
-      "duration_s": 1.342,
+      "duration_s": 4.296,
       "stdout": "{\n  \"content\": [\n    {\n      \"type\": \"text\",\n      \"text\": \"{\\\"received\\\": {\\\"text\\\": \\\"{}\\\"}, \\\"tool\\\": \\\"annotate\\\"}\"\n    }\n  ],\n  \"is_error\": false\n}\n",
       "stderr": "",
       "wire": {
@@ -2239,7 +2626,7 @@
       "title": "string ← [1,2]",
       "style": "kv",
       "informational": false,
-      "started_at": "2026-12-13T12:08:04+00:00",
+      "started_at": "2026-12-13T13:00:42+00:00",
       "status": "PASS",
       "reason": "received arguments match the expected wire values",
       "diff": [],
@@ -2259,7 +2646,7 @@
         "--json"
       ],
       "exit_code": 0,
-      "duration_s": 1.35,
+      "duration_s": 3.931,
       "stdout": "{\n  \"content\": [\n    {\n      \"type\": \"text\",\n      \"text\": \"{\\\"received\\\": {\\\"text\\\": \\\"[1,2]\\\"}, \\\"tool\\\": \\\"annotate\\\"}\"\n    }\n  ],\n  \"is_error\": false\n}\n",
       "stderr": "",
       "wire": {
@@ -2305,7 +2692,7 @@
       "title": "string ← {\"a\":1}",
       "style": "kv",
       "informational": false,
-      "started_at": "2026-12-13T12:08:05+00:00",
+      "started_at": "2026-12-13T13:00:42+00:00",
       "status": "PASS",
       "reason": "received arguments match the expected wire values",
       "diff": [],
@@ -2325,7 +2712,7 @@
         "--json"
       ],
       "exit_code": 0,
-      "duration_s": 1.383,
+      "duration_s": 4.319,
       "stdout": "{\n  \"content\": [\n    {\n      \"type\": \"text\",\n      \"text\": \"{\\\"received\\\": {\\\"text\\\": \\\"{\\\\\\\"a\\\\\\\":1}\\\"}, \\\"tool\\\": \\\"annotate\\\"}\"\n    }\n  ],\n  \"is_error\": false\n}\n",
       "stderr": "",
       "wire": {
@@ -2371,7 +2758,7 @@
       "title": "string ← '  padded  '",
       "style": "kv",
       "informational": false,
-      "started_at": "2026-12-13T12:08:05+00:00",
+      "started_at": "2026-12-13T13:00:42+00:00",
       "status": "PASS",
       "reason": "received arguments match the expected wire values",
       "diff": [],
@@ -2391,7 +2778,7 @@
         "--json"
       ],
       "exit_code": 0,
-      "duration_s": 1.315,
+      "duration_s": 4.094,
       "stdout": "{\n  \"content\": [\n    {\n      \"type\": \"text\",\n      \"text\": \"{\\\"received\\\": {\\\"text\\\": \\\"  padded  \\\"}, \\\"tool\\\": \\\"annotate\\\"}\"\n    }\n  ],\n  \"is_error\": false\n}\n",
       "stderr": "",
       "wire": {
@@ -2437,7 +2824,7 @@
       "title": "string ← '' (empty)",
       "style": "kv",
       "informational": false,
-      "started_at": "2026-12-13T12:08:05+00:00",
+      "started_at": "2026-12-13T13:00:43+00:00",
       "status": "PASS",
       "reason": "received arguments match the expected wire values",
       "diff": [],
@@ -2457,7 +2844,7 @@
         "--json"
       ],
       "exit_code": 0,
-      "duration_s": 1.431,
+      "duration_s": 3.911,
       "stdout": "{\n  \"content\": [\n    {\n      \"type\": \"text\",\n      \"text\": \"{\\\"received\\\": {\\\"text\\\": \\\"\\\"}, \\\"tool\\\": \\\"annotate\\\"}\"\n    }\n  ],\n  \"is_error\": false\n}\n",
       "stderr": "",
       "wire": {
@@ -2503,7 +2890,7 @@
       "title": "string ← a=b:c",
       "style": "kv",
       "informational": false,
-      "started_at": "2026-12-13T12:08:05+00:00",
+      "started_at": "2026-12-13T13:00:43+00:00",
       "status": "PASS",
       "reason": "received arguments match the expected wire values",
       "diff": [],
@@ -2523,7 +2910,7 @@
         "--json"
       ],
       "exit_code": 0,
-      "duration_s": 1.303,
+      "duration_s": 4.375,
       "stdout": "{\n  \"content\": [\n    {\n      \"type\": \"text\",\n      \"text\": \"{\\\"received\\\": {\\\"text\\\": \\\"a=b:c\\\"}, \\\"tool\\\": \\\"annotate\\\"}\"\n    }\n  ],\n  \"is_error\": false\n}\n",
       "stderr": "",
       "wire": {
@@ -2569,7 +2956,7 @@
       "title": "string ← URL with query",
       "style": "kv",
       "informational": false,
-      "started_at": "2026-12-13T12:08:05+00:00",
+      "started_at": "2026-12-13T13:00:45+00:00",
       "status": "PASS",
       "reason": "received arguments match the expected wire values",
       "diff": [],
@@ -2589,7 +2976,7 @@
         "--json"
       ],
       "exit_code": 0,
-      "duration_s": 1.341,
+      "duration_s": 3.31,
       "stdout": "{\n  \"content\": [\n    {\n      \"type\": \"text\",\n      \"text\": \"{\\\"received\\\": {\\\"text\\\": \\\"https://example.com/?a=b&c=d\\\"}, \\\"tool\\\": \\\"annotate\\\"}\"\n    }\n  ],\n  \"is_error\": false\n}\n",
       "stderr": "",
       "wire": {
@@ -2635,7 +3022,7 @@
       "title": "string ← 20-digit number",
       "style": "kv",
       "informational": false,
-      "started_at": "2026-12-13T12:08:05+00:00",
+      "started_at": "2026-12-13T13:00:46+00:00",
       "status": "PASS",
       "reason": "received arguments match the expected wire values",
       "diff": [],
@@ -2655,7 +3042,7 @@
         "--json"
       ],
       "exit_code": 0,
-      "duration_s": 1.322,
+      "duration_s": 4.483,
       "stdout": "{\n  \"content\": [\n    {\n      \"type\": \"text\",\n      \"text\": \"{\\\"received\\\": {\\\"id\\\": \\\"12345678901234567890\\\"}, \\\"tool\\\": \\\"annotate\\\"}\"\n    }\n  ],\n  \"is_error\": false\n}\n",
       "stderr": "",
       "wire": {
@@ -2701,7 +3088,7 @@
       "title": "string|null ← hello",
       "style": "kv",
       "informational": false,
-      "started_at": "2026-12-13T12:08:05+00:00",
+      "started_at": "2026-12-13T13:00:46+00:00",
       "status": "PASS",
       "reason": "received arguments match the expected wire values",
       "diff": [],
@@ -2721,7 +3108,7 @@
         "--json"
       ],
       "exit_code": 0,
-      "duration_s": 1.336,
+      "duration_s": 3.14,
       "stdout": "{\n  \"content\": [\n    {\n      \"type\": \"text\",\n      \"text\": \"{\\\"received\\\": {\\\"note\\\": \\\"hello\\\"}, \\\"tool\\\": \\\"annotate\\\"}\"\n    }\n  ],\n  \"is_error\": false\n}\n",
       "stderr": "",
       "wire": {
@@ -2767,7 +3154,7 @@
       "title": "string|null ← null (ambiguous)",
       "style": "kv",
       "informational": true,
-      "started_at": "2026-12-13T12:08:06+00:00",
+      "started_at": "2026-12-13T13:00:46+00:00",
       "status": "PASS",
       "reason": "received arguments match the expected wire values",
       "diff": [],
@@ -2792,7 +3179,7 @@
         "--json"
       ],
       "exit_code": 0,
-      "duration_s": 1.38,
+      "duration_s": 4.33,
       "stdout": "{\n  \"content\": [\n    {\n      \"type\": \"text\",\n      \"text\": \"{\\\"received\\\": {\\\"note\\\": \\\"null\\\"}, \\\"tool\\\": \\\"annotate\\\"}\"\n    }\n  ],\n  \"is_error\": false\n}\n",
       "stderr": "",
       "wire": {
@@ -2838,7 +3225,7 @@
       "title": "boolean ← true",
       "style": "kv",
       "informational": false,
-      "started_at": "2026-12-13T12:08:07+00:00",
+      "started_at": "2026-12-13T13:00:46+00:00",
       "status": "PASS",
       "reason": "received arguments match the expected wire values",
       "diff": [],
@@ -2858,7 +3245,7 @@
         "--json"
       ],
       "exit_code": 0,
-      "duration_s": 1.352,
+      "duration_s": 3.076,
       "stdout": "{\n  \"content\": [\n    {\n      \"type\": \"text\",\n      \"text\": \"{\\\"received\\\": {\\\"flag\\\": true}, \\\"tool\\\": \\\"primitives\\\"}\"\n    }\n  ],\n  \"is_error\": false\n}\n",
       "stderr": "",
       "wire": {
@@ -2904,7 +3291,7 @@
       "title": "boolean ← false",
       "style": "kv",
       "informational": false,
-      "started_at": "2026-12-13T12:08:07+00:00",
+      "started_at": "2026-12-13T13:00:47+00:00",
       "status": "PASS",
       "reason": "received arguments match the expected wire values",
       "diff": [],
@@ -2924,7 +3311,7 @@
         "--json"
       ],
       "exit_code": 0,
-      "duration_s": 1.292,
+      "duration_s": 4.057,
       "stdout": "{\n  \"content\": [\n    {\n      \"type\": \"text\",\n      \"text\": \"{\\\"received\\\": {\\\"flag\\\": false}, \\\"tool\\\": \\\"primitives\\\"}\"\n    }\n  ],\n  \"is_error\": false\n}\n",
       "stderr": "",
       "wire": {
@@ -2970,7 +3357,7 @@
       "title": "integer ← 42",
       "style": "kv",
       "informational": false,
-      "started_at": "2026-12-13T12:08:07+00:00",
+      "started_at": "2026-12-13T13:00:47+00:00",
       "status": "PASS",
       "reason": "received arguments match the expected wire values",
       "diff": [],
@@ -2990,7 +3377,7 @@
         "--json"
       ],
       "exit_code": 0,
-      "duration_s": 1.304,
+      "duration_s": 2.519,
       "stdout": "{\n  \"content\": [\n    {\n      \"type\": \"text\",\n      \"text\": \"{\\\"received\\\": {\\\"count\\\": 42}, \\\"tool\\\": \\\"primitives\\\"}\"\n    }\n  ],\n  \"is_error\": false\n}\n",
       "stderr": "",
       "wire": {
@@ -3036,7 +3423,7 @@
       "title": "integer ← -7",
       "style": "kv",
       "informational": false,
-      "started_at": "2026-12-13T12:08:07+00:00",
+      "started_at": "2026-12-13T13:00:47+00:00",
       "status": "PASS",
       "reason": "received arguments match the expected wire values",
       "diff": [],
@@ -3056,7 +3443,7 @@
         "--json"
       ],
       "exit_code": 0,
-      "duration_s": 1.336,
+      "duration_s": 4.877,
       "stdout": "{\n  \"content\": [\n    {\n      \"type\": \"text\",\n      \"text\": \"{\\\"received\\\": {\\\"count\\\": -7}, \\\"tool\\\": \\\"primitives\\\"}\"\n    }\n  ],\n  \"is_error\": false\n}\n",
       "stderr": "",
       "wire": {
@@ -3102,7 +3489,7 @@
       "title": "number ← 3.25",
       "style": "kv",
       "informational": false,
-      "started_at": "2026-12-13T12:08:07+00:00",
+      "started_at": "2026-12-13T13:00:48+00:00",
       "status": "PASS",
       "reason": "received arguments match the expected wire values",
       "diff": [],
@@ -3122,7 +3509,7 @@
         "--json"
       ],
       "exit_code": 0,
-      "duration_s": 1.313,
+      "duration_s": 5.019,
       "stdout": "{\n  \"content\": [\n    {\n      \"type\": \"text\",\n      \"text\": \"{\\\"received\\\": {\\\"ratio\\\": 3.25}, \\\"tool\\\": \\\"primitives\\\"}\"\n    }\n  ],\n  \"is_error\": false\n}\n",
       "stderr": "",
       "wire": {
@@ -3168,7 +3555,7 @@
       "title": "number ← 10",
       "style": "kv",
       "informational": false,
-      "started_at": "2026-12-13T12:08:07+00:00",
+      "started_at": "2026-12-13T13:00:49+00:00",
       "status": "PASS",
       "reason": "received arguments match the expected wire values",
       "diff": [],
@@ -3188,7 +3575,7 @@
         "--json"
       ],
       "exit_code": 0,
-      "duration_s": 1.312,
+      "duration_s": 4.553,
       "stdout": "{\n  \"content\": [\n    {\n      \"type\": \"text\",\n      \"text\": \"{\\\"received\\\": {\\\"ratio\\\": 10.0}, \\\"tool\\\": \\\"primitives\\\"}\"\n    }\n  ],\n  \"is_error\": false\n}\n",
       "stderr": "",
       "wire": {
@@ -3234,7 +3621,7 @@
       "title": "string ← 123",
       "style": "kv",
       "informational": false,
-      "started_at": "2026-12-13T12:08:07+00:00",
+      "started_at": "2026-12-13T13:00:49+00:00",
       "status": "PASS",
       "reason": "received arguments match the expected wire values",
       "diff": [],
@@ -3254,7 +3641,7 @@
         "--json"
       ],
       "exit_code": 0,
-      "duration_s": 1.316,
+      "duration_s": 4.344,
       "stdout": "{\n  \"content\": [\n    {\n      \"type\": \"text\",\n      \"text\": \"{\\\"received\\\": {\\\"label\\\": \\\"123\\\"}, \\\"tool\\\": \\\"primitives\\\"}\"\n    }\n  ],\n  \"is_error\": false\n}\n",
       "stderr": "",
       "wire": {
@@ -3300,7 +3687,7 @@
       "title": "string ← true",
       "style": "kv",
       "informational": false,
-      "started_at": "2026-12-13T12:08:07+00:00",
+      "started_at": "2026-12-13T13:00:49+00:00",
       "status": "PASS",
       "reason": "received arguments match the expected wire values",
       "diff": [],
@@ -3320,7 +3707,7 @@
         "--json"
       ],
       "exit_code": 0,
-      "duration_s": 1.305,
+      "duration_s": 3.866,
       "stdout": "{\n  \"content\": [\n    {\n      \"type\": \"text\",\n      \"text\": \"{\\\"received\\\": {\\\"label\\\": \\\"true\\\"}, \\\"tool\\\": \\\"primitives\\\"}\"\n    }\n  ],\n  \"is_error\": false\n}\n",
       "stderr": "",
       "wire": {
@@ -3366,7 +3753,7 @@
       "title": "string ← null",
       "style": "kv",
       "informational": false,
-      "started_at": "2026-12-13T12:08:08+00:00",
+      "started_at": "2026-12-13T13:00:50+00:00",
       "status": "PASS",
       "reason": "received arguments match the expected wire values",
       "diff": [],
@@ -3386,7 +3773,7 @@
         "--json"
       ],
       "exit_code": 0,
-      "duration_s": 1.324,
+      "duration_s": 3.523,
       "stdout": "{\n  \"content\": [\n    {\n      \"type\": \"text\",\n      \"text\": \"{\\\"received\\\": {\\\"label\\\": \\\"null\\\"}, \\\"tool\\\": \\\"primitives\\\"}\"\n    }\n  ],\n  \"is_error\": false\n}\n",
       "stderr": "",
       "wire": {
@@ -3432,7 +3819,7 @@
       "title": "string ← 007",
       "style": "kv",
       "informational": false,
-      "started_at": "2026-12-13T12:08:08+00:00",
+      "started_at": "2026-12-13T13:00:51+00:00",
       "status": "PASS",
       "reason": "received arguments match the expected wire values",
       "diff": [],
@@ -3452,7 +3839,7 @@
         "--json"
       ],
       "exit_code": 0,
-      "duration_s": 1.336,
+      "duration_s": 3.274,
       "stdout": "{\n  \"content\": [\n    {\n      \"type\": \"text\",\n      \"text\": \"{\\\"received\\\": {\\\"label\\\": \\\"007\\\"}, \\\"tool\\\": \\\"primitives\\\"}\"\n    }\n  ],\n  \"is_error\": false\n}\n",
       "stderr": "",
       "wire": {
@@ -3498,7 +3885,7 @@
       "title": "string ← 1234567890.123456",
       "style": "kv",
       "informational": false,
-      "started_at": "2026-12-13T12:08:08+00:00",
+      "started_at": "2026-12-13T13:00:51+00:00",
       "status": "PASS",
       "reason": "received arguments match the expected wire values",
       "diff": [],
@@ -3518,7 +3905,7 @@
         "--json"
       ],
       "exit_code": 0,
-      "duration_s": 1.277,
+      "duration_s": 5.354,
       "stdout": "{\n  \"content\": [\n    {\n      \"type\": \"text\",\n      \"text\": \"{\\\"received\\\": {\\\"label\\\": \\\"1234567890.123456\\\"}, \\\"tool\\\": \\\"primitives\\\"}\"\n    }\n  ],\n  \"is_error\": false\n}\n",
       "stderr": "",
       "wire": {
@@ -3564,7 +3951,7 @@
       "title": "all four types in one call",
       "style": "kv",
       "informational": false,
-      "started_at": "2026-12-13T12:08:08+00:00",
+      "started_at": "2026-12-13T13:00:52+00:00",
       "status": "PASS",
       "reason": "received arguments match the expected wire values",
       "diff": [],
@@ -3590,7 +3977,7 @@
         "--json"
       ],
       "exit_code": 0,
-      "duration_s": 1.34,
+      "duration_s": 4.042,
       "stdout": "{\n  \"content\": [\n    {\n      \"type\": \"text\",\n      \"text\": \"{\\\"received\\\": {\\\"count\\\": 3, \\\"flag\\\": true, \\\"label\\\": \\\"hello\\\", \\\"ratio\\\": 0.5}, \\\"tool\\\": \\\"primitives\\\"}\"\n    }\n  ],\n  \"is_error\": false\n}\n",
       "stderr": "",
       "wire": {
@@ -3642,7 +4029,7 @@
       "title": "[integer, null] ← 5",
       "style": "kv",
       "informational": false,
-      "started_at": "2026-12-13T12:08:08+00:00",
+      "started_at": "2026-12-13T13:00:53+00:00",
       "status": "PASS",
       "reason": "received arguments match the expected wire values",
       "diff": [],
@@ -3665,7 +4052,7 @@
         "--json"
       ],
       "exit_code": 0,
-      "duration_s": 1.326,
+      "duration_s": 5.888,
       "stdout": "{\n  \"content\": [\n    {\n      \"type\": \"text\",\n      \"text\": \"{\\\"received\\\": {\\\"maybe_int\\\": 5}, \\\"tool\\\": \\\"pick\\\"}\"\n    }\n  ],\n  \"is_error\": false\n}\n",
       "stderr": "",
       "wire": {
@@ -3711,7 +4098,7 @@
       "title": "[integer, null] ← null",
       "style": "kv",
       "informational": false,
-      "started_at": "2026-12-13T12:08:08+00:00",
+      "started_at": "2026-12-13T13:00:53+00:00",
       "status": "PASS",
       "reason": "received arguments match the expected wire values",
       "diff": [],
@@ -3734,7 +4121,7 @@
         "--json"
       ],
       "exit_code": 0,
-      "duration_s": 1.314,
+      "duration_s": 4.624,
       "stdout": "{\n  \"content\": [\n    {\n      \"type\": \"text\",\n      \"text\": \"{\\\"received\\\": {\\\"maybe_int\\\": null}, \\\"tool\\\": \\\"pick\\\"}\"\n    }\n  ],\n  \"is_error\": false\n}\n",
       "stderr": "",
       "wire": {
@@ -3780,7 +4167,7 @@
       "title": "anyOf[object, null] ← {\"a\":1}",
       "style": "kv",
       "informational": false,
-      "started_at": "2026-12-13T12:08:08+00:00",
+      "started_at": "2026-12-13T13:00:54+00:00",
       "status": "PASS",
       "reason": "received arguments match the expected wire values",
       "diff": [],
@@ -3805,7 +4192,7 @@
         "--json"
       ],
       "exit_code": 0,
-      "duration_s": 1.321,
+      "duration_s": 4.869,
       "stdout": "{\n  \"content\": [\n    {\n      \"type\": \"text\",\n      \"text\": \"{\\\"received\\\": {\\\"obj_or_null\\\": {\\\"a\\\": 1}}, \\\"tool\\\": \\\"pick\\\"}\"\n    }\n  ],\n  \"is_error\": false\n}\n",
       "stderr": "",
       "wire": {
@@ -3855,7 +4242,7 @@
       "title": "anyOf[object, null] ← null",
       "style": "kv",
       "informational": false,
-      "started_at": "2026-12-13T12:08:08+00:00",
+      "started_at": "2026-12-13T13:00:54+00:00",
       "status": "PASS",
       "reason": "received arguments match the expected wire values",
       "diff": [],
@@ -3878,7 +4265,7 @@
         "--json"
       ],
       "exit_code": 0,
-      "duration_s": 1.313,
+      "duration_s": 4.552,
       "stdout": "{\n  \"content\": [\n    {\n      \"type\": \"text\",\n      \"text\": \"{\\\"received\\\": {\\\"obj_or_null\\\": null}, \\\"tool\\\": \\\"pick\\\"}\"\n    }\n  ],\n  \"is_error\": false\n}\n",
       "stderr": "",
       "wire": {
@@ -3924,7 +4311,7 @@
       "title": "anyOf[number, boolean] ← true",
       "style": "kv",
       "informational": false,
-      "started_at": "2026-12-13T12:08:09+00:00",
+      "started_at": "2026-12-13T13:00:54+00:00",
       "status": "DOCUMENTED_LIMITATION",
       "reason": "documented: FastMCP intentionally passes scalar values for unions with several non-null branches through as raw strings for the server to validate; only JSON arrays and objects are decoded (coerce_value() in fastmcp/cli/client.py; scope set by #6010/#6012). Not stated in the user-facing CLI docs.",
       "diff": [
@@ -3952,7 +4339,7 @@
         "--json"
       ],
       "exit_code": 0,
-      "duration_s": 1.251,
+      "duration_s": 3.946,
       "stdout": "{\n  \"content\": [\n    {\n      \"type\": \"text\",\n      \"text\": \"{\\\"received\\\": {\\\"num_or_bool\\\": \\\"true\\\"}, \\\"tool\\\": \\\"pick\\\"}\"\n    }\n  ],\n  \"is_error\": false\n}\n",
       "stderr": "",
       "wire": {
@@ -3998,7 +4385,7 @@
       "title": "anyOf[number, boolean] ← 2.5",
       "style": "kv",
       "informational": false,
-      "started_at": "2026-12-13T12:08:09+00:00",
+      "started_at": "2026-12-13T13:00:54+00:00",
       "status": "DOCUMENTED_LIMITATION",
       "reason": "documented: FastMCP intentionally passes scalar values for unions with several non-null branches through as raw strings for the server to validate; only JSON arrays and objects are decoded (coerce_value() in fastmcp/cli/client.py; scope set by #6010/#6012). Not stated in the user-facing CLI docs.",
       "diff": [
@@ -4026,7 +4413,7 @@
         "--json"
       ],
       "exit_code": 0,
-      "duration_s": 1.253,
+      "duration_s": 4.212,
       "stdout": "{\n  \"content\": [\n    {\n      \"type\": \"text\",\n      \"text\": \"{\\\"received\\\": {\\\"num_or_bool\\\": \\\"2.5\\\"}, \\\"tool\\\": \\\"pick\\\"}\"\n    }\n  ],\n  \"is_error\": false\n}\n",
       "stderr": "",
       "wire": {
@@ -4072,7 +4459,7 @@
       "title": "anyOf[integer, string] ← 42 (ambiguous)",
       "style": "kv",
       "informational": true,
-      "started_at": "2026-12-13T12:08:09+00:00",
+      "started_at": "2026-12-13T13:00:56+00:00",
       "status": "PASS",
       "reason": "received arguments match the expected wire values",
       "diff": [],
@@ -4097,7 +4484,7 @@
         "--json"
       ],
       "exit_code": 0,
-      "duration_s": 1.314,
+      "duration_s": 3.938,
       "stdout": "{\n  \"content\": [\n    {\n      \"type\": \"text\",\n      \"text\": \"{\\\"received\\\": {\\\"int_or_str\\\": \\\"42\\\"}, \\\"tool\\\": \\\"pick\\\"}\"\n    }\n  ],\n  \"is_error\": false\n}\n",
       "stderr": "",
       "wire": {
@@ -4132,6 +4519,489 @@
         },
         "arguments": {
           "int_or_str": "42"
+        }
+      }
+    },
+    {
+      "client": "fastmcp",
+      "client_version": "pr6955",
+      "scenario": "unions-and-nullables",
+      "case": "type-array-number-boolean",
+      "title": "type [number, boolean] ← true",
+      "style": "kv",
+      "informational": false,
+      "started_at": "2026-12-13T13:00:56+00:00",
+      "status": "FAIL",
+      "reason": "received arguments differ from the expected wire values",
+      "diff": [
+        "$.num_or_bool_list: expected boolean true, received string \"true\""
+      ],
+      "expected": {
+        "num_or_bool_list": true
+      },
+      "accepted_alternatives": [],
+      "basis": "Type-array form of the number|boolean union; neither type accepts a string. FastMCP's coerce_value() only handles a string-valued 'type'; a type list falls through to the string default (not the documented union pass-through).",
+      "documented": null,
+      "known_issues": [],
+      "command": [
+        "fastmcp",
+        "call",
+        "<tmp>/mcp.json",
+        "pick",
+        "num_or_bool_list=true",
+        "--json"
+      ],
+      "exit_code": 0,
+      "duration_s": 3.672,
+      "stdout": "{\n  \"content\": [\n    {\n      \"type\": \"text\",\n      \"text\": \"{\\\"received\\\": {\\\"num_or_bool_list\\\": \\\"true\\\"}, \\\"tool\\\": \\\"pick\\\"}\"\n    }\n  ],\n  \"is_error\": false\n}\n",
+      "stderr": "",
+      "wire": {
+        "methods": [
+          "server/discover",
+          "initialize",
+          "notifications/initialized",
+          "tools/list",
+          "tools/call"
+        ],
+        "initialize": {
+          "protocolVersion": "2025-11-25",
+          "clientInfo": {
+            "name": "fastmcp",
+            "version": "4.2.7a3.dev14+3c4c526"
+          }
+        },
+        "tools_call_count": 1,
+        "tools_call": {
+          "jsonrpc": "2.0",
+          "id": 4,
+          "method": "tools/call",
+          "params": {
+            "name": "pick",
+            "arguments": {
+              "num_or_bool_list": "true"
+            },
+            "_meta": {
+              "progressToken": 4
+            }
+          }
+        },
+        "arguments": {
+          "num_or_bool_list": "true"
+        }
+      }
+    },
+    {
+      "client": "fastmcp",
+      "client_version": "pr6955",
+      "scenario": "unions-and-nullables",
+      "case": "array-or-null-array",
+      "title": "array | null ← JSON array",
+      "style": "kv",
+      "informational": false,
+      "started_at": "2026-12-13T13:00:58+00:00",
+      "status": "PASS",
+      "reason": "received arguments match the expected wire values",
+      "diff": [],
+      "expected": {
+        "arr_or_null": [
+          "a",
+          "b"
+        ]
+      },
+      "accepted_alternatives": [],
+      "basis": "Valid value for the array branch.",
+      "documented": null,
+      "known_issues": [],
+      "command": [
+        "fastmcp",
+        "call",
+        "<tmp>/mcp.json",
+        "pick",
+        "arr_or_null=[\"a\",\"b\"]",
+        "--json"
+      ],
+      "exit_code": 0,
+      "duration_s": 3.623,
+      "stdout": "{\n  \"content\": [\n    {\n      \"type\": \"text\",\n      \"text\": \"{\\\"received\\\": {\\\"arr_or_null\\\": [\\\"a\\\", \\\"b\\\"]}, \\\"tool\\\": \\\"pick\\\"}\"\n    }\n  ],\n  \"is_error\": false\n}\n",
+      "stderr": "",
+      "wire": {
+        "methods": [
+          "server/discover",
+          "initialize",
+          "notifications/initialized",
+          "tools/list",
+          "tools/call"
+        ],
+        "initialize": {
+          "protocolVersion": "2025-11-25",
+          "clientInfo": {
+            "name": "fastmcp",
+            "version": "4.2.7a3.dev14+3c4c526"
+          }
+        },
+        "tools_call_count": 1,
+        "tools_call": {
+          "jsonrpc": "2.0",
+          "id": 4,
+          "method": "tools/call",
+          "params": {
+            "name": "pick",
+            "arguments": {
+              "arr_or_null": [
+                "a",
+                "b"
+              ]
+            },
+            "_meta": {
+              "progressToken": 4
+            }
+          }
+        },
+        "arguments": {
+          "arr_or_null": [
+            "a",
+            "b"
+          ]
+        }
+      }
+    },
+    {
+      "client": "fastmcp",
+      "client_version": "pr6955",
+      "scenario": "unions-and-nullables",
+      "case": "array-or-null-null",
+      "title": "array | null ← null",
+      "style": "kv",
+      "informational": false,
+      "started_at": "2026-12-13T13:00:58+00:00",
+      "status": "PASS",
+      "reason": "received arguments match the expected wire values",
+      "diff": [],
+      "expected": {
+        "arr_or_null": null
+      },
+      "accepted_alternatives": [],
+      "basis": "Valid value for the null branch.",
+      "documented": null,
+      "known_issues": [],
+      "command": [
+        "fastmcp",
+        "call",
+        "<tmp>/mcp.json",
+        "pick",
+        "arr_or_null=null",
+        "--json"
+      ],
+      "exit_code": 0,
+      "duration_s": 3.622,
+      "stdout": "{\n  \"content\": [\n    {\n      \"type\": \"text\",\n      \"text\": \"{\\\"received\\\": {\\\"arr_or_null\\\": null}, \\\"tool\\\": \\\"pick\\\"}\"\n    }\n  ],\n  \"is_error\": false\n}\n",
+      "stderr": "",
+      "wire": {
+        "methods": [
+          "server/discover",
+          "initialize",
+          "notifications/initialized",
+          "tools/list",
+          "tools/call"
+        ],
+        "initialize": {
+          "protocolVersion": "2025-11-25",
+          "clientInfo": {
+            "name": "fastmcp",
+            "version": "4.2.7a3.dev14+3c4c526"
+          }
+        },
+        "tools_call_count": 1,
+        "tools_call": {
+          "jsonrpc": "2.0",
+          "id": 4,
+          "method": "tools/call",
+          "params": {
+            "name": "pick",
+            "arguments": {
+              "arr_or_null": null
+            },
+            "_meta": {
+              "progressToken": 4
+            }
+          }
+        },
+        "arguments": {
+          "arr_or_null": null
+        }
+      }
+    },
+    {
+      "client": "fastmcp",
+      "client_version": "pr6955",
+      "scenario": "unions-and-nullables",
+      "case": "nullable-number-value",
+      "title": "[number, null] ← 2.5",
+      "style": "kv",
+      "informational": false,
+      "started_at": "2026-12-13T13:00:58+00:00",
+      "status": "PASS",
+      "reason": "received arguments match the expected wire values",
+      "diff": [],
+      "expected": {
+        "maybe_num": 2.5
+      },
+      "accepted_alternatives": [],
+      "basis": "Valid value for the number branch.",
+      "documented": null,
+      "known_issues": [],
+      "command": [
+        "fastmcp",
+        "call",
+        "<tmp>/mcp.json",
+        "pick",
+        "maybe_num=2.5",
+        "--json"
+      ],
+      "exit_code": 0,
+      "duration_s": 3.695,
+      "stdout": "{\n  \"content\": [\n    {\n      \"type\": \"text\",\n      \"text\": \"{\\\"received\\\": {\\\"maybe_num\\\": 2.5}, \\\"tool\\\": \\\"pick\\\"}\"\n    }\n  ],\n  \"is_error\": false\n}\n",
+      "stderr": "",
+      "wire": {
+        "methods": [
+          "server/discover",
+          "initialize",
+          "notifications/initialized",
+          "tools/list",
+          "tools/call"
+        ],
+        "initialize": {
+          "protocolVersion": "2025-11-25",
+          "clientInfo": {
+            "name": "fastmcp",
+            "version": "4.2.7a3.dev14+3c4c526"
+          }
+        },
+        "tools_call_count": 1,
+        "tools_call": {
+          "jsonrpc": "2.0",
+          "id": 4,
+          "method": "tools/call",
+          "params": {
+            "name": "pick",
+            "arguments": {
+              "maybe_num": 2.5
+            },
+            "_meta": {
+              "progressToken": 4
+            }
+          }
+        },
+        "arguments": {
+          "maybe_num": 2.5
+        }
+      }
+    },
+    {
+      "client": "fastmcp",
+      "client_version": "pr6955",
+      "scenario": "unions-and-nullables",
+      "case": "nullable-boolean-value",
+      "title": "boolean | null ← true",
+      "style": "kv",
+      "informational": false,
+      "started_at": "2026-12-13T13:00:58+00:00",
+      "status": "PASS",
+      "reason": "received arguments match the expected wire values",
+      "diff": [],
+      "expected": {
+        "maybe_bool": true
+      },
+      "accepted_alternatives": [],
+      "basis": "Valid value for the boolean branch.",
+      "documented": null,
+      "known_issues": [],
+      "command": [
+        "fastmcp",
+        "call",
+        "<tmp>/mcp.json",
+        "pick",
+        "maybe_bool=true",
+        "--json"
+      ],
+      "exit_code": 0,
+      "duration_s": 3.297,
+      "stdout": "{\n  \"content\": [\n    {\n      \"type\": \"text\",\n      \"text\": \"{\\\"received\\\": {\\\"maybe_bool\\\": true}, \\\"tool\\\": \\\"pick\\\"}\"\n    }\n  ],\n  \"is_error\": false\n}\n",
+      "stderr": "",
+      "wire": {
+        "methods": [
+          "server/discover",
+          "initialize",
+          "notifications/initialized",
+          "tools/list",
+          "tools/call"
+        ],
+        "initialize": {
+          "protocolVersion": "2025-11-25",
+          "clientInfo": {
+            "name": "fastmcp",
+            "version": "4.2.7a3.dev14+3c4c526"
+          }
+        },
+        "tools_call_count": 1,
+        "tools_call": {
+          "jsonrpc": "2.0",
+          "id": 4,
+          "method": "tools/call",
+          "params": {
+            "name": "pick",
+            "arguments": {
+              "maybe_bool": true
+            },
+            "_meta": {
+              "progressToken": 4
+            }
+          }
+        },
+        "arguments": {
+          "maybe_bool": true
+        }
+      }
+    },
+    {
+      "client": "fastmcp",
+      "client_version": "pr6955",
+      "scenario": "unions-and-nullables",
+      "case": "integer-or-boolean-int",
+      "title": "integer | boolean ← 7",
+      "style": "kv",
+      "informational": false,
+      "started_at": "2026-12-13T13:00:58+00:00",
+      "status": "DOCUMENTED_LIMITATION",
+      "reason": "documented: FastMCP intentionally passes scalar values for unions with several non-null branches through as raw strings for the server to validate; only JSON arrays and objects are decoded (coerce_value() in fastmcp/cli/client.py; scope set by #6010/#6012). Not stated in the user-facing CLI docs.",
+      "diff": [
+        "$.int_or_bool: expected integer 7, received string \"7\""
+      ],
+      "expected": {
+        "int_or_bool": 7
+      },
+      "accepted_alternatives": [],
+      "basis": "anyOf union of integer and boolean; neither branch accepts a string.",
+      "documented": {
+        "reason": "FastMCP intentionally passes scalar values for unions with several non-null branches through as raw strings for the server to validate; only JSON arrays and objects are decoded (coerce_value() in fastmcp/cli/client.py; scope set by #6010/#6012). Not stated in the user-facing CLI docs.",
+        "source": "https://github.com/PrefectHQ/fastmcp/pull/6012",
+        "observed_arguments": {
+          "int_or_bool": "7"
+        }
+      },
+      "known_issues": [],
+      "command": [
+        "fastmcp",
+        "call",
+        "<tmp>/mcp.json",
+        "pick",
+        "int_or_bool=7",
+        "--json"
+      ],
+      "exit_code": 0,
+      "duration_s": 4.2,
+      "stdout": "{\n  \"content\": [\n    {\n      \"type\": \"text\",\n      \"text\": \"{\\\"received\\\": {\\\"int_or_bool\\\": \\\"7\\\"}, \\\"tool\\\": \\\"pick\\\"}\"\n    }\n  ],\n  \"is_error\": false\n}\n",
+      "stderr": "",
+      "wire": {
+        "methods": [
+          "server/discover",
+          "initialize",
+          "notifications/initialized",
+          "tools/list",
+          "tools/call"
+        ],
+        "initialize": {
+          "protocolVersion": "2025-11-25",
+          "clientInfo": {
+            "name": "fastmcp",
+            "version": "4.2.7a3.dev14+3c4c526"
+          }
+        },
+        "tools_call_count": 1,
+        "tools_call": {
+          "jsonrpc": "2.0",
+          "id": 4,
+          "method": "tools/call",
+          "params": {
+            "name": "pick",
+            "arguments": {
+              "int_or_bool": "7"
+            },
+            "_meta": {
+              "progressToken": 4
+            }
+          }
+        },
+        "arguments": {
+          "int_or_bool": "7"
+        }
+      }
+    },
+    {
+      "client": "fastmcp",
+      "client_version": "pr6955",
+      "scenario": "unions-and-nullables",
+      "case": "type-array-integer-boolean",
+      "title": "type [integer, boolean] ← 7",
+      "style": "kv",
+      "informational": false,
+      "started_at": "2026-12-13T13:00:59+00:00",
+      "status": "FAIL",
+      "reason": "received arguments differ from the expected wire values",
+      "diff": [
+        "$.int_or_bool_list: expected integer 7, received string \"7\""
+      ],
+      "expected": {
+        "int_or_bool_list": 7
+      },
+      "accepted_alternatives": [],
+      "basis": "Type-array form of the integer|boolean union. FastMCP's coerce_value() only handles a string-valued 'type'; a type list falls through to the string default (not the documented union pass-through).",
+      "documented": null,
+      "known_issues": [],
+      "command": [
+        "fastmcp",
+        "call",
+        "<tmp>/mcp.json",
+        "pick",
+        "int_or_bool_list=7",
+        "--json"
+      ],
+      "exit_code": 0,
+      "duration_s": 3.748,
+      "stdout": "{\n  \"content\": [\n    {\n      \"type\": \"text\",\n      \"text\": \"{\\\"received\\\": {\\\"int_or_bool_list\\\": \\\"7\\\"}, \\\"tool\\\": \\\"pick\\\"}\"\n    }\n  ],\n  \"is_error\": false\n}\n",
+      "stderr": "",
+      "wire": {
+        "methods": [
+          "server/discover",
+          "initialize",
+          "notifications/initialized",
+          "tools/list",
+          "tools/call"
+        ],
+        "initialize": {
+          "protocolVersion": "2025-11-25",
+          "clientInfo": {
+            "name": "fastmcp",
+            "version": "4.2.7a3.dev14+3c4c526"
+          }
+        },
+        "tools_call_count": 1,
+        "tools_call": {
+          "jsonrpc": "2.0",
+          "id": 4,
+          "method": "tools/call",
+          "params": {
+            "name": "pick",
+            "arguments": {
+              "int_or_bool_list": "7"
+            },
+            "_meta": {
+              "progressToken": 4
+            }
+          }
+        },
+        "arguments": {
+          "int_or_bool_list": "7"
         }
       }
     }

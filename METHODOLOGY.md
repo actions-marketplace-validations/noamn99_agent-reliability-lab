@@ -52,8 +52,14 @@ Comparison is type-strict. Booleans are never numbers, and integers equal floats
 
 ## Verification performed
 
-- **Unit tests (43):** the fixture protocol, strict comparison, scenario validation, classification rules including the documented-limitation pinning, command construction, the results schema, HTML escaping, and one real round trip per installed client.
-- **Repeat run:** two full matrix runs gave identical statuses and wire arguments for all 408 results.
+- **Tests (107):** these cover several areas.
+  - The harness: the fixture protocol, strict comparison, scenario validation, classification including documented-limitation pinning, command construction, the results schema and HTML escaping.
+  - `check-server`: every rule, positive and negative, including shapes that are deliberately not reported because they were never measured. Also targets, exit codes, every output format, annotation escaping and a live stdio round trip.
+  - `diff`, history snapshots, release detection, and `action.yml`, whose step is executed as a script.
+  - One real round trip per installed client.
+- **Independent verifier:** `scripts/verify_results.py` re-derives every status from the raw wire capture without using the runner's comparison code. All 496 current results and both pull-request runs agree.
+- **Clean-room reproduction:** a fresh clone with fresh client installs reproduced all 408 results of the 51-case suite, with identical status, wire arguments and diff. A second run in place was also identical.
+- **Snapshot reproducibility:** the tests require a fresh matrix run to match the newest snapshot in `results/history/` exactly. `scripts/reproduce.sh` enforces this.
 - **Cross-check against upstream history:**
   - Every historical failure matches a fix in the client's changelog or merged pull requests: fastmcp #5616 and #6012; mcporter #477, #504 and #515.
   - Every failure in a latest release matches an open upstream issue: fastmcp #6929 and #6954.

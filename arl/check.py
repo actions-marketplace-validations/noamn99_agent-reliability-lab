@@ -60,13 +60,17 @@ def _describe(expected: Any, received: Any, sent_call: bool, reason: str) -> str
         for key in expected:
             e, a = expected.get(key), received.get(key, None)
             if json_type(e) != json_type(a):
-                parts.append(f"sent {key} as {json_type(a)} {json.dumps(a, ensure_ascii=False)[:60]} "
-                             f"instead of {json_type(e)}")
+                parts.append(f"sent a {json_type(a)} ({json.dumps(a, ensure_ascii=False)[:60]}) "
+                             f"where the schema needs {_article(json_type(e))} {json_type(e)}")
             elif e != a:
-                parts.append(f"sent {key}={json.dumps(a)[:60]} instead of {json.dumps(e)[:60]}")
+                parts.append(f"sent {json.dumps(a)[:60]} instead of {json.dumps(e)[:60]}")
         if parts:
             return "; ".join(parts)
     return "arguments differ from the schema-implied values"
+
+
+def _article(word: str) -> str:
+    return "an" if word[:1] in "aeiou" else "a"
 
 
 def _outcome_kind(o: dict[str, Any]) -> str:
@@ -211,7 +215,7 @@ def render_text(report: dict[str, Any]) -> str:
         lines.append(f"{f['severity'].upper():7} {f['rule']} {f['tool']}.{f['parameter']}: {f['title']} ({f['detail']})")
         for a in f["affected"]:
             for c in a["cases"][:1]:
-                lines.append(f"        {a['client']}@{a['version']}: {c['behavior']} [{c['case']}]")
+                lines.append(f"        {a['client']}@{a['version']}: {c['behavior']} (measured: {c['case']})")
         lines.append(f"        fix: {f['recommendation']}")
         if f["fix_verification"]:
             lines.append(f"        ({f['fix_verification']})")

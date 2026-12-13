@@ -42,7 +42,35 @@ font-weight:700;color:#fff;text-decoration:none}.b.pass{background:var(--pass)}.
 details{background:var(--panel);border:1px solid var(--line);border-radius:8px;margin:8px 0;padding:8px 12px}summary{cursor:pointer}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:800px){.grid2{grid-template-columns:1fr}}
 .tag{font-size:11px;border:1px solid var(--line);border-radius:4px;padding:0 5px;color:var(--muted);margin-left:6px}
-.scroll{overflow-x:auto}
+.scroll{overflow-x:auto}.filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 10px}
+.filters input[type=search]{background:var(--panel);border:1px solid var(--line);color:var(--text);border-radius:6px;padding:5px 9px;min-width:220px}
+.filters label{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:4px 9px;cursor:pointer;user-select:none}
+.hidden{display:none}
+"""
+
+FILTER_JS = """
+<script>
+(function(){
+  var q=document.getElementById('f-q'), only=document.getElementById('f-only');
+  var boxes=[].slice.call(document.querySelectorAll('.f-st'));
+  function apply(){
+    var text=q.value.toLowerCase(), want=boxes.filter(function(b){return b.checked}).map(function(b){return b.value});
+    var rows=[].slice.call(document.querySelectorAll('#matrix tr.case'));
+    rows.forEach(function(r){
+      var st=r.getAttribute('data-st').split(' ');
+      var okText=!text||r.getAttribute('data-q').indexOf(text)>=0;
+      var okSt=!only.checked||st.some(function(s){return want.indexOf(s)>=0});
+      r.classList.toggle('hidden',!(okText&&okSt));
+    });
+    [].slice.call(document.querySelectorAll('#matrix tr.scen')).forEach(function(h){
+      var n=h.nextElementSibling, any=false;
+      while(n&&!n.classList.contains('scen')){if(!n.classList.contains('hidden'))any=true;n=n.nextElementSibling;}
+      h.classList.toggle('hidden',!any);
+    });
+  }
+  [q,only].concat(boxes).forEach(function(e){e.addEventListener('input',apply);e.addEventListener('change',apply);});
+})();
+</script>
 """
 
 
@@ -133,7 +161,13 @@ def render_html(data: dict[str, Any]) -> str:
                    f"<td>{c['UNSUPPORTED']}</td><td>{c['ERROR']}</td><td>{c['total']}</td></tr>")
     out.append("</table></div>")
 
-    out.append("<h2>Compatibility matrix</h2><div class=\"scroll\"><table><tr><th>Scenario / case</th><th>Style</th>")
+    out.append("<h2>Compatibility matrix</h2>")
+    out.append('<div class="filters"><input type="search" id="f-q" placeholder="Filter cases (e.g. ref, null, 2^53)">'
+               '<label><input type="checkbox" id="f-only"> only rows with</label>'
+               '<label><input type="checkbox" class="f-st" value="FAIL" checked> FAIL</label>'
+               '<label><input type="checkbox" class="f-st" value="DOC" checked> DOC</label>'
+               '<label><input type="checkbox" class="f-st" value="ERR" checked> ERR</label></div>')
+    out.append("<div class=\"scroll\"><table id=\"matrix\"><tr><th>Scenario / case</th><th>Style</th>")
     out.extend(f'<th class="c">{_e(l)}</th>' for l in labels)
     out.append("</tr>")
     for s in data["scenarios"]:
@@ -142,7 +176,10 @@ def render_html(data: dict[str, Any]) -> str:
             any_r = next((index[(l, s["id"], cid)] for l in labels if (l, s["id"], cid) in index), None)
             title = any_r["title"] if any_r else cid
             info = ' <span class="tag">either reading passes</span>' if any_r and any_r.get("informational") else ""
-            out.append(f"<tr><td>{_e(title)}{info}<div class=\"k\">{_e(cid)}</div></td><td>{_e(any_r['style'] if any_r else '')}</td>")
+            row_st = sorted({STATUS_SHORT.get(index[(l, s["id"], cid)]["status"], "ERR") for l in labels if (l, s["id"], cid) in index})
+            search = f"{s['id']} {cid} {title}".lower()
+            out.append(f'<tr class="case" data-st="{_e(" ".join(row_st))}" data-q="{_e(search)}"><td>{_e(title)}{info}'
+                       f'<div class="k">{_e(cid)}</div></td><td>{_e(any_r["style"] if any_r else "")}</td>')
             for l in labels:
                 r = index.get((l, s["id"], cid))
                 out.append(f'<td class="c">{_badge(r) if r else ""}</td>')
@@ -184,5 +221,5 @@ maintainers have confirmed a bug.</li>
 <li><b>DOC</b> — the deviation matches behavior the client documents, with a link to the source.</li>
 <li><b>N/A</b> — the client does not offer the invocation style. <b>ERR</b> — a harness problem such as a timeout.</li></ul>
 <p>Results are generated from <code>results/latest.json</code>; run <code>./scripts/reproduce.sh</code> to regenerate them.</p>""")
-    out.append("</main></body></html>")
+    out.append("</main>" + FILTER_JS + "</body></html>")
     return "\n".join(out)

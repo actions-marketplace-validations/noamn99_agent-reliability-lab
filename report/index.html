@@ -19,7 +19,10 @@ font-weight:700;color:#fff;text-decoration:none}.b.pass{background:var(--pass)}.
 details{background:var(--panel);border:1px solid var(--line);border-radius:8px;margin:8px 0;padding:8px 12px}summary{cursor:pointer}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:800px){.grid2{grid-template-columns:1fr}}
 .tag{font-size:11px;border:1px solid var(--line);border-radius:4px;padding:0 5px;color:var(--muted);margin-left:6px}
-.scroll{overflow-x:auto}
+.scroll{overflow-x:auto}.filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 10px}
+.filters input[type=search]{background:var(--panel);border:1px solid var(--line);color:var(--text);border-radius:6px;padding:5px 9px;min-width:220px}
+.filters label{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:4px 9px;cursor:pointer;user-select:none}
+.hidden{display:none}
 </style></head><body><main>
 <h1>MCP client interoperability report</h1>
 <p class="sub">Agent Reliability Lab 0.2.0 · run 2026-12-13T12:46:20+00:00 (141.9 s) · commit <code>d43c5c724938</code> (uncommitted changes)</p>
@@ -41,7 +44,9 @@ details{background:var(--panel);border:1px solid var(--line);border-radius:8px;m
 <tr><td><b>mcporter@0.17.2</b></td><td>60</td><td>2</td><td>0</td><td>0</td><td>0</td><td>62</td></tr>
 <tr><td><b>mcporter@0.18.0</b></td><td>60</td><td>0</td><td>2</td><td>0</td><td>0</td><td>62</td></tr>
 </table></div>
-<h2>Compatibility matrix</h2><div class="scroll"><table><tr><th>Scenario / case</th><th>Style</th>
+<h2>Compatibility matrix</h2>
+<div class="filters"><input type="search" id="f-q" placeholder="Filter cases (e.g. ref, null, 2^53)"><label><input type="checkbox" id="f-only"> only rows with</label><label><input type="checkbox" class="f-st" value="FAIL" checked> FAIL</label><label><input type="checkbox" class="f-st" value="DOC" checked> DOC</label><label><input type="checkbox" class="f-st" value="ERR" checked> ERR</label></div>
+<div class="scroll"><table id="matrix"><tr><th>Scenario / case</th><th>Style</th>
 <th class="c">fastmcp@3.4.15</th>
 <th class="c">fastmcp@4.0.11</th>
 <th class="c">fastmcp@4.1.8</th>
@@ -52,7 +57,7 @@ details{background:var(--panel);border:1px solid var(--line);border-radius:8px;m
 <th class="c">mcporter@0.18.0</th>
 </tr>
 <tr class="scen"><td colspan="10">Arrays <span class="tag">arrays</span></td></tr>
-<tr><td>array of strings<div class="k">string-array</div></td><td>kv</td>
+<tr class="case" data-st="PASS" data-q="arrays string-array array of strings"><td>array of strings<div class="k">string-array</div></td><td>kv</td>
 <td class="c"><a class="b pass" href="#r-fastmcp-3_4_15-arrays-string-array" title="received arguments match the expected wire values">PASS</a></td>
 <td class="c"><a class="b pass" href="#r-fastmcp-4_0_11-arrays-string-array" title="received arguments match the expected wire values">PASS</a></td>
 <td class="c"><a class="b pass" href="#r-fastmcp-4_1_8-arrays-string-array" title="received arguments match the expected wire values">PASS</a></td>
@@ -62,7 +67,7 @@ details{background:var(--panel);border:1px solid var(--line);border-radius:8px;m
 <td class="c"><a class="b pass" href="#r-mcporter-0_17_2-arrays-string-array" title="received arguments match the expected wire values">PASS</a></td>
 <td class="c"><a class="b pass" href="#r-mcporter-0_18_0-arrays-string-array" title="received arguments match the expected wire values">PASS</a></td>
 </tr>
-<tr><td>array of numbers<div class="k">number-array</div></td><td>kv</td>
+<tr class="case" data-st="PASS" data-q="arrays number-array array of numbers"><td>array of numbers<div class="k">number-array</div></td><td>kv</td>
 <td class="c"><a class="b pass" href="#r-fastmcp-3_4_15-arrays-number-array" title="received arguments match the expected wire values">PASS</a></td>
 <td class="c"><a class="b pass" href="#r-fastmcp-4_0_11-arrays-number-array" title="received arguments match the expected wire values">PASS</a></td>
 <td class="c"><a class="b pass" href="#r-fastmcp-4_1_8-arrays-number-array" title="received arguments match the expected wire values">PASS</a></td>
@@ -72,7 +77,7 @@ details{background:var(--panel);border:1px solid var(--line);border-radius:8px;m
 <td class="c"><a class="b pass" href="#r-mcporter-0_17_2-arrays-number-array" title="received arguments match the expected wire values">PASS</a></td>
 <td class="c"><a class="b pass" href="#r-mcporter-0_18_0-arrays-number-array" title="received arguments match the expected wire values">PASS</a></td>
 </tr>
-<tr><td>array of objects<div class="k">object-array</div></td><td>kv</td>
+<tr class="case" data-st="PASS" data-q="arrays object-array array of objects"><td>array of objects<div class="k">object-array</div></td><td>kv</td>
 <td class="c"><a class="b pass" href="#r-fastmcp-3_4_15-arrays-object-array" title="received arguments match the expected wire values">PASS</a></td>
 <td class="c"><a class="b pass" href="#r-fastmcp-4_0_11-arrays-object-array" title="received arguments match the expected wire values">PASS</a></td>
 <td class="c"><a class="b pass" href="#r-fastmcp-4_1_8-arrays-object-array" title="received arguments match the expected wire values">PASS</a></td>
@@ -82,7 +87,7 @@ details{background:var(--panel);border:1px solid var(--line);border-radius:8px;m
 <td class="c"><a class="b pass" href="#r-mcporter-0_17_2-arrays-object-array" title="received arguments match the expected wire values">PASS</a></td>
 <td class="c"><a class="b pass" href="#r-mcporter-0_18_0-arrays-object-array" title="received arguments match the expected wire values">PASS</a></td>
 </tr>
-<tr><td>empty array<div class="k">empty-array</div></td><td>kv</td>
+<tr class="case" data-st="PASS" data-q="arrays empty-array empty array"><td>empty array<div class="k">empty-array</div></td><td>kv</td>
 <td class="c"><a class="b pass" href="#r-fastmcp-3_4_15-arrays-empty-array" title="received arguments match the expected wire values">PASS</a></td>
 <td class="c"><a class="b pass" href="#r-fastmcp-4_0_11-arrays-empty-array" title="received arguments match the expected wire values">PASS</a></td>
 <td class="c"><a class="b pass" href="#r-fastmcp-4_1_8-arrays-empty-array" title="received arguments match the expected wire values">PASS</a></td>
@@ -92,7 +97,7 @@ details{background:var(--panel);border:1px solid var(--line);border-radius:8px;m
 <td class="c"><a class="b pass" href="#r-mcporter-0_17_2-arrays-empty-array" title="received arguments match the expected wire values">PASS</a></td>
 <td class="c"><a class="b pass" href="#r-mcporter-0_18_0-arrays-empty-array" title="received arguments match the expected wire values">PASS</a></td>
 </tr>
-<tr><td>string members that look like other types<div class="k">json-looking-members</div></td><td>kv</td>
+<tr class="case" data-st="PASS" data-q="arrays json-looking-members string members that look like other types"><td>string members that look like other types<div class="k">json-looking-members</div></td><td>kv</td>
 <td class="c"><a class="b pass" href="#r-fastmcp-3_4_15-arrays-json-looking-members" title="received arguments match the expected wire values">PASS</a></td>
 <td class="c"><a class="b pass" href="#r-fastmcp-4_0_11-arrays-json-looking-members" title="received arguments match the expected wire values">PASS</a></td>
 <td class="c"><a class="b pass" href="#r-fastmcp-4_1_8-arrays-json-looking-members" title="received arguments match the expected wire values">PASS</a></td>
@@ -102,7 +107,7 @@ details{background:var(--panel);border:1px solid var(--line);border-radius:8px;m
 <td class="c"><a class="b pass" href="#r-mcporter-0_17_2-arrays-json-looking-members" title="received arguments match the expected wire values">PASS</a></td>
 <td class="c"><a class="b pass" href="#r-mcporter-0_18_0-arrays-json-looking-members" title="received arguments match the expected wire values">PASS</a></td>
 </tr>
-<tr><td>items: true (boolean subschema)<div class="k">unconstrained-items</div></td><td>kv</td>
+<tr class="case" data-st="PASS" data-q="arrays unconstrained-items items: true (boolean subschema)"><td>items: true (boolean subschema)<div class="k">unconstrained-items</div></td><td>kv</td>
 <td class="c"><a class="b pass" href="#r-fastmcp-3_4_15-arrays-unconstrained-items" title="received arguments match the expected wire values">PASS</a></td>
 <td class="c"><a class="b pass" href="#r-fastmcp-4_0_11-arrays-unconstrained-items" title="received arguments match the expected wire values">PASS</a></td>
 <td class="c"><a class="b pass" href="#r-fastmcp-4_1_8-arrays-unconstrained-items" title="received arguments match the expected wire values">PASS</a></td>
@@ -112,7 +117,7 @@ details{background:var(--panel);border:1px solid var(--line);border-radius:8px;m
 <td class="c"><a class="b pass" href="#r-mcporter-0_17_2-arrays-unconstrained-items" title="received arguments match the expected wire values">PASS</a></td>
 <td class="c"><a class="b pass" href="#r-mcporter-0_18_0-arrays-unconstrained-items" title="received arguments match the expected wire values">PASS</a></td>
 </tr>
-<tr><td>full JSON payload<div class="k">json-payload</div></td><td>json</td>
+<tr class="case" data-st="PASS" data-q="arrays json-payload full json payload"><td>full JSON payload<div class="k">json-payload</div></td><td>json</td>
 <td class="c"><a class="b pass" href="#r-fastmcp-3_4_15-arrays-json-payload" title="received arguments match the expected wire values">PASS</a></td>
 <td class="c"><a class="b pass" href="#r-fastmcp-4_0_11-arrays-json-payload" title="received arguments match the expected wire values">PASS</a></td>
 <td class="c"><a class="b pass" href="#r-fastmcp-4_1_8-arrays-json-payload" title="received arguments match the expected wire values">PASS</a></td>
@@ -123,7 +128,7 @@ details{background:var(--panel);border:1px solid var(--line);border-radius:8px;m
 <td class="c"><a class="b pass" href="#r-mcporter-0_18_0-arrays-json-payload" title="received arguments match the expected wire values">PASS</a></td>
 </tr>
 <tr class="scen"><td colspan="10">Boolean and empty subschemas <span class="tag">boolean-subschemas</span></td></tr>
-<tr><td>property: true ← hello<div class="k">true-schema-text</div></td><td>kv</td>
+<tr class="case" data-st="FAIL PASS" data-q="boolean-subschemas true-schema-text property: true ← hello"><td>property: true ← hello<div class="k">true-schema-text</div></td><td>kv</td>
 <td class="c"><a class="b fail" href="#r-fastmcp-3_4_15-boolean-subschemas-true-schema-text" title="client exited with code 1 without sending tools/call">FAIL</a></td>
 <td class="c"><a class="b fail" href="#r-fastmcp-4_0_11-boolean-subschemas-true-schema-text" title="client exited with code 1 without sending tools/call">FAIL</a></td>
 <td class="c"><a class="b fail" href="#r-fastmcp-4_1_8-boolean-subschemas-true-schema-text" title="client exited with code 1 without sending tools/call">FAIL</a></td>
@@ -133,7 +138,7 @@ details{background:var(--panel);border:1px solid var(--line);border-radius:8px;m
 <td class="c"><a class="b pass" href="#r-mcporter-0_17_2-boolean-subschemas-true-schema-text" title="received arguments match the expected wire values">PASS</a></td>
 <td class="c"><a class="b pass" href="#r-mcporter-0_18_0-boolean-subschemas-true-schema-text" title="received arguments match the expected wire values">PASS</a></td>
 </tr>
-<tr><td>property: {} ← hello (control)<div class="k">empty-schema-text</div></td><td>kv</td>
+<tr class="case" data-st="PASS" data-q="boolean-subschemas empty-schema-text property: {} ← hello (control)"><td>property: {} ← hello (control)<div class="k">empty-schema-text</div></td><td>kv</td>
 <td class="c"><a class="b pass" href="#r-fastmcp-3_4_15-boolean-subschemas-empty-schema-text" title="received arguments match the expected wire values">PASS</a></td>
 <td class="c"><a class="b pass" href="#r-fastmcp-4_0_11-boolean-subschemas-empty-schema-text" title="received arguments match the expected wire values">PASS</a></td>
 <td class="c"><a class="b pass" href="#r-fastmcp-4_1_8-boolean-subschemas-empty-schema-text" title="received arguments match the expected wire values">PASS</a></td>
@@ -143,7 +148,7 @@ details{background:var(--panel);border:1px solid var(--line);border-radius:8px;m
 <td class="c"><a class="b pass" href="#r-mcporter-0_17_2-boolean-subschemas-empty-schema-text" title="received arguments match the expected wire values">PASS</a></td>
 <td class="c"><a class="b pass" href="#r-mcporter-0_18_0-boolean-subschemas-empty-schema-text" title="received arguments match the expected wire values">PASS</a></td>
 </tr>
-<tr><td>property: true, full JSON payload<div class="k">true-schema-payload</div></td><td>json</td>
+<tr class="case" data-st="PASS" data-q="boolean-subschemas true-schema-payload property: true, full json payload"><td>property: true, full JSON payload<div class="k">true-schema-payload</div></td><td>json</td>
 <td class="c"><a class="b pass" href="#r-fastmcp-3_4_15-boolean-subschemas-true-schema-payload" title="received arguments match the expected wire values">PASS</a></td>
 <td class="c"><a class="b pass" href="#r-fastmcp-4_0_11-boolean-subschemas-true-schema-payload" title="received arguments match the expected wire values">PASS</a></td>
 <td class="c"><a class="b pass" href="#r-fastmcp-4_1_8-boolean-subschemas-true-schema-payload" title="received arguments match the expected wire values">PASS</a></td>
@@ -154,7 +159,7 @@ details{background:var(--panel);border:1px solid var(--line);border-radius:8px;m
 <td class="c"><a class="b pass" href="#r-mcporter-0_18_0-boolean-subschemas-true-schema-payload" title="received arguments match the expected wire values">PASS</a></td>
 </tr>
 <tr class="scen"><td colspan="10">Large integers <span class="tag">large-numbers</span></td></tr>
-<tr><td>integer ← 9007199254740993 (key=value)<div class="k">unsafe-integer-kv</div></td><td>kv</td>
+<tr class="case" data-st="DOC FAIL PASS" data-q="large-numbers unsafe-integer-kv integer ← 9007199254740993 (key=value)"><td>integer ← 9007199254740993 (key=value)<div class="k">unsafe-integer-kv</div></td><td>kv</td>
 <td class="c"><a class="b pass" href="#r-fastmcp-3_4_15-large-numbers-unsafe-integer-kv" title="received arguments match the expected wire values">PASS</a></td>
 <td class="c"><a class="b pass" href="#r-fastmcp-4_0_11-large-numbers-unsafe-integer-kv" title="received arguments match the expected wire values">PASS</a></td>
 <td class="c"><a class="b pass" href="#r-fastmcp-4_1_8-large-numbers-unsafe-integer-kv" title="received arguments match the expected wire values">PASS</a></td>
@@ -164,7 +169,7 @@ details{background:var(--panel);border:1px solid var(--line);border-radius:8px;m
 <td class="c"><a class="b fail" href="#r-mcporter-0_17_2-large-numbers-unsafe-integer-kv" title="received arguments differ from the expected wire values">FAIL</a></td>
 <td class="c"><a class="b doc" href="#r-mcporter-0_18_0-large-numbers-unsafe-integer-kv" title="client exited with code 1 without sending tools/call; documented: mcporter rejects integers outside the IEEE-754 safe range instead of rounding them (UNSUPPORTED_NUMERIC_PRECISION); its docs say to keep large identifiers as strings.">DOC</a></td>
 </tr>
-<tr><td>integer ← 9007199254740993 (JSON payload)<div class="k">unsafe-integer-json</div></td><td>json</td>
+<tr class="case" data-st="DOC FAIL PASS" data-q="large-numbers unsafe-integer-json integer ← 9007199254740993 (json payload)"><td>integer ← 9007199254740993 (JSON payload)<div class="k">unsafe-integer-json</div></td><td>json</td>
 <td class="c"><a class="b pass" href="#r-fastmcp-3_4_15-large-numbers-unsafe-integer-json" title="received arguments match the expected wire values">PASS</a></td>
 <td class="c"><a class="b pass" href="#r-fastmcp-4_0_11-large-numbers-unsafe-integer-json" title="received arguments match the expected wire values">PASS</a></td>
 <td class="c"><a class="b pass" href="#r-fastmcp-4_1_8-large-numbers-unsafe-integer-json" title="received arguments match the expected wire values">PASS</a></td>
@@ -175,7 +180,7 @@ details{background:var(--panel);border:1px solid var(--line);border-radius:8px;m
 <td class="c"><a class="b doc" href="#r-mcporter-0_18_0-large-numbers-unsafe-integer-json" title="client exited with code 1 without sending tools/call; documented: mcporter rejects integers outside the IEEE-754 safe range instead of rounding them (UNSUPPORTED_NUMERIC_PRECISION); its docs say to keep large identifiers as strings.">DOC</a></td>
 </tr>
 <tr class="scen"><td colspan="10">Nested objects <span class="tag">nested-objects</span></td></tr>
-<tr><td>three-level object<div class="k">deep-object</div></td><td>kv</td>
+<tr class="case" data-st="PASS" data-q="nested-objects deep-object three-level object"><td>three-level object<div class="k">deep-object</div></td><td>kv</td>
 <td class="c"><a class="b pass" href="#r-fastmcp-3_4_15-nested-objects-deep-object" title="received arguments match the expected wire values">PASS</a></td>
 <td class="c"><a class="b pass" href="#r-fastmcp-4_0_11-nested-objects-deep-object" title="received arguments match the expected wire values">PASS</a></td>
 <td class="c"><a class="b pass" href="#r-fastmcp-4_1_8-nested-objects-deep-object" title="received arguments match the expected wire values">PASS</a></td>
@@ -185,7 +190,7 @@ details{background:var(--panel);border:1px solid var(--line);border-radius:8px;m
 <td class="c"><a class="b pass" href="#r-mcporter-0_17_2-nested-objects-deep-object" title="received arguments match the expected wire values">PASS</a></td>
 <td class="c"><a class="b pass" href="#r-mcporter-0_18_0-nested-objects-deep-object" title="received arguments match the expected wire values">PASS</a></td>
 </tr>
-<tr><td>empty object<div class="k">empty-object</div></td><td>kv</td>
+<tr class="case" data-st="PASS" data-q="nested-objects empty-object empty object"><td>empty object<div class="k">empty-object</div></td><td>kv</td>
 <td class="c"><a class="b pass" href="#r-fastmcp-3_4_15-nested-objects-empty-object" title="received arguments match the expected wire values">PASS</a></td>
 <td class="c"><a class="b pass" href="#r-fastmcp-4_0_11-nested-objects-empty-object" title="received arguments match the expected wire values">PASS</a></td>
 <td class="c"><a class="b pass" href="#r-fastmcp-4_1_8-nested-objects-empty-object" title="received arguments match the expected wire values">PASS</a></td>
@@ -195,7 +200,7 @@ details{background:var(--panel);border:1px solid var(--line);border-radius:8px;m
 <td class="c"><a class="b pass" href="#r-mcporter-0_17_2-nested-objects-empty-object" title="received arguments match the expected wire values">PASS</a></td>
 <td class="c"><a class="b pass" href="#r-mcporter-0_18_0-nested-objects-empty-object" title="received arguments match the expected wire values">PASS</a></td>
 </tr>
-<tr><td>__proto__, constructor, dotted, empty and non-ASCII keys<div class="k">special-keys</div></td><td>kv</td>
+<tr class="case" data-st="PASS" data-q="nested-objects special-keys __proto__, constructor, dotted, empty and non-ascii keys"><td>__proto__, constructor, dotted, empty and non-ASCII keys<div class="k">special-keys</div></td><td>kv</td>
 <td class="c"><a class="b pass" href="#r-fastmcp-3_4_15-nested-objects-special-keys" title="received arguments match the expected wire values">PASS</a></td>
 <td class="c"><a class="b pass" href="#r-fastmcp-4_0_11-nested-objects-special-keys" title="received arguments match the expected wire values">PASS</a></td>
 <td class="c"><a class="b pass" href="#r-fastmcp-4_1_8-nested-objects-special-keys" title="received arguments match the expected wire values">PASS</a></td>
@@ -205,7 +210,7 @@ details{background:var(--panel);border:1px solid var(--line);border-radius:8px;m
 <td class="c"><a class="b pass" href="#r-mcporter-0_17_2-nested-objects-special-keys" title="received arguments match the expected wire values">PASS</a></td>
 <td class="c"><a class="b pass" href="#r-mcporter-0_18_0-nested-objects-special-keys" title="received arguments match the expected wire values">PASS</a></td>
 </tr>
-<tr><td>object with declared nested integer<div class="k">typed-nested</div></td><td>kv</td>
+<tr class="case" data-st="PASS" data-q="nested-objects typed-nested object with declared nested integer"><td>object with declared nested integer<div class="k">typed-nested</div></td><td>kv</td>
 <td class="c"><a class="b pass" href="#r-fastmcp-3_4_15-nested-objects-typed-nested" title="received arguments match the expected wire values">PASS</a></td>
 <td class="c"><a class="b pass" href="#r-fastmcp-4_0_11-nested-objects-typed-nested" title="received arguments match the expected wire values">PASS</a></td>
 <td class="c"><a class="b pass" href="#r-fastmcp-4_1_8-nested-objects-typed-nested" title="received arguments match the expected wire values">PASS</a></td>
@@ -215,7 +220,7 @@ details{background:var(--panel);border:1px solid var(--line);border-radius:8px;m
 <td class="c"><a class="b pass" href="#r-mcporter-0_17_2-nested-objects-typed-nested" title="received arguments match the expected wire values">PASS</a></td>
 <td class="c"><a class="b pass" href="#r-mcporter-0_18_0-nested-objects-typed-nested" title="received arguments match the expected wire values">PASS</a></td>
 </tr>
-<tr><td>full JSON payload<div class="k">json-payload</div></td><td>json</td>
+<tr class="case" data-st="PASS" data-q="nested-objects json-payload full json payload"><td>full JSON payload<div class="k">json-payload</div></td><td>json</td>
 <td class="c"><a class="b pass" href="#r-fastmcp-3_4_15-nested-objects-json-payload" title="received arguments match the expected wire values">PASS</a></td>
 <td class="c"><a class="b pass" href="#r-fastmcp-4_0_11-nested-objects-json-payload" title="received arguments match the expected wire values">PASS</a></td>
 <td class="c"><a class="b pass" href="#r-fastmcp-4_1_8-nested-objects-json-payload" title="received arguments match the expected wire values">PASS</a></td>
@@ -226,7 +231,7 @@ details{background:var(--panel);border:1px solid var(--line);border-radius:8px;m
 <td class="c"><a class="b pass" href="#r-mcporter-0_18_0-nested-objects-json-payload" title="received arguments match the expected wire values">PASS</a></td>
 </tr>
 <tr class="scen"><td colspan="10">JSON Schema $ref / $defs <span class="tag">schema-refs</span></td></tr>
-<tr><td>$ref → recursive object<div class="k">ref-object</div></td><td>kv</td>
+<tr class="case" data-st="FAIL PASS" data-q="schema-refs ref-object $ref → recursive object"><td>$ref → recursive object<div class="k">ref-object</div></td><td>kv</td>
 <td class="c"><a class="b fail" href="#r-fastmcp-3_4_15-schema-refs-ref-object" title="received arguments differ from the expected wire values">FAIL</a></td>
 <td class="c"><a class="b fail" href="#r-fastmcp-4_0_11-schema-refs-ref-object" title="received arguments differ from the expected wire values">FAIL</a></td>
 <td class="c"><a class="b fail" href="#r-fastmcp-4_1_8-schema-refs-ref-object" title="received arguments differ from the expected wire values">FAIL</a></td>
@@ -236,7 +241,7 @@ details{background:var(--panel);border:1px solid var(--line);border-radius:8px;m
 <td class="c"><a class="b pass" href="#r-mcporter-0_17_2-schema-refs-ref-object" title="received arguments match the expected wire values">PASS</a></td>
 <td class="c"><a class="b pass" href="#r-mcporter-0_18_0-schema-refs-ref-object" title="received arguments match the expected wire values">PASS</a></td>
 </tr>
-<tr><td>anyOf[$ref, null] → object<div class="k">ref-nullable-object</div></td><td>kv</td>
+<tr class="case" data-st="FAIL PASS" data-q="schema-refs ref-nullable-object anyof[$ref, null] → object"><td>anyOf[$ref, null] → object<div class="k">ref-nullable-object</div></td><td>kv</td>
 <td class="c"><a class="b fail" href="#r-fastmcp-3_4_15-schema-refs-ref-nullable-object" title="received arguments differ from the expected wire values">FAIL</a></td>
 <td class="c"><a class="b fail" href="#r-fastmcp-4_0_11-schema-refs-ref-nullable-object" title="received arguments differ from the expected wire values">FAIL</a></td>
 <td class="c"><a class="b fail" href="#r-fastmcp-4_1_8-schema-refs-ref-nullable-object" title="received arguments differ from the expected wire values">FAIL</a></td>
@@ -246,7 +251,7 @@ details{background:var(--panel);border:1px solid var(--line);border-radius:8px;m
 <td class="c"><a class="b pass" href="#r-mcporter-0_17_2-schema-refs-ref-nullable-object" title="received arguments match the expected wire values">PASS</a></td>
 <td class="c"><a class="b pass" href="#r-mcporter-0_18_0-schema-refs-ref-nullable-object" title="received arguments match the expected wire values">PASS</a></td>
 </tr>
-<tr><td>$ref → integer<div class="k">ref-integer</div></td><td>kv</td>
+<tr class="case" data-st="FAIL PASS" data-q="schema-refs ref-integer $ref → integer"><td>$ref → integer<div class="k">ref-integer</div></td><td>kv</td>
 <td class="c"><a class="b fail" href="#r-fastmcp-3_4_15-schema-refs-ref-integer" title="received arguments differ from the expected wire values">FAIL</a></td>
 <td class="c"><a class="b fail" href="#r-fastmcp-4_0_11-schema-refs-ref-integer" title="received arguments differ from the expected wire values">FAIL</a></td>
 <td class="c"><a class="b fail" href="#r-fastmcp-4_1_8-schema-refs-ref-integer" title="received arguments differ from the expected wire values">FAIL</a></td>
@@ -256,7 +261,7 @@ details{background:var(--panel);border:1px solid var(--line);border-radius:8px;m
 <td class="c"><a class="b pass" href="#r-mcporter-0_17_2-schema-refs-ref-integer" title="received arguments match the expected wire values">PASS</a></td>
 <td class="c"><a class="b pass" href="#r-mcporter-0_18_0-schema-refs-ref-integer" title="received arguments match the expected wire values">PASS</a></td>
 </tr>
-<tr><td>$ref → array<div class="k">ref-array</div></td><td>kv</td>
+<tr class="case" data-st="FAIL PASS" data-q="schema-refs ref-array $ref → array"><td>$ref → array<div class="k">ref-array</div></td><td>kv</td>
 <td class="c"><a class="b fail" href="#r-fastmcp-3_4_15-schema-refs-ref-array" title="received arguments differ from the expected wire values">FAIL</a></td>
 <td class="c"><a class="b fail" href="#r-fastmcp-4_0_11-schema-refs-ref-array" title="received arguments differ from the expected wire values">FAIL</a></td>
 <td class="c"><a class="b fail" href="#r-fastmcp-4_1_8-schema-refs-ref-array" title="received arguments differ from the expected wire values">FAIL</a></td>
@@ -266,7 +271,7 @@ details{background:var(--panel);border:1px solid var(--line);border-radius:8px;m
 <td class="c"><a class="b pass" href="#r-mcporter-0_17_2-schema-refs-ref-array" title="received arguments match the expected wire values">PASS</a></td>
 <td class="c"><a class="b pass" href="#r-mcporter-0_18_0-schema-refs-ref-array" title="received arguments match the expected wire values">PASS</a></td>
 </tr>
-<tr><td>$ref → number<div class="k">ref-number</div></td><td>kv</td>
+<tr class="case" data-st="FAIL PASS" data-q="schema-refs ref-number $ref → number"><td>$ref → number<div class="k">ref-number</div></td><td>kv</td>
 <td class="c"><a class="b fail" href="#r-fastmcp-3_4_15-schema-refs-ref-number" title="received arguments differ from the expected wire values">FAIL</a></td>
 <td class="c"><a class="b fail" href="#r-fastmcp-4_0_11-schema-refs-ref-number" title="received arguments differ from the expected wire values">FAIL</a></td>
 <td class="c"><a class="b fail" href="#r-fastmcp-4_1_8-schema-refs-ref-number" title="received arguments differ from the expected wire values">FAIL</a></td>
@@ -276,7 +281,7 @@ details{background:var(--panel);border:1px solid var(--line);border-radius:8px;m
 <td class="c"><a class="b pass" href="#r-mcporter-0_17_2-schema-refs-ref-number" title="received arguments match the expected wire values">PASS</a></td>
 <td class="c"><a class="b pass" href="#r-mcporter-0_18_0-schema-refs-ref-number" title="received arguments match the expected wire values">PASS</a></td>
 </tr>
-<tr><td>$ref → boolean<div class="k">ref-boolean</div></td><td>kv</td>
+<tr class="case" data-st="FAIL PASS" data-q="schema-refs ref-boolean $ref → boolean"><td>$ref → boolean<div class="k">ref-boolean</div></td><td>kv</td>
 <td class="c"><a class="b fail" href="#r-fastmcp-3_4_15-schema-refs-ref-boolean" title="received arguments differ from the expected wire values">FAIL</a></td>
 <td class="c"><a class="b fail" href="#r-fastmcp-4_0_11-schema-refs-ref-boolean" title="received arguments differ from the expected wire values">FAIL</a></td>
 <td class="c"><a class="b fail" href="#r-fastmcp-4_1_8-schema-refs-ref-boolean" title="received arguments differ from the expected wire values">FAIL</a></td>
@@ -286,7 +291,7 @@ details{background:var(--panel);border:1px solid var(--line);border-radius:8px;m
 <td class="c"><a class="b pass" href="#r-mcporter-0_17_2-schema-refs-ref-boolean" title="received arguments match the expected wire values">PASS</a></td>
 <td class="c"><a class="b pass" href="#r-mcporter-0_18_0-schema-refs-ref-boolean" title="received arguments match the expected wire values">PASS</a></td>
 </tr>
-<tr><td>$ref → string enum<div class="k">ref-enum</div></td><td>kv</td>
+<tr class="case" data-st="PASS" data-q="schema-refs ref-enum $ref → string enum"><td>$ref → string enum<div class="k">ref-enum</div></td><td>kv</td>
 <td class="c"><a class="b pass" href="#r-fastmcp-3_4_15-schema-refs-ref-enum" title="received arguments match the expected wire values">PASS</a></td>
 <td class="c"><a class="b pass" href="#r-fastmcp-4_0_11-schema-refs-ref-enum" title="received arguments match the expected wire values">PASS</a></td>
 <td class="c"><a class="b pass" href="#r-fastmcp-4_1_8-schema-refs-ref-enum" title="received arguments match the expected wire values">PASS</a></td>
@@ -296,7 +301,7 @@ details{background:var(--panel);border:1px solid var(--line);border-radius:8px;m
 <td class="c"><a class="b pass" href="#r-mcporter-0_17_2-schema-refs-ref-enum" title="received arguments match the expected wire values">PASS</a></td>
 <td class="c"><a class="b pass" href="#r-mcporter-0_18_0-schema-refs-ref-enum" title="received arguments match the expected wire values">PASS</a></td>
 </tr>
-<tr><td>$ref with sibling type: object → object<div class="k">ref-with-type-sibling</div></td><td>kv</td>
+<tr class="case" data-st="PASS" data-q="schema-refs ref-with-type-sibling $ref with sibling type: object → object"><td>$ref with sibling type: object → object<div class="k">ref-with-type-sibling</div></td><td>kv</td>
 <td class="c"><a class="b pass" href="#r-fastmcp-3_4_15-schema-refs-ref-with-type-sibling" title="received arguments match the expected wire values">PASS</a></td>
 <td class="c"><a class="b pass" href="#r-fastmcp-4_0_11-schema-refs-ref-with-type-sibling" title="received arguments match the expected wire values">PASS</a></td>
 <td class="c"><a class="b pass" href="#r-fastmcp-4_1_8-schema-refs-ref-with-type-sibling" title="received arguments match the expected wire values">PASS</a></td>
@@ -306,7 +311,7 @@ details{background:var(--panel);border:1px solid var(--line);border-radius:8px;m
 <td class="c"><a class="b pass" href="#r-mcporter-0_17_2-schema-refs-ref-with-type-sibling" title="received arguments match the expected wire values">PASS</a></td>
 <td class="c"><a class="b pass" href="#r-mcporter-0_18_0-schema-refs-ref-with-type-sibling" title="received arguments match the expected wire values">PASS</a></td>
 </tr>
-<tr><td>full JSON payload<div class="k">json-payload</div></td><td>json</td>
+<tr class="case" data-st="PASS" data-q="schema-refs json-payload full json payload"><td>full JSON payload<div class="k">json-payload</div></td><td>json</td>
 <td class="c"><a class="b pass" href="#r-fastmcp-3_4_15-schema-refs-json-payload" title="received arguments match the expected wire values">PASS</a></td>
 <td class="c"><a class="b pass" href="#r-fastmcp-4_0_11-schema-refs-json-payload" title="received arguments match the expected wire values">PASS</a></td>
 <td class="c"><a class="b pass" href="#r-fastmcp-4_1_8-schema-refs-json-payload" title="received arguments match the expected wire values">PASS</a></td>
@@ -317,7 +322,7 @@ details{background:var(--panel);border:1px solid var(--line);border-radius:8px;m
 <td class="c"><a class="b pass" href="#r-mcporter-0_18_0-schema-refs-json-payload" title="received arguments match the expected wire values">PASS</a></td>
 </tr>
 <tr class="scen"><td colspan="10">JSON-looking strings and string edge cases <span class="tag">string-edge-cases</span></td></tr>
-<tr><td>string ← {}<div class="k">empty-object-text</div></td><td>kv</td>
+<tr class="case" data-st="FAIL PASS" data-q="string-edge-cases empty-object-text string ← {}"><td>string ← {}<div class="k">empty-object-text</div></td><td>kv</td>
 <td class="c"><a class="b pass" href="#r-fastmcp-3_4_15-string-edge-cases-empty-object-text" title="received arguments match the expected wire values">PASS</a></td>
 <td class="c"><a class="b pass" href="#r-fastmcp-4_0_11-string-edge-cases-empty-object-text" title="received arguments match the expected wire values">PASS</a></td>
 <td class="c"><a class="b pass" href="#r-fastmcp-4_1_8-string-edge-cases-empty-object-text" title="received arguments match the expected wire values">PASS</a></td>
@@ -327,7 +332,7 @@ details{background:var(--panel);border:1px solid var(--line);border-radius:8px;m
 <td class="c"><a class="b pass" href="#r-mcporter-0_17_2-string-edge-cases-empty-object-text" title="received arguments match the expected wire values">PASS</a></td>
 <td class="c"><a class="b pass" href="#r-mcporter-0_18_0-string-edge-cases-empty-object-text" title="received arguments match the expected wire values">PASS</a></td>
 </tr>
-<tr><td>string ← [1,2]<div class="k">array-text</div></td><td>kv</td>
+<tr class="case" data-st="FAIL PASS" data-q="string-edge-cases array-text string ← [1,2]"><td>string ← [1,2]<div class="k">array-text</div></td><td>kv</td>
 <td class="c"><a class="b pass" href="#r-fastmcp-3_4_15-string-edge-cases-array-text" title="received arguments match the expected wire values">PASS</a></td>
 <td class="c"><a class="b pass" href="#r-fastmcp-4_0_11-string-edge-cases-array-text" title="received arguments match the expected wire values">PASS</a></td>
 <td class="c"><a class="b pass" href="#r-fastmcp-4_1_8-string-edge-cases-array-text" title="received arguments match the expected wire values">PASS</a></td>
@@ -337,7 +342,7 @@ details{background:var(--panel);border:1px solid var(--line);border-radius:8px;m
 <td class="c"><a class="b pass" href="#r-mcporter-0_17_2-string-edge-cases-array-text" title="received arguments match the expected wire values">PASS</a></td>
 <td class="c"><a class="b pass" href="#r-mcporter-0_18_0-string-edge-cases-array-text" title="received arguments match the expected wire values">PASS</a></td>
 </tr>
-<tr><td>string ← {&quot;a&quot;:1}<div class="k">object-text</div></td><td>kv</td>
+<tr class="case" data-st="FAIL PASS" data-q="string-edge-cases object-text string ← {&quot;a&quot;:1}"><td>string ← {&quot;a&quot;:1}<div class="k">object-text</div></td><td>kv</td>
 <td class="c"><a class="b pass" href="#r-fastmcp-3_4_15-string-edge-cases-object-text" title="received arguments match the expected wire values">PASS</a></td>
 <td class="c"><a class="b pass" href="#r-fastmcp-4_0_11-string-edge-cases-object-text" title="received arguments match the expected wire values">PASS</a></td>
 <td class="c"><a class="b pass" href="#r-fastmcp-4_1_8-string-edge-cases-object-text" title="received arguments match the expected wire values">PASS</a></td>
@@ -347,7 +352,7 @@ details{background:var(--panel);border:1px solid var(--line);border-radius:8px;m
 <td class="c"><a class="b pass" href="#r-mcporter-0_17_2-string-edge-cases-object-text" title="received arguments match the expected wire values">PASS</a></td>
 <td class="c"><a class="b pass" href="#r-mcporter-0_18_0-string-edge-cases-object-text" title="received arguments match the expected wire values">PASS</a></td>
 </tr>
-<tr><td>string ← &#x27;  padded  &#x27;<div class="k">padded</div></td><td>kv</td>
+<tr class="case" data-st="FAIL PASS" data-q="string-edge-cases padded string ← &#x27;  padded  &#x27;"><td>string ← &#x27;  padded  &#x27;<div class="k">padded</div></td><td>kv</td>
 <td class="c"><a class="b pass" href="#r-fastmcp-3_4_15-string-edge-cases-padded" title="received arguments match the expected wire values">PASS</a></td>
 <td class="c"><a class="b pass" href="#r-fastmcp-4_0_11-string-edge-cases-padded" title="received arguments match the expected wire values">PASS</a></td>
 <td class="c"><a class="b pass" href="#r-fastmcp-4_1_8-string-edge-cases-padded" title="received arguments match the expected wire values">PASS</a></td>
@@ -357,7 +362,7 @@ details{background:var(--panel);border:1px solid var(--line);border-radius:8px;m
 <td class="c"><a class="b pass" href="#r-mcporter-0_17_2-string-edge-cases-padded" title="received arguments match the expected wire values">PASS</a></td>
 <td class="c"><a class="b pass" href="#r-mcporter-0_18_0-string-edge-cases-padded" title="received arguments match the expected wire values">PASS</a></td>
 </tr>
-<tr><td>string ← &#x27;&#x27; (empty)<div class="k">empty</div></td><td>kv</td>
+<tr class="case" data-st="PASS" data-q="string-edge-cases empty string ← &#x27;&#x27; (empty)"><td>string ← &#x27;&#x27; (empty)<div class="k">empty</div></td><td>kv</td>
 <td class="c"><a class="b pass" href="#r-fastmcp-3_4_15-string-edge-cases-empty" title="received arguments match the expected wire values">PASS</a></td>
 <td class="c"><a class="b pass" href="#r-fastmcp-4_0_11-string-edge-cases-empty" title="received arguments match the expected wire values">PASS</a></td>
 <td class="c"><a class="b pass" href="#r-fastmcp-4_1_8-string-edge-cases-empty" title="received arguments match the expected wire values">PASS</a></td>
@@ -367,7 +372,7 @@ details{background:var(--panel);border:1px solid var(--line);border-radius:8px;m
 <td class="c"><a class="b pass" href="#r-mcporter-0_17_2-string-edge-cases-empty" title="received arguments match the expected wire values">PASS</a></td>
 <td class="c"><a class="b pass" href="#r-mcporter-0_18_0-string-edge-cases-empty" title="received arguments match the expected wire values">PASS</a></td>
 </tr>
-<tr><td>string ← a=b:c<div class="k">separators</div></td><td>kv</td>
+<tr class="case" data-st="PASS" data-q="string-edge-cases separators string ← a=b:c"><td>string ← a=b:c<div class="k">separators</div></td><td>kv</td>
 <td class="c"><a class="b pass" href="#r-fastmcp-3_4_15-string-edge-cases-separators" title="received arguments match the expected wire values">PASS</a></td>
 <td class="c"><a class="b pass" href="#r-fastmcp-4_0_11-string-edge-cases-separators" title="received arguments match the expected wire values">PASS</a></td>
 <td class="c"><a class="b pass" href="#r-fastmcp-4_1_8-string-edge-cases-separators" title="received arguments match the expected wire values">PASS</a></td>
@@ -377,7 +382,7 @@ details{background:var(--panel);border:1px solid var(--line);border-radius:8px;m
 <td class="c"><a class="b pass" href="#r-mcporter-0_17_2-string-edge-cases-separators" title="received arguments match the expected wire values">PASS</a></td>
 <td class="c"><a class="b pass" href="#r-mcporter-0_18_0-string-edge-cases-separators" title="received arguments match the expected wire values">PASS</a></td>
 </tr>
-<tr><td>string ← URL with query<div class="k">url</div></td><td>kv</td>
+<tr class="case" data-st="PASS" data-q="string-edge-cases url string ← url with query"><td>string ← URL with query<div class="k">url</div></td><td>kv</td>
 <td class="c"><a class="b pass" href="#r-fastmcp-3_4_15-string-edge-cases-url" title="received arguments match the expected wire values">PASS</a></td>
 <td class="c"><a class="b pass" href="#r-fastmcp-4_0_11-string-edge-cases-url" title="received arguments match the expected wire values">PASS</a></td>
 <td class="c"><a class="b pass" href="#r-fastmcp-4_1_8-string-edge-cases-url" title="received arguments match the expected wire values">PASS</a></td>
@@ -387,7 +392,7 @@ details{background:var(--panel);border:1px solid var(--line);border-radius:8px;m
 <td class="c"><a class="b pass" href="#r-mcporter-0_17_2-string-edge-cases-url" title="received arguments match the expected wire values">PASS</a></td>
 <td class="c"><a class="b pass" href="#r-mcporter-0_18_0-string-edge-cases-url" title="received arguments match the expected wire values">PASS</a></td>
 </tr>
-<tr><td>string ← 20-digit number<div class="k">long-numeric-id</div></td><td>kv</td>
+<tr class="case" data-st="PASS" data-q="string-edge-cases long-numeric-id string ← 20-digit number"><td>string ← 20-digit number<div class="k">long-numeric-id</div></td><td>kv</td>
 <td class="c"><a class="b pass" href="#r-fastmcp-3_4_15-string-edge-cases-long-numeric-id" title="received arguments match the expected wire values">PASS</a></td>
 <td class="c"><a class="b pass" href="#r-fastmcp-4_0_11-string-edge-cases-long-numeric-id" title="received arguments match the expected wire values">PASS</a></td>
 <td class="c"><a class="b pass" href="#r-fastmcp-4_1_8-string-edge-cases-long-numeric-id" title="received arguments match the expected wire values">PASS</a></td>
@@ -397,7 +402,7 @@ details{background:var(--panel);border:1px solid var(--line);border-radius:8px;m
 <td class="c"><a class="b pass" href="#r-mcporter-0_17_2-string-edge-cases-long-numeric-id" title="received arguments match the expected wire values">PASS</a></td>
 <td class="c"><a class="b pass" href="#r-mcporter-0_18_0-string-edge-cases-long-numeric-id" title="received arguments match the expected wire values">PASS</a></td>
 </tr>
-<tr><td>string|null ← hello<div class="k">nullable-text</div></td><td>kv</td>
+<tr class="case" data-st="PASS" data-q="string-edge-cases nullable-text string|null ← hello"><td>string|null ← hello<div class="k">nullable-text</div></td><td>kv</td>
 <td class="c"><a class="b pass" href="#r-fastmcp-3_4_15-string-edge-cases-nullable-text" title="received arguments match the expected wire values">PASS</a></td>
 <td class="c"><a class="b pass" href="#r-fastmcp-4_0_11-string-edge-cases-nullable-text" title="received arguments match the expected wire values">PASS</a></td>
 <td class="c"><a class="b pass" href="#r-fastmcp-4_1_8-string-edge-cases-nullable-text" title="received arguments match the expected wire values">PASS</a></td>
@@ -407,7 +412,7 @@ details{background:var(--panel);border:1px solid var(--line);border-radius:8px;m
 <td class="c"><a class="b pass" href="#r-mcporter-0_17_2-string-edge-cases-nullable-text" title="received arguments match the expected wire values">PASS</a></td>
 <td class="c"><a class="b pass" href="#r-mcporter-0_18_0-string-edge-cases-nullable-text" title="received arguments match the expected wire values">PASS</a></td>
 </tr>
-<tr><td>string|null ← null (ambiguous) <span class="tag">either reading passes</span><div class="k">nullable-null</div></td><td>kv</td>
+<tr class="case" data-st="PASS" data-q="string-edge-cases nullable-null string|null ← null (ambiguous)"><td>string|null ← null (ambiguous) <span class="tag">either reading passes</span><div class="k">nullable-null</div></td><td>kv</td>
 <td class="c"><a class="b pass" href="#r-fastmcp-3_4_15-string-edge-cases-nullable-null" title="received arguments match the expected wire values">PASS</a></td>
 <td class="c"><a class="b pass" href="#r-fastmcp-4_0_11-string-edge-cases-nullable-null" title="received arguments match the expected wire values">PASS</a></td>
 <td class="c"><a class="b pass" href="#r-fastmcp-4_1_8-string-edge-cases-nullable-null" title="received arguments match the expected wire values">PASS</a></td>
@@ -418,7 +423,7 @@ details{background:var(--panel);border:1px solid var(--line);border-radius:8px;m
 <td class="c"><a class="b pass" href="#r-mcporter-0_18_0-string-edge-cases-nullable-null" title="received arguments match the expected wire values">PASS</a></td>
 </tr>
 <tr class="scen"><td colspan="10">Typed primitives <span class="tag">typed-primitives</span></td></tr>
-<tr><td>boolean ← true<div class="k">boolean-true</div></td><td>kv</td>
+<tr class="case" data-st="PASS" data-q="typed-primitives boolean-true boolean ← true"><td>boolean ← true<div class="k">boolean-true</div></td><td>kv</td>
 <td class="c"><a class="b pass" href="#r-fastmcp-3_4_15-typed-primitives-boolean-true" title="received arguments match the expected wire values">PASS</a></td>
 <td class="c"><a class="b pass" href="#r-fastmcp-4_0_11-typed-primitives-boolean-true" title="received arguments match the expected wire values">PASS</a></td>
 <td class="c"><a class="b pass" href="#r-fastmcp-4_1_8-typed-primitives-boolean-true" title="received arguments match the expected wire values">PASS</a></td>
@@ -428,7 +433,7 @@ details{background:var(--panel);border:1px solid var(--line);border-radius:8px;m
 <td class="c"><a class="b pass" href="#r-mcporter-0_17_2-typed-primitives-boolean-true" title="received arguments match the expected wire values">PASS</a></td>
 <td class="c"><a class="b pass" href="#r-mcporter-0_18_0-typed-primitives-boolean-true" title="received arguments match the expected wire values">PASS</a></td>
 </tr>
-<tr><td>boolean ← false<div class="k">boolean-false</div></td><td>kv</td>
+<tr class="case" data-st="PASS" data-q="typed-primitives boolean-false boolean ← false"><td>boolean ← false<div class="k">boolean-false</div></td><td>kv</td>
 <td class="c"><a class="b pass" href="#r-fastmcp-3_4_15-typed-primitives-boolean-false" title="received arguments match the expected wire values">PASS</a></td>
 <td class="c"><a class="b pass" href="#r-fastmcp-4_0_11-typed-primitives-boolean-false" title="received arguments match the expected wire values">PASS</a></td>
 <td class="c"><a class="b pass" href="#r-fastmcp-4_1_8-typed-primitives-boolean-false" title="received arguments match the expected wire values">PASS</a></td>
@@ -438,7 +443,7 @@ details{background:var(--panel);border:1px solid var(--line);border-radius:8px;m
 <td class="c"><a class="b pass" href="#r-mcporter-0_17_2-typed-primitives-boolean-false" title="received arguments match the expected wire values">PASS</a></td>
 <td class="c"><a class="b pass" href="#r-mcporter-0_18_0-typed-primitives-boolean-false" title="received arguments match the expected wire values">PASS</a></td>
 </tr>
-<tr><td>integer ← 42<div class="k">integer</div></td><td>kv</td>
+<tr class="case" data-st="PASS" data-q="typed-primitives integer integer ← 42"><td>integer ← 42<div class="k">integer</div></td><td>kv</td>
 <td class="c"><a class="b pass" href="#r-fastmcp-3_4_15-typed-primitives-integer" title="received arguments match the expected wire values">PASS</a></td>
 <td class="c"><a class="b pass" href="#r-fastmcp-4_0_11-typed-primitives-integer" title="received arguments match the expected wire values">PASS</a></td>
 <td class="c"><a class="b pass" href="#r-fastmcp-4_1_8-typed-primitives-integer" title="received arguments match the expected wire values">PASS</a></td>
@@ -448,7 +453,7 @@ details{background:var(--panel);border:1px solid var(--line);border-radius:8px;m
 <td class="c"><a class="b pass" href="#r-mcporter-0_17_2-typed-primitives-integer" title="received arguments match the expected wire values">PASS</a></td>
 <td class="c"><a class="b pass" href="#r-mcporter-0_18_0-typed-primitives-integer" title="received arguments match the expected wire values">PASS</a></td>
 </tr>
-<tr><td>integer ← -7<div class="k">integer-negative</div></td><td>kv</td>
+<tr class="case" data-st="PASS" data-q="typed-primitives integer-negative integer ← -7"><td>integer ← -7<div class="k">integer-negative</div></td><td>kv</td>
 <td class="c"><a class="b pass" href="#r-fastmcp-3_4_15-typed-primitives-integer-negative" title="received arguments match the expected wire values">PASS</a></td>
 <td class="c"><a class="b pass" href="#r-fastmcp-4_0_11-typed-primitives-integer-negative" title="received arguments match the expected wire values">PASS</a></td>
 <td class="c"><a class="b pass" href="#r-fastmcp-4_1_8-typed-primitives-integer-negative" title="received arguments match the expected wire values">PASS</a></td>
@@ -458,7 +463,7 @@ details{background:var(--panel);border:1px solid var(--line);border-radius:8px;m
 <td class="c"><a class="b pass" href="#r-mcporter-0_17_2-typed-primitives-integer-negative" title="received arguments match the expected wire values">PASS</a></td>
 <td class="c"><a class="b pass" href="#r-mcporter-0_18_0-typed-primitives-integer-negative" title="received arguments match the expected wire values">PASS</a></td>
 </tr>
-<tr><td>number ← 3.25<div class="k">number-decimal</div></td><td>kv</td>
+<tr class="case" data-st="PASS" data-q="typed-primitives number-decimal number ← 3.25"><td>number ← 3.25<div class="k">number-decimal</div></td><td>kv</td>
 <td class="c"><a class="b pass" href="#r-fastmcp-3_4_15-typed-primitives-number-decimal" title="received arguments match the expected wire values">PASS</a></td>
 <td class="c"><a class="b pass" href="#r-fastmcp-4_0_11-typed-primitives-number-decimal" title="received arguments match the expected wire values">PASS</a></td>
 <td class="c"><a class="b pass" href="#r-fastmcp-4_1_8-typed-primitives-number-decimal" title="received arguments match the expected wire values">PASS</a></td>
@@ -468,7 +473,7 @@ details{background:var(--panel);border:1px solid var(--line);border-radius:8px;m
 <td class="c"><a class="b pass" href="#r-mcporter-0_17_2-typed-primitives-number-decimal" title="received arguments match the expected wire values">PASS</a></td>
 <td class="c"><a class="b pass" href="#r-mcporter-0_18_0-typed-primitives-number-decimal" title="received arguments match the expected wire values">PASS</a></td>
 </tr>
-<tr><td>number ← 10<div class="k">number-integral</div></td><td>kv</td>
+<tr class="case" data-st="PASS" data-q="typed-primitives number-integral number ← 10"><td>number ← 10<div class="k">number-integral</div></td><td>kv</td>
 <td class="c"><a class="b pass" href="#r-fastmcp-3_4_15-typed-primitives-number-integral" title="received arguments match the expected wire values">PASS</a></td>
 <td class="c"><a class="b pass" href="#r-fastmcp-4_0_11-typed-primitives-number-integral" title="received arguments match the expected wire values">PASS</a></td>
 <td class="c"><a class="b pass" href="#r-fastmcp-4_1_8-typed-primitives-number-integral" title="received arguments match the expected wire values">PASS</a></td>
@@ -478,7 +483,7 @@ details{background:var(--panel);border:1px solid var(--line);border-radius:8px;m
 <td class="c"><a class="b pass" href="#r-mcporter-0_17_2-typed-primitives-number-integral" title="received arguments match the expected wire values">PASS</a></td>
 <td class="c"><a class="b pass" href="#r-mcporter-0_18_0-typed-primitives-number-integral" title="received arguments match the expected wire values">PASS</a></td>
 </tr>
-<tr><td>string ← 123<div class="k">string-numeric-text</div></td><td>kv</td>
+<tr class="case" data-st="PASS" data-q="typed-primitives string-numeric-text string ← 123"><td>string ← 123<div class="k">string-numeric-text</div></td><td>kv</td>
 <td class="c"><a class="b pass" href="#r-fastmcp-3_4_15-typed-primitives-string-numeric-text" title="received arguments match the expected wire values">PASS</a></td>
 <td class="c"><a class="b pass" href="#r-fastmcp-4_0_11-typed-primitives-string-numeric-text" title="received arguments match the expected wire values">PASS</a></td>
 <td class="c"><a class="b pass" href="#r-fastmcp-4_1_8-typed-primitives-string-numeric-text" title="received arguments match the expected wire values">PASS</a></td>
@@ -488,7 +493,7 @@ details{background:var(--panel);border:1px solid var(--line);border-radius:8px;m
 <td class="c"><a class="b pass" href="#r-mcporter-0_17_2-typed-primitives-string-numeric-text" title="received arguments match the expected wire values">PASS</a></td>
 <td class="c"><a class="b pass" href="#r-mcporter-0_18_0-typed-primitives-string-numeric-text" title="received arguments match the expected wire values">PASS</a></td>
 </tr>
-<tr><td>string ← true<div class="k">string-boolean-text</div></td><td>kv</td>
+<tr class="case" data-st="FAIL PASS" data-q="typed-primitives string-boolean-text string ← true"><td>string ← true<div class="k">string-boolean-text</div></td><td>kv</td>
 <td class="c"><a class="b pass" href="#r-fastmcp-3_4_15-typed-primitives-string-boolean-text" title="received arguments match the expected wire values">PASS</a></td>
 <td class="c"><a class="b pass" href="#r-fastmcp-4_0_11-typed-primitives-string-boolean-text" title="received arguments match the expected wire values">PASS</a></td>
 <td class="c"><a class="b pass" href="#r-fastmcp-4_1_8-typed-primitives-string-boolean-text" title="received arguments match the expected wire values">PASS</a></td>
@@ -498,7 +503,7 @@ details{background:var(--panel);border:1px solid var(--line);border-radius:8px;m
 <td class="c"><a class="b pass" href="#r-mcporter-0_17_2-typed-primitives-string-boolean-text" title="received arguments match the expected wire values">PASS</a></td>
 <td class="c"><a class="b pass" href="#r-mcporter-0_18_0-typed-primitives-string-boolean-text" title="received arguments match the expected wire values">PASS</a></td>
 </tr>
-<tr><td>string ← null<div class="k">string-null-text</div></td><td>kv</td>
+<tr class="case" data-st="FAIL PASS" data-q="typed-primitives string-null-text string ← null"><td>string ← null<div class="k">string-null-text</div></td><td>kv</td>
 <td class="c"><a class="b pass" href="#r-fastmcp-3_4_15-typed-primitives-string-null-text" title="received arguments match the expected wire values">PASS</a></td>
 <td class="c"><a class="b pass" href="#r-fastmcp-4_0_11-typed-primitives-string-null-text" title="received arguments match the expected wire values">PASS</a></td>
 <td class="c"><a class="b pass" href="#r-fastmcp-4_1_8-typed-primitives-string-null-text" title="received arguments match the expected wire values">PASS</a></td>
@@ -508,7 +513,7 @@ details{background:var(--panel);border:1px solid var(--line);border-radius:8px;m
 <td class="c"><a class="b pass" href="#r-mcporter-0_17_2-typed-primitives-string-null-text" title="received arguments match the expected wire values">PASS</a></td>
 <td class="c"><a class="b pass" href="#r-mcporter-0_18_0-typed-primitives-string-null-text" title="received arguments match the expected wire values">PASS</a></td>
 </tr>
-<tr><td>string ← 007<div class="k">string-leading-zero</div></td><td>kv</td>
+<tr class="case" data-st="PASS" data-q="typed-primitives string-leading-zero string ← 007"><td>string ← 007<div class="k">string-leading-zero</div></td><td>kv</td>
 <td class="c"><a class="b pass" href="#r-fastmcp-3_4_15-typed-primitives-string-leading-zero" title="received arguments match the expected wire values">PASS</a></td>
 <td class="c"><a class="b pass" href="#r-fastmcp-4_0_11-typed-primitives-string-leading-zero" title="received arguments match the expected wire values">PASS</a></td>
 <td class="c"><a class="b pass" href="#r-fastmcp-4_1_8-typed-primitives-string-leading-zero" title="received arguments match the expected wire values">PASS</a></td>
@@ -518,7 +523,7 @@ details{background:var(--panel);border:1px solid var(--line);border-radius:8px;m
 <td class="c"><a class="b pass" href="#r-mcporter-0_17_2-typed-primitives-string-leading-zero" title="received arguments match the expected wire values">PASS</a></td>
 <td class="c"><a class="b pass" href="#r-mcporter-0_18_0-typed-primitives-string-leading-zero" title="received arguments match the expected wire values">PASS</a></td>
 </tr>
-<tr><td>string ← 1234567890.123456<div class="k">string-decimal-id</div></td><td>kv</td>
+<tr class="case" data-st="PASS" data-q="typed-primitives string-decimal-id string ← 1234567890.123456"><td>string ← 1234567890.123456<div class="k">string-decimal-id</div></td><td>kv</td>
 <td class="c"><a class="b pass" href="#r-fastmcp-3_4_15-typed-primitives-string-decimal-id" title="received arguments match the expected wire values">PASS</a></td>
 <td class="c"><a class="b pass" href="#r-fastmcp-4_0_11-typed-primitives-string-decimal-id" title="received arguments match the expected wire values">PASS</a></td>
 <td class="c"><a class="b pass" href="#r-fastmcp-4_1_8-typed-primitives-string-decimal-id" title="received arguments match the expected wire values">PASS</a></td>
@@ -528,7 +533,7 @@ details{background:var(--panel);border:1px solid var(--line);border-radius:8px;m
 <td class="c"><a class="b pass" href="#r-mcporter-0_17_2-typed-primitives-string-decimal-id" title="received arguments match the expected wire values">PASS</a></td>
 <td class="c"><a class="b pass" href="#r-mcporter-0_18_0-typed-primitives-string-decimal-id" title="received arguments match the expected wire values">PASS</a></td>
 </tr>
-<tr><td>all four types in one call<div class="k">mixed</div></td><td>kv</td>
+<tr class="case" data-st="PASS" data-q="typed-primitives mixed all four types in one call"><td>all four types in one call<div class="k">mixed</div></td><td>kv</td>
 <td class="c"><a class="b pass" href="#r-fastmcp-3_4_15-typed-primitives-mixed" title="received arguments match the expected wire values">PASS</a></td>
 <td class="c"><a class="b pass" href="#r-fastmcp-4_0_11-typed-primitives-mixed" title="received arguments match the expected wire values">PASS</a></td>
 <td class="c"><a class="b pass" href="#r-fastmcp-4_1_8-typed-primitives-mixed" title="received arguments match the expected wire values">PASS</a></td>
@@ -539,7 +544,7 @@ details{background:var(--panel);border:1px solid var(--line);border-radius:8px;m
 <td class="c"><a class="b pass" href="#r-mcporter-0_18_0-typed-primitives-mixed" title="received arguments match the expected wire values">PASS</a></td>
 </tr>
 <tr class="scen"><td colspan="10">Unions and nullable types <span class="tag">unions-and-nullables</span></td></tr>
-<tr><td>[integer, null] ← 5<div class="k">nullable-int-value</div></td><td>kv</td>
+<tr class="case" data-st="FAIL PASS" data-q="unions-and-nullables nullable-int-value [integer, null] ← 5"><td>[integer, null] ← 5<div class="k">nullable-int-value</div></td><td>kv</td>
 <td class="c"><a class="b fail" href="#r-fastmcp-3_4_15-unions-and-nullables-nullable-int-value" title="received arguments differ from the expected wire values">FAIL</a></td>
 <td class="c"><a class="b fail" href="#r-fastmcp-4_0_11-unions-and-nullables-nullable-int-value" title="received arguments differ from the expected wire values">FAIL</a></td>
 <td class="c"><a class="b pass" href="#r-fastmcp-4_1_8-unions-and-nullables-nullable-int-value" title="received arguments match the expected wire values">PASS</a></td>
@@ -549,7 +554,7 @@ details{background:var(--panel);border:1px solid var(--line);border-radius:8px;m
 <td class="c"><a class="b pass" href="#r-mcporter-0_17_2-unions-and-nullables-nullable-int-value" title="received arguments match the expected wire values">PASS</a></td>
 <td class="c"><a class="b pass" href="#r-mcporter-0_18_0-unions-and-nullables-nullable-int-value" title="received arguments match the expected wire values">PASS</a></td>
 </tr>
-<tr><td>[integer, null] ← null<div class="k">nullable-int-null</div></td><td>kv</td>
+<tr class="case" data-st="FAIL PASS" data-q="unions-and-nullables nullable-int-null [integer, null] ← null"><td>[integer, null] ← null<div class="k">nullable-int-null</div></td><td>kv</td>
 <td class="c"><a class="b fail" href="#r-fastmcp-3_4_15-unions-and-nullables-nullable-int-null" title="received arguments differ from the expected wire values">FAIL</a></td>
 <td class="c"><a class="b fail" href="#r-fastmcp-4_0_11-unions-and-nullables-nullable-int-null" title="received arguments differ from the expected wire values">FAIL</a></td>
 <td class="c"><a class="b fail" href="#r-fastmcp-4_1_8-unions-and-nullables-nullable-int-null" title="client exited with code 1 without sending tools/call">FAIL</a></td>
@@ -559,7 +564,7 @@ details{background:var(--panel);border:1px solid var(--line);border-radius:8px;m
 <td class="c"><a class="b pass" href="#r-mcporter-0_17_2-unions-and-nullables-nullable-int-null" title="received arguments match the expected wire values">PASS</a></td>
 <td class="c"><a class="b pass" href="#r-mcporter-0_18_0-unions-and-nullables-nullable-int-null" title="received arguments match the expected wire values">PASS</a></td>
 </tr>
-<tr><td>anyOf[object, null] ← {&quot;a&quot;:1}<div class="k">object-or-null-object</div></td><td>kv</td>
+<tr class="case" data-st="FAIL PASS" data-q="unions-and-nullables object-or-null-object anyof[object, null] ← {&quot;a&quot;:1}"><td>anyOf[object, null] ← {&quot;a&quot;:1}<div class="k">object-or-null-object</div></td><td>kv</td>
 <td class="c"><a class="b fail" href="#r-fastmcp-3_4_15-unions-and-nullables-object-or-null-object" title="received arguments differ from the expected wire values">FAIL</a></td>
 <td class="c"><a class="b fail" href="#r-fastmcp-4_0_11-unions-and-nullables-object-or-null-object" title="received arguments differ from the expected wire values">FAIL</a></td>
 <td class="c"><a class="b pass" href="#r-fastmcp-4_1_8-unions-and-nullables-object-or-null-object" title="received arguments match the expected wire values">PASS</a></td>
@@ -569,7 +574,7 @@ details{background:var(--panel);border:1px solid var(--line);border-radius:8px;m
 <td class="c"><a class="b pass" href="#r-mcporter-0_17_2-unions-and-nullables-object-or-null-object" title="received arguments match the expected wire values">PASS</a></td>
 <td class="c"><a class="b pass" href="#r-mcporter-0_18_0-unions-and-nullables-object-or-null-object" title="received arguments match the expected wire values">PASS</a></td>
 </tr>
-<tr><td>anyOf[object, null] ← null<div class="k">object-or-null-null</div></td><td>kv</td>
+<tr class="case" data-st="FAIL PASS" data-q="unions-and-nullables object-or-null-null anyof[object, null] ← null"><td>anyOf[object, null] ← null<div class="k">object-or-null-null</div></td><td>kv</td>
 <td class="c"><a class="b fail" href="#r-fastmcp-3_4_15-unions-and-nullables-object-or-null-null" title="received arguments differ from the expected wire values">FAIL</a></td>
 <td class="c"><a class="b fail" href="#r-fastmcp-4_0_11-unions-and-nullables-object-or-null-null" title="received arguments differ from the expected wire values">FAIL</a></td>
 <td class="c"><a class="b pass" href="#r-fastmcp-4_1_8-unions-and-nullables-object-or-null-null" title="received arguments match the expected wire values">PASS</a></td>
@@ -579,7 +584,7 @@ details{background:var(--panel);border:1px solid var(--line);border-radius:8px;m
 <td class="c"><a class="b pass" href="#r-mcporter-0_17_2-unions-and-nullables-object-or-null-null" title="received arguments match the expected wire values">PASS</a></td>
 <td class="c"><a class="b pass" href="#r-mcporter-0_18_0-unions-and-nullables-object-or-null-null" title="received arguments match the expected wire values">PASS</a></td>
 </tr>
-<tr><td>anyOf[number, boolean] ← true<div class="k">number-or-boolean-true</div></td><td>kv</td>
+<tr class="case" data-st="DOC PASS" data-q="unions-and-nullables number-or-boolean-true anyof[number, boolean] ← true"><td>anyOf[number, boolean] ← true<div class="k">number-or-boolean-true</div></td><td>kv</td>
 <td class="c"><a class="b doc" href="#r-fastmcp-3_4_15-unions-and-nullables-number-or-boolean-true" title="documented: FastMCP intentionally passes scalar values for unions with several non-null branches through as raw strings for the server to validate; only JSON arrays and objects are decoded (coerce_value() in fastmcp/cli/client.py; scope set by #6010/#6012). Not stated in the user-facing CLI docs.">DOC</a></td>
 <td class="c"><a class="b doc" href="#r-fastmcp-4_0_11-unions-and-nullables-number-or-boolean-true" title="documented: FastMCP intentionally passes scalar values for unions with several non-null branches through as raw strings for the server to validate; only JSON arrays and objects are decoded (coerce_value() in fastmcp/cli/client.py; scope set by #6010/#6012). Not stated in the user-facing CLI docs.">DOC</a></td>
 <td class="c"><a class="b doc" href="#r-fastmcp-4_1_8-unions-and-nullables-number-or-boolean-true" title="documented: FastMCP intentionally passes scalar values for unions with several non-null branches through as raw strings for the server to validate; only JSON arrays and objects are decoded (coerce_value() in fastmcp/cli/client.py; scope set by #6010/#6012). Not stated in the user-facing CLI docs.">DOC</a></td>
@@ -589,7 +594,7 @@ details{background:var(--panel);border:1px solid var(--line);border-radius:8px;m
 <td class="c"><a class="b pass" href="#r-mcporter-0_17_2-unions-and-nullables-number-or-boolean-true" title="received arguments match the expected wire values">PASS</a></td>
 <td class="c"><a class="b pass" href="#r-mcporter-0_18_0-unions-and-nullables-number-or-boolean-true" title="received arguments match the expected wire values">PASS</a></td>
 </tr>
-<tr><td>anyOf[number, boolean] ← 2.5<div class="k">number-or-boolean-number</div></td><td>kv</td>
+<tr class="case" data-st="DOC PASS" data-q="unions-and-nullables number-or-boolean-number anyof[number, boolean] ← 2.5"><td>anyOf[number, boolean] ← 2.5<div class="k">number-or-boolean-number</div></td><td>kv</td>
 <td class="c"><a class="b doc" href="#r-fastmcp-3_4_15-unions-and-nullables-number-or-boolean-number" title="documented: FastMCP intentionally passes scalar values for unions with several non-null branches through as raw strings for the server to validate; only JSON arrays and objects are decoded (coerce_value() in fastmcp/cli/client.py; scope set by #6010/#6012). Not stated in the user-facing CLI docs.">DOC</a></td>
 <td class="c"><a class="b doc" href="#r-fastmcp-4_0_11-unions-and-nullables-number-or-boolean-number" title="documented: FastMCP intentionally passes scalar values for unions with several non-null branches through as raw strings for the server to validate; only JSON arrays and objects are decoded (coerce_value() in fastmcp/cli/client.py; scope set by #6010/#6012). Not stated in the user-facing CLI docs.">DOC</a></td>
 <td class="c"><a class="b doc" href="#r-fastmcp-4_1_8-unions-and-nullables-number-or-boolean-number" title="documented: FastMCP intentionally passes scalar values for unions with several non-null branches through as raw strings for the server to validate; only JSON arrays and objects are decoded (coerce_value() in fastmcp/cli/client.py; scope set by #6010/#6012). Not stated in the user-facing CLI docs.">DOC</a></td>
@@ -599,7 +604,7 @@ details{background:var(--panel);border:1px solid var(--line);border-radius:8px;m
 <td class="c"><a class="b pass" href="#r-mcporter-0_17_2-unions-and-nullables-number-or-boolean-number" title="received arguments match the expected wire values">PASS</a></td>
 <td class="c"><a class="b pass" href="#r-mcporter-0_18_0-unions-and-nullables-number-or-boolean-number" title="received arguments match the expected wire values">PASS</a></td>
 </tr>
-<tr><td>anyOf[integer, string] ← 42 (ambiguous) <span class="tag">either reading passes</span><div class="k">int-or-string</div></td><td>kv</td>
+<tr class="case" data-st="PASS" data-q="unions-and-nullables int-or-string anyof[integer, string] ← 42 (ambiguous)"><td>anyOf[integer, string] ← 42 (ambiguous) <span class="tag">either reading passes</span><div class="k">int-or-string</div></td><td>kv</td>
 <td class="c"><a class="b pass" href="#r-fastmcp-3_4_15-unions-and-nullables-int-or-string" title="received arguments match the expected wire values">PASS</a></td>
 <td class="c"><a class="b pass" href="#r-fastmcp-4_0_11-unions-and-nullables-int-or-string" title="received arguments match the expected wire values">PASS</a></td>
 <td class="c"><a class="b pass" href="#r-fastmcp-4_1_8-unions-and-nullables-int-or-string" title="received arguments match the expected wire values">PASS</a></td>
@@ -609,7 +614,7 @@ details{background:var(--panel);border:1px solid var(--line);border-radius:8px;m
 <td class="c"><a class="b pass" href="#r-mcporter-0_17_2-unions-and-nullables-int-or-string" title="received arguments match the expected wire values">PASS</a></td>
 <td class="c"><a class="b pass" href="#r-mcporter-0_18_0-unions-and-nullables-int-or-string" title="received arguments match the expected wire values">PASS</a></td>
 </tr>
-<tr><td>type [number, boolean] ← true<div class="k">type-array-number-boolean</div></td><td>kv</td>
+<tr class="case" data-st="FAIL PASS" data-q="unions-and-nullables type-array-number-boolean type [number, boolean] ← true"><td>type [number, boolean] ← true<div class="k">type-array-number-boolean</div></td><td>kv</td>
 <td class="c"><a class="b fail" href="#r-fastmcp-3_4_15-unions-and-nullables-type-array-number-boolean" title="received arguments differ from the expected wire values">FAIL</a></td>
 <td class="c"><a class="b fail" href="#r-fastmcp-4_0_11-unions-and-nullables-type-array-number-boolean" title="received arguments differ from the expected wire values">FAIL</a></td>
 <td class="c"><a class="b fail" href="#r-fastmcp-4_1_8-unions-and-nullables-type-array-number-boolean" title="received arguments differ from the expected wire values">FAIL</a></td>
@@ -619,7 +624,7 @@ details{background:var(--panel);border:1px solid var(--line);border-radius:8px;m
 <td class="c"><a class="b pass" href="#r-mcporter-0_17_2-unions-and-nullables-type-array-number-boolean" title="received arguments match the expected wire values">PASS</a></td>
 <td class="c"><a class="b pass" href="#r-mcporter-0_18_0-unions-and-nullables-type-array-number-boolean" title="received arguments match the expected wire values">PASS</a></td>
 </tr>
-<tr><td>array | null ← JSON array<div class="k">array-or-null-array</div></td><td>kv</td>
+<tr class="case" data-st="FAIL PASS" data-q="unions-and-nullables array-or-null-array array | null ← json array"><td>array | null ← JSON array<div class="k">array-or-null-array</div></td><td>kv</td>
 <td class="c"><a class="b fail" href="#r-fastmcp-3_4_15-unions-and-nullables-array-or-null-array" title="received arguments differ from the expected wire values">FAIL</a></td>
 <td class="c"><a class="b fail" href="#r-fastmcp-4_0_11-unions-and-nullables-array-or-null-array" title="received arguments differ from the expected wire values">FAIL</a></td>
 <td class="c"><a class="b pass" href="#r-fastmcp-4_1_8-unions-and-nullables-array-or-null-array" title="received arguments match the expected wire values">PASS</a></td>
@@ -629,7 +634,7 @@ details{background:var(--panel);border:1px solid var(--line);border-radius:8px;m
 <td class="c"><a class="b pass" href="#r-mcporter-0_17_2-unions-and-nullables-array-or-null-array" title="received arguments match the expected wire values">PASS</a></td>
 <td class="c"><a class="b pass" href="#r-mcporter-0_18_0-unions-and-nullables-array-or-null-array" title="received arguments match the expected wire values">PASS</a></td>
 </tr>
-<tr><td>array | null ← null<div class="k">array-or-null-null</div></td><td>kv</td>
+<tr class="case" data-st="FAIL PASS" data-q="unions-and-nullables array-or-null-null array | null ← null"><td>array | null ← null<div class="k">array-or-null-null</div></td><td>kv</td>
 <td class="c"><a class="b fail" href="#r-fastmcp-3_4_15-unions-and-nullables-array-or-null-null" title="received arguments differ from the expected wire values">FAIL</a></td>
 <td class="c"><a class="b fail" href="#r-fastmcp-4_0_11-unions-and-nullables-array-or-null-null" title="received arguments differ from the expected wire values">FAIL</a></td>
 <td class="c"><a class="b pass" href="#r-fastmcp-4_1_8-unions-and-nullables-array-or-null-null" title="received arguments match the expected wire values">PASS</a></td>
@@ -639,7 +644,7 @@ details{background:var(--panel);border:1px solid var(--line);border-radius:8px;m
 <td class="c"><a class="b pass" href="#r-mcporter-0_17_2-unions-and-nullables-array-or-null-null" title="received arguments match the expected wire values">PASS</a></td>
 <td class="c"><a class="b pass" href="#r-mcporter-0_18_0-unions-and-nullables-array-or-null-null" title="received arguments match the expected wire values">PASS</a></td>
 </tr>
-<tr><td>[number, null] ← 2.5<div class="k">nullable-number-value</div></td><td>kv</td>
+<tr class="case" data-st="FAIL PASS" data-q="unions-and-nullables nullable-number-value [number, null] ← 2.5"><td>[number, null] ← 2.5<div class="k">nullable-number-value</div></td><td>kv</td>
 <td class="c"><a class="b fail" href="#r-fastmcp-3_4_15-unions-and-nullables-nullable-number-value" title="received arguments differ from the expected wire values">FAIL</a></td>
 <td class="c"><a class="b fail" href="#r-fastmcp-4_0_11-unions-and-nullables-nullable-number-value" title="received arguments differ from the expected wire values">FAIL</a></td>
 <td class="c"><a class="b pass" href="#r-fastmcp-4_1_8-unions-and-nullables-nullable-number-value" title="received arguments match the expected wire values">PASS</a></td>
@@ -649,7 +654,7 @@ details{background:var(--panel);border:1px solid var(--line);border-radius:8px;m
 <td class="c"><a class="b pass" href="#r-mcporter-0_17_2-unions-and-nullables-nullable-number-value" title="received arguments match the expected wire values">PASS</a></td>
 <td class="c"><a class="b pass" href="#r-mcporter-0_18_0-unions-and-nullables-nullable-number-value" title="received arguments match the expected wire values">PASS</a></td>
 </tr>
-<tr><td>boolean | null ← true<div class="k">nullable-boolean-value</div></td><td>kv</td>
+<tr class="case" data-st="FAIL PASS" data-q="unions-and-nullables nullable-boolean-value boolean | null ← true"><td>boolean | null ← true<div class="k">nullable-boolean-value</div></td><td>kv</td>
 <td class="c"><a class="b fail" href="#r-fastmcp-3_4_15-unions-and-nullables-nullable-boolean-value" title="received arguments differ from the expected wire values">FAIL</a></td>
 <td class="c"><a class="b fail" href="#r-fastmcp-4_0_11-unions-and-nullables-nullable-boolean-value" title="received arguments differ from the expected wire values">FAIL</a></td>
 <td class="c"><a class="b pass" href="#r-fastmcp-4_1_8-unions-and-nullables-nullable-boolean-value" title="received arguments match the expected wire values">PASS</a></td>
@@ -659,7 +664,7 @@ details{background:var(--panel);border:1px solid var(--line);border-radius:8px;m
 <td class="c"><a class="b pass" href="#r-mcporter-0_17_2-unions-and-nullables-nullable-boolean-value" title="received arguments match the expected wire values">PASS</a></td>
 <td class="c"><a class="b pass" href="#r-mcporter-0_18_0-unions-and-nullables-nullable-boolean-value" title="received arguments match the expected wire values">PASS</a></td>
 </tr>
-<tr><td>integer | boolean ← 7<div class="k">integer-or-boolean-int</div></td><td>kv</td>
+<tr class="case" data-st="DOC PASS" data-q="unions-and-nullables integer-or-boolean-int integer | boolean ← 7"><td>integer | boolean ← 7<div class="k">integer-or-boolean-int</div></td><td>kv</td>
 <td class="c"><a class="b doc" href="#r-fastmcp-3_4_15-unions-and-nullables-integer-or-boolean-int" title="documented: FastMCP intentionally passes scalar values for unions with several non-null branches through as raw strings for the server to validate; only JSON arrays and objects are decoded (coerce_value() in fastmcp/cli/client.py; scope set by #6010/#6012). Not stated in the user-facing CLI docs.">DOC</a></td>
 <td class="c"><a class="b doc" href="#r-fastmcp-4_0_11-unions-and-nullables-integer-or-boolean-int" title="documented: FastMCP intentionally passes scalar values for unions with several non-null branches through as raw strings for the server to validate; only JSON arrays and objects are decoded (coerce_value() in fastmcp/cli/client.py; scope set by #6010/#6012). Not stated in the user-facing CLI docs.">DOC</a></td>
 <td class="c"><a class="b doc" href="#r-fastmcp-4_1_8-unions-and-nullables-integer-or-boolean-int" title="documented: FastMCP intentionally passes scalar values for unions with several non-null branches through as raw strings for the server to validate; only JSON arrays and objects are decoded (coerce_value() in fastmcp/cli/client.py; scope set by #6010/#6012). Not stated in the user-facing CLI docs.">DOC</a></td>
@@ -669,7 +674,7 @@ details{background:var(--panel);border:1px solid var(--line);border-radius:8px;m
 <td class="c"><a class="b pass" href="#r-mcporter-0_17_2-unions-and-nullables-integer-or-boolean-int" title="received arguments match the expected wire values">PASS</a></td>
 <td class="c"><a class="b pass" href="#r-mcporter-0_18_0-unions-and-nullables-integer-or-boolean-int" title="received arguments match the expected wire values">PASS</a></td>
 </tr>
-<tr><td>type [integer, boolean] ← 7<div class="k">type-array-integer-boolean</div></td><td>kv</td>
+<tr class="case" data-st="FAIL PASS" data-q="unions-and-nullables type-array-integer-boolean type [integer, boolean] ← 7"><td>type [integer, boolean] ← 7<div class="k">type-array-integer-boolean</div></td><td>kv</td>
 <td class="c"><a class="b fail" href="#r-fastmcp-3_4_15-unions-and-nullables-type-array-integer-boolean" title="received arguments differ from the expected wire values">FAIL</a></td>
 <td class="c"><a class="b fail" href="#r-fastmcp-4_0_11-unions-and-nullables-type-array-integer-boolean" title="received arguments differ from the expected wire values">FAIL</a></td>
 <td class="c"><a class="b fail" href="#r-fastmcp-4_1_8-unions-and-nullables-type-array-integer-boolean" title="received arguments differ from the expected wire values">FAIL</a></td>
@@ -9196,4 +9201,27 @@ maintainers have confirmed a bug.</li>
 <li><b>DOC</b> — the deviation matches behavior the client documents, with a link to the source.</li>
 <li><b>N/A</b> — the client does not offer the invocation style. <b>ERR</b> — a harness problem such as a timeout.</li></ul>
 <p>Results are generated from <code>results/latest.json</code>; run <code>./scripts/reproduce.sh</code> to regenerate them.</p>
-</main></body></html>
+</main>
+<script>
+(function(){
+  var q=document.getElementById('f-q'), only=document.getElementById('f-only');
+  var boxes=[].slice.call(document.querySelectorAll('.f-st'));
+  function apply(){
+    var text=q.value.toLowerCase(), want=boxes.filter(function(b){return b.checked}).map(function(b){return b.value});
+    var rows=[].slice.call(document.querySelectorAll('#matrix tr.case'));
+    rows.forEach(function(r){
+      var st=r.getAttribute('data-st').split(' ');
+      var okText=!text||r.getAttribute('data-q').indexOf(text)>=0;
+      var okSt=!only.checked||st.some(function(s){return want.indexOf(s)>=0});
+      r.classList.toggle('hidden',!(okText&&okSt));
+    });
+    [].slice.call(document.querySelectorAll('#matrix tr.scen')).forEach(function(h){
+      var n=h.nextElementSibling, any=false;
+      while(n&&!n.classList.contains('scen')){if(!n.classList.contains('hidden'))any=true;n=n.nextElementSibling;}
+      h.classList.toggle('hidden',!any);
+    });
+  }
+  [q,only].concat(boxes).forEach(function(e){e.addEventListener('input',apply);e.addEventListener('change',apply);});
+})();
+</script>
+</body></html>
