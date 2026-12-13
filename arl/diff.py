@@ -78,14 +78,19 @@ def diff_results(old: dict[str, Any], new: dict[str, Any]) -> dict[str, Any]:
     # For every newly measured release, compare it with the previous release of the same client.
     out["release_changes"] = []
     for c, v in sorted(new_versions - old_versions):
-        versions = sorted({ver for cl, ver in new_versions if cl == c}, key=version_key)
-        i = versions.index(v)
-        if i == 0:
+        # Prefer remeasured rows for a shared release. If a window rolls
+        # past the previous release, its recorded observations are still useful.
+        earlier = {ver for cl, ver in old_versions | new_versions
+                   if cl == c and version_key(ver) < version_key(v)}
+        if not earlier:
             continue
-        prev = versions[i - 1]
-        change = compare_versions(new, c, prev, v)
+        prev = max(earlier, key=version_key)
+        baseline = new if (c, prev) in new_versions else {"results": old["results"] + new["results"]}
+        change = compare_versions(baseline, c, prev, v)
         out["release_changes"].append({"client": c, "from": prev, "to": v, **change})
     out["summary"] = {k: len(out[k]) for k in ("regressions", "fixes", "status_changes", "wire_changes", "added", "removed")}
+    out["release_summary"] = {key: sum(len(rc[key]) for rc in out["release_changes"])
+                              for key in ("regressions", "fixes", "changed")}
     out["has_changes"] = any(out["summary"].values()) or bool(out["new_client_versions"])
     return out
 
@@ -98,9 +103,12 @@ def render_markdown(d: dict[str, Any]) -> str:
     s = d["summary"]
     out = ["## Compatibility changes", "",
            f"Compared run {d['old']['started_at']} with run {d['new']['started_at']}.", "",
-           f"**{s['regressions']} regressions, {s['fixes']} fixes**, {s['status_changes']} other status changes, "
+           f"Same-version results · **{s['regressions']} regressions, {s['fixes']} fixes**, {s['status_changes']} other status changes, "
            f"{s['wire_changes']} wire-value changes, {s['added']} added and {s['removed']} removed results.", ""]
     if d["new_client_versions"]:
+        r = d["release_summary"]
+        out.append(f"New releases · **{r['regressions']} regressions, {r['fixes']} fixes**")
+        out.append("")
         out.append("New client versions measured: " + ", ".join(f"`{v}`" for v in d["new_client_versions"]))
         out.append("")
     for rc in d["release_changes"]:

@@ -8,11 +8,13 @@ from . import __version__
 from .compare import json_type
 from .evidence import version_key
 from .rules import RULES, Rule
+from .schema_util import normalize_tools
 
 REPORT_SCHEMA_VERSION = "1.0"
 SEVERITY_ORDER = {"error": 3, "warning": 2, "info": 1}
 REPO_URL = "https://github.com/noamn99/agent-reliability-lab"
 SEVERITY_FOR = {"crash": "error", "wrong-value": "warning", "documented": "info"}
+NO_FINDINGS = "No matching compatibility findings for the targeted client versions."
 
 
 class TargetError(ValueError):
@@ -47,6 +49,8 @@ def parse_targets(specs: list[str] | None, evidence: dict[str, Any]) -> dict[str
                 raise TargetError(f"{name}@{version} has no measured evidence (measured: {', '.join(known[name])})")
             out.setdefault(name, [])
             out[name].extend(v for v in chosen if v not in out[name])
+    if not out or not all(out.values()):
+        raise TargetError("select at least one measured client version")
     for name in out:
         out[name].sort(key=version_key)
     return out
@@ -86,60 +90,59 @@ def _outcome_kind(o: dict[str, Any]) -> str:
 
 
 def _impact(rule: Rule, evidence: dict[str, Any], client: str, version: str,
-            case_ids: tuple[str, ...] | None = None) -> dict[str, Any] | None:
+            case_ids: tuple[str, ...] | None = None) -> dict[str, Any]:
     cases = []
-    kinds = []
+    kinds = set()
+    inconclusive = []
     for cid in case_ids or rule.cases:
         case = evidence["cases"].get(cid)
-        if not case:
+        o = case["outcomes"].get(client, {}).get(version) if case else None
+        kind = _outcome_kind(o) if o else "unknown"
+        kinds.add(kind)
+        if kind == "unknown":
+            status = o["status"] if o else "MISSING"
+            inconclusive.append(f"{client}@{version} {cid} ({status})")
             continue
-        o = case["outcomes"].get(client, {}).get(version)
-        if not o:
-            continue
-        kind = _outcome_kind(o)
-        kinds.append(kind)
         if kind != "pass":
             cases.append({"case": cid, "status": o["status"], "behavior": _describe(case["expected"], o["received"],
                           o["sent_call"], o["reason"]), "expected": case["expected"], "received": o["received"],
                           "known_issues": o["known_issues"], "documented_source": o["documented_source"]})
-    if not kinds:
-        return None
-    worst = "pass"
-    for k in ("crash", "wrong-value", "unknown", "documented"):
-        if k in kinds:
-            worst = k
-            break
-    if worst == "unknown":
-        worst = "wrong-value"
-    return {"client": client, "version": version, "outcome": worst, "cases": cases}
+    worst = next((k for k in ("crash", "wrong-value", "documented", "unknown") if k in kinds), "pass")
+    return {"client": client, "version": version, "outcome": worst, "cases": cases,
+            "inconclusive": inconclusive}
 
 
-def _fix_note(rule: Rule, evidence: dict[str, Any], targets: dict[str, list[str]]) -> str | None:
-    """Count targeted client versions on which every measured fix-evidence case passed."""
-    if not rule.fix_evidence:
+def _fix_note(rule: Rule, case_ids: tuple[str, ...], evidence: dict[str, Any],
+              targets: dict[str, list[str]]) -> str | None:
+    """Count only complete runs of the paired cases for this schema shape."""
+    fixes = [fix for original, fix in rule.fix_pairs if original in case_ids]
+    if not fixes:
         return None
-    ok, total = 0, 0
+    ok, total, unknown = 0, 0, 0
     for client, versions in targets.items():
         for v in versions:
-            outcomes = [evidence["cases"][cid]["outcomes"].get(client, {}).get(v)
-                        for cid in rule.fix_evidence if cid in evidence["cases"]]
-            outcomes = [o for o in outcomes if o]
-            if outcomes:
-                total += 1
-                ok += all(o["status"] == "PASS" for o in outcomes)
-    if not total:
+            total += 1
+            outcomes = [evidence["cases"].get(cid, {}).get("outcomes", {}).get(client, {}).get(v)
+                        for cid in fixes]
+            if any(not o or _outcome_kind(o) == "unknown" for o in outcomes):
+                unknown += 1
+            elif all(o["status"] == "PASS" for o in outcomes):
+                ok += 1
+    if total == unknown:
         return None
-    return f"recommended form verified on {ok}/{total} targeted client versions ({', '.join(rule.fix_evidence)})"
+    extra = f", {unknown} inconclusive" if unknown else ""
+    return f"recommended form verified on {ok}/{total} targeted client versions{extra} ({', '.join(fixes)})"
 
 
 def evaluate(tools: list[dict[str, Any]], evidence: dict[str, Any], targets: dict[str, list[str]],
              rules: tuple[Rule, ...] = RULES, source: dict[str, Any] | None = None) -> dict[str, Any]:
     findings: list[dict[str, Any]] = []
+    inconclusive: set[str] = set()
     param_count = 0
     all_versions = evidence["clients"]
-    for tool in tools:
-        schema = tool.get("inputSchema") if isinstance(tool.get("inputSchema"), dict) else {}
-        props = schema.get("properties") if isinstance(schema.get("properties"), dict) else {}
+    for tool in normalize_tools(tools):
+        schema = tool["inputSchema"]
+        props = schema.get("properties", {})
         param_count += len(props)
         for pname, pschema in props.items():
             for rule in rules:
@@ -149,12 +152,13 @@ def evaluate(tools: list[dict[str, Any]], evidence: dict[str, Any], targets: dic
                 case_ids = rule.cases
                 if isinstance(detail, tuple):
                     detail, case_ids = detail
-                impacts = [i for c, vs in targets.items() for v in vs if (i := _impact(rule, evidence, c, v, case_ids))]
-                affected = [i for i in impacts if i["outcome"] != "pass"]
+                impacts = [_impact(rule, evidence, c, v, case_ids) for c, vs in targets.items() for v in vs]
+                inconclusive.update(msg for i in impacts for msg in i["inconclusive"])
+                affected = [i for i in impacts if i["outcome"] in SEVERITY_FOR]
                 if not affected:
                     continue
                 other = [f"{c}@{v}" for c, vs in all_versions.items() for v in vs
-                         if v not in targets.get(c, []) and (i := _impact(rule, evidence, c, v, case_ids)) and i["outcome"] != "pass"]
+                         if v not in targets.get(c, []) and _impact(rule, evidence, c, v, case_ids)["outcome"] in SEVERITY_FOR]
                 worst = max((SEVERITY_FOR[i["outcome"]] for i in affected), key=lambda s: SEVERITY_ORDER[s])
                 findings.append({
                     "rule": rule.id,
@@ -166,7 +170,7 @@ def evaluate(tools: list[dict[str, Any]], evidence: dict[str, Any], targets: dic
                     "summary": rule.summary,
                     "scope": rule.scope,
                     "recommendation": rule.recommendation,
-                    "fix_verification": _fix_note(rule, evidence, targets),
+                    "fix_verification": _fix_note(rule, case_ids, evidence, targets),
                     "affected": affected,
                     "unaffected": [f"{i['client']}@{i['version']}" for i in impacts if i["outcome"] == "pass"],
                     "other_affected_versions": other,
@@ -183,6 +187,7 @@ def evaluate(tools: list[dict[str, Any]], evidence: dict[str, Any], targets: dic
         "tools_checked": len(tools),
         "parameters_checked": param_count,
         "summary": counts,
+        "inconclusive": sorted(inconclusive),
         "findings": findings,
     }
 
@@ -207,9 +212,10 @@ def render_text(report: dict[str, Any]) -> str:
     lines = [f"arl check-server: {report['tools_checked']} tools, {report['parameters_checked']} parameters, "
              f"targets {_targets_line(report)}",
              f"{s['error']} error(s), {s['warning']} warning(s), {s['info']} info", ""]
-    if not report["findings"]:
-        lines.append("No known compatibility problems for the targeted client versions.")
-        lines.append("")
+    if report.get("inconclusive"):
+        lines.extend(["Inconclusive measurements:", *[f"  {item}" for item in report["inconclusive"]], ""])
+    elif not report["findings"]:
+        lines.extend([NO_FINDINGS, ""])
     for f in report["findings"]:
         lines.append(f"{f['severity'].upper():7} {f['rule']} {f['tool']}.{f['parameter']}: {f['title']} ({f['detail']})")
         for a in f["affected"]:
@@ -225,14 +231,15 @@ def render_text(report: dict[str, Any]) -> str:
 
 def render_markdown(report: dict[str, Any]) -> str:
     s = report["summary"]
-    icon = "❌" if s["error"] else "⚠️" if s["warning"] else "✅"
+    icon = "❌" if s["error"] else "⚠️" if s["warning"] else "❔" if report.get("inconclusive") else "✅"
     out = [f"### {icon} MCP client compatibility: {s['error']} error, {s['warning']} warning, {s['info']} info", "",
            f"Checked **{report['tools_checked']} tools** / {report['parameters_checked']} parameters against "
            f"measured behavior of `{_targets_line(report)}`.", ""]
-    if not report["findings"]:
-        out.append("No known compatibility problems for the targeted client versions.")
-        out.append("")
-    else:
+    if report.get("inconclusive"):
+        out.extend(["**Inconclusive measurements**", "", *[f"- {item}" for item in report["inconclusive"]], ""])
+    elif not report["findings"]:
+        out.extend([NO_FINDINGS, ""])
+    if report["findings"]:
         out += ["| Severity | Rule | Tool.parameter | Problem | Affected clients |", "| --- | --- | --- | --- | --- |"]
         for f in report["findings"]:
             out.append(f"| {f['severity']} | {f['rule']} | `{f['tool']}.{f['parameter']}` | {f['title']} ({f['detail']}) "
@@ -240,10 +247,11 @@ def render_markdown(report: dict[str, Any]) -> str:
         out.append("")
         seen = set()
         for f in report["findings"]:
-            if f["rule"] in seen:
+            key = (f["rule"], tuple(f["evidence_cases"]))
+            if key in seen:
                 continue
-            seen.add(f["rule"])
-            out.append(f"<details><summary><b>{f['rule']}</b>: {f['title']}</summary>")
+            seen.add(key)
+            out.append(f"<details><summary><b>{f['rule']}</b>: {f['title']} ({f['detail']})</summary>")
             out.append("")
             out.append(f["summary"])
             out.append("")

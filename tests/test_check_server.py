@@ -6,6 +6,7 @@ import json
 import subprocess
 import sys
 from contextlib import redirect_stderr, redirect_stdout
+from copy import deepcopy
 from pathlib import Path
 
 import pytest
@@ -19,6 +20,9 @@ ROOT = Path(__file__).resolve().parent.parent
 RISKY = ROOT / "validation" / "controls" / "risky.json"
 CLEAN = ROOT / "validation" / "controls" / "clean.json"
 EV = evidence.load()
+# Keep exact historical expectations independent of the latest client releases.
+SNAPSHOT = ROOT / "results" / "history" / "2026-12-13T135528Z.json"
+FROZEN = evidence.load(SNAPSHOT)
 
 
 def detect(rule_id, name, schema, root=None):
@@ -43,6 +47,24 @@ def test_normalize_tools_accepts_all_documented_shapes():
     assert normalize_tools({"jsonrpc": "2.0", "id": 1, "result": {"tools": tools}}) == tools
     with pytest.raises(ValueError):
         normalize_tools({"something": "else"})
+
+
+@pytest.mark.parametrize("bad_tool", [
+    {"name": "echo"}, {"name": "echo", "inputSchema": "invalid"},
+    {"name": "echo", "inputSchema": {"type": "string"}},
+    {"name": "echo", "inputSchema": {"type": "object", "properties": []}},
+    {"name": "echo", "inputSchema": {"type": "object", "properties": {"x": None}}},
+    {"name": "echo", "inputSchema": {"type": "object", "properties": {"x": {"type": [{}]}}}},
+    {"name": "echo", "inputSchema": {"type": "object", "properties": {"x": {"oneOf": [42]}}}},
+])
+def test_invalid_tool_is_an_input_error_in_files_and_live_results(monkeypatch, bad_tool):
+    with pytest.raises(ValueError, match="inputSchema"):
+        check.evaluate([bad_tool], EV, check.parse_targets(None, EV))
+    monkeypatch.setattr(sys, "stdin", io.StringIO(json.dumps([bad_tool])))
+    monkeypatch.setattr("arl.mcp_stdio.list_tools", lambda cmd, timeout: ([bad_tool], {}))
+    for source in [("--schema", "-"), ("--cmd", "unused")]:
+        code, out, err = run_cli("check-server", *source, "--fail-on", "none")
+        assert code == 2 and not out and "inputSchema" in err
 
 
 def test_deref_follows_chains_and_keeps_siblings():
@@ -90,7 +112,11 @@ def test_arl002_only_boolean_true():
     ({"type": ["array", "object"]}, "ARL006", False),                           # containers: ARL007
     ({"type": ["array", "object"]}, "ARL007", True),
     ({"type": ["integer", "array"]}, "ARL007", True),
-    ({"type": ["object", "number", "null"]}, "ARL007", True),
+    ({"type": ["array", "integer"]}, "ARL007", True),
+    ({"type": ["object", "number", "null"]}, "ARL007", False),
+    ({"type": ["boolean", "object"]}, "ARL007", False),
+    ({"type": ["integer", "array", "null"]}, "ARL007", False),
+    ({"type": ["integer", "array", "object"]}, "ARL007", False),
     ({"type": ["array", "null"]}, "ARL007", False),                             # single non-null type: decoded
     ({"type": ["string", "array"]}, "ARL007", False),                           # string-capable: raw text is valid
     ({"anyOf": [{"type": "array"}, {"type": "object"}]}, "ARL007", False),      # the recommended form
@@ -118,9 +144,13 @@ def test_arl004_defers_to_arl001_for_refs():
 
 @pytest.mark.parametrize("name,schema,expected", [
     ("user_id", {"type": "integer"}, True),
+    ("taskId", {"type": "integer"}, True),
+    ("grid", {"type": "integer"}, False),
+    ("valid", {"type": "integer"}, False),
     ("snowflake", {"type": "integer"}, True),
     ("count", {"type": "integer", "format": "int64"}, True),
     ("n", {"type": "integer", "maximum": 2 ** 60}, True),
+    ("n", {"type": "integer", "minimum": -(2 ** 60), "maximum": 0}, True),
     ("user_id", {"type": "integer", "maximum": 1000}, False),
     ("user_id", {"type": "string"}, False),
     ("limit", {"type": "integer"}, False),
@@ -135,6 +165,9 @@ def test_packaged_evidence_matches_committed_results():
     rebuilt = evidence.build(json.loads((ROOT / "results" / "latest.json").read_text(encoding="utf-8")))
     # "source" records which run produced the evidence; the measured content must match exactly.
     assert rebuilt["cases"] == EV["cases"] and rebuilt["clients"] == EV["clients"]
+    assert not EV["missing_cases"]
+    for case in EV["cases"].values():
+        assert {k: set(v) for k, v in case["outcomes"].items()} == {k: set(v) for k, v in EV["clients"].items()}
 
 
 def test_every_rule_has_measured_failing_evidence():
@@ -142,11 +175,11 @@ def test_every_rule_has_measured_failing_evidence():
         statuses = set()
         for cid in rule.cases:
             assert cid in EV["cases"], f"{rule.id}: evidence case {cid} missing"
-            for versions in EV["cases"][cid]["outcomes"].values():
+            for versions in FROZEN["cases"][cid]["outcomes"].values():
                 statuses |= {o["status"] for o in versions.values()}
-        assert statuses - {"PASS"}, f"{rule.id} has no non-passing measurement"
-        for cid in rule.fix_evidence:
-            assert cid in EV["cases"]
+        assert statuses & {"FAIL", "DOCUMENTED_LIMITATION"}, f"{rule.id} has no measured deviation"
+        for original, fix in rule.fix_pairs:
+            assert original in rule.cases and fix in EV["cases"]
 
 
 def test_detector_case_selection_points_at_existing_cases():
@@ -161,8 +194,8 @@ def test_detector_case_selection_points_at_existing_cases():
 
 # --- evaluate / targets / exit codes ----------------------------------------------------------
 
-def evaluate(path, specs=None):
-    return check.evaluate(normalize_tools(json.loads(path.read_text())), EV, check.parse_targets(specs, EV))
+def evaluate(path, specs=None, ev=FROZEN):
+    return check.evaluate(normalize_tools(json.loads(path.read_text())), ev, check.parse_targets(specs, ev))
 
 
 def test_clean_control_has_no_findings_for_any_version():
@@ -175,7 +208,7 @@ def test_risky_control_findings_cite_measured_cases():
     for f in report["findings"]:
         assert f["affected"] and f["evidence_cases"]
         for a in f["affected"]:
-            assert a["version"] in EV["clients"][a["client"]]
+            assert a["version"] in FROZEN["clients"][a["client"]]
             assert all(c["case"] in f["evidence_cases"] for c in a["cases"])
 
 
@@ -188,11 +221,65 @@ def test_type_array_findings_follow_measured_fastmcp_behavior():
     assert ao["severity"] == "warning"
     assert {a["client"] for a in ao["affected"]} == {"fastmcp"}
     assert "anyof-array-object-array" in str(ao)
+    assert "anyof-integer-array" not in ao["fix_verification"]
+    ia = findings[("ARL007", "ia")]
+    assert "anyof-integer-array-array" in ia["fix_verification"]
+    assert "anyof-array-object" not in ia["fix_verification"]
     # The note counts client versions, not (case, version) pairs.
     assert "verified on 3/3 targeted client versions" in str(ao)
     every = {(f["rule"], f["parameter"]): f for f in evaluate(RISKY, ["all"])["findings"]}
     # anyOf decoding arrived in fastmcp 4.2; the three older fastmcp releases do not pass the recommended form.
     assert "verified on 7/10 targeted client versions" in str(every[("ARL007", "ao")])
+
+
+def test_fix_requires_all_matching_measurements():
+    ev = deepcopy(FROZEN)
+    del ev["cases"]["unions-and-nullables/anyof-array-object-object"]
+    findings = {f["parameter"]: f for f in evaluate(RISKY, ev=ev)["findings"]}
+    assert findings["ao"]["fix_verification"] is None
+    assert "verified on 3/3" in findings["ia"]["fix_verification"]
+
+
+def test_ref_fix_is_verified_only_for_the_measured_object_shape():
+    ref = {"$ref": "#/$defs/Node"}
+    props = {"plain": ref, "nullable": {"anyOf": [ref, {"type": "null"}]},
+             "count": {"$ref": "#/$defs/Count"}}
+    tools = [{"name": "echo", "inputSchema": {"type": "object", **DEFS, "properties": props}}]
+    report = check.evaluate(tools, FROZEN, {"fastmcp": ["4.2.9"]})
+    notes = {f["parameter"]: f["fix_verification"] for f in report["findings"]}
+    assert "ref-with-type-sibling" in notes["plain"]
+    assert notes["nullable"] is None and notes["count"] is None
+
+
+def test_large_id_warning_covers_json_precision_loss():
+    f = next(f for f in evaluate(RISKY, ["mcporter@0.17.2"])["findings"] if f["rule"] == "ARL005")
+    assert "full JSON" in f["scope"] and "lose precision" in f["recommendation"]
+    case = next(c for c in f["affected"][0]["cases"] if c["case"].endswith("-json"))
+    assert case["received"] == {"big": 9007199254740992}
+
+
+@pytest.mark.parametrize("status", ["ERROR", "UNSUPPORTED", "MISSING"])
+def test_incomplete_measurement_is_neither_a_warning_nor_a_pass(status):
+    ev = deepcopy(FROZEN)
+    versions = ev["cases"]["boolean-subschemas/true-schema-text"]["outcomes"]["fastmcp"]
+    if status == "MISSING":
+        del versions["4.2.9"]
+    else:
+        versions["4.2.9"]["status"] = status
+    tools = [{"name": "echo", "inputSchema": {"type": "object", "properties": {"v": True}}}]
+    report = check.evaluate(tools, ev, {"fastmcp": ["4.2.9"]})
+    assert not report["findings"] and status in report["inconclusive"][0]
+    assert check.exit_code(report, "info") == 0
+    for render in (check.render_text, check.render_markdown):
+        assert "Inconclusive" in render(report) and check.NO_FINDINGS not in render(report)
+
+
+def test_unsupported_json_does_not_hide_measured_kv_failure():
+    report = evaluate(RISKY, ["inspector@1.0.9"])
+    f = next(f for f in report["findings"] if f["rule"] == "ARL005")
+    assert f["severity"] == "warning"
+    assert [c["status"] for c in f["affected"][0]["cases"]] == ["FAIL"]
+    assert "unsafe-integer-json (UNSUPPORTED)" in report["inconclusive"][0]
 
 
 def test_older_only_problems_are_reported_only_when_targeted():
@@ -209,6 +296,8 @@ def test_parse_targets():
         check.parse_targets(["fastmcp@0.0.1"], EV)
     with pytest.raises(check.TargetError):
         check.parse_targets(["nonexistent"], EV)
+    with pytest.raises(check.TargetError):
+        check.parse_targets([", "], EV)
 
 
 def test_exit_codes():
@@ -237,13 +326,15 @@ def test_markdown_report_has_table_and_evidence_links():
 
 def test_cli_json_output_and_fail_on():
     code, out, _ = run_cli("check-server", "--schema", str(RISKY), "--format", "json")
-    assert code == 1
+    expected = evaluate(RISKY, ev=EV)
+    assert code == check.exit_code(expected, "error")
     report = json.loads(out)
-    assert report["schema_version"] == "1.0" and report["summary"]["error"] == 1
+    assert report["schema_version"] == "1.0" and report["summary"] == expected["summary"]
+    assert report["targets"] == check.parse_targets(None, EV)
     code, _, _ = run_cli("check-server", "--schema", str(RISKY), "--fail-on", "none")
     assert code == 0
     code, out, _ = run_cli("check-server", "--schema", str(CLEAN), "--fail-on", "warning")
-    assert code == 0 and "No known compatibility problems" in out
+    assert code == 0 and check.NO_FINDINGS in out
 
 
 def test_cli_github_summary_and_json_file(tmp_path, monkeypatch):
@@ -251,7 +342,7 @@ def test_cli_github_summary_and_json_file(tmp_path, monkeypatch):
     monkeypatch.setenv("GITHUB_STEP_SUMMARY", str(summary))
     report_path = tmp_path / "r.json"
     code, out, _ = run_cli("check-server", "--schema", str(RISKY), "--github-summary", "--github-annotations",
-                           "--json-output", str(report_path), "--fail-on", "warning")
+                           "--evidence", str(SNAPSHOT), "--json-output", str(report_path), "--fail-on", "warning")
     assert code == 1
     assert "MCP client compatibility" in summary.read_text()
     assert json.loads(report_path.read_text())["findings"]
@@ -273,7 +364,7 @@ def test_live_stdio_server_matches_schema_input(tmp_path):
     dump = tmp_path / "dump.json"
     code, out, _ = run_cli("check-server", "--cmd", cmd, "--format", "json", "--dump-tools", str(dump), "--fail-on", "none")
     assert code == 0
-    assert json.loads(out)["summary"] == evaluate(RISKY)["summary"]
+    assert json.loads(out)["summary"] == evaluate(RISKY, ev=EV)["summary"]
     assert json.loads(dump.read_text())["tools"] == listed
 
 

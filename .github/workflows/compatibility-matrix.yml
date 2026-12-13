@@ -16,6 +16,7 @@ concurrency:
 
 jobs:
   releases:
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || vars.ARL_AUTO_REFRESH == 'true')
     runs-on: ubuntu-latest
     timeout-minutes: 5
     outputs:
@@ -35,9 +36,11 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 40
     permissions:
-      contents: write
+      contents: read
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-python@v5
         with:
           python-version: "3.13"
@@ -48,6 +51,8 @@ jobs:
       - name: Add new releases to clients.toml (rolling window)
         run: python -m arl check-releases --update
       - name: Install pinned clients and test dependencies
+        env:
+          npm_config_ignore_scripts: "true"
         run: |
           uv venv .venv
           uv pip install --python .venv/bin/python -r requirements-dev.lock
@@ -55,7 +60,7 @@ jobs:
       - name: Run the full matrix and verify every status from the wire capture
         run: |
           .venv/bin/python -m arl run --matrix --jobs 8
-          .venv/bin/python scripts/verify_results.py
+          .venv/bin/python scripts/verify_results.py --matrix
       - name: Summarize changes against the previous snapshot
         run: |
           prev="$(ls results/history/*.json | sort | tail -n 1)"
@@ -68,6 +73,39 @@ jobs:
           .venv/bin/python -m arl report
           .venv/bin/python scripts/validate_corpus.py
           .venv/bin/python -m pytest -q
+      - name: Save verified observations
+        uses: actions/upload-artifact@v4
+        with:
+          name: observations
+          path: results/latest.json
+          if-no-files-found: error
+          retention-days: 7
+
+  # Only this fresh job can push. Do not install or run measured clients here.
+  publish:
+    needs: [releases, matrix]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - uses: actions/download-artifact@v4
+        with:
+          name: observations
+          path: ${{ runner.temp }}/measurements
+      - name: Rebuild outputs from the reviewed checkout
+        run: |
+          cp "$RUNNER_TEMP/measurements/latest.json" results/latest.json
+          python -m arl check-releases --update
+          python scripts/verify_results.py --matrix
+          python -m arl snapshot
+          python -m arl build-evidence
+          python -m arl report
+          python scripts/validate_corpus.py
       - name: Commit results
         env:
           NEW_RELEASES: ${{ needs.releases.outputs.new }}
@@ -78,13 +116,17 @@ jobs:
           if git diff --cached --quiet; then echo "Nothing to commit"; exit 0; fi
           git commit -m "Compatibility matrix: ${NEW_RELEASES:-manual run}"
           git push
-      - run: cp results/latest.json report/results.json
+      - name: Stage the public report
+        if: vars.ARL_PUBLISH_PAGES == 'true' && !github.event.repository.private
+        run: cp results/latest.json report/results.json
       - uses: actions/upload-pages-artifact@v3
+        if: vars.ARL_PUBLISH_PAGES == 'true' && !github.event.repository.private
         with:
           path: report
 
   deploy:
-    needs: matrix
+    needs: publish
+    if: vars.ARL_PUBLISH_PAGES == 'true' && !github.event.repository.private
     runs-on: ubuntu-latest
     permissions:
       pages: write

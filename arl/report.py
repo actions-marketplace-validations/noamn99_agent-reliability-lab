@@ -22,22 +22,23 @@ STATUS_SHORT = {
 }
 
 CSS = """
-:root{--bg:#0b0d12;--panel:#131722;--line:#232a3a;--text:#e6e9ef;--muted:#9aa4b8;--pass:#1f9d55;--fail:#e5484d;
---doc:#d29922;--unsup:#5b6475;--err:#a855f7;--accent:#5b8def}
+:root{--bg:#0b0d12;--panel:#131722;--line:#232a3a;--text:#e6e9ef;--muted:#aab4c8;--pass:#67dba2;--fail:#ff898d;
+--doc:#f0c16a;--unsup:#b9c3d6;--err:#d6a5ff;--accent:#86afff}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 -apple-system,BlinkMacSystemFont,
 "Segoe UI",Roboto,Helvetica,Arial,sans-serif}a{color:var(--accent)}main{max-width:1280px;margin:0 auto;padding:32px 24px 64px}
 h1{font-size:26px;margin:0 0 4px}h2{font-size:19px;margin:40px 0 12px;border-bottom:1px solid var(--line);padding-bottom:6px}
 h3{font-size:15px;margin:20px 0 8px}.sub{color:var(--muted);margin:0 0 24px}code,pre{font-family:ui-monospace,SFMono-Regular,
 Menlo,Consolas,monospace;font-size:12.5px}pre{background:#0e121b;border:1px solid var(--line);border-radius:6px;padding:10px;
 overflow:auto;white-space:pre-wrap;word-break:break-word;margin:6px 0}.cards{display:grid;grid-template-columns:repeat(auto-fit,
-minmax(170px,1fr));gap:12px}.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+minmax(144px,1fr));gap:12px}.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
 .card .n{font-size:26px;font-weight:700}.card .l{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.04em}
 .card.pass .n{color:var(--pass)}.card.fail .n{color:var(--fail)}.card.doc .n{color:var(--doc)}.card.err .n{color:var(--err)}
+.card.unsup .n{color:var(--unsup)}.card .n,td{font-variant-numeric:tabular-nums}summary,code{overflow-wrap:anywhere}
 table{border-collapse:collapse;width:100%;background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden}
 th,td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{font-size:12px;color:var(--muted);
 font-weight:600;background:#0f131c;position:sticky;top:0}td.c{text-align:center;white-space:nowrap}tr.scen td{background:#0f131c;
 font-weight:600}.b{display:inline-block;min-width:44px;text-align:center;padding:1px 8px;border-radius:999px;font-size:11.5px;
-font-weight:700;color:#fff;text-decoration:none}.b.pass{background:var(--pass)}.b.fail{background:var(--fail)}.b.doc{background:var(--doc)}
+font-weight:700;color:var(--bg);text-decoration:none}.b.pass{background:var(--pass)}.b.fail{background:var(--fail)}.b.doc{background:var(--doc)}
 .b.unsup{background:var(--unsup)}.b.err{background:var(--err)}.muted{color:var(--muted)}.k{color:var(--muted);font-size:12px}
 details{background:var(--panel);border:1px solid var(--line);border-radius:8px;margin:8px 0;padding:8px 12px}summary{cursor:pointer}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:800px){.grid2{grid-template-columns:1fr}}
@@ -45,30 +46,84 @@ details{background:var(--panel);border:1px solid var(--line);border-radius:8px;m
 .scroll{overflow-x:auto}.filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 10px}
 .filters input[type=search]{background:var(--panel);border:1px solid var(--line);color:var(--text);border-radius:6px;padding:5px 9px;min-width:220px}
 .filters label{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:4px 9px;cursor:pointer;user-select:none}
-.hidden{display:none}
+[hidden]{display:none!important}
+:root{color-scheme:dark;--panel:#141d29;--line:#28374b;--bg:#0b121d;--accent:#8dcefc}
+main{padding-top:22px}h1{font-size:clamp(25px,3vw,36px);letter-spacing:-.03em;line-height:1.15}
+header,nav,.legend{display:flex;align-items:center;gap:15px;flex-wrap:wrap}
+nav{margin-left:auto}.brand{color:#7fdac6;font-weight:700;letter-spacing:.13em;font-size:12px}
+header{padding:0 0 16px;margin-bottom:26px;border-bottom:1px solid var(--line)}
+nav a{text-decoration:none;font-size:13px}a:hover{text-decoration:underline}
+.sub{margin:8px 0 16px}.cards{grid-template-columns:repeat(6,1fr)}
+.card{min-width:0}.card .n{font-size:31px;letter-spacing:-.03em}
+tr:hover td{background:#1b2b3d}.bar{display:flex;width:100%;height:8px;border-radius:4px;overflow:hidden}
+.bar i{display:block}.bar .pass{background:var(--pass)}.bar .fail{background:var(--fail)}
+.bar .doc{background:var(--doc)}.bar .err{background:var(--err)}.bar .unsup{background:var(--unsup)}
+.overview td{vertical-align:middle}.overview td:nth-child(2){min-width:110px;width:28%}
+#matrix tr.case>td:first-child,.overview td:first-child{position:sticky;left:0;background:#131d2b;z-index:1}
+#matrix tr.case>td:first-child{min-width:180px}#matrix th.c{text-align:center}
+.scroll table{overflow:visible;border-collapse:separate;border-spacing:0}
+.filters select,.filters button,.filters input[type=search]{border:1px solid #465975;background:#111b29;
+  font:inherit;color:var(--text);min-height:38px;border-radius:8px;padding:7px 10px}
+.filters button{cursor:pointer;color:var(--accent)}.filters button:hover{background:#1c3147}
+.filters output{margin-left:auto;font-variant-numeric:tabular-nums;color:var(--muted)}
+.back{position:fixed;bottom:12px;right:14px;padding:7px 12px;border:1px solid #456a82;background:#19293b;
+  border-radius:8px;text-decoration:none;z-index:5;font-weight:bold}
+h2{scroll-margin-top:12px}.grid2>*{min-width:0}details{scroll-margin-top:12px}
+@media(max-width:960px){.cards{grid-template-columns:repeat(3,1fr);gap:8px}}
+@media(max-width:600px){
+ main{padding:16px 14px 58px}header{margin-bottom:20px;gap:10px}nav{margin:0}h2{margin-top:27px}
+ .cards{grid-template-columns:repeat(2,1fr)}.card{padding:8px 12px}.card .n{font-size:25px}
+ .card .l{font-size:11px}.filters input[type=search]{width:100%}.filters select{max-width:100%}
+ .filters{gap:6px}.filters output{margin-left:4px}td,th{padding:6px;font-size:12px}
+ #matrix tr.case>td:first-child{min-width:130px;max-width:135px}.k{overflow-wrap:anywhere}
+ .overview td:nth-child(2){min-width:80px}pre{font-size:11px}summary{font-size:13px}
+}
+details:target{border-color:var(--accent)}a.b:hover,a.b:focus-visible{outline:2px solid var(--text)}
 """
 
 FILTER_JS = """
 <script>
 (function(){
-  var q=document.getElementById('f-q'), only=document.getElementById('f-only');
-  var boxes=[].slice.call(document.querySelectorAll('.f-st'));
-  function apply(){
-    var text=q.value.toLowerCase(), want=boxes.filter(function(b){return b.checked}).map(function(b){return b.value});
-    var rows=[].slice.call(document.querySelectorAll('#matrix tr.case'));
-    rows.forEach(function(r){
-      var st=r.getAttribute('data-st').split(' ');
-      var okText=!text||r.getAttribute('data-q').indexOf(text)>=0;
-      var okSt=!only.checked||st.some(function(s){return want.indexOf(s)>=0});
-      r.classList.toggle('hidden',!(okText&&okSt));
-    });
-    [].slice.call(document.querySelectorAll('#matrix tr.scen')).forEach(function(h){
-      var n=h.nextElementSibling, any=false;
-      while(n&&!n.classList.contains('scen')){if(!n.classList.contains('hidden'))any=true;n=n.nextElementSibling;}
-      h.classList.toggle('hidden',!any);
-    });
+  const $ = id => document.getElementById(id);
+  const versions = Array.from(document.querySelectorAll('#matrix th.c'));
+  const rows = Array.from(document.querySelectorAll('#matrix tr.case'));
+  const controls = [$('f-client'), $('f-q'), $('f-status')];
+  function apply() {
+    const [client, query, status] = controls.map(e => e.value.toLowerCase().trim());
+    const show = versions.map(th => !client || th.dataset.client.toLowerCase() === client);
+    versions.forEach((th,i) => th.hidden = !show[i]);
+    let count = 0;
+    for(const row of rows) {
+      const outcomes = [];
+      row.querySelectorAll('td.c').forEach((td,i) => {
+        td.hidden = !show[i];
+        if(show[i] && td.textContent) outcomes.push(td.textContent.toLowerCase());
+      });
+      const match = status === 'changed' ? new Set(outcomes).size > 1 : !status || outcomes.includes(status);
+      row.hidden = !(row.dataset.q.includes(query) && match);
+      if(!row.hidden) count++;
+    }
+    for(const h of document.querySelectorAll('#matrix tr.scen')) {
+      let n=h.nextElementSibling;
+      while(n && n.classList.contains('case') && n.hidden) n=n.nextElementSibling;
+      h.hidden=!(n && n.classList.contains('case'));
+      h.firstElementChild.colSpan=show.filter(Boolean).length+2;
+    }
+    $('f-count').textContent=count+' of '+rows.length+' cases';
   }
-  [q,only].concat(boxes).forEach(function(e){e.addEventListener('input',apply);e.addEventListener('change',apply);});
+  for(const ctl of controls) ctl.addEventListener('input',apply);
+  $('f-reset').onclick=()=>{controls.forEach(e=>e.value='');apply()};
+  apply();
+  function showResult(){
+    const result=document.getElementById(location.hash.slice(1));
+    if(!result || result.tagName!=='DETAILS')return;
+    const group=result.parentElement.closest('details');
+    if(group) group.open=true;
+    result.open=true;
+    result.scrollIntoView();
+  }
+  window.addEventListener('hashchange',showResult);
+  showResult();
 })();
 </script>
 """
@@ -83,7 +138,7 @@ def _j(value: Any) -> str:
 
 
 def _anchor(r: dict[str, Any]) -> str:
-    return f"r-{r['client']}-{r['client_version']}-{r['scenario']}-{r['case']}".replace(".", "_")
+    return _e(f"r-{r['client']}-{r['client_version']}-{r['scenario']}-{r['case']}".replace(".", "_"))
 
 
 def _badge(r: dict[str, Any]) -> str:
@@ -140,35 +195,48 @@ def render_html(data: dict[str, Any]) -> str:
            "content=\"width=device-width,initial-scale=1\"><title>Agent Reliability Lab — MCP client interoperability report</title>"
            f"<meta name=\"description\" content=\"Version-pinned, reproducible interoperability tests for MCP CLI clients: "
            f"{_e(', '.join(labels))}.\"><style>{CSS}</style></head><body><main>"]
+    out.append('<header><span class="brand">AGENT RELIABILITY LAB</span><nav aria-label="Report sections">'
+               '<a href="#summary">Summary</a><a href="#cases">Explore cases</a>'
+               '<a href="#method">Methodology</a></nav></header>')
     out.append("<h1>MCP client interoperability report</h1>")
     out.append(f'<p class="sub">Agent Reliability Lab {_e(data["tool"]["version"])} · run {_e(data["started_at"])} '
                f'({_e(data["duration_s"])} s) · commit <code>{_e((env.get("git_commit") or "unknown")[:12])}</code>'
                f'{" (uncommitted changes)" if env.get("git_dirty") else ""}</p>')
 
+    case_count = sum(len(s["cases"]) for s in data["scenarios"])
+    out.append(f'<p>Client versions <b>{len(labels)}</b> · Cases <b>{case_count}</b> · '
+               f'Scenarios <b>{len(data["scenarios"])}</b></p>')
     out.append('<div class="cards">')
-    out.append(f'<div class="card"><div class="n">{len(labels)}</div><div class="l">client versions</div></div>')
-    out.append(f'<div class="card"><div class="n">{sum(len(s["cases"]) for s in data["scenarios"])}</div><div class="l">'
-               f'cases in {len(data["scenarios"])} scenarios</div></div>')
-    for status, cls, label in (("PASS", "pass", "pass"), ("FAIL", "fail", "unexpected behavior"),
-                               ("DOCUMENTED_LIMITATION", "doc", "documented limitation"), ("ERROR", "err", "harness errors")):
+    out.append(f'<div class="card"><div class="n">{len(results)}</div><div class="l">Total results</div></div>')
+    for status, label in (("PASS", "Passed"), ("FAIL", "Failed"), ("DOCUMENTED_LIMITATION", "Documented"),
+                          ("UNSUPPORTED", "Unsupported"), ("ERROR", "Harness errors")):
+        cls = STATUS_CLASS[status]
         out.append(f'<div class="card {cls}"><div class="n">{totals.get(status, 0)}</div><div class="l">{label}</div></div>')
     out.append("</div>")
 
-    out.append("<h2>Summary by client version</h2><div class=\"scroll\"><table><tr><th>Client</th><th>Pass</th><th>Fail</th>"
+    out.append("<h2 id='summary'>Summary by client version</h2><div class=\"scroll\"><table class='overview'><tr><th>Client</th><th>Outcome mix</th><th>Pass</th><th>Fail</th>"
                "<th>Documented</th><th>Unsupported</th><th>Error</th><th>Total</th></tr>")
     for label, c in data["summary"]["by_client"].items():
-        out.append(f"<tr><td><b>{_e(label)}</b></td><td>{c['PASS']}</td><td>{c['FAIL']}</td><td>{c['DOCUMENTED_LIMITATION']}</td>"
+        bar = "".join(f'<i class="{cls}" style="width:{c.get(key, 0) * 100 / max(1, c["total"]):.3f}%"></i>'
+                      for key, cls in STATUS_CLASS.items())
+        out.append(f"<tr><td><b>{_e(label)}</b></td><td><span class='bar' aria-hidden='true'>{bar}</span></td><td>{c['PASS']}</td><td>{c['FAIL']}</td><td>{c['DOCUMENTED_LIMITATION']}</td>"
                    f"<td>{c['UNSUPPORTED']}</td><td>{c['ERROR']}</td><td>{c['total']}</td></tr>")
     out.append("</table></div>")
 
-    out.append("<h2>Compatibility matrix</h2>")
-    out.append('<div class="filters"><input type="search" id="f-q" placeholder="Filter cases (e.g. ref, null, 2^53)">'
-               '<label><input type="checkbox" id="f-only"> only rows with</label>'
-               '<label><input type="checkbox" class="f-st" value="FAIL" checked> FAIL</label>'
-               '<label><input type="checkbox" class="f-st" value="DOC" checked> DOC</label>'
-               '<label><input type="checkbox" class="f-st" value="ERR" checked> ERR</label></div>')
+    out.append("<h2 id='cases'>Compatibility matrix</h2>")
+    out.append('<p>Select a badge to compare expected and received arguments. DOC marks a documented limitation. '
+               'N/A means the client lacks that input mode.</p>')
+    out.append('<div class="filters"><input type="search" id="f-q" aria-label="Filter cases" placeholder="Search cases…">'
+               '<select id="f-client" aria-label="Client"><option value="">All clients</option>')
+    for client in dict.fromkeys(r["client"] for r in results):
+        out.append(f'<option value="{_e(client)}">{_e(client)}</option>')
+    out.append('</select><select id="f-status" aria-label="Status filter"><option value="">All outcomes</option>'
+               '<option value="changed">Different outcomes</option><option value="fail">Failures</option>'
+               '<option value="pass">Passes</option><option value="doc">Documented</option>'
+               '<option value="n/a">Unsupported</option><option value="err">Harness errors</option></select>'
+               '<button type="button" id="f-reset">Reset</button><output id="f-count"></output></div>')
     out.append("<div class=\"scroll\"><table id=\"matrix\"><tr><th>Scenario / case</th><th>Style</th>")
-    out.extend(f'<th class="c">{_e(l)}</th>' for l in labels)
+    out.extend(f'<th class="c" data-client="{_e(l.rsplit("@", 1)[0])}">{_e(l)}</th>' for l in labels)
     out.append("</tr>")
     for s in data["scenarios"]:
         out.append(f'<tr class="scen"><td colspan="{len(labels) + 2}">{_e(s["title"])} <span class="tag">{_e(s["id"])}</span></td></tr>')
@@ -189,10 +257,10 @@ def render_html(data: dict[str, Any]) -> str:
     notable = [r for r in results if r["status"] in ("FAIL", "DOCUMENTED_LIMITATION", "ERROR")]
     out.append(f"<h2>Findings ({len(notable)})</h2>")
     if not notable:
-        out.append("<p>Every case passed.</p>")
+        out.append("<p>No failures, documented limitations or harness errors.</p>")
     out.extend(_detail(r) for r in notable)
 
-    out.append("<h2>All results</h2>")
+    out.append("<h2>Passing and unsupported cases</h2>")
     for l in labels:
         rs = [r for r in results if f"{r['client']}@{r['client_version']}" == l and r["status"] not in ("FAIL", "DOCUMENTED_LIMITATION", "ERROR")]
         out.append(f"<details><summary><b>{_e(l)}</b> — {len(rs)} passing or unsupported results</summary>")
@@ -208,18 +276,15 @@ def render_html(data: dict[str, Any]) -> str:
         out.append(f"<tr><td><b>{_e(c['name'])}@{_e(c['version'])}</b></td><td><code>{_e(detail)}</code></td></tr>")
     out.append("</table>")
 
-    out.append("""<h2>Methodology</h2>
-<p>Each case starts a synthetic MCP server over stdio. The server uses no MCP SDK, so it never validates or rewrites input;
-it records every JSON-RPC message it receives and echoes the arguments of <code>tools/call</code>. The client under test is the
-real, pinned CLI (installed in an isolated prefix) invoked the way a developer or a shell-capable agent would invoke it.
-The arguments that reached the server are compared with the expected wire values using strict JSON typing
-(<code>true</code> is not <code>1</code>, <code>"42"</code> is not <code>42</code>).</p>
+    out.append("""<h2 id="method">Methodology</h2>
+<p>Each supported case runs a pinned CLI against a local stdio server. The server records JSON-RPC messages
+and echoes <code>tools/call</code> arguments without validating or converting them. The comparison distinguishes
+JSON types, so <code>true</code>, <code>1</code> and <code>"1"</code> are three different values.</p>
 <ul><li><b>PASS</b> — the server received the expected arguments (or one of the explicitly accepted readings for ambiguous cases).</li>
 <li><b>FAIL</b> — the server received different arguments, or the client failed without sending a valid call. Each expectation
-states its basis (schema plus the client's own documentation). Known upstream reports are linked; a FAIL is not a claim that
-maintainers have confirmed a bug.</li>
-<li><b>DOC</b> — the deviation matches behavior the client documents, with a link to the source.</li>
+states its basis. A mismatch alone does not establish an upstream bug.</li>
+<li><b>DOC</b> — the result matches a limitation this suite records with a link to client documentation or source.</li>
 <li><b>N/A</b> — the client does not offer the invocation style. <b>ERR</b> — a harness problem such as a timeout.</li></ul>
-<p>Results are generated from <code>results/latest.json</code>; run <code>./scripts/reproduce.sh</code> to regenerate them.</p>""")
-    out.append("</main>" + FILTER_JS + "</body></html>")
+<p>Run <code>./scripts/reproduce.sh</code> in a checkout to repeat the release matrix and rebuild the report.</p>""")
+    out.append('<a class="back" href="#cases">↑ Cases</a></main>' + FILTER_JS + "</body></html>")
     return "\n".join(out)

@@ -14,6 +14,8 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-python@v5
         with:
           python-version: "3.13"
@@ -28,9 +30,11 @@ jobs:
       - name: Unit tests, committed-results checks, check-server validation
         run: |
           .venv/bin/python -m pytest -q
-          .venv/bin/python scripts/verify_results.py
+          .venv/bin/python scripts/verify_results.py --matrix
           .venv/bin/python scripts/validate_corpus.py --check
       - name: Install default client versions
+        env:
+          npm_config_ignore_scripts: "true"
         run: .venv/bin/python -m arl install
       - name: Run scenarios against default client versions
         run: .venv/bin/python -m arl run --output /tmp/arl-ci.json
@@ -46,6 +50,8 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
@@ -54,16 +60,20 @@ jobs:
           python -m venv /tmp/venv
           /tmp/venv/bin/pip install .
           cd /tmp
-          /tmp/venv/bin/arl check-server --schema "$GITHUB_WORKSPACE/validation/controls/clean.json" --fail-on warning
+          /tmp/venv/bin/arl check-server --schema "$GITHUB_WORKSPACE/validation/controls/clean.json" --format json --fail-on warning > /tmp/clean.json
           /tmp/venv/bin/arl check-server --schema "$GITHUB_WORKSPACE/validation/controls/risky.json" --format json --fail-on none > /tmp/risky.json
-          python -c "import json; s=json.load(open('/tmp/risky.json'))['summary']; assert s == {'error': 1, 'warning': 2, 'info': 2}, s"
+          python "$GITHUB_WORKSPACE/tests/test_ci.py" clean latest /tmp/clean.json
+          python "$GITHUB_WORKSPACE/tests/test_ci.py" risky latest /tmp/risky.json
 
   action:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - name: Clean schema passes
+        id: clean
         uses: ./
         with:
           schema: validation/controls/clean.json
@@ -79,6 +89,12 @@ jobs:
           upload-artifact: "true"
       - name: Check action outputs
         env:
-          ERRORS: ${{ steps.risky.outputs.errors }}
-          WARNINGS: ${{ steps.risky.outputs.warnings }}
-        run: test "$ERRORS" = 2 && test "$WARNINGS" = 3
+          CLEAN_REPORT: ${{ steps.clean.outputs.report }}
+          CLEAN_ERRORS: ${{ steps.clean.outputs.errors }}
+          CLEAN_WARNINGS: ${{ steps.clean.outputs.warnings }}
+          RISKY_REPORT: ${{ steps.risky.outputs.report }}
+          RISKY_ERRORS: ${{ steps.risky.outputs.errors }}
+          RISKY_WARNINGS: ${{ steps.risky.outputs.warnings }}
+        run: |
+          python tests/test_ci.py clean latest "$CLEAN_REPORT" "$CLEAN_ERRORS" "$CLEAN_WARNINGS"
+          python tests/test_ci.py risky all "$RISKY_REPORT" "$RISKY_ERRORS" "$RISKY_WARNINGS"

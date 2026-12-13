@@ -16,7 +16,7 @@ fi
 
 .venv/bin/python -m arl install --matrix
 .venv/bin/python -m arl run --matrix --jobs "${JOBS:-8}"
-.venv/bin/python scripts/verify_results.py
+.venv/bin/python scripts/verify_results.py --matrix
 .venv/bin/python -m arl report
 # The tests compare this fresh run with the newest committed snapshot and the packaged evidence.
 .venv/bin/python -m pytest -q

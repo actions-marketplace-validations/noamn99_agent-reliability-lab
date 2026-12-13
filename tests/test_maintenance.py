@@ -12,6 +12,7 @@ import pytest
 import yaml
 
 from arl import diff, history, releases
+from tests.test_ci import verify_control
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -136,7 +137,9 @@ def test_action_yml_structure():
     step = check_step()
     assert "python -m arl" in step["run"] and "--github-summary" in step["run"]
     assert step["env"]["PYTHONPATH"] == "${{ github.action_path }}"
-    assert any(s.get("uses", "").startswith("actions/upload-artifact@") for s in steps)
+    upload = next(s for s in steps if s.get("uses", "").startswith("actions/upload-artifact@"))
+    assert "steps.check.outputs.report != ''" in upload["if"]
+    assert upload["with"]["path"] == action["outputs"]["report"]["value"] == "${{ steps.check.outputs.report }}"
     # inputs reach the script only through environment variables, never by direct interpolation
     assert "${{" not in step["run"]
 
@@ -149,16 +152,15 @@ def test_action_run_script_is_valid_bash(tmp_path):
 
 def test_action_run_script_end_to_end(tmp_path):
     """Execute the composite step's script the way the runner would (minus setup-python)."""
-    script = tmp_path / "step.sh"
-    script.write_text(check_step()["run"].replace("python -", f'"{sys.executable}" -'))
-    env = {"PATH": "/usr/bin:/bin", "PYTHONPATH": str(ROOT), "ARL_SCHEMA": str(ROOT / "validation/controls/risky.json"),
-           "ARL_CMD": "", "ARL_CLIENTS": "latest fastmcp@all", "ARL_FAIL_ON": "error",
-           "ARL_JSON": str(tmp_path / "r.json"), "GITHUB_OUTPUT": str(tmp_path / "out"),
-           "GITHUB_STEP_SUMMARY": str(tmp_path / "summary.md")}
+    script = _action_script(tmp_path)
+    env = _action_env(tmp_path, ARL_SCHEMA=str(ROOT / "validation/controls/risky.json"),
+                      ARL_CLIENTS="latest fastmcp@all", ARL_FAIL_ON="none")
     proc = subprocess.run(["bash", str(script)], env=env, capture_output=True, text=True)
-    assert proc.returncode == 1, proc.stderr
-    outputs = dict(line.split("=", 1) for line in (tmp_path / "out").read_text().split())
-    assert outputs == {"errors": "2", "warnings": "3"}
+    assert proc.returncode == 0, proc.stderr
+    report = json.loads((tmp_path / "r.json").read_text())
+    cfg = tomllib.loads((ROOT / "clients.toml").read_text())
+    assert report["targets"] == {client: spec["matrix"] if client == "fastmcp" else [spec["default"]]
+                                  for client, spec in cfg.items()}
     assert (tmp_path / "summary.md").read_text().startswith("###")
     env["ARL_SCHEMA"] = str(ROOT / "validation/controls/clean.json")
     assert subprocess.run(["bash", str(script)], env=env, capture_output=True).returncode == 0
@@ -180,35 +182,59 @@ def _action_script(tmp_path):
     return script
 
 
-@pytest.mark.parametrize("fail_on,schema,code", [
-    ("none", "risky", 0), ("warning", "risky", 1), ("error", "risky", 1),
-    ("warning", "clean", 0), ("error", "clean", 0),
+@pytest.mark.parametrize("fail_on,schema,selection", [
+    ("none", "risky", "all"), ("warning", "risky", "latest"), ("error", "risky", "latest"),
+    ("warning", "clean", "latest"), ("error", "clean", "all"),
 ])
-def test_action_fail_on_policy(tmp_path, fail_on, schema, code):
-    env = _action_env(tmp_path, ARL_SCHEMA=str(ROOT / f"validation/controls/{schema}.json"), ARL_FAIL_ON=fail_on)
+def test_action_fail_on_policy(tmp_path, fail_on, schema, selection):
+    env = _action_env(tmp_path, ARL_SCHEMA=str(ROOT / f"validation/controls/{schema}.json"),
+                      ARL_CLIENTS=selection, ARL_FAIL_ON=fail_on, ARL_JSON=str(tmp_path / "test report.json"))
     proc = subprocess.run(["bash", str(_action_script(tmp_path))], env=env, capture_output=True, text=True)
-    assert proc.returncode == code, proc.stderr
-    report = json.loads((tmp_path / "r.json").read_text())
+    outputs = dict(line.split("=", 1) for line in (tmp_path / "out").read_text().splitlines())
+    assert outputs["report"] == env["ARL_JSON"]
+    verify_control(schema, selection, outputs["report"], outputs["errors"], outputs["warnings"])
+    report = json.loads(Path(outputs["report"]).read_text())
+    counts = report["summary"]
+    should_fail = fail_on != "none" and (counts["error"] > 0 or (fail_on == "warning" and counts["warning"] > 0))
+    assert proc.returncode == int(should_fail), proc.stderr
     annotations = [line for line in proc.stdout.splitlines() if line.startswith("::")]
     assert len(annotations) == len(report["findings"])
-    outputs = dict(line.split("=", 1) for line in (tmp_path / "out").read_text().split())
-    assert outputs == {"errors": str(report["summary"]["error"]), "warnings": str(report["summary"]["warning"])}
 
 
-def test_action_live_cmd_and_bad_target(tmp_path):
+def test_action_live_cmd(tmp_path):
     tools = json.loads((ROOT / "validation/controls/risky.json").read_text())["tools"]
     (tmp_path / "tools.json").write_text(json.dumps(tools))
-    cmd = f'"{sys.executable}" {ROOT / "arl/fixture_server.py"} {tmp_path / "tools.json"} {tmp_path / "cap.jsonl"}'
+    cmd = f'"{sys.executable}" "{ROOT / "arl/fixture_server.py"}" "{tmp_path / "tools.json"}" "{tmp_path / "cap.jsonl"}"'
     script = _action_script(tmp_path)
-    env = _action_env(tmp_path, ARL_CMD=cmd, ARL_CLIENTS="inspector@all", ARL_FAIL_ON="warning")
+    env = _action_env(tmp_path, ARL_CMD=cmd, ARL_CLIENTS="all", ARL_FAIL_ON="none")
     proc = subprocess.run(["bash", str(script)], env=env, capture_output=True, text=True)
-    assert proc.returncode == 1, proc.stderr
-    report = json.loads((tmp_path / "r.json").read_text())
-    assert {f["rule"] for f in report["findings"]} == {"ARL002", "ARL005"}
+    assert proc.returncode == 0, proc.stderr
+    verify_control("risky", "all", env["ARL_JSON"])
     assert (tmp_path / "cap.jsonl").exists()  # the server really was started and listed
-    env = _action_env(tmp_path, ARL_SCHEMA=str(ROOT / "validation/controls/risky.json"), ARL_CLIENTS="nosuch@1")
+
+
+@pytest.mark.parametrize("invalid", ["schema", "target"])
+def test_action_does_not_expose_stale_report(tmp_path, invalid):
+    script = _action_script(tmp_path)
+    env = _action_env(tmp_path, ARL_SCHEMA=str(ROOT / "validation/controls/clean.json"))
+    subprocess.run(["bash", str(script)], env=env, check=True, capture_output=True)
+    report = Path(env["ARL_JSON"])
+    original = report.read_bytes()
+    output = Path(env["GITHUB_OUTPUT"])
+    output.write_text("")
+    if invalid == "schema":
+        bad_schema = tmp_path / "bad.json"
+        bad_schema.write_text("invalid json")
+        env["ARL_SCHEMA"] = str(bad_schema)
+    else:
+        env["ARL_CLIENTS"] = "nosuch@1"
     proc = subprocess.run(["bash", str(script)], env=env, capture_output=True, text=True)
-    assert proc.returncode == 2 and "unknown client" in proc.stderr + proc.stdout
+    assert proc.returncode == 2
+    if invalid == "target":
+        assert "unknown client" in proc.stderr + proc.stdout
+    assert output.read_text() == ""
+    assert report.read_bytes() == original
+    assert not list(tmp_path.glob("r.json.*"))
 
 
 @pytest.mark.parametrize("name", ["ci.yml", "compatibility-matrix.yml"])

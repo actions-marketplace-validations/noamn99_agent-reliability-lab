@@ -38,17 +38,17 @@ def load_clients(config: Path, matrix: bool, only: list[str] | None):
 
 
 def _check_server(args: argparse.Namespace) -> int:
-    from .check import TargetError, evaluate, exit_code, parse_targets, render_annotations, render_markdown, render_text
+    from .check import evaluate, exit_code, parse_targets, render_annotations, render_markdown, render_text
     from .evidence import load as load_evidence
     from .schema_util import normalize_tools
 
     if bool(args.schema) == bool(args.cmd):
         print("arl check-server: pass exactly one of --schema FILE or --cmd COMMAND", file=sys.stderr)
         return 2
-    evidence = load_evidence(args.evidence)
     try:
+        evidence = load_evidence(args.evidence)
         targets = parse_targets(args.clients, evidence)
-    except TargetError as exc:
+    except (OSError, ValueError, KeyError) as exc:
         print(f"arl check-server: {exc}", file=sys.stderr)
         return 2
     try:
@@ -63,7 +63,9 @@ def _check_server(args: argparse.Namespace) -> int:
             except ServerError as exc:
                 print(f"arl check-server: {exc}", file=sys.stderr)
                 return 2
-            source = {"type": "stdio", "command": args.cmd, **info}
+            tools = normalize_tools(tools)
+            # Do not publish command arguments in reports or CI artifacts.
+            source = {"type": "stdio", **info}
     except (OSError, ValueError) as exc:
         print(f"arl check-server: {exc}", file=sys.stderr)
         return 2
@@ -100,7 +102,7 @@ def _diff(args: argparse.Namespace) -> int:
         Path(args.output).write_text(text, encoding="utf-8")
     else:
         sys.stdout.write(text)
-    if args.fail_on_regression and d["summary"]["regressions"]:
+    if args.fail_on_regression and (d["summary"]["regressions"] or d["release_summary"]["regressions"]):
         return 1
     return 0
 
@@ -217,7 +219,12 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.command == "build-evidence":
         from .evidence import build
-        ev = build(json.loads(args.input.read_text(encoding="utf-8")))
+        data = json.loads(args.input.read_text(encoding="utf-8"))
+        try:
+            ev = build(data)
+        except ValueError as exc:
+            print(f"Cannot build evidence: {exc}", file=sys.stderr)
+            return 1
         if ev["missing_cases"]:
             print(f"missing evidence for: {', '.join(ev['missing_cases'])}", file=sys.stderr)
             return 1
@@ -231,6 +238,9 @@ def main(argv: list[str] | None = None) -> int:
         clients = [ClientInstall(*t.split("@", 1)) for t in args.target]
     else:
         clients = load_clients(args.config, args.matrix, args.client)
+    if not clients or set(getattr(args, "client", None) or []) - {c.name for c in clients}:
+        print("Unknown or empty client selection. Check --client or --target.", file=sys.stderr)
+        return 2
     if args.command == "install":
         for c in clients:
             if c.installed():
@@ -247,10 +257,16 @@ def main(argv: list[str] | None = None) -> int:
         print(f"not installed: {', '.join(missing)} (run: python -m arl install)", file=sys.stderr)
         return 2
     scenarios = load_scenarios(args.scenarios_dir, args.scenario)
+    if not scenarios or any(not s.cases for s in scenarios) or set(args.scenario or []) - {s.id for s in scenarios}:
+        print("No test cases for the selected scenarios.", file=sys.stderr)
+        return 2
     results = run_suite(clients, scenarios, jobs=args.jobs, timeout=args.timeout)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(results, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     for label, counts in results["summary"]["by_client"].items():
         print(f"{label}: " + ", ".join(f"{k}={v}" for k, v in counts.items() if v))
     print(f"wrote {args.output}")
+    if results["summary"]["totals"]["ERROR"]:
+        print("Measurement errors detected. Inspect the results before using this run.", file=sys.stderr)
+        return 2
     return 0

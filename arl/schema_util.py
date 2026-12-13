@@ -5,6 +5,7 @@ from typing import Any
 
 MAX_REF_HOPS = 16
 SCALARS = {"integer", "number", "boolean"}
+JSON_TYPES = SCALARS | {"array", "object", "string", "null"}
 
 
 def resolve_pointer(root: Any, ref: str) -> Any:
@@ -104,6 +105,37 @@ def json_types(schema: Any, root: Any) -> set[str] | None:
     return None
 
 
+def _validate_schema(schema: Any, path: str) -> None:
+    """Validate the schema shapes read by the rules, without resolving references."""
+    if isinstance(schema, bool):
+        return
+    if not isinstance(schema, dict):
+        raise ValueError(f"{path} must be a schema object or boolean")
+    if "type" in schema:
+        t = schema["type"]
+        types = t if isinstance(t, list) else [t]
+        if (not types or any(not isinstance(x, str) or x not in JSON_TYPES for x in types)
+                or len(set(types)) != len(types)):
+            raise ValueError(f"{path}.type must be a JSON type or a nonempty list of distinct JSON types")
+    if "$ref" in schema and not isinstance(schema["$ref"], str):
+        raise ValueError(f"{path}.$ref must be a string")
+    if "enum" in schema and not isinstance(schema["enum"], list):
+        raise ValueError(f"{path}.enum must be a list")
+    for key in ("properties", "$defs", "definitions"):
+        children = schema.get(key, {})
+        if not isinstance(children, dict):
+            raise ValueError(f"{path}.{key} must be an object")
+        for name, child in children.items():
+            _validate_schema(child, f"{path}.{key}.{name}")
+    for key in ("anyOf", "oneOf"):
+        if key in schema:
+            branches = schema[key]
+            if not isinstance(branches, list) or not branches:
+                raise ValueError(f"{path}.{key} must be a nonempty list of schemas")
+            for i, branch in enumerate(branches):
+                _validate_schema(branch, f"{path}.{key}[{i}]")
+
+
 def normalize_tools(data: Any) -> list[dict[str, Any]]:
     """Accept a list of tools, {"tools": [...]}, or a JSON-RPC tools/list response."""
     if isinstance(data, dict) and "result" in data and isinstance(data["result"], dict):
@@ -114,7 +146,12 @@ def normalize_tools(data: Any) -> list[dict[str, Any]]:
         raise ValueError("expected a list of tools, an object with a 'tools' list, or a tools/list response")
     tools = []
     for i, tool in enumerate(data):
-        if not isinstance(tool, dict) or not isinstance(tool.get("name"), str):
+        if not isinstance(tool, dict) or not isinstance(tool.get("name"), str) or not tool["name"].strip():
             raise ValueError(f"tool #{i} has no name")
+        schema = tool.get("inputSchema")
+        path = f"tool #{i} ({tool['name']}).inputSchema"
+        if not isinstance(schema, dict) or schema.get("type") != "object":
+            raise ValueError(f"{path} must be an object schema with type 'object'")
+        _validate_schema(schema, path)
         tools.append(tool)
     return tools

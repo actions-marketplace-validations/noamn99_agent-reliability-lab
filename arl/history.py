@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
@@ -23,7 +24,10 @@ def compact(data: dict[str, Any]) -> dict[str, Any]:
 
 
 def snapshot_name(data: dict[str, Any]) -> str:
-    stamp = data["started_at"].replace(":", "").replace("+0000", "Z").replace("+00:00", "Z")
+    when = datetime.fromisoformat(data["started_at"])
+    if when.tzinfo is None:
+        raise ValueError("Snapshot date requires a time zone")
+    stamp = when.astimezone(timezone.utc).strftime("%Y-%m-%dT%H%M%SZ")
     return f"{stamp}.json"
 
 

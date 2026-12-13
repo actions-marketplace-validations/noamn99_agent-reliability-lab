@@ -1,224 +1,201 @@
 # Agent Reliability Lab
 
-**Will MCP clients send your tool the arguments your schema asks for?**
+**What does your MCP server actually receive when someone types a tool argument?**
 
-Agent Reliability Lab runs real, version-pinned MCP clients against a recording stdio server and captures the exact
-JSON-RPC arguments that arrive. When a developer or a shell-capable agent types `count=5` or `tree={"name":"a"}`, the
-lab shows which JSON value the server actually gets, in which client, and since which version.
+Agent Reliability Lab runs pinned versions of FastMCP, mcporter and the MCP Inspector CLI against a local
+stdio server. It records the JSON values in each `tools/call`. The `arl check-server` command uses those
+measurements to flag compatibility risks in your tool schemas.
 
-It ships two things:
+[Try it offline](#try-it-offline) · [Matrix results](#matrix-results) · [Upgrade examples](#upgrade-examples) · [Methodology](METHODOLOGY.md)
 
-- **`arl check-server`** reads your server's tool schemas and warns about parameters that measured client releases are
-  known to mishandle. Each warning cites the client version, the test case and the measured behavior. It needs no network
-  and no paid API.
-- **A reproducible compatibility matrix**: 10 client versions of three CLI clients (fastmcp, mcporter and the MCP Inspector
-  CLI) × 71 cases, re-run automatically when one of them ships a release.
+## Try it offline
+
+From a checkout with Python 3.11+, run the checker on a saved AWS Pricing tool schema.
+This needs no third-party packages, network access or AWS credentials.
+
+```bash
+python -m arl check-server --schema validation/schemas/awslabs.aws-pricing-mcp-server.json
+```
+
+The 13 December 2026 measurements give one warning, `ARL001` on `get_pricing.output_options`.
+The parameter accepts an object or `null` and refers to the object definition through `$ref`.
+
+We [replayed that schema](validation/CONFIRMATIONS.md) from `awslabs.aws-pricing-mcp-server` 1.1.3
+on the recording server and passed `output_options={"pricing_terms":["OnDemand"]}` to both clients.
+
+| Client | JSON value received for `output_options` | Type |
+| --- | --- | --- |
+| FastMCP 4.2.9 | `"{\"pricing_terms\":[\"OnDemand\"]}"` | String |
+| mcporter 0.18.0 | `{"pricing_terms":["OnDemand"]}` | Object |
+
+A server expecting an object can reject the first call. The replay measured the arguments before
+response handling and made no AWS calls.
 
 ## Check your MCP server
 
 ```bash
-pip install git+https://github.com/noamn99/agent-reliability-lab
-arl check-server --cmd "python my_server.py"        # live: starts your server over stdio and calls tools/list
-arl check-server --schema tools.json                 # offline: a tools/list dump
+python -m pip install git+https://github.com/noamn99/agent-reliability-lab
+arl check-server --schema tools.json
 ```
 
-This is real output for [awslabs.aws-pricing-mcp-server](https://github.com/awslabs/mcp) 1.1.3:
+`--schema` accepts a tool list, an object with a `tools` key or a JSON-RPC `tools/list` response.
+To capture a schema from a trusted local server, use `--cmd`. It starts the supplied command,
+requests `tools/list` and checks the schema without invoking your tools.
 
-```text
-$ arl check-server --cmd "uvx awslabs.aws-pricing-mcp-server@1.1.3"
-arl check-server: 9 tools, 28 parameters, targets fastmcp@4.2.9, inspector@2.19.0, mcporter@0.18.0
-0 error(s), 1 warning(s), 0 info
-
-WARNING ARL001 get_pricing.output_options: Top-level parameter defined only by a local $ref (#/$defs/OutputOptions resolves to object)
-        fastmcp@4.2.9: sent a string ("{\"name\":\"x\"}") where the schema needs an object (measured: schema-refs/ref-nullable-object)
-        fix: Inline the referenced definition for top-level parameters, or add an explicit sibling 'type' next to the $ref (for example {"$ref": "#/$defs/Node", "type": "object"}). Nested $ref inside the parameter are not affected.
-        (recommended form verified on 3/3 targeted client versions (schema-refs/ref-with-type-sibling))
+```bash
+arl check-server --cmd "python my_server.py" --dump-tools tools.json
+arl check-server --schema tools.json --clients fastmcp@4.2.9 --fail-on warning
 ```
-
-We then served that exact schema to fastmcp 4.2.9 and mcporter 0.18.0 by hand. fastmcp sent `output_options` as the string
-`"{\"pricing_terms\":[\"OnDemand\"]}"` and mcporter sent the object. Both match the prediction
-(see [validation/CONFIRMATIONS.md](validation/CONFIRMATIONS.md)).
-
-Options:
 
 | Option | Meaning |
 | --- | --- |
-| `--clients latest` (default) | newest measured release of each client; also `all`, `fastmcp@all`, `inspector@1.0.9`, `mcporter@0.17.2` |
-| `--format text\|markdown\|json` | human or machine-readable output; `--json-output FILE` writes JSON alongside |
-| `--fail-on error\|warning\|none` | exit code policy (default `error`: the client crashes on your schema) |
-| `--github-summary`, `--github-annotations` | job summary and inline annotations in GitHub Actions |
-| `--dump-tools FILE` | save what `tools/list` returned, to check offline later |
+| `--clients latest` | Newest **measured** version of each client (default). Also accepts `all`, `fastmcp@all` or a measured version. |
+| `--format text\|markdown\|json` | Output format. Add `--json-output FILE` to save a JSON copy. |
+| `--fail-on error\|warning\|info\|none` | Exit 1 for findings at or above this severity. Defaults to `error`. |
+| `--github-summary`, `--github-annotations` | Write a GitHub Actions job summary and annotations. |
 
-Severities: **error** means the client crashes or rejects valid input. **warning** means the server receives a different value
-than the schema implies. **info** means a deviation the client documents as intentional.
+An **error** indicates a measured crash or rejection, a **warning** indicates a different value, and
+**info** flags a documented limitation. A clean check means “No matching compatibility findings for the
+targeted client versions.” It covers only the top-level parameter patterns in the rules below.
 
 ### GitHub Action
 
 ```yaml
 - uses: actions/checkout@v4
-- uses: noamn99/agent-reliability-lab@v0
+- uses: noamn99/agent-reliability-lab@v0.3.1
   with:
-    cmd: python my_server.py        # or: schema: tools.json
+    schema: tools.json
     fail-on: warning
 ```
 
-The action writes a Markdown summary to the job page, annotates findings and exposes `errors` and `warnings` outputs.
-Set `upload-artifact: "true"` to keep the JSON report. Inputs: `schema`, `cmd`, `clients`, `fail-on`, `json-report`,
-`upload-artifact` and `python-version`.
+The [action](action.yml) writes a job summary and annotations and exposes `errors` and `warnings` counts.
+Set `upload-artifact: "true"` to keep the JSON report.
 
-### Rules
+## Matrix results
 
-Each rule fires only for schema shapes that have their own measured test case. Unmeasured shapes are not reported.
+The [13 December 2026 snapshot](results/history/2026-12-13T135528Z.json) covers **10 client versions × 71 cases
+in 9 scenarios**. Each row represents one release. Cases include deliberately difficult inputs, so these
+counts describe the suite and do not estimate how often a client fails in production.
 
-| Rule | Schema shape (top-level parameter) | Measured effect, latest releases |
+| Client version | Pass | Fail | Documented | Unsupported | Harness errors |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| FastMCP 4.2.9 | 54 | 10 | 7 | 0 | 0 |
+| FastMCP 4.1.8 | 50 | 14 | 7 | 0 | 0 |
+| FastMCP 4.0.11 | 43 | 21 | 7 | 0 | 0 |
+| FastMCP 3.4.15 | 43 | 21 | 7 | 0 | 0 |
+| mcporter 0.18.0 | 69 | 0 | 2 | 0 | 0 |
+| mcporter 0.17.2 | 69 | 2 | 0 | 0 | 0 |
+| mcporter 0.16.1 | 63 | 8 | 0 | 0 | 0 |
+| mcporter 0.14.3 | 63 | 8 | 0 | 0 | 0 |
+| MCP Inspector CLI 2.19.0 | 69 | 0 | 2 | 0 | 0 |
+| MCP Inspector CLI 1.0.9 | 54 | 12 | 0 | 5 | 0 |
+| **710 results** | **577** | **96** | **32** | **5** | **0** |
+
+A **fail** means the observed behavior differed from the case expectation. It does not imply upstream
+confirmation. **Documented** counts specific limitations pinned to client documentation or source.
+Inspector 1.0.9 lacks a raw JSON argument mode, accounting for all five **unsupported** cases.
+
+For the interactive report, open `report/index.html` from a local checkout in your browser.
+Choose a client and select **Different outcomes** to compare statuses across that client’s releases.
+Select a status badge to inspect the command, expected arguments and captured arguments.
+
+[Most recent results (JSON)](results/latest.json) · [Snapshot history](results/history/) · [Scoring rules](METHODOLOGY.md#classification)
+
+### Upgrade examples
+
+These comparisons use the same test inputs across the releases in the snapshot.
+
+| Input and schema | Earlier release | Later release |
 | --- | --- | --- |
-| ARL001 | `$ref` to an object, array, integer, number or boolean, with no sibling `type` | fastmcp 4.2.9 sends the value as a string ([#6929](https://github.com/PrefectHQ/fastmcp/issues/6929)) |
-| ARL002 | property schema is the boolean `true` | fastmcp 4.2.9 CLI crashes ([#6954](https://github.com/PrefectHQ/fastmcp/issues/6954)) |
-| ARL003 | `anyOf`/`oneOf` of number\|boolean or integer\|boolean | fastmcp passes the raw string by design (info) |
-| ARL004 | nullable integer, number, boolean, object or array | fastmcp ≤ 4.0.11 sends strings; 4.1.8 rejects `null` (older releases only) |
-| ARL005 | integer that may exceed 2^53 (`int64`, large `maximum`, id-like names) | mcporter ≤ 0.17.2 rounds or stringifies; 0.18.0 rejects (documented) |
-| ARL006 | `type` array of non-string scalars such as `["number","boolean"]` | fastmcp passes the raw string, consistent with its tested union design (info) |
-| ARL007 | `type` array that includes `array` or `object`, such as `["array","object"]` or `["integer","array"]` | fastmcp 4.2.9 sends `[1]` or `{"a":1}` as a string, although it decodes the equivalent `anyOf` form |
+| `maybe_int=null` for a nullable integer | FastMCP 4.1.8 exited without a call | FastMCP 4.2.9 sent JSON `null` |
+| `[1]` for an `anyOf` union of array and object | FastMCP 4.1.8 sent the string `"[1]"` | FastMCP 4.2.9 sent the array `[1]` |
+| `9007199254740993` as an integer in a JSON payload | mcporter 0.17.2 rounded it to `9007199254740992` | mcporter 0.18.0 rejected the call |
+| `id=12345678901234567890` for a string | Inspector 1.0.9 sent the number `12345678901234567000` | Inspector 2.19.0 preserved the string `"12345678901234567890"` |
 
-### Validation
+**Schema choice matters.** FastMCP 4.2.9 still sent `"[1]"` for `{"type":["array","object"]}`.
+The equivalent `anyOf` form in the table delivered the array. See the [paired cases](scenarios/unions-and-nullables.json).
 
-[validation/RESULTS.md](validation/RESULTS.md) is generated by `python scripts/validate_corpus.py`:
+**Large IDs need a round-trip check.** Above `2^53 - 1`, JavaScript numbers cannot represent every integer
+exactly. In the [large-number cases](scenarios/large-numbers.json), mcporter 0.14.3, 0.16.1 and 0.17.2
+rounded `2^53 + 1` in raw JSON and sent it as a string with `key=value`. mcporter 0.18.0 and Inspector 2.19.0
+rejected both inputs. If the API allows it, carry IDs as decimal strings end to end and verify that the
+client preserves every digit. The [string ID case](scenarios/string-edge-cases.json) shows why even the
+declared string type needs testing on older clients.
 
-- **Corpus**: 16 openly licensed servers (the official reference servers, Notion, Playwright, Chrome DevTools, Context7 and five
-  AWS Labs servers), with 205 tools and 655 top-level parameters.
-- **Against the latest client releases**: 1 finding, the ARL001 warning above, confirmed live. No finding on the other 15
-  servers.
-- **Against every measured version**: the extra findings are older-release ARL004 issues in all five AWS Labs servers. One of them,
-  `eks get_pod_logs.since_seconds`, was confirmed live: fastmcp 4.0.11 sent `"60"`, while 4.1.8 and 4.2.9 sent `60`.
-- **Controls**: a clean schema gives 0 findings for all versions, and a risky schema gives exactly the expected 7 findings
-  for the latest releases and 8 for every version.
-- **Third client**: adding the MCP Inspector CLI changed no corpus finding. None of the 16 servers uses a `type` array with
-  `array` or `object`, so ARL007 does not fire on the corpus.
+### Pull request comparisons
 
-The corpus measures precision. It is not a prevalence estimate: most popular servers turned out clean.
+Two separate FastMCP builds were compared with 4.2.9 on the same 71 cases. These builds are excluded from the release totals.
 
-## Current matrix results
+- [#6932](https://github.com/PrefectHQ/fastmcp/pull/6932) at `4c31863` passed the six previously failing
+  `$ref` cases. The [recorded run](results/upstream-prs/pr-6932.json) had 60 passes, 4 failures and 7 documented limitations.
+- [#6955](https://github.com/PrefectHQ/fastmcp/pull/6955) at `3c4c526` passed the boolean property schema case.
+  The [recorded run](results/upstream-prs/pr-6955.json) had 55 passes, 9 failures and 7 documented limitations.
 
-Matrix run on 13 December 2026: **10 client versions × 71 cases = 710 results**: 577 pass, 96 fail,
-32 documented limitations, 5 unsupported, 0 harness errors.
+## Checker rules
 
-| Client | PASS | FAIL | DOC | What fails |
-| --- | ---: | ---: | ---: | --- |
-| fastmcp 4.2.9 (latest) | 54 | 10 | 7 | 6 `$ref` shapes sent as strings ([#6929](https://github.com/PrefectHQ/fastmcp/issues/6929)); `"x": true` crashes ([#6954](https://github.com/PrefectHQ/fastmcp/issues/6954)); `[1]` and `{"a":1}` sent as strings for `type` arrays that include `array` or `object`, while the equivalent `anyOf` is decoded (3 cases, not reported upstream as far as we found) |
-| fastmcp 4.1.8 | 50 | 14 | 7 | as above, plus `null` rejected for `integer \| null` ([#6010](https://github.com/PrefectHQ/fastmcp/issues/6010), fixed in 4.2) and `anyOf` arrays and objects not decoded |
-| fastmcp 4.0.11, 3.4.15 | 43 | 21 | 7 | as above, plus JSON and `null` not decoded for nullable parameters ([#5594](https://github.com/PrefectHQ/fastmcp/issues/5594), fixed in 4.1) |
-| mcporter 0.18.0 (latest) | 69 | 0 | 2 | none (integers above 2^53 are rejected rather than rounded, as documented) |
-| mcporter 0.17.2 | 69 | 2 | 0 | 2^53+1 rounded on the JSON path or sent as a string via key=value (fixed in 0.18.0, [#515](https://github.com/openclaw/mcporter/issues/515)) |
-| mcporter 0.16.1, 0.14.3 | 63 | 8 | 0 | as above, plus `"true"`, `"null"` and JSON-looking text decoded even when the schema says `string`, and padding stripped (fixed in 0.17.0/0.17.1) |
-| MCP Inspector CLI 2.19.0 (latest) | 69 | 0 | 2 | none (integers above 2^53 are rejected with a request to quote them, the fix for [#3068](https://github.com/modelcontextprotocol/inspector/issues/3068)) |
-| MCP Inspector CLI 1.0.9 (v1, end of life 2027-01-01) | 54 | 12 | 0 | numeric- and JSON-looking text decoded for `string` parameters ([#3075](https://github.com/modelcontextprotocol/inspector/issues/3075)); empty `k=` rejected ([#3069](https://github.com/modelcontextprotocol/inspector/issues/3069)); a boolean `true` property schema fails `tools/list`; 2^53+1 rounded. It has no raw JSON argument option, so 5 JSON-payload cases are UNSUPPORTED |
+Each rule maps a top-level parameter pattern to one or more measured cases. The checker predicts how the
+targeted clients may handle your schema. The matrix runs the actual clients against test schemas.
 
-The DOC count for fastmcp includes 4 cases where a scalar value in a non-string union (`anyOf` or `type` array) reaches the
-server as the raw string. FastMCP's own tests require this for `anyOf` unions, so these are pinned as documented behavior,
-not failures.
+| Rule | Parameter pattern | Example from the snapshot |
+| --- | --- | --- |
+| ARL001 | Local `$ref` without a sibling `type` | FastMCP 4.2.9 sent text for six cases, including a nullable object ([#6929](https://github.com/PrefectHQ/fastmcp/issues/6929)). |
+| ARL002 | Boolean `true` as a property schema | FastMCP 4.2.9 crashed before the call ([#6954](https://github.com/PrefectHQ/fastmcp/issues/6954)). |
+| ARL003 | `anyOf` or `oneOf` combining a number or integer with a boolean | FastMCP sent the tested scalar values as text. |
+| ARL004 | Nullable integer, number, boolean, object or array | FastMCP 4.0.11 sent `"60"` for a nullable integer in the EKS replay. |
+| ARL005 | Integer with a potentially unsafe range or ID-like name | mcporter 0.17.2 rounded the raw JSON integer in the example above. |
+| ARL006 | `type` array combining a number or integer with a boolean | FastMCP sent the tested scalar values as text. |
+| ARL007 | `type` array combining array and object, or integer and array | FastMCP 4.2.9 sent container values as text. |
 
-How these results are checked:
+For a **plain object reference**, adding `"type":"object"` alongside `$ref` passed on all ten versions
+in [`ref-with-type-sibling`](scenarios/schema-refs.json). The nullable AWS Pricing example has a different
+schema. Its replay confirmed the mismatch only.
 
-- **Independent re-check**: [`scripts/verify_results.py`](scripts/verify_results.py) re-derives all 710 statuses from the raw
-  wire captures without the runner's comparison code. It found 0 disagreements.
-- **Clean-room reproduction**: the earlier 51-case suite was reproduced from a fresh clone and gave identical status and wire
-  arguments for all 408 results.
-- **Changelog cross-check**: every historical failure matches a fix in the client's changelog or merged pull requests. The
-  harness found each failure first; the changelogs confirmed them afterwards.
+### Validation and scope
 
-**Open pull requests**: the same suite runs against locally built pull requests (pinned heads):
+The [schema corpus](validation/RESULTS.md) covers 16 server packages, 205 tools and 655 top-level parameters.
+With the newest measured version of each client on 13 December 2026, the checker flagged one parameter,
+`get_pricing.output_options`. Targeting older versions added nullable-parameter findings in five AWS Labs packages.
 
-- fastmcp [#6932](https://github.com/PrefectHQ/fastmcp/pull/6932) at `4c31863` fixes all six `$ref` cases with no
-  regressions: 60 pass, 4 fail, 7 documented. The 4 failures are the unrelated #6954 crash and the 3 `type`-array cases.
-- fastmcp [#6955](https://github.com/PrefectHQ/fastmcp/pull/6955) at `3c4c526` fixes the boolean-subschema crash with no
-  regressions: 55 pass, 9 fail, 7 documented.
+[Manual replays](validation/CONFIRMATIONS.md) checked two parameters across five client/version combinations
+using a local fixture. The remaining fields lack independent labels, so the corpus cannot establish precision,
+recall or prevalence. Coverage is limited to CLI tool arguments over stdio. HTTP, model behavior and
+server-side validation are outside this suite.
 
-**Reports and data:**
+## Reproduce the matrix
 
-- Interactive report with filters: [`report/index.html`](report/index.html)
-- Raw data: [`results/latest.json`](results/latest.json)
-- History: [`results/history/`](results/history/)
-
-## Reproduce everything
-
-Requirements: Python 3.11+, Node.js 24+ (for mcporter and the MCP Inspector CLI), and optionally [uv](https://github.com/astral-sh/uv).
+Use Python 3.11+ and Node.js 24+. The script downloads the pinned client packages and test dependencies.
+[uv](https://github.com/astral-sh/uv) is optional.
 
 ```bash
 ./scripts/reproduce.sh
 ```
 
-The script does the following:
-
-1. Installs the pinned clients and runs the full matrix.
-2. Re-checks every status from the wire captures.
-3. Renders the report.
-4. Runs the tests. They require the fresh run to match the newest committed snapshot exactly.
-5. Re-validates the corpus.
-
-Step by step:
+The script runs the clients, checks the recorded statuses with an [independent verifier](scripts/verify_results.py),
+renders the report, runs the tests and checks the schema corpus. To inspect the existing data without
+installing clients, run the verifier or compare two saved snapshots.
 
 ```bash
-python -m arl install --matrix   # client versions from clients.toml
-python -m arl run --matrix       # writes results/latest.json
-python -m arl report             # writes report/index.html
-python -m arl diff results/history/<old>.json results/latest.json   # regressions, fixes, wire changes
+python scripts/verify_results.py --matrix
+python -m arl diff results/history/2026-12-13T132409Z.json results/history/2026-12-13T135528Z.json
 ```
 
-## Automatic regression tracking
+Add `--fail-on-regression` to `arl diff` to exit 1 for regressions in matching cases or in a newly added
+release compared with its predecessor. Classification changes can affect this comparison. See
+[the snapshot notes](METHODOLOGY.md#source-revision-of-results).
 
-[`compatibility-matrix.yml`](.github/workflows/compatibility-matrix.yml) runs once a day:
+### Refresh and publication
 
-1. A one-minute job asks PyPI (fastmcp) and npm (mcporter, `@modelcontextprotocol/inspector`) for the newest stable release.
-2. When a new release appears, or the workflow is started by hand, it adds the release to `clients.toml` and keeps the newest
-   4 per client.
-3. It runs the matrix, verifies the results and writes the `arl diff` against the previous snapshot to the job summary.
-4. It snapshots the results, rebuilds the packaged evidence and the report, and commits them.
-5. It publishes the report to GitHub Pages.
+Run the [compatibility workflow](.github/workflows/compatibility-matrix.yml) manually on `main`, or set
+the repository variable `ARL_AUTO_REFRESH=true` to enable scheduled refreshes for new releases.
+The workflow commits updated measurements and reports to the repository. To publish the report from
+a public repository, configure GitHub Pages to use GitHub Actions and set `ARL_PUBLISH_PAGES=true`.
+The local report works without either setting.
 
-On days without a release, the cost is the one-minute check.
+## Related projects and contributions
 
-## How it works
+[Model Context Protocol conformance](https://github.com/modelcontextprotocol/conformance) tests protocol behavior.
+[canimcp](https://github.com/blues/canimcp) catalogs client features. This project measures how CLI inputs reach tools.
 
-```
-scenarios/*.json ──► runner ──► real client CLI (pinned, isolated prefix) ──stdio──► fixture server
-                       ▲                                                              │
-                       └──────── captured JSON-RPC (initialize, tools/list, tools/call) ◄┘
-                       ▼
-     strict JSON comparison ──► results/latest.json ──► report, arl/data/evidence.json ──► arl check-server
-```
-
-- **Fixture server** ([`arl/fixture_server.py`](arl/fixture_server.py)): no MCP SDK, so it never validates or coerces
-  input. What it records is exactly what the client sent.
-- **Comparison** is type-strict: `true` is not `1`, `"42"` is not `42`, and `"null"` is not `null`.
-- **Statuses**:
-  - **PASS**: the expected arguments arrived.
-  - **FAIL**: different arguments arrived, or the client failed after contacting the server.
-  - **DOCUMENTED_LIMITATION**: the client did what its own docs or source say, with a link.
-  - **UNSUPPORTED**: the client doesn't offer that invocation style.
-  - **ERROR**: a harness problem.
-
-See [METHODOLOGY.md](METHODOLOGY.md) for the expectation rules.
-
-## Scope and limitations
-
-- **Clients**: only the CLI clients fastmcp, mcporter and the MCP Inspector CLI are covered. LLM-driven clients such as Claude Code, Codex and
-  Cursor need a model in the loop and are out of scope for deterministic, free runs.
-- **Transport and coverage**: only stdio and tool-call arguments.
-- **Parameter depth**: `check-server` looks at top-level parameters, because that is where CLI clients coerce typed text.
-  Full JSON payloads (`--input-json`, `--args`, `--tool-args-json`) were forwarded unchanged in every measured release,
-  except that mcporter 0.18.0 and Inspector 2.19.0 reject integers above 2^53 instead of rounding them.
-- **What FAIL means**: the observed behavior differs from the stated expectation. It does not claim that maintainers have
-  confirmed a bug.
-
-## Related projects
-
-- [modelcontextprotocol/conformance](https://github.com/modelcontextprotocol/conformance) is the official protocol conformance
-  suite. This lab is complementary: it measures how end-user tools turn typed input into arguments.
-- [canimcp](https://github.com/blues/canimcp) is a caniuse-style matrix of MCP client features. These results could serve
-  there as observed evidence.
-
-## Contributing and license
-
-New clients, scenarios and rules are welcome; see [CONTRIBUTING.md](CONTRIBUTING.md). A new rule needs a scenario case that
-measures it. MIT licensed. The tool schemas in `validation/schemas/` belong to their authors and are redistributed under their
-own licenses (listed in [validation/corpus.json](validation/corpus.json)).
+See [CONTRIBUTING.md](CONTRIBUTING.md) to add a client, scenario or rule. The code is MIT licensed.
+Redistributed tool schemas retain their [upstream licenses](validation/corpus.json).
+See [third-party notices](THIRD_PARTY_NOTICES.md) for attribution.

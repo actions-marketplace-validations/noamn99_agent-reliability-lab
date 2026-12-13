@@ -10,6 +10,8 @@ import threading
 import time
 from typing import Any
 
+from . import __version__
+
 PROTOCOL_VERSION = "2025-06-18"
 
 
@@ -24,6 +26,8 @@ def list_tools(command: str | list[str], timeout: float = 30.0, cwd: str | None 
     Returns (tools, server_info). Raises ServerError on failure.
     """
     argv = shlex.split(command) if isinstance(command, str) else list(command)
+    if not argv:
+        raise ServerError("expected a non-empty server command")
     try:
         proc = subprocess.Popen(argv, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
                                 text=True, encoding="utf-8", cwd=cwd, env={**os.environ, **(env or {})}, bufsize=1)
@@ -83,24 +87,30 @@ def list_tools(command: str | list[str], timeout: float = 30.0, cwd: str | None 
             if incoming.get("id") == msg_id and ("result" in incoming or "error" in incoming):
                 if "error" in incoming:
                     raise ServerError(f"{method} failed: {incoming['error']}")
+                if not isinstance(incoming["result"], dict):
+                    raise ServerError(f"expected an object in {method} response")
                 return incoming["result"]
             if "method" in incoming and "id" in incoming:  # server-to-client request
                 send({"jsonrpc": "2.0", "id": incoming["id"], "error": {"code": -32601, "message": "not supported"}})
 
     try:
         init = request(1, "initialize", {"protocolVersion": PROTOCOL_VERSION, "capabilities": {},
-                                         "clientInfo": {"name": "arl-check-server", "version": "0.3.0"}})
+                                         "clientInfo": {"name": "arl-check-server", "version": __version__}})
         send({"jsonrpc": "2.0", "method": "notifications/initialized"})
         tools: list[dict[str, Any]] = []
         cursor = None
         msg_id = 2
         for _ in range(100):
             result = request(msg_id, "tools/list", {"cursor": cursor} if cursor else {})
-            tools.extend(result.get("tools", []))
+            if not isinstance(result.get("tools"), list):
+                raise ServerError("expected a tools array in tools/list response")
+            tools.extend(result["tools"])
             cursor = result.get("nextCursor")
             msg_id += 1
             if not cursor:
                 break
+        else:
+            raise ServerError("incomplete tools/list response after 100 pages")
         info = {"serverInfo": init.get("serverInfo"), "protocolVersion": init.get("protocolVersion")}
         return tools, info
     finally:

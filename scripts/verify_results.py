@@ -9,10 +9,11 @@ Usage: python scripts/verify_results.py [results/latest.json]
 """
 from __future__ import annotations
 
+import argparse
 import collections
 import glob
 import json
-import sys
+import tomllib
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -33,7 +34,11 @@ def tag(v):
 
 
 def main() -> int:
-    path = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "results" / "latest.json"
+    parser = argparse.ArgumentParser(description="Recompute recorded verdicts and validate coverage.")
+    parser.add_argument("path", nargs="?", type=Path, default=ROOT / "results" / "latest.json")
+    parser.add_argument("--matrix", action="store_true", help="require every pinned client and scenario")
+    args = parser.parse_args()
+    path = args.path
     data = json.loads(path.read_text(encoding="utf-8"))
     cases = {}
     for f in glob.glob(str(ROOT / "scenarios" / "*.json")):
@@ -42,11 +47,32 @@ def main() -> int:
             exp = c.get("expect", c.get("payload"))
             acc = ([exp] if exp is not None else []) + c.get("accept", [])
             cases[(d["id"], c["id"])] = (acc, c.get("documented", {}), c.get("known_issues", {}))
+    declared = [(c["name"], c["version"]) for c in data["clients"]]
+    selected = [(s["id"], case_id) for s in data["scenarios"] for case_id in s["cases"]]
+    if args.matrix:
+        config = tomllib.loads((ROOT / "clients.toml").read_text())
+        pins = {(name, v) for name, spec in config.items() for v in spec["matrix"]}
+        if set(declared) != pins or set(selected) != set(cases):
+            print("Matrix does not cover the configured client versions and scenarios")
+            return 1
+    expected = {(name, ver, sid, cid) for name, ver in declared for sid, cid in selected}
+    actual = {(r["client"], r["client_version"], r["scenario"], r["case"]) for r in data["results"]}
+    if (not expected or expected != actual or len(actual) != len(data["results"])
+            or len(expected) != len(declared) * len(selected)):
+        print("Missing, unexpected or duplicate observations")
+        return 1
     disagreements = []
     counts = collections.Counter()
     for r in data["results"]:
         acc, doc, issues = cases[(r["scenario"], r["case"])]
         wire, pinned = r["wire"], doc.get(r["client"])
+        call = wire["tools_call"]
+        if (wire["tools_call_count"] != int(call is not None)
+                or wire["methods"].count("tools/call") != wire["tools_call_count"]
+                or (call is not None and call.get("method") != "tools/call")
+                or tag((call or {}).get("params", {}).get("arguments")) != tag(wire["arguments"])):
+            print("Inconsistent captured call", r["client"], r["client_version"], r["case"])
+            return 1
         if r.get("command") is None:
             verdict = "UNSUPPORTED"  # the client has no way to express this invocation style
         elif wire["tools_call_count"] == 0:
@@ -69,11 +95,18 @@ def main() -> int:
             disagreements.append((r["client"], r["client_version"], r["scenario"], r["case"], r["status"], verdict))
     totals = data["summary"]["totals"]
     summary_ok = all(totals[s] == counts.get(s, 0) for s in ("PASS", "FAIL", "DOCUMENTED_LIMITATION", "UNSUPPORTED", "ERROR"))
+    summary_ok = summary_ok and totals["total"] == len(expected)
+    by_client = collections.defaultdict(collections.Counter)
+    for row in data["results"]:
+        by_client[f"{row['client']}@{row['client_version']}"][row["status"]] += 1
+    expected_counts = {k: {s: counter.get(s, 0) for s in totals if s != "total"} | {"total": sum(counter.values())}
+                       for k, counter in by_client.items()}
+    summary_ok = summary_ok and data["summary"]["by_client"] == expected_counts
     print(f"{len(data['results'])} results re-derived from wire captures: " + ", ".join(f"{k}={v}" for k, v in sorted(counts.items())))
     print(f"disagreements with recorded status: {len(disagreements)}; summary totals consistent: {summary_ok}")
     for d in disagreements:
         print("  ", d)
-    return 0 if not disagreements and summary_ok else 1
+    return 0 if not disagreements and summary_ok and not counts["ERROR"] else 1
 
 
 if __name__ == "__main__":

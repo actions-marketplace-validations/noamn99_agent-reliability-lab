@@ -26,7 +26,7 @@ def build(results: dict[str, Any]) -> dict[str, Any]:
         cid = f"{r['scenario']}/{r['case']}"
         if cid not in needed:
             continue
-        entry = cases.setdefault(cid, {"title": r["title"], "basis": r.get("basis", ""), "expected": r["expected"],
+        entry = cases.setdefault(cid, {"title": r.get("title", r["case"]), "basis": r.get("basis", ""), "expected": r["expected"],
                                        "outcomes": {}})
         entry["outcomes"].setdefault(r["client"], {})[r["client_version"]] = {
             "status": r["status"],
@@ -36,6 +36,11 @@ def build(results: dict[str, Any]) -> dict[str, Any]:
             "known_issues": r.get("known_issues", []),
             "documented_source": (r.get("documented") or {}).get("source"),
         }
+    for cid, case in cases.items():
+        for client in results["clients"]:
+            row = case["outcomes"].get(client["name"], {}).get(client["version"])
+            if not row or row["status"] == "ERROR":
+                raise ValueError(f"missing measurement for {cid} on {client['name']}@{client['version']}")
     missing = sorted(needed - set(cases))
     clients: dict[str, list[str]] = {}
     for c in results["clients"]:

@@ -13,7 +13,7 @@ from typing import Any, Callable
 from .schema_util import SCALARS, deref, is_null_schema, json_types, may_be_string, union_branches
 
 SAFE_INT = 2 ** 53 - 1
-ID_NAME = re.compile(r"(^id$|_id$|Id$|^ids?_|snowflake|_ts$|timestamp_ns)", re.IGNORECASE)
+ID_NAME = re.compile(r"(?i:^id$|_id$|^ids?_|snowflake|_ts$|timestamp_ns)|(?:Id|ID)$")
 
 
 @dataclass(frozen=True)
@@ -29,10 +29,15 @@ class Rule:
     summary: str
     cases: tuple[str, ...]           # "scenario/case" ids that provide the evidence
     recommendation: str
-    fix_evidence: tuple[str, ...] = ()  # cases that show the recommended form works
-    scope: str = "key=value / flag-style arguments in CLI clients; full JSON payloads were forwarded unchanged."
+    # Each pair links a measured input case to a test of the recommended form for that input.
+    fix_pairs: tuple[tuple[str, str], ...] = ()
+    scope: str = "key=value / flag-style arguments in CLI clients."
     # detect returns None, a detail string (evidence = all cases), or (detail, evidence cases for this shape)
     detect: Callable[[str, Any, dict[str, Any]], str | tuple[str, tuple[str, ...]] | None] = field(default=lambda n, s, r: None, compare=False)
+
+    @property
+    def fix_evidence(self) -> tuple[str, ...]:
+        return tuple(fix for _, fix in self.fix_pairs)
 
 
 def _ref_param(name: str, schema: Any, root: dict[str, Any]) -> str | None:
@@ -126,19 +131,15 @@ def _container_type_array(name: str, schema: Any, root: dict[str, Any]) -> str |
     if not isinstance(schema, dict):
         return None
     t = schema.get("type")
-    if not isinstance(t, list):
+    if not isinstance(t, list) or len(t) != 2:
         return None
-    rest = [x for x in t if x != "null"]
-    if len(rest) < 2 or "string" in rest or not ({"array", "object"} & set(rest)):
+    if set(t) == {"array", "object"}:
+        cases = (_U + "type-array-array-object-array", _U + "type-array-array-object-object")
+    elif set(t) == {"integer", "array"}:
+        cases = (_U + "type-array-integer-array-array", _U + "type-array-integer-array-integer")
+    else:
         return None
-    cases: list[str] = []
-    if "array" in rest:
-        cases.append(_U + ("type-array-integer-array-array" if "object" not in rest else "type-array-array-object-array"))
-    if "object" in rest:
-        cases.append(_U + "type-array-array-object-object")
-    if set(rest) & SCALARS:
-        cases.append(_U + "type-array-integer-array-integer")
-    return "type [" + ", ".join(t) + "]", tuple(cases)
+    return "type [" + ", ".join(t) + "]", cases
 
 
 def _nullable_non_string(name: str, schema: Any, root: dict[str, Any]) -> str | None:
@@ -182,6 +183,9 @@ def _large_integer(name: str, schema: Any, root: dict[str, Any]) -> str | None:
     if types - {"null"} != {"integer"}:
         return None
     maximum = target.get("maximum", target.get("exclusiveMaximum"))
+    minimum = target.get("minimum", target.get("exclusiveMinimum"))
+    if isinstance(minimum, (int, float)) and minimum < -SAFE_INT:
+        return f"integer with minimum {minimum} outside the safe integer range"
     if isinstance(maximum, (int, float)) and maximum <= SAFE_INT:
         return None
     fmt = target.get("format")
@@ -204,7 +208,7 @@ RULES: tuple[Rule, ...] = (
         recommendation=("Inline the referenced definition for top-level parameters, or add an explicit sibling "
                         "'type' next to the $ref (for example {\"$ref\": \"#/$defs/Node\", \"type\": \"object\"}). "
                         "Nested $ref inside the parameter are not affected."),
-        fix_evidence=("schema-refs/ref-with-type-sibling",),
+        fix_pairs=(("schema-refs/ref-object", "schema-refs/ref-with-type-sibling"),),
         detect=_ref_param,
     ),
     Rule(
@@ -213,7 +217,7 @@ RULES: tuple[Rule, ...] = (
         summary="Some CLI clients crash while building arguments for a property whose schema is the boolean 'true'.",
         cases=("boolean-subschemas/true-schema-text",),
         recommendation="Use the equivalent empty schema {} instead of true for unconstrained parameters.",
-        fix_evidence=("empty-subschemas/empty-schema-text",),
+        fix_pairs=(("boolean-subschemas/true-schema-text", "empty-subschemas/empty-schema-text"),),
         detect=_boolean_property,
     ),
     Rule(
@@ -238,11 +242,12 @@ RULES: tuple[Rule, ...] = (
     ),
     Rule(
         id="ARL005",
-        title="Integer parameter that may carry values above 2^53",
-        summary=("JavaScript-based clients cannot represent integers above 2^53 exactly. Measured releases either "
-                 "rounded them silently, sent them as strings, or rejected them."),
+        title="Integer parameter that may exceed the safe integer range",
+        summary=("Some clients round, stringify or reject integers outside the range from "
+                 "-(2^53 - 1) to 2^53 - 1. An identifier-like name is a hint about possible values."),
         cases=("large-numbers/unsafe-integer-kv", "large-numbers/unsafe-integer-json"),
-        recommendation="Declare large identifiers as strings (for example {\"type\": \"string\", \"pattern\": \"^[0-9]+$\"}).",
+        recommendation="Declare large identifiers as strings. Full JSON payloads can also lose precision or be rejected.",
+        scope="Both key=value and full JSON payloads. The measured value was 9007199254740993.",
         detect=_large_integer,
     ),
 )
@@ -262,16 +267,17 @@ RULES = RULES + (
     ),
     Rule(
         id="ARL007",
-        title="Type array that includes array or object",
-        summary=("FastMCP's CLI decodes JSON arrays and objects for an anyOf union but not for the equivalent JSON "
-                 "Schema type array: with {\"type\": [\"array\", \"object\"]} or [\"integer\", \"array\"], "
-                 "key=value input such as [1] or {\"a\":1} reaches the server as a string."),
+        title="Type array combining array with object or integer",
+        summary=("For the affected versions, key=value input such as [1] or {\"a\":1} reaches the server "
+                 "as a string. FastMCP 4.2.9 decoded these values with the equivalent anyOf schema."),
         cases=(_U + "type-array-array-object-array", _U + "type-array-array-object-object",
                _U + "type-array-integer-array-array", _U + "type-array-integer-array-integer"),
-        recommendation=("Express the union with anyOf, for example {\"anyOf\": [{\"type\": \"array\"}, "
-                        "{\"type\": \"object\"}]}: FastMCP 4.2 and later decode JSON arrays and objects for that "
-                        "form. CLI users can also pass a JSON payload (fastmcp --input-json)."),
-        fix_evidence=(_U + "anyof-array-object-array", _U + "anyof-array-object-object", _U + "anyof-integer-array-array"),
+        recommendation=("For array or object values, use anyOf with one branch for each original type "
+                        "on clients that support it. For scalar values or older clients use fastmcp --input-json."),
+        fix_pairs=((_U + "type-array-array-object-array", _U + "anyof-array-object-array"),
+                   (_U + "type-array-array-object-object", _U + "anyof-array-object-object"),
+                   (_U + "type-array-integer-array-array", _U + "anyof-integer-array-array")),
+        scope="key=value arguments. Verification of anyOf covers array and object inputs only.",
         detect=_container_type_array,
     ),
 )
