@@ -34,6 +34,19 @@
           },
           "mode": {
             "$ref": "#/$defs/Mode"
+          },
+          "typed_tree": {
+            "$ref": "#/$defs/Node",
+            "type": "object"
+          },
+          "tags": {
+            "$ref": "#/$defs/Tags"
+          },
+          "ratio": {
+            "$ref": "#/$defs/Ratio"
+          },
+          "flag": {
+            "$ref": "#/$defs/Flag"
           }
         },
         "$defs": {
@@ -65,6 +78,18 @@
               "fast",
               "safe"
             ]
+          },
+          "Tags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "Ratio": {
+            "type": "number"
+          },
+          "Flag": {
+            "type": "boolean"
           }
         }
       }
@@ -129,6 +154,57 @@
       }
     },
     {
+      "id": "ref-array",
+      "title": "$ref → array",
+      "args": [
+        "tags=[\"a\",\"b\"]"
+      ],
+      "expect": {
+        "tags": [
+          "a",
+          "b"
+        ]
+      },
+      "basis": "The $ref resolves to type: array.",
+      "known_issues": {
+        "fastmcp": [
+          "https://github.com/PrefectHQ/fastmcp/issues/6929"
+        ]
+      }
+    },
+    {
+      "id": "ref-number",
+      "title": "$ref → number",
+      "args": [
+        "ratio=2.5"
+      ],
+      "expect": {
+        "ratio": 2.5
+      },
+      "basis": "The $ref resolves to type: number.",
+      "known_issues": {
+        "fastmcp": [
+          "https://github.com/PrefectHQ/fastmcp/issues/6929"
+        ]
+      }
+    },
+    {
+      "id": "ref-boolean",
+      "title": "$ref → boolean",
+      "args": [
+        "flag=true"
+      ],
+      "expect": {
+        "flag": true
+      },
+      "basis": "The $ref resolves to type: boolean.",
+      "known_issues": {
+        "fastmcp": [
+          "https://github.com/PrefectHQ/fastmcp/issues/6929"
+        ]
+      }
+    },
+    {
       "id": "ref-enum",
       "title": "$ref → string enum",
       "args": [
@@ -138,6 +214,24 @@
         "mode": "fast"
       },
       "basis": "The $ref resolves to a string enum."
+    },
+    {
+      "id": "ref-with-type-sibling",
+      "title": "$ref with sibling type: object → object",
+      "args": [
+        "typed_tree={\"name\":\"a\",\"children\":[{\"name\":\"b\"}]}"
+      ],
+      "expect": {
+        "typed_tree": {
+          "name": "a",
+          "children": [
+            {
+              "name": "b"
+            }
+          ]
+        }
+      },
+      "basis": "Same definition as ref-object, plus an explicit sibling \"type\": \"object\" (allowed next to $ref in JSON Schema 2019-09+). Measures whether the sibling type is enough for CLI coercion."
     },
     {
       "id": "json-payload",

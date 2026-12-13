@@ -98,7 +98,10 @@ def execute(client: ClientInstall, scenario: Scenario, case: Case, timeout: floa
             stderr = exc.stderr.decode() if isinstance(exc.stderr, bytes) else (exc.stderr or "")
         duration = time.monotonic() - start
         messages = _read_capture(capture_path)
-        display = [part.replace(str(work), "<tmp>").replace(sys.executable, "python") for part in command]
+        display = [part.replace(str(work), "<tmp>").replace(sys.executable, "python").replace(str(ROOT), "<repo>")
+                   for part in command]
+        stdout = stdout.replace(str(ROOT), "<repo>")
+        stderr = stderr.replace(str(ROOT), "<repo>")
         display[0] = Path(command[0]).name
         return Execution(display, code, round(duration, 3), _truncate(stdout.replace(str(work), "<tmp>")),
                          _truncate(stderr.replace(str(work), "<tmp>")), timed_out, messages)

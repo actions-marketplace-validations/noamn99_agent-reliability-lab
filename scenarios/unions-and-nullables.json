@@ -44,6 +44,57 @@
                 "type": "string"
               }
             ]
+          },
+          "num_or_bool_list": {
+            "type": [
+              "number",
+              "boolean"
+            ]
+          },
+          "arr_or_null": {
+            "anyOf": [
+              {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "maybe_num": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "maybe_bool": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "int_or_bool": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "boolean"
+              }
+            ]
+          },
+          "int_or_bool_list": {
+            "type": [
+              "integer",
+              "boolean"
+            ]
           }
         }
       }
@@ -176,6 +227,95 @@
       ],
       "informational": true,
       "basis": "Both readings are valid against the schema; the observed choice is recorded but either passes."
+    },
+    {
+      "id": "type-array-number-boolean",
+      "title": "type [number, boolean] ← true",
+      "args": [
+        "num_or_bool_list=true"
+      ],
+      "expect": {
+        "num_or_bool_list": true
+      },
+      "basis": "Type-array form of the number|boolean union; neither type accepts a string. FastMCP's coerce_value() only handles a string-valued 'type'; a type list falls through to the string default (not the documented union pass-through)."
+    },
+    {
+      "id": "array-or-null-array",
+      "title": "array | null ← JSON array",
+      "args": [
+        "arr_or_null=[\"a\",\"b\"]"
+      ],
+      "expect": {
+        "arr_or_null": [
+          "a",
+          "b"
+        ]
+      },
+      "basis": "Valid value for the array branch."
+    },
+    {
+      "id": "array-or-null-null",
+      "title": "array | null ← null",
+      "args": [
+        "arr_or_null=null"
+      ],
+      "expect": {
+        "arr_or_null": null
+      },
+      "basis": "Valid value for the null branch."
+    },
+    {
+      "id": "nullable-number-value",
+      "title": "[number, null] ← 2.5",
+      "args": [
+        "maybe_num=2.5"
+      ],
+      "expect": {
+        "maybe_num": 2.5
+      },
+      "basis": "Valid value for the number branch."
+    },
+    {
+      "id": "nullable-boolean-value",
+      "title": "boolean | null ← true",
+      "args": [
+        "maybe_bool=true"
+      ],
+      "expect": {
+        "maybe_bool": true
+      },
+      "basis": "Valid value for the boolean branch."
+    },
+    {
+      "id": "integer-or-boolean-int",
+      "title": "integer | boolean ← 7",
+      "args": [
+        "int_or_bool=7"
+      ],
+      "expect": {
+        "int_or_bool": 7
+      },
+      "basis": "anyOf union of integer and boolean; neither branch accepts a string.",
+      "documented": {
+        "fastmcp": {
+          "reason": "FastMCP intentionally passes scalar values for unions with several non-null branches through as raw strings for the server to validate; only JSON arrays and objects are decoded (coerce_value() in fastmcp/cli/client.py; scope set by #6010/#6012). Not stated in the user-facing CLI docs.",
+          "source": "https://github.com/PrefectHQ/fastmcp/pull/6012",
+          "observed_arguments": {
+            "int_or_bool": "7"
+          }
+        }
+      }
+    },
+    {
+      "id": "type-array-integer-boolean",
+      "title": "type [integer, boolean] ← 7",
+      "args": [
+        "int_or_bool_list=7"
+      ],
+      "expect": {
+        "int_or_bool_list": 7
+      },
+      "basis": "Type-array form of the integer|boolean union. FastMCP's coerce_value() only handles a string-valued 'type'; a type list falls through to the string default (not the documented union pass-through)."
     }
   ]
 }
