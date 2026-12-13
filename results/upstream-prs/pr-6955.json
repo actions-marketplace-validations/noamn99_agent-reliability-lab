@@ -4,9 +4,9 @@
     "name": "agent-reliability-lab",
     "version": "0.2.0"
   },
-  "started_at": "2026-12-13T13:00:30+00:00",
-  "finished_at": "2026-12-13T13:01:03+00:00",
-  "duration_s": 32.5,
+  "started_at": "2026-12-13T13:34:38+00:00",
+  "finished_at": "2026-12-13T13:35:44+00:00",
+  "duration_s": 66.1,
   "environment": {
     "os": "Linux-6.12.115+-x86_64-with-glibc2.41",
     "machine": "x86_64",
@@ -15,7 +15,7 @@
     "node": "v24.22.3",
     "npm": "11.21.1",
     "uv": "uv 0.13.8 (x86_64-unknown-linux-gnu)",
-    "git_commit": "f5aa88be3e454c31360e66886b7279bd8a73535e",
+    "git_commit": "8080a7d79d7a103121afd018c2195eb2d8c6389e",
     "git_dirty": false
   },
   "clients": [
@@ -522,7 +522,7 @@
       "title": "array of strings",
       "style": "kv",
       "informational": false,
-      "started_at": "2026-12-13T13:00:30+00:00",
+      "started_at": "2026-12-13T13:34:38+00:00",
       "status": "PASS",
       "reason": "received arguments match the expected wire values",
       "diff": [],
@@ -545,7 +545,7 @@
         "--json"
       ],
       "exit_code": 0,
-      "duration_s": 4.8,
+      "duration_s": 3.993,
       "stdout": "{\n  \"content\": [\n    {\n      \"type\": \"text\",\n      \"text\": \"{\\\"received\\\": {\\\"tags\\\": [\\\"a\\\", \\\"b\\\"]}, \\\"tool\\\": \\\"collect\\\"}\"\n    }\n  ],\n  \"is_error\": false\n}\n",
       "stderr": "",
       "wire": {
@@ -597,7 +597,7 @@
       "title": "array of numbers",
       "style": "kv",
       "informational": false,
-      "started_at": "2026-12-13T13:00:30+00:00",
+      "started_at": "2026-12-13T13:34:38+00:00",
       "status": "PASS",
       "reason": "received arguments match the expected wire values",
       "diff": [],
@@ -621,7 +621,7 @@
         "--json"
       ],
       "exit_code": 0,
-      "duration_s": 4.853,
+      "duration_s": 4.452,
       "stdout": "{\n  \"content\": [\n    {\n      \"type\": \"text\",\n      \"text\": \"{\\\"received\\\": {\\\"nums\\\": [1, 2.5, -3]}, \\\"tool\\\": \\\"collect\\\"}\"\n    }\n  ],\n  \"is_error\": false\n}\n",
       "stderr": "",
       "wire": {
@@ -675,7 +675,7 @@
       "title": "array of objects",
       "style": "kv",
       "informational": false,
-      "started_at": "2026-12-13T13:00:30+00:00",
+      "started_at": "2026-12-13T13:34:38+00:00",
       "status": "PASS",
       "reason": "received arguments match the expected wire values",
       "diff": [],
@@ -702,7 +702,7 @@
         "--json"
       ],
       "exit_code": 0,
-      "duration_s": 4.409,
+      "duration_s": 4.508,
       "stdout": "{\n  \"content\": [\n    {\n      \"type\": \"text\",\n      \"text\": \"{\\\"received\\\": {\\\"items\\\": [{\\\"id\\\": 1}, {\\\"id\\\": 2}]}, \\\"tool\\\": \\\"collect\\\"}\"\n    }\n  ],\n  \"is_error\": false\n}\n",
       "stderr": "",
       "wire": {
@@ -762,7 +762,7 @@
       "title": "empty array",
       "style": "kv",
       "informational": false,
-      "started_at": "2026-12-13T13:00:30+00:00",
+      "started_at": "2026-12-13T13:34:38+00:00",
       "status": "PASS",
       "reason": "received arguments match the expected wire values",
       "diff": [],
@@ -782,7 +782,7 @@
         "--json"
       ],
       "exit_code": 0,
-      "duration_s": 4.961,
+      "duration_s": 3.896,
       "stdout": "{\n  \"content\": [\n    {\n      \"type\": \"text\",\n      \"text\": \"{\\\"received\\\": {\\\"tags\\\": []}, \\\"tool\\\": \\\"collect\\\"}\"\n    }\n  ],\n  \"is_error\": false\n}\n",
       "stderr": "",
       "wire": {
@@ -828,7 +828,7 @@
       "title": "string members that look like other types",
       "style": "kv",
       "informational": false,
-      "started_at": "2026-12-13T13:00:30+00:00",
+      "started_at": "2026-12-13T13:34:42+00:00",
       "status": "PASS",
       "reason": "received arguments match the expected wire values",
       "diff": [],
@@ -852,7 +852,7 @@
         "--json"
       ],
       "exit_code": 0,
-      "duration_s": 4.805,
+      "duration_s": 4.651,
       "stdout": "{\n  \"content\": [\n    {\n      \"type\": \"text\",\n      \"text\": \"{\\\"received\\\": {\\\"tags\\\": [\\\"1\\\", \\\"true\\\", \\\"null\\\"]}, \\\"tool\\\": \\\"collect\\\"}\"\n    }\n  ],\n  \"is_error\": false\n}\n",
       "stderr": "",
       "wire": {
@@ -906,7 +906,7 @@
       "title": "items: true (boolean subschema)",
       "style": "kv",
       "informational": false,
-      "started_at": "2026-12-13T13:00:30+00:00",
+      "started_at": "2026-12-13T13:34:42+00:00",
       "status": "PASS",
       "reason": "received arguments match the expected wire values",
       "diff": [],
@@ -931,7 +931,7 @@
         "--json"
       ],
       "exit_code": 0,
-      "duration_s": 4.761,
+      "duration_s": 4.754,
       "stdout": "{\n  \"content\": [\n    {\n      \"type\": \"text\",\n      \"text\": \"{\\\"received\\\": {\\\"anything\\\": [1, \\\"ok\\\", true, null]}, \\\"tool\\\": \\\"collect\\\"}\"\n    }\n  ],\n  \"is_error\": false\n}\n",
       "stderr": "",
       "wire": {
@@ -987,7 +987,7 @@
       "title": "full JSON payload",
       "style": "json",
       "informational": false,
-      "started_at": "2026-12-13T13:00:30+00:00",
+      "started_at": "2026-12-13T13:34:42+00:00",
       "status": "PASS",
       "reason": "received arguments match the expected wire values",
       "diff": [],
@@ -1022,7 +1022,7 @@
         "--json"
       ],
       "exit_code": 0,
-      "duration_s": 4.899,
+      "duration_s": 4.765,
       "stdout": "{\n  \"content\": [\n    {\n      \"type\": \"text\",\n      \"text\": \"{\\\"received\\\": {\\\"anything\\\": [{}, [], \\\"x\\\"], \\\"items\\\": [{\\\"id\\\": 1}], \\\"nums\\\": [0, -0.5], \\\"tags\\\": []}, \\\"tool\\\": \\\"collect\\\"}\"\n    }\n  ],\n  \"is_error\": false\n}\n",
       "stderr": "",
       "wire": {
@@ -1096,7 +1096,7 @@
       "title": "property: true ← hello",
       "style": "kv",
       "informational": false,
-      "started_at": "2026-12-13T13:00:30+00:00",
+      "started_at": "2026-12-13T13:34:42+00:00",
       "status": "PASS",
       "reason": "received arguments match the expected wire values",
       "diff": [],
@@ -1118,7 +1118,7 @@
         "--json"
       ],
       "exit_code": 0,
-      "duration_s": 4.757,
+      "duration_s": 4.381,
       "stdout": "{\n  \"content\": [\n    {\n      \"type\": \"text\",\n      \"text\": \"{\\\"received\\\": {\\\"value\\\": \\\"hello\\\"}, \\\"tool\\\": \\\"loose\\\"}\"\n    }\n  ],\n  \"is_error\": false\n}\n",
       "stderr": "",
       "wire": {
@@ -1164,7 +1164,7 @@
       "title": "property: {} ← hello (control)",
       "style": "kv",
       "informational": false,
-      "started_at": "2026-12-13T13:00:35+00:00",
+      "started_at": "2026-12-13T13:34:46+00:00",
       "status": "PASS",
       "reason": "received arguments match the expected wire values",
       "diff": [],
@@ -1184,7 +1184,7 @@
         "--json"
       ],
       "exit_code": 0,
-      "duration_s": 3.551,
+      "duration_s": 3.614,
       "stdout": "{\n  \"content\": [\n    {\n      \"type\": \"text\",\n      \"text\": \"{\\\"received\\\": {\\\"anything\\\": \\\"hello\\\"}, \\\"tool\\\": \\\"loose\\\"}\"\n    }\n  ],\n  \"is_error\": false\n}\n",
       "stderr": "",
       "wire": {
@@ -1230,7 +1230,7 @@
       "title": "property: true, full JSON payload",
       "style": "json",
       "informational": false,
-      "started_at": "2026-12-13T13:00:35+00:00",
+      "started_at": "2026-12-13T13:34:46+00:00",
       "status": "PASS",
       "reason": "received arguments match the expected wire values",
       "diff": [],
@@ -1256,7 +1256,7 @@
         "--json"
       ],
       "exit_code": 0,
-      "duration_s": 3.121,
+      "duration_s": 3.545,
       "stdout": "{\n  \"content\": [\n    {\n      \"type\": \"text\",\n      \"text\": \"{\\\"received\\\": {\\\"value\\\": {\\\"nested\\\": [1, 2]}}, \\\"tool\\\": \\\"loose\\\"}\"\n    }\n  ],\n  \"is_error\": false\n}\n",
       "stderr": "",
       "wire": {
@@ -1312,7 +1312,7 @@
       "title": "integer ← 9007199254740993 (key=value)",
       "style": "kv",
       "informational": false,
-      "started_at": "2026-12-13T13:00:35+00:00",
+      "started_at": "2026-12-13T13:34:47+00:00",
       "status": "PASS",
       "reason": "received arguments match the expected wire values",
       "diff": [],
@@ -1332,7 +1332,7 @@
         "--json"
       ],
       "exit_code": 0,
-      "duration_s": 3.231,
+      "duration_s": 5.012,
       "stdout": "{\n  \"content\": [\n    {\n      \"type\": \"text\",\n      \"text\": \"{\\\"received\\\": {\\\"big\\\": 9007199254740993}, \\\"tool\\\": \\\"bigint\\\"}\"\n    }\n  ],\n  \"is_error\": false\n}\n",
       "stderr": "",
       "wire": {
@@ -1378,7 +1378,7 @@
       "title": "integer ← 9007199254740993 (JSON payload)",
       "style": "json",
       "informational": false,
-      "started_at": "2026-12-13T13:00:35+00:00",
+      "started_at": "2026-12-13T13:34:47+00:00",
       "status": "PASS",
       "reason": "received arguments match the expected wire values",
       "diff": [],
@@ -1399,7 +1399,7 @@
         "--json"
       ],
       "exit_code": 0,
-      "duration_s": 3.441,
+      "duration_s": 3.569,
       "stdout": "{\n  \"content\": [\n    {\n      \"type\": \"text\",\n      \"text\": \"{\\\"received\\\": {\\\"big\\\": 9007199254740993}, \\\"tool\\\": \\\"bigint\\\"}\"\n    }\n  ],\n  \"is_error\": false\n}\n",
       "stderr": "",
       "wire": {
@@ -1445,7 +1445,7 @@
       "title": "three-level object",
       "style": "kv",
       "informational": false,
-      "started_at": "2026-12-13T13:00:35+00:00",
+      "started_at": "2026-12-13T13:34:50+00:00",
       "status": "PASS",
       "reason": "received arguments match the expected wire values",
       "diff": [],
@@ -1471,7 +1471,7 @@
         "--json"
       ],
       "exit_code": 0,
-      "duration_s": 3.211,
+      "duration_s": 3.797,
       "stdout": "{\n  \"content\": [\n    {\n      \"type\": \"text\",\n      \"text\": \"{\\\"received\\\": {\\\"options\\\": {\\\"a\\\": {\\\"b\\\": {\\\"c\\\": 1}}}}, \\\"tool\\\": \\\"configure\\\"}\"\n    }\n  ],\n  \"is_error\": false\n}\n",
       "stderr": "",
       "wire": {
@@ -1529,7 +1529,7 @@
       "title": "empty object",
       "style": "kv",
       "informational": false,
-      "started_at": "2026-12-13T13:00:35+00:00",
+      "started_at": "2026-12-13T13:34:50+00:00",
       "status": "PASS",
       "reason": "received arguments match the expected wire values",
       "diff": [],
@@ -1549,7 +1549,7 @@
         "--json"
       ],
       "exit_code": 0,
-      "duration_s": 2.968,
+      "duration_s": 3.558,
       "stdout": "{\n  \"content\": [\n    {\n      \"type\": \"text\",\n      \"text\": \"{\\\"received\\\": {\\\"options\\\": {}}, \\\"tool\\\": \\\"configure\\\"}\"\n    }\n  ],\n  \"is_error\": false\n}\n",
       "stderr": "",
       "wire": {
@@ -1595,7 +1595,7 @@
       "title": "__proto__, constructor, dotted, empty and non-ASCII keys",
       "style": "kv",
       "informational": false,
-      "started_at": "2026-12-13T13:00:35+00:00",
+      "started_at": "2026-12-13T13:34:50+00:00",
       "status": "PASS",
       "reason": "received arguments match the expected wire values",
       "diff": [],
@@ -1623,7 +1623,7 @@
         "--json"
       ],
       "exit_code": 0,
-      "duration_s": 3.504,
+      "duration_s": 3.243,
       "stdout": "{\n  \"content\": [\n    {\n      \"type\": \"text\",\n      \"text\": \"{\\\"received\\\": {\\\"options\\\": {\\\"\\\": \\\"empty\\\", \\\"__proto__\\\": {\\\"polluted\\\": true}, \\\"a.b\\\": 1, \\\"constructor\\\": \\\"x\\\", \\\"ünï\\\": \\\"ok\\\"}}, \\\"tool\\\": \\\"configure\\\"}\"\n    }\n  ],\n  \"is_error\": false\n}\n",
       "stderr": "",
       "wire": {
@@ -1685,7 +1685,7 @@
       "title": "object with declared nested integer",
       "style": "kv",
       "informational": false,
-      "started_at": "2026-12-13T13:00:35+00:00",
+      "started_at": "2026-12-13T13:34:52+00:00",
       "status": "PASS",
       "reason": "received arguments match the expected wire values",
       "diff": [],
@@ -1709,7 +1709,7 @@
         "--json"
       ],
       "exit_code": 0,
-      "duration_s": 3.213,
+      "duration_s": 4.274,
       "stdout": "{\n  \"content\": [\n    {\n      \"type\": \"text\",\n      \"text\": \"{\\\"received\\\": {\\\"settings\\\": {\\\"retry\\\": {\\\"max\\\": 3}}}, \\\"tool\\\": \\\"configure\\\"}\"\n    }\n  ],\n  \"is_error\": false\n}\n",
       "stderr": "",
       "wire": {
@@ -1763,7 +1763,7 @@
       "title": "full JSON payload",
       "style": "json",
       "informational": false,
-      "started_at": "2026-12-13T13:00:38+00:00",
+      "started_at": "2026-12-13T13:34:54+00:00",
       "status": "PASS",
       "reason": "received arguments match the expected wire values",
       "diff": [],
@@ -1799,7 +1799,7 @@
         "--json"
       ],
       "exit_code": 0,
-      "duration_s": 4.105,
+      "duration_s": 4.075,
       "stdout": "{\n  \"content\": [\n    {\n      \"type\": \"text\",\n      \"text\": \"{\\\"received\\\": {\\\"options\\\": {\\\"__proto__\\\": {\\\"x\\\": 1}, \\\"a\\\": [1, {\\\"b\\\": null}]}, \\\"settings\\\": {\\\"retry\\\": {\\\"max\\\": 0}}}, \\\"tool\\\": \\\"configure\\\"}\"\n    }\n  ],\n  \"is_error\": false\n}\n",
       "stderr": "",
       "wire": {
@@ -1875,7 +1875,7 @@
       "title": "$ref → recursive object",
       "style": "kv",
       "informational": false,
-      "started_at": "2026-12-13T13:00:38+00:00",
+      "started_at": "2026-12-13T13:34:54+00:00",
       "status": "FAIL",
       "reason": "received arguments differ from the expected wire values",
       "diff": [
@@ -1906,7 +1906,7 @@
         "--json"
       ],
       "exit_code": 0,
-      "duration_s": 3.879,
+      "duration_s": 4.093,
       "stdout": "{\n  \"content\": [\n    {\n      \"type\": \"text\",\n      \"text\": \"{\\\"received\\\": {\\\"tree\\\": \\\"{\\\\\\\"name\\\\\\\":\\\\\\\"a\\\\\\\",\\\\\\\"children\\\\\\\":[{\\\\\\\"name\\\\\\\":\\\\\\\"b\\\\\\\"}]}\\\"}, \\\"tool\\\": \\\"tree_ops\\\"}\"\n    }\n  ],\n  \"is_error\": false\n}\n",
       "stderr": "",
       "wire": {
@@ -1952,7 +1952,7 @@
       "title": "anyOf[$ref, null] → object",
       "style": "kv",
       "informational": false,
-      "started_at": "2026-12-13T13:00:38+00:00",
+      "started_at": "2026-12-13T13:34:54+00:00",
       "status": "FAIL",
       "reason": "received arguments differ from the expected wire values",
       "diff": [
@@ -1978,7 +1978,7 @@
         "--json"
       ],
       "exit_code": 0,
-      "duration_s": 3.918,
+      "duration_s": 3.58,
       "stdout": "{\n  \"content\": [\n    {\n      \"type\": \"text\",\n      \"text\": \"{\\\"received\\\": {\\\"maybe_tree\\\": \\\"{\\\\\\\"name\\\\\\\":\\\\\\\"x\\\\\\\"}\\\"}, \\\"tool\\\": \\\"tree_ops\\\"}\"\n    }\n  ],\n  \"is_error\": false\n}\n",
       "stderr": "",
       "wire": {
@@ -2024,7 +2024,7 @@
       "title": "$ref → integer",
       "style": "kv",
       "informational": false,
-      "started_at": "2026-12-13T13:00:38+00:00",
+      "started_at": "2026-12-13T13:34:56+00:00",
       "status": "FAIL",
       "reason": "received arguments differ from the expected wire values",
       "diff": [
@@ -2048,7 +2048,7 @@
         "--json"
       ],
       "exit_code": 0,
-      "duration_s": 3.595,
+      "duration_s": 3.406,
       "stdout": "{\n  \"content\": [\n    {\n      \"type\": \"text\",\n      \"text\": \"{\\\"received\\\": {\\\"count\\\": \\\"5\\\"}, \\\"tool\\\": \\\"tree_ops\\\"}\"\n    }\n  ],\n  \"is_error\": false\n}\n",
       "stderr": "",
       "wire": {
@@ -2094,7 +2094,7 @@
       "title": "$ref → array",
       "style": "kv",
       "informational": false,
-      "started_at": "2026-12-13T13:00:38+00:00",
+      "started_at": "2026-12-13T13:34:57+00:00",
       "status": "FAIL",
       "reason": "received arguments differ from the expected wire values",
       "diff": [
@@ -2121,7 +2121,7 @@
         "--json"
       ],
       "exit_code": 0,
-      "duration_s": 4.601,
+      "duration_s": 3.822,
       "stdout": "{\n  \"content\": [\n    {\n      \"type\": \"text\",\n      \"text\": \"{\\\"received\\\": {\\\"tags\\\": \\\"[\\\\\\\"a\\\\\\\",\\\\\\\"b\\\\\\\"]\\\"}, \\\"tool\\\": \\\"tree_ops\\\"}\"\n    }\n  ],\n  \"is_error\": false\n}\n",
       "stderr": "",
       "wire": {
@@ -2167,7 +2167,7 @@
       "title": "$ref → number",
       "style": "kv",
       "informational": false,
-      "started_at": "2026-12-13T13:00:39+00:00",
+      "started_at": "2026-12-13T13:34:58+00:00",
       "status": "FAIL",
       "reason": "received arguments differ from the expected wire values",
       "diff": [
@@ -2191,7 +2191,7 @@
         "--json"
       ],
       "exit_code": 0,
-      "duration_s": 3.51,
+      "duration_s": 4.346,
       "stdout": "{\n  \"content\": [\n    {\n      \"type\": \"text\",\n      \"text\": \"{\\\"received\\\": {\\\"ratio\\\": \\\"2.5\\\"}, \\\"tool\\\": \\\"tree_ops\\\"}\"\n    }\n  ],\n  \"is_error\": false\n}\n",
       "stderr": "",
       "wire": {
@@ -2237,7 +2237,7 @@
       "title": "$ref → boolean",
       "style": "kv",
       "informational": false,
-      "started_at": "2026-12-13T13:00:39+00:00",
+      "started_at": "2026-12-13T13:34:58+00:00",
       "status": "FAIL",
       "reason": "received arguments differ from the expected wire values",
       "diff": [
@@ -2261,7 +2261,7 @@
         "--json"
       ],
       "exit_code": 0,
-      "duration_s": 4.261,
+      "duration_s": 3.831,
       "stdout": "{\n  \"content\": [\n    {\n      \"type\": \"text\",\n      \"text\": \"{\\\"received\\\": {\\\"flag\\\": \\\"true\\\"}, \\\"tool\\\": \\\"tree_ops\\\"}\"\n    }\n  ],\n  \"is_error\": false\n}\n",
       "stderr": "",
       "wire": {
@@ -2307,7 +2307,7 @@
       "title": "$ref → string enum",
       "style": "kv",
       "informational": false,
-      "started_at": "2026-12-13T13:00:39+00:00",
+      "started_at": "2026-12-13T13:34:59+00:00",
       "status": "PASS",
       "reason": "received arguments match the expected wire values",
       "diff": [],
@@ -2327,7 +2327,7 @@
         "--json"
       ],
       "exit_code": 0,
-      "duration_s": 2.65,
+      "duration_s": 4.146,
       "stdout": "{\n  \"content\": [\n    {\n      \"type\": \"text\",\n      \"text\": \"{\\\"received\\\": {\\\"mode\\\": \\\"fast\\\"}, \\\"tool\\\": \\\"tree_ops\\\"}\"\n    }\n  ],\n  \"is_error\": false\n}\n",
       "stderr": "",
       "wire": {
@@ -2373,7 +2373,7 @@
       "title": "$ref with sibling type: object → object",
       "style": "kv",
       "informational": false,
-      "started_at": "2026-12-13T13:00:41+00:00",
+      "started_at": "2026-12-13T13:35:01+00:00",
       "status": "PASS",
       "reason": "received arguments match the expected wire values",
       "diff": [],
@@ -2400,7 +2400,7 @@
         "--json"
       ],
       "exit_code": 0,
-      "duration_s": 3.405,
+      "duration_s": 3.934,
       "stdout": "{\n  \"content\": [\n    {\n      \"type\": \"text\",\n      \"text\": \"{\\\"received\\\": {\\\"typed_tree\\\": {\\\"children\\\": [{\\\"name\\\": \\\"b\\\"}], \\\"name\\\": \\\"a\\\"}}, \\\"tool\\\": \\\"tree_ops\\\"}\"\n    }\n  ],\n  \"is_error\": false\n}\n",
       "stderr": "",
       "wire": {
@@ -2460,7 +2460,7 @@
       "title": "full JSON payload",
       "style": "json",
       "informational": false,
-      "started_at": "2026-12-13T13:00:42+00:00",
+      "started_at": "2026-12-13T13:35:02+00:00",
       "status": "PASS",
       "reason": "received arguments match the expected wire values",
       "diff": [],
@@ -2492,7 +2492,7 @@
         "--json"
       ],
       "exit_code": 0,
-      "duration_s": 3.64,
+      "duration_s": 4.556,
       "stdout": "{\n  \"content\": [\n    {\n      \"type\": \"text\",\n      \"text\": \"{\\\"received\\\": {\\\"count\\\": 0, \\\"maybe_tree\\\": null, \\\"mode\\\": \\\"safe\\\", \\\"tree\\\": {\\\"children\\\": [{\\\"children\\\": [], \\\"name\\\": \\\"leaf\\\"}], \\\"name\\\": \\\"root\\\"}}, \\\"tool\\\": \\\"tree_ops\\\"}\"\n    }\n  ],\n  \"is_error\": false\n}\n",
       "stderr": "",
       "wire": {
@@ -2560,7 +2560,7 @@
       "title": "string ← {}",
       "style": "kv",
       "informational": false,
-      "started_at": "2026-12-13T13:00:42+00:00",
+      "started_at": "2026-12-13T13:35:02+00:00",
       "status": "PASS",
       "reason": "received arguments match the expected wire values",
       "diff": [],
@@ -2580,7 +2580,7 @@
         "--json"
       ],
       "exit_code": 0,
-      "duration_s": 4.296,
+      "duration_s": 4.236,
       "stdout": "{\n  \"content\": [\n    {\n      \"type\": \"text\",\n      \"text\": \"{\\\"received\\\": {\\\"text\\\": \\\"{}\\\"}, \\\"tool\\\": \\\"annotate\\\"}\"\n    }\n  ],\n  \"is_error\": false\n}\n",
       "stderr": "",
       "wire": {
@@ -2626,7 +2626,7 @@
       "title": "string ← [1,2]",
       "style": "kv",
       "informational": false,
-      "started_at": "2026-12-13T13:00:42+00:00",
+      "started_at": "2026-12-13T13:35:03+00:00",
       "status": "PASS",
       "reason": "received arguments match the expected wire values",
       "diff": [],
@@ -2646,7 +2646,7 @@
         "--json"
       ],
       "exit_code": 0,
-      "duration_s": 3.931,
+      "duration_s": 4.808,
       "stdout": "{\n  \"content\": [\n    {\n      \"type\": \"text\",\n      \"text\": \"{\\\"received\\\": {\\\"text\\\": \\\"[1,2]\\\"}, \\\"tool\\\": \\\"annotate\\\"}\"\n    }\n  ],\n  \"is_error\": false\n}\n",
       "stderr": "",
       "wire": {
@@ -2692,7 +2692,7 @@
       "title": "string ← {\"a\":1}",
       "style": "kv",
       "informational": false,
-      "started_at": "2026-12-13T13:00:42+00:00",
+      "started_at": "2026-12-13T13:35:05+00:00",
       "status": "PASS",
       "reason": "received arguments match the expected wire values",
       "diff": [],
@@ -2712,7 +2712,7 @@
         "--json"
       ],
       "exit_code": 0,
-      "duration_s": 4.319,
+      "duration_s": 3.578,
       "stdout": "{\n  \"content\": [\n    {\n      \"type\": \"text\",\n      \"text\": \"{\\\"received\\\": {\\\"text\\\": \\\"{\\\\\\\"a\\\\\\\":1}\\\"}, \\\"tool\\\": \\\"annotate\\\"}\"\n    }\n  ],\n  \"is_error\": false\n}\n",
       "stderr": "",
       "wire": {
@@ -2758,7 +2758,7 @@
       "title": "string ← '  padded  '",
       "style": "kv",
       "informational": false,
-      "started_at": "2026-12-13T13:00:42+00:00",
+      "started_at": "2026-12-13T13:35:06+00:00",
       "status": "PASS",
       "reason": "received arguments match the expected wire values",
       "diff": [],
@@ -2778,7 +2778,7 @@
         "--json"
       ],
       "exit_code": 0,
-      "duration_s": 4.094,
+      "duration_s": 4.073,
       "stdout": "{\n  \"content\": [\n    {\n      \"type\": \"text\",\n      \"text\": \"{\\\"received\\\": {\\\"text\\\": \\\"  padded  \\\"}, \\\"tool\\\": \\\"annotate\\\"}\"\n    }\n  ],\n  \"is_error\": false\n}\n",
       "stderr": "",
       "wire": {
@@ -2824,7 +2824,7 @@
       "title": "string ← '' (empty)",
       "style": "kv",
       "informational": false,
-      "started_at": "2026-12-13T13:00:43+00:00",
+      "started_at": "2026-12-13T13:35:06+00:00",
       "status": "PASS",
       "reason": "received arguments match the expected wire values",
       "diff": [],
@@ -2844,7 +2844,7 @@
         "--json"
       ],
       "exit_code": 0,
-      "duration_s": 3.911,
+      "duration_s": 3.753,
       "stdout": "{\n  \"content\": [\n    {\n      \"type\": \"text\",\n      \"text\": \"{\\\"received\\\": {\\\"text\\\": \\\"\\\"}, \\\"tool\\\": \\\"annotate\\\"}\"\n    }\n  ],\n  \"is_error\": false\n}\n",
       "stderr": "",
       "wire": {
@@ -2890,7 +2890,7 @@
       "title": "string ← a=b:c",
       "style": "kv",
       "informational": false,
-      "started_at": "2026-12-13T13:00:43+00:00",
+      "started_at": "2026-12-13T13:35:08+00:00",
       "status": "PASS",
       "reason": "received arguments match the expected wire values",
       "diff": [],
@@ -2910,7 +2910,7 @@
         "--json"
       ],
       "exit_code": 0,
-      "duration_s": 4.375,
+      "duration_s": 3.965,
       "stdout": "{\n  \"content\": [\n    {\n      \"type\": \"text\",\n      \"text\": \"{\\\"received\\\": {\\\"text\\\": \\\"a=b:c\\\"}, \\\"tool\\\": \\\"annotate\\\"}\"\n    }\n  ],\n  \"is_error\": false\n}\n",
       "stderr": "",
       "wire": {
@@ -2956,7 +2956,7 @@
       "title": "string ← URL with query",
       "style": "kv",
       "informational": false,
-      "started_at": "2026-12-13T13:00:45+00:00",
+      "started_at": "2026-12-13T13:35:09+00:00",
       "status": "PASS",
       "reason": "received arguments match the expected wire values",
       "diff": [],
@@ -2976,7 +2976,7 @@
         "--json"
       ],
       "exit_code": 0,
-      "duration_s": 3.31,
+      "duration_s": 3.786,
       "stdout": "{\n  \"content\": [\n    {\n      \"type\": \"text\",\n      \"text\": \"{\\\"received\\\": {\\\"text\\\": \\\"https://example.com/?a=b&c=d\\\"}, \\\"tool\\\": \\\"annotate\\\"}\"\n    }\n  ],\n  \"is_error\": false\n}\n",
       "stderr": "",
       "wire": {
@@ -3022,7 +3022,7 @@
       "title": "string ← 20-digit number",
       "style": "kv",
       "informational": false,
-      "started_at": "2026-12-13T13:00:46+00:00",
+      "started_at": "2026-12-13T13:35:10+00:00",
       "status": "PASS",
       "reason": "received arguments match the expected wire values",
       "diff": [],
@@ -3042,7 +3042,7 @@
         "--json"
       ],
       "exit_code": 0,
-      "duration_s": 4.483,
+      "duration_s": 4.259,
       "stdout": "{\n  \"content\": [\n    {\n      \"type\": \"text\",\n      \"text\": \"{\\\"received\\\": {\\\"id\\\": \\\"12345678901234567890\\\"}, \\\"tool\\\": \\\"annotate\\\"}\"\n    }\n  ],\n  \"is_error\": false\n}\n",
       "stderr": "",
       "wire": {
@@ -3088,7 +3088,7 @@
       "title": "string|null ← hello",
       "style": "kv",
       "informational": false,
-      "started_at": "2026-12-13T13:00:46+00:00",
+      "started_at": "2026-12-13T13:35:10+00:00",
       "status": "PASS",
       "reason": "received arguments match the expected wire values",
       "diff": [],
@@ -3108,7 +3108,7 @@
         "--json"
       ],
       "exit_code": 0,
-      "duration_s": 3.14,
+      "duration_s": 4.112,
       "stdout": "{\n  \"content\": [\n    {\n      \"type\": \"text\",\n      \"text\": \"{\\\"received\\\": {\\\"note\\\": \\\"hello\\\"}, \\\"tool\\\": \\\"annotate\\\"}\"\n    }\n  ],\n  \"is_error\": false\n}\n",
       "stderr": "",
       "wire": {
@@ -3154,7 +3154,7 @@
       "title": "string|null ← null (ambiguous)",
       "style": "kv",
       "informational": true,
-      "started_at": "2026-12-13T13:00:46+00:00",
+      "started_at": "2026-12-13T13:35:12+00:00",
       "status": "PASS",
       "reason": "received arguments match the expected wire values",
       "diff": [],
@@ -3179,7 +3179,7 @@
         "--json"
       ],
       "exit_code": 0,
-      "duration_s": 4.33,
+      "duration_s": 3.551,
       "stdout": "{\n  \"content\": [\n    {\n      \"type\": \"text\",\n      \"text\": \"{\\\"received\\\": {\\\"note\\\": \\\"null\\\"}, \\\"tool\\\": \\\"annotate\\\"}\"\n    }\n  ],\n  \"is_error\": false\n}\n",
       "stderr": "",
       "wire": {
@@ -3225,7 +3225,7 @@
       "title": "boolean ← true",
       "style": "kv",
       "informational": false,
-      "started_at": "2026-12-13T13:00:46+00:00",
+      "started_at": "2026-12-13T13:35:12+00:00",
       "status": "PASS",
       "reason": "received arguments match the expected wire values",
       "diff": [],
@@ -3245,7 +3245,7 @@
         "--json"
       ],
       "exit_code": 0,
-      "duration_s": 3.076,
+      "duration_s": 2.938,
       "stdout": "{\n  \"content\": [\n    {\n      \"type\": \"text\",\n      \"text\": \"{\\\"received\\\": {\\\"flag\\\": true}, \\\"tool\\\": \\\"primitives\\\"}\"\n    }\n  ],\n  \"is_error\": false\n}\n",
       "stderr": "",
       "wire": {
@@ -3291,7 +3291,7 @@
       "title": "boolean ← false",
       "style": "kv",
       "informational": false,
-      "started_at": "2026-12-13T13:00:47+00:00",
+      "started_at": "2026-12-13T13:35:14+00:00",
       "status": "PASS",
       "reason": "received arguments match the expected wire values",
       "diff": [],
@@ -3311,7 +3311,7 @@
         "--json"
       ],
       "exit_code": 0,
-      "duration_s": 4.057,
+      "duration_s": 3.757,
       "stdout": "{\n  \"content\": [\n    {\n      \"type\": \"text\",\n      \"text\": \"{\\\"received\\\": {\\\"flag\\\": false}, \\\"tool\\\": \\\"primitives\\\"}\"\n    }\n  ],\n  \"is_error\": false\n}\n",
       "stderr": "",
       "wire": {
@@ -3357,7 +3357,7 @@
       "title": "integer ← 42",
       "style": "kv",
       "informational": false,
-      "started_at": "2026-12-13T13:00:47+00:00",
+      "started_at": "2026-12-13T13:35:14+00:00",
       "status": "PASS",
       "reason": "received arguments match the expected wire values",
       "diff": [],
@@ -3377,7 +3377,7 @@
         "--json"
       ],
       "exit_code": 0,
-      "duration_s": 2.519,
+      "duration_s": 3.901,
       "stdout": "{\n  \"content\": [\n    {\n      \"type\": \"text\",\n      \"text\": \"{\\\"received\\\": {\\\"count\\\": 42}, \\\"tool\\\": \\\"primitives\\\"}\"\n    }\n  ],\n  \"is_error\": false\n}\n",
       "stderr": "",
       "wire": {
@@ -3423,7 +3423,7 @@
       "title": "integer ← -7",
       "style": "kv",
       "informational": false,
-      "started_at": "2026-12-13T13:00:47+00:00",
+      "started_at": "2026-12-13T13:35:15+00:00",
       "status": "PASS",
       "reason": "received arguments match the expected wire values",
       "diff": [],
@@ -3443,7 +3443,7 @@
         "--json"
       ],
       "exit_code": 0,
-      "duration_s": 4.877,
+      "duration_s": 4.491,
       "stdout": "{\n  \"content\": [\n    {\n      \"type\": \"text\",\n      \"text\": \"{\\\"received\\\": {\\\"count\\\": -7}, \\\"tool\\\": \\\"primitives\\\"}\"\n    }\n  ],\n  \"is_error\": false\n}\n",
       "stderr": "",
       "wire": {
@@ -3489,7 +3489,7 @@
       "title": "number ← 3.25",
       "style": "kv",
       "informational": false,
-      "started_at": "2026-12-13T13:00:48+00:00",
+      "started_at": "2026-12-13T13:35:16+00:00",
       "status": "PASS",
       "reason": "received arguments match the expected wire values",
       "diff": [],
@@ -3509,7 +3509,7 @@
         "--json"
       ],
       "exit_code": 0,
-      "duration_s": 5.019,
+      "duration_s": 4.789,
       "stdout": "{\n  \"content\": [\n    {\n      \"type\": \"text\",\n      \"text\": \"{\\\"received\\\": {\\\"ratio\\\": 3.25}, \\\"tool\\\": \\\"primitives\\\"}\"\n    }\n  ],\n  \"is_error\": false\n}\n",
       "stderr": "",
       "wire": {
@@ -3555,7 +3555,7 @@
       "title": "number ← 10",
       "style": "kv",
       "informational": false,
-      "started_at": "2026-12-13T13:00:49+00:00",
+      "started_at": "2026-12-13T13:35:18+00:00",
       "status": "PASS",
       "reason": "received arguments match the expected wire values",
       "diff": [],
@@ -3575,7 +3575,7 @@
         "--json"
       ],
       "exit_code": 0,
-      "duration_s": 4.553,
+      "duration_s": 4.34,
       "stdout": "{\n  \"content\": [\n    {\n      \"type\": \"text\",\n      \"text\": \"{\\\"received\\\": {\\\"ratio\\\": 10.0}, \\\"tool\\\": \\\"primitives\\\"}\"\n    }\n  ],\n  \"is_error\": false\n}\n",
       "stderr": "",
       "wire": {
@@ -3621,7 +3621,7 @@
       "title": "string ← 123",
       "style": "kv",
       "informational": false,
-      "started_at": "2026-12-13T13:00:49+00:00",
+      "started_at": "2026-12-13T13:35:18+00:00",
       "status": "PASS",
       "reason": "received arguments match the expected wire values",
       "diff": [],
@@ -3641,7 +3641,7 @@
         "--json"
       ],
       "exit_code": 0,
-      "duration_s": 4.344,
+      "duration_s": 4.798,
       "stdout": "{\n  \"content\": [\n    {\n      \"type\": \"text\",\n      \"text\": \"{\\\"received\\\": {\\\"label\\\": \\\"123\\\"}, \\\"tool\\\": \\\"primitives\\\"}\"\n    }\n  ],\n  \"is_error\": false\n}\n",
       "stderr": "",
       "wire": {
@@ -3687,7 +3687,7 @@
       "title": "string ← true",
       "style": "kv",
       "informational": false,
-      "started_at": "2026-12-13T13:00:49+00:00",
+      "started_at": "2026-12-13T13:35:20+00:00",
       "status": "PASS",
       "reason": "received arguments match the expected wire values",
       "diff": [],
@@ -3707,7 +3707,7 @@
         "--json"
       ],
       "exit_code": 0,
-      "duration_s": 3.866,
+      "duration_s": 3.905,
       "stdout": "{\n  \"content\": [\n    {\n      \"type\": \"text\",\n      \"text\": \"{\\\"received\\\": {\\\"label\\\": \\\"true\\\"}, \\\"tool\\\": \\\"primitives\\\"}\"\n    }\n  ],\n  \"is_error\": false\n}\n",
       "stderr": "",
       "wire": {
@@ -3753,7 +3753,7 @@
       "title": "string ← null",
       "style": "kv",
       "informational": false,
-      "started_at": "2026-12-13T13:00:50+00:00",
+      "started_at": "2026-12-13T13:35:21+00:00",
       "status": "PASS",
       "reason": "received arguments match the expected wire values",
       "diff": [],
@@ -3773,7 +3773,7 @@
         "--json"
       ],
       "exit_code": 0,
-      "duration_s": 3.523,
+      "duration_s": 5.456,
       "stdout": "{\n  \"content\": [\n    {\n      \"type\": \"text\",\n      \"text\": \"{\\\"received\\\": {\\\"label\\\": \\\"null\\\"}, \\\"tool\\\": \\\"primitives\\\"}\"\n    }\n  ],\n  \"is_error\": false\n}\n",
       "stderr": "",
       "wire": {
@@ -3819,7 +3819,7 @@
       "title": "string ← 007",
       "style": "kv",
       "informational": false,
-      "started_at": "2026-12-13T13:00:51+00:00",
+      "started_at": "2026-12-13T13:35:22+00:00",
       "status": "PASS",
       "reason": "received arguments match the expected wire values",
       "diff": [],
@@ -3839,7 +3839,7 @@
         "--json"
       ],
       "exit_code": 0,
-      "duration_s": 3.274,
+      "duration_s": 4.653,
       "stdout": "{\n  \"content\": [\n    {\n      \"type\": \"text\",\n      \"text\": \"{\\\"received\\\": {\\\"label\\\": \\\"007\\\"}, \\\"tool\\\": \\\"primitives\\\"}\"\n    }\n  ],\n  \"is_error\": false\n}\n",
       "stderr": "",
       "wire": {
@@ -3885,7 +3885,7 @@
       "title": "string ← 1234567890.123456",
       "style": "kv",
       "informational": false,
-      "started_at": "2026-12-13T13:00:51+00:00",
+      "started_at": "2026-12-13T13:35:23+00:00",
       "status": "PASS",
       "reason": "received arguments match the expected wire values",
       "diff": [],
@@ -3905,7 +3905,7 @@
         "--json"
       ],
       "exit_code": 0,
-      "duration_s": 5.354,
+      "duration_s": 3.983,
       "stdout": "{\n  \"content\": [\n    {\n      \"type\": \"text\",\n      \"text\": \"{\\\"received\\\": {\\\"label\\\": \\\"1234567890.123456\\\"}, \\\"tool\\\": \\\"primitives\\\"}\"\n    }\n  ],\n  \"is_error\": false\n}\n",
       "stderr": "",
       "wire": {
@@ -3951,7 +3951,7 @@
       "title": "all four types in one call",
       "style": "kv",
       "informational": false,
-      "started_at": "2026-12-13T13:00:52+00:00",
+      "started_at": "2026-12-13T13:35:24+00:00",
       "status": "PASS",
       "reason": "received arguments match the expected wire values",
       "diff": [],
@@ -3977,7 +3977,7 @@
         "--json"
       ],
       "exit_code": 0,
-      "duration_s": 4.042,
+      "duration_s": 4.024,
       "stdout": "{\n  \"content\": [\n    {\n      \"type\": \"text\",\n      \"text\": \"{\\\"received\\\": {\\\"count\\\": 3, \\\"flag\\\": true, \\\"label\\\": \\\"hello\\\", \\\"ratio\\\": 0.5}, \\\"tool\\\": \\\"primitives\\\"}\"\n    }\n  ],\n  \"is_error\": false\n}\n",
       "stderr": "",
       "wire": {
@@ -4029,7 +4029,7 @@
       "title": "[integer, null] ← 5",
       "style": "kv",
       "informational": false,
-      "started_at": "2026-12-13T13:00:53+00:00",
+      "started_at": "2026-12-13T13:35:26+00:00",
       "status": "PASS",
       "reason": "received arguments match the expected wire values",
       "diff": [],
@@ -4052,7 +4052,7 @@
         "--json"
       ],
       "exit_code": 0,
-      "duration_s": 5.888,
+      "duration_s": 3.503,
       "stdout": "{\n  \"content\": [\n    {\n      \"type\": \"text\",\n      \"text\": \"{\\\"received\\\": {\\\"maybe_int\\\": 5}, \\\"tool\\\": \\\"pick\\\"}\"\n    }\n  ],\n  \"is_error\": false\n}\n",
       "stderr": "",
       "wire": {
@@ -4098,7 +4098,7 @@
       "title": "[integer, null] ← null",
       "style": "kv",
       "informational": false,
-      "started_at": "2026-12-13T13:00:53+00:00",
+      "started_at": "2026-12-13T13:35:27+00:00",
       "status": "PASS",
       "reason": "received arguments match the expected wire values",
       "diff": [],
@@ -4121,7 +4121,7 @@
         "--json"
       ],
       "exit_code": 0,
-      "duration_s": 4.624,
+      "duration_s": 4.49,
       "stdout": "{\n  \"content\": [\n    {\n      \"type\": \"text\",\n      \"text\": \"{\\\"received\\\": {\\\"maybe_int\\\": null}, \\\"tool\\\": \\\"pick\\\"}\"\n    }\n  ],\n  \"is_error\": false\n}\n",
       "stderr": "",
       "wire": {
@@ -4167,7 +4167,7 @@
       "title": "anyOf[object, null] ← {\"a\":1}",
       "style": "kv",
       "informational": false,
-      "started_at": "2026-12-13T13:00:54+00:00",
+      "started_at": "2026-12-13T13:35:27+00:00",
       "status": "PASS",
       "reason": "received arguments match the expected wire values",
       "diff": [],
@@ -4192,7 +4192,7 @@
         "--json"
       ],
       "exit_code": 0,
-      "duration_s": 4.869,
+      "duration_s": 3.5,
       "stdout": "{\n  \"content\": [\n    {\n      \"type\": \"text\",\n      \"text\": \"{\\\"received\\\": {\\\"obj_or_null\\\": {\\\"a\\\": 1}}, \\\"tool\\\": \\\"pick\\\"}\"\n    }\n  ],\n  \"is_error\": false\n}\n",
       "stderr": "",
       "wire": {
@@ -4242,7 +4242,7 @@
       "title": "anyOf[object, null] ← null",
       "style": "kv",
       "informational": false,
-      "started_at": "2026-12-13T13:00:54+00:00",
+      "started_at": "2026-12-13T13:35:28+00:00",
       "status": "PASS",
       "reason": "received arguments match the expected wire values",
       "diff": [],
@@ -4265,7 +4265,7 @@
         "--json"
       ],
       "exit_code": 0,
-      "duration_s": 4.552,
+      "duration_s": 4.136,
       "stdout": "{\n  \"content\": [\n    {\n      \"type\": \"text\",\n      \"text\": \"{\\\"received\\\": {\\\"obj_or_null\\\": null}, \\\"tool\\\": \\\"pick\\\"}\"\n    }\n  ],\n  \"is_error\": false\n}\n",
       "stderr": "",
       "wire": {
@@ -4311,7 +4311,7 @@
       "title": "anyOf[number, boolean] ← true",
       "style": "kv",
       "informational": false,
-      "started_at": "2026-12-13T13:00:54+00:00",
+      "started_at": "2026-12-13T13:35:30+00:00",
       "status": "DOCUMENTED_LIMITATION",
       "reason": "documented: FastMCP intentionally passes scalar values for unions with several non-null branches through as raw strings for the server to validate; only JSON arrays and objects are decoded (coerce_value() in fastmcp/cli/client.py; scope set by #6010/#6012). Not stated in the user-facing CLI docs.",
       "diff": [
@@ -4339,7 +4339,7 @@
         "--json"
       ],
       "exit_code": 0,
-      "duration_s": 3.946,
+      "duration_s": 4.016,
       "stdout": "{\n  \"content\": [\n    {\n      \"type\": \"text\",\n      \"text\": \"{\\\"received\\\": {\\\"num_or_bool\\\": \\\"true\\\"}, \\\"tool\\\": \\\"pick\\\"}\"\n    }\n  ],\n  \"is_error\": false\n}\n",
       "stderr": "",
       "wire": {
@@ -4385,7 +4385,7 @@
       "title": "anyOf[number, boolean] ← 2.5",
       "style": "kv",
       "informational": false,
-      "started_at": "2026-12-13T13:00:54+00:00",
+      "started_at": "2026-12-13T13:35:31+00:00",
       "status": "DOCUMENTED_LIMITATION",
       "reason": "documented: FastMCP intentionally passes scalar values for unions with several non-null branches through as raw strings for the server to validate; only JSON arrays and objects are decoded (coerce_value() in fastmcp/cli/client.py; scope set by #6010/#6012). Not stated in the user-facing CLI docs.",
       "diff": [
@@ -4413,7 +4413,7 @@
         "--json"
       ],
       "exit_code": 0,
-      "duration_s": 4.212,
+      "duration_s": 4.622,
       "stdout": "{\n  \"content\": [\n    {\n      \"type\": \"text\",\n      \"text\": \"{\\\"received\\\": {\\\"num_or_bool\\\": \\\"2.5\\\"}, \\\"tool\\\": \\\"pick\\\"}\"\n    }\n  ],\n  \"is_error\": false\n}\n",
       "stderr": "",
       "wire": {
@@ -4459,7 +4459,7 @@
       "title": "anyOf[integer, string] ← 42 (ambiguous)",
       "style": "kv",
       "informational": true,
-      "started_at": "2026-12-13T13:00:56+00:00",
+      "started_at": "2026-12-13T13:35:31+00:00",
       "status": "PASS",
       "reason": "received arguments match the expected wire values",
       "diff": [],
@@ -4484,7 +4484,7 @@
         "--json"
       ],
       "exit_code": 0,
-      "duration_s": 3.938,
+      "duration_s": 4.1,
       "stdout": "{\n  \"content\": [\n    {\n      \"type\": \"text\",\n      \"text\": \"{\\\"received\\\": {\\\"int_or_str\\\": \\\"42\\\"}, \\\"tool\\\": \\\"pick\\\"}\"\n    }\n  ],\n  \"is_error\": false\n}\n",
       "stderr": "",
       "wire": {
@@ -4530,7 +4530,7 @@
       "title": "type [number, boolean] ← true",
       "style": "kv",
       "informational": false,
-      "started_at": "2026-12-13T13:00:56+00:00",
+      "started_at": "2026-12-13T13:35:32+00:00",
       "status": "FAIL",
       "reason": "received arguments differ from the expected wire values",
       "diff": [
@@ -4552,7 +4552,7 @@
         "--json"
       ],
       "exit_code": 0,
-      "duration_s": 3.672,
+      "duration_s": 4.149,
       "stdout": "{\n  \"content\": [\n    {\n      \"type\": \"text\",\n      \"text\": \"{\\\"received\\\": {\\\"num_or_bool_list\\\": \\\"true\\\"}, \\\"tool\\\": \\\"pick\\\"}\"\n    }\n  ],\n  \"is_error\": false\n}\n",
       "stderr": "",
       "wire": {
@@ -4598,7 +4598,7 @@
       "title": "array | null ← JSON array",
       "style": "kv",
       "informational": false,
-      "started_at": "2026-12-13T13:00:58+00:00",
+      "started_at": "2026-12-13T13:35:34+00:00",
       "status": "PASS",
       "reason": "received arguments match the expected wire values",
       "diff": [],
@@ -4621,7 +4621,7 @@
         "--json"
       ],
       "exit_code": 0,
-      "duration_s": 3.623,
+      "duration_s": 4.698,
       "stdout": "{\n  \"content\": [\n    {\n      \"type\": \"text\",\n      \"text\": \"{\\\"received\\\": {\\\"arr_or_null\\\": [\\\"a\\\", \\\"b\\\"]}, \\\"tool\\\": \\\"pick\\\"}\"\n    }\n  ],\n  \"is_error\": false\n}\n",
       "stderr": "",
       "wire": {
@@ -4673,7 +4673,7 @@
       "title": "array | null ← null",
       "style": "kv",
       "informational": false,
-      "started_at": "2026-12-13T13:00:58+00:00",
+      "started_at": "2026-12-13T13:35:35+00:00",
       "status": "PASS",
       "reason": "received arguments match the expected wire values",
       "diff": [],
@@ -4693,7 +4693,7 @@
         "--json"
       ],
       "exit_code": 0,
-      "duration_s": 3.622,
+      "duration_s": 4.83,
       "stdout": "{\n  \"content\": [\n    {\n      \"type\": \"text\",\n      \"text\": \"{\\\"received\\\": {\\\"arr_or_null\\\": null}, \\\"tool\\\": \\\"pick\\\"}\"\n    }\n  ],\n  \"is_error\": false\n}\n",
       "stderr": "",
       "wire": {
@@ -4739,7 +4739,7 @@
       "title": "[number, null] ← 2.5",
       "style": "kv",
       "informational": false,
-      "started_at": "2026-12-13T13:00:58+00:00",
+      "started_at": "2026-12-13T13:35:36+00:00",
       "status": "PASS",
       "reason": "received arguments match the expected wire values",
       "diff": [],
@@ -4759,7 +4759,7 @@
         "--json"
       ],
       "exit_code": 0,
-      "duration_s": 3.695,
+      "duration_s": 4.888,
       "stdout": "{\n  \"content\": [\n    {\n      \"type\": \"text\",\n      \"text\": \"{\\\"received\\\": {\\\"maybe_num\\\": 2.5}, \\\"tool\\\": \\\"pick\\\"}\"\n    }\n  ],\n  \"is_error\": false\n}\n",
       "stderr": "",
       "wire": {
@@ -4805,7 +4805,7 @@
       "title": "boolean | null ← true",
       "style": "kv",
       "informational": false,
-      "started_at": "2026-12-13T13:00:58+00:00",
+      "started_at": "2026-12-13T13:35:36+00:00",
       "status": "PASS",
       "reason": "received arguments match the expected wire values",
       "diff": [],
@@ -4825,7 +4825,7 @@
         "--json"
       ],
       "exit_code": 0,
-      "duration_s": 3.297,
+      "duration_s": 4.335,
       "stdout": "{\n  \"content\": [\n    {\n      \"type\": \"text\",\n      \"text\": \"{\\\"received\\\": {\\\"maybe_bool\\\": true}, \\\"tool\\\": \\\"pick\\\"}\"\n    }\n  ],\n  \"is_error\": false\n}\n",
       "stderr": "",
       "wire": {
@@ -4871,7 +4871,7 @@
       "title": "integer | boolean ← 7",
       "style": "kv",
       "informational": false,
-      "started_at": "2026-12-13T13:00:58+00:00",
+      "started_at": "2026-12-13T13:35:38+00:00",
       "status": "DOCUMENTED_LIMITATION",
       "reason": "documented: FastMCP intentionally passes scalar values for unions with several non-null branches through as raw strings for the server to validate; only JSON arrays and objects are decoded (coerce_value() in fastmcp/cli/client.py; scope set by #6010/#6012). Not stated in the user-facing CLI docs.",
       "diff": [
@@ -4899,7 +4899,7 @@
         "--json"
       ],
       "exit_code": 0,
-      "duration_s": 4.2,
+      "duration_s": 4.727,
       "stdout": "{\n  \"content\": [\n    {\n      \"type\": \"text\",\n      \"text\": \"{\\\"received\\\": {\\\"int_or_bool\\\": \\\"7\\\"}, \\\"tool\\\": \\\"pick\\\"}\"\n    }\n  ],\n  \"is_error\": false\n}\n",
       "stderr": "",
       "wire": {
@@ -4945,7 +4945,7 @@
       "title": "type [integer, boolean] ← 7",
       "style": "kv",
       "informational": false,
-      "started_at": "2026-12-13T13:00:59+00:00",
+      "started_at": "2026-12-13T13:35:40+00:00",
       "status": "FAIL",
       "reason": "received arguments differ from the expected wire values",
       "diff": [
@@ -4967,7 +4967,7 @@
         "--json"
       ],
       "exit_code": 0,
-      "duration_s": 3.748,
+      "duration_s": 3.834,
       "stdout": "{\n  \"content\": [\n    {\n      \"type\": \"text\",\n      \"text\": \"{\\\"received\\\": {\\\"int_or_bool_list\\\": \\\"7\\\"}, \\\"tool\\\": \\\"pick\\\"}\"\n    }\n  ],\n  \"is_error\": false\n}\n",
       "stderr": "",
       "wire": {

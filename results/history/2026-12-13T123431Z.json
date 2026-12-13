@@ -63,7 +63,8 @@
  "compact": true,
  "duration_s": 58.8,
  "environment": {
-  "git_commit": "d43c5c7249387b29ecbdc93d65f838828e2591d3",
+  "git_commit": "ec7192b83072883ff82b30f6820dbfb85d89394d",
+  "git_commit_note": "Run from a clean clone before publication. The history was then rewritten (author name and absolute paths only); ec7192b is the rewritten revision of the same source. See METHODOLOGY.md, 'Source revision of results'.",
   "git_dirty": false,
   "machine": "x86_64",
   "node": "v24.22.3",

@@ -2514,8 +2514,8 @@
  "evidence_version": "1",
  "missing_cases": [],
  "source": {
-  "git_commit": "d43c5c7249387b29ecbdc93d65f838828e2591d3",
+  "git_commit": "8080a7d79d7a103121afd018c2195eb2d8c6389e",
   "results_file": "results/latest.json",
-  "run_started_at": "2026-12-13T12:46:20+00:00"
+  "run_started_at": "2026-12-13T13:24:09+00:00"
  }
 }

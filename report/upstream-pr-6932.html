@@ -25,7 +25,7 @@ details{background:var(--panel);border:1px solid var(--line);border-radius:8px;m
 .hidden{display:none}
 </style></head><body><main>
 <h1>MCP client interoperability report</h1>
-<p class="sub">Agent Reliability Lab 0.2.0 · run 2026-12-13T12:59:42+00:00 (31.5 s) · commit <code>f5aa88be3e45</code></p>
+<p class="sub">Agent Reliability Lab 0.2.0 · run 2026-12-13T13:34:38+00:00 (66.9 s) · commit <code>8080a7d79d7a</code></p>
 <div class="cards">
 <div class="card"><div class="n">1</div><div class="l">client versions</div></div>
 <div class="card"><div class="n">62</div><div class="l">cases in 8 scenarios</div></div>
@@ -240,13 +240,13 @@ details{background:var(--panel);border:1px solid var(--line);border-radius:8px;m
 <h2>Findings (6)</h2>
 <details id="r-fastmcp-pr6932-boolean-subschemas-true-schema-text"><summary><span class="b fail">FAIL</span> <b>fastmcp@pr6932</b> · boolean-subschemas / true-schema-text <span class="muted">— property: true ← hello</span></summary><p>client exited with code 1 without sending tools/call</p><p class="k">Known upstream report: <a href="https://github.com/PrefectHQ/fastmcp/issues/6954">PrefectHQ/fastmcp/issues/6954</a></p><p class="k">Expectation basis: &#x27;hello&#x27; is not valid JSON, so the only faithful value is the string.</p><div class="grid2"><div><div class="k">Expected arguments on the wire</div><pre>{
   &quot;value&quot;: &quot;hello&quot;
-}</pre></div><div><div class="k">Received by the server (tools/call params.arguments)</div><pre>no tools/call received</pre></div></div><div class="k">Command</div><pre>fastmcp call &#x27;&lt;tmp&gt;/mcp.json&#x27; loose value=hello --json</pre><div class="k">Exit code 1 · 6.224 s</div><details><summary class="k">stdout</summary><pre>Error: &#x27;bool&#x27; object has no attribute &#x27;get&#x27;
+}</pre></div><div><div class="k">Received by the server (tools/call params.arguments)</div><pre>no tools/call received</pre></div></div><div class="k">Command</div><pre>fastmcp call &#x27;&lt;tmp&gt;/mcp.json&#x27; loose value=hello --json</pre><div class="k">Exit code 1 · 4.249 s</div><details><summary class="k">stdout</summary><pre>Error: &#x27;bool&#x27; object has no attribute &#x27;get&#x27;
 </pre></details></details>
 <details id="r-fastmcp-pr6932-unions-and-nullables-number-or-boolean-true"><summary><span class="b doc">DOC</span> <b>fastmcp@pr6932</b> · unions-and-nullables / number-or-boolean-true <span class="muted">— anyOf[number, boolean] ← true</span></summary><p>documented: FastMCP intentionally passes scalar values for unions with several non-null branches through as raw strings for the server to validate; only JSON arrays and objects are decoded (coerce_value() in fastmcp/cli/client.py; scope set by #6010/#6012). Not stated in the user-facing CLI docs.</p><p class="k">Documented behavior: FastMCP intentionally passes scalar values for unions with several non-null branches through as raw strings for the server to validate; only JSON arrays and objects are decoded (coerce_value() in fastmcp/cli/client.py; scope set by #6010/#6012). Not stated in the user-facing CLI docs. — <a href="https://github.com/PrefectHQ/fastmcp/pull/6012">source</a></p><p class="k">Expectation basis: Neither branch accepts a string.</p><h3>Difference</h3><pre>$.num_or_bool: expected boolean true, received string &quot;true&quot;</pre><div class="grid2"><div><div class="k">Expected arguments on the wire</div><pre>{
   &quot;num_or_bool&quot;: true
 }</pre></div><div><div class="k">Received by the server (tools/call params.arguments)</div><pre>{
   &quot;num_or_bool&quot;: &quot;true&quot;
-}</pre></div></div><div class="k">Command</div><pre>fastmcp call &#x27;&lt;tmp&gt;/mcp.json&#x27; pick num_or_bool=true --json</pre><div class="k">Exit code 0 · 3.776 s</div><details><summary class="k">stdout</summary><pre>{
+}</pre></div></div><div class="k">Command</div><pre>fastmcp call &#x27;&lt;tmp&gt;/mcp.json&#x27; pick num_or_bool=true --json</pre><div class="k">Exit code 0 · 4.078 s</div><details><summary class="k">stdout</summary><pre>{
   &quot;content&quot;: [
     {
       &quot;type&quot;: &quot;text&quot;,
@@ -260,7 +260,7 @@ details{background:var(--panel);border:1px solid var(--line);border-radius:8px;m
   &quot;num_or_bool&quot;: 2.5
 }</pre></div><div><div class="k">Received by the server (tools/call params.arguments)</div><pre>{
   &quot;num_or_bool&quot;: &quot;2.5&quot;
-}</pre></div></div><div class="k">Command</div><pre>fastmcp call &#x27;&lt;tmp&gt;/mcp.json&#x27; pick num_or_bool=2.5 --json</pre><div class="k">Exit code 0 · 3.797 s</div><details><summary class="k">stdout</summary><pre>{
+}</pre></div></div><div class="k">Command</div><pre>fastmcp call &#x27;&lt;tmp&gt;/mcp.json&#x27; pick num_or_bool=2.5 --json</pre><div class="k">Exit code 0 · 4.003 s</div><details><summary class="k">stdout</summary><pre>{
   &quot;content&quot;: [
     {
       &quot;type&quot;: &quot;text&quot;,
@@ -274,7 +274,7 @@ details{background:var(--panel);border:1px solid var(--line);border-radius:8px;m
   &quot;num_or_bool_list&quot;: true
 }</pre></div><div><div class="k">Received by the server (tools/call params.arguments)</div><pre>{
   &quot;num_or_bool_list&quot;: &quot;true&quot;
-}</pre></div></div><div class="k">Command</div><pre>fastmcp call &#x27;&lt;tmp&gt;/mcp.json&#x27; pick num_or_bool_list=true --json</pre><div class="k">Exit code 0 · 4.435 s</div><details><summary class="k">stdout</summary><pre>{
+}</pre></div></div><div class="k">Command</div><pre>fastmcp call &#x27;&lt;tmp&gt;/mcp.json&#x27; pick num_or_bool_list=true --json</pre><div class="k">Exit code 0 · 5.455 s</div><details><summary class="k">stdout</summary><pre>{
   &quot;content&quot;: [
     {
       &quot;type&quot;: &quot;text&quot;,
@@ -288,7 +288,7 @@ details{background:var(--panel);border:1px solid var(--line);border-radius:8px;m
   &quot;int_or_bool&quot;: 7
 }</pre></div><div><div class="k">Received by the server (tools/call params.arguments)</div><pre>{
   &quot;int_or_bool&quot;: &quot;7&quot;
-}</pre></div></div><div class="k">Command</div><pre>fastmcp call &#x27;&lt;tmp&gt;/mcp.json&#x27; pick int_or_bool=7 --json</pre><div class="k">Exit code 0 · 2.956 s</div><details><summary class="k">stdout</summary><pre>{
+}</pre></div></div><div class="k">Command</div><pre>fastmcp call &#x27;&lt;tmp&gt;/mcp.json&#x27; pick int_or_bool=7 --json</pre><div class="k">Exit code 0 · 4.198 s</div><details><summary class="k">stdout</summary><pre>{
   &quot;content&quot;: [
     {
       &quot;type&quot;: &quot;text&quot;,
@@ -302,7 +302,7 @@ details{background:var(--panel);border:1px solid var(--line);border-radius:8px;m
   &quot;int_or_bool_list&quot;: 7
 }</pre></div><div><div class="k">Received by the server (tools/call params.arguments)</div><pre>{
   &quot;int_or_bool_list&quot;: &quot;7&quot;
-}</pre></div></div><div class="k">Command</div><pre>fastmcp call &#x27;&lt;tmp&gt;/mcp.json&#x27; pick int_or_bool_list=7 --json</pre><div class="k">Exit code 0 · 3.211 s</div><details><summary class="k">stdout</summary><pre>{
+}</pre></div></div><div class="k">Command</div><pre>fastmcp call &#x27;&lt;tmp&gt;/mcp.json&#x27; pick int_or_bool_list=7 --json</pre><div class="k">Exit code 0 · 3.652 s</div><details><summary class="k">stdout</summary><pre>{
   &quot;content&quot;: [
     {
       &quot;type&quot;: &quot;text&quot;,
@@ -324,7 +324,7 @@ details{background:var(--panel);border:1px solid var(--line);border-radius:8px;m
     &quot;a&quot;,
     &quot;b&quot;
   ]
-}</pre></div></div><div class="k">Command</div><pre>fastmcp call &#x27;&lt;tmp&gt;/mcp.json&#x27; collect &#x27;tags=[&quot;a&quot;,&quot;b&quot;]&#x27; --json</pre><div class="k">Exit code 0 · 5.877 s</div><details><summary class="k">stdout</summary><pre>{
+}</pre></div></div><div class="k">Command</div><pre>fastmcp call &#x27;&lt;tmp&gt;/mcp.json&#x27; collect &#x27;tags=[&quot;a&quot;,&quot;b&quot;]&#x27; --json</pre><div class="k">Exit code 0 · 4.488 s</div><details><summary class="k">stdout</summary><pre>{
   &quot;content&quot;: [
     {
       &quot;type&quot;: &quot;text&quot;,
@@ -346,7 +346,7 @@ details{background:var(--panel);border:1px solid var(--line);border-radius:8px;m
     2.5,
     -3
   ]
-}</pre></div></div><div class="k">Command</div><pre>fastmcp call &#x27;&lt;tmp&gt;/mcp.json&#x27; collect &#x27;nums=[1,2.5,-3]&#x27; --json</pre><div class="k">Exit code 0 · 6.292 s</div><details><summary class="k">stdout</summary><pre>{
+}</pre></div></div><div class="k">Command</div><pre>fastmcp call &#x27;&lt;tmp&gt;/mcp.json&#x27; collect &#x27;nums=[1,2.5,-3]&#x27; --json</pre><div class="k">Exit code 0 · 4.15 s</div><details><summary class="k">stdout</summary><pre>{
   &quot;content&quot;: [
     {
       &quot;type&quot;: &quot;text&quot;,
@@ -374,7 +374,7 @@ details{background:var(--panel);border:1px solid var(--line);border-radius:8px;m
       &quot;id&quot;: 2
     }
   ]
-}</pre></div></div><div class="k">Command</div><pre>fastmcp call &#x27;&lt;tmp&gt;/mcp.json&#x27; collect &#x27;items=[{&quot;id&quot;:1},{&quot;id&quot;:2}]&#x27; --json</pre><div class="k">Exit code 0 · 6.348 s</div><details><summary class="k">stdout</summary><pre>{
+}</pre></div></div><div class="k">Command</div><pre>fastmcp call &#x27;&lt;tmp&gt;/mcp.json&#x27; collect &#x27;items=[{&quot;id&quot;:1},{&quot;id&quot;:2}]&#x27; --json</pre><div class="k">Exit code 0 · 5.175 s</div><details><summary class="k">stdout</summary><pre>{
   &quot;content&quot;: [
     {
       &quot;type&quot;: &quot;text&quot;,
@@ -388,7 +388,7 @@ details{background:var(--panel);border:1px solid var(--line);border-radius:8px;m
   &quot;tags&quot;: []
 }</pre></div><div><div class="k">Received by the server (tools/call params.arguments)</div><pre>{
   &quot;tags&quot;: []
-}</pre></div></div><div class="k">Command</div><pre>fastmcp call &#x27;&lt;tmp&gt;/mcp.json&#x27; collect &#x27;tags=[]&#x27; --json</pre><div class="k">Exit code 0 · 5.95 s</div><details><summary class="k">stdout</summary><pre>{
+}</pre></div></div><div class="k">Command</div><pre>fastmcp call &#x27;&lt;tmp&gt;/mcp.json&#x27; collect &#x27;tags=[]&#x27; --json</pre><div class="k">Exit code 0 · 5.118 s</div><details><summary class="k">stdout</summary><pre>{
   &quot;content&quot;: [
     {
       &quot;type&quot;: &quot;text&quot;,
@@ -410,7 +410,7 @@ details{background:var(--panel);border:1px solid var(--line);border-radius:8px;m
     &quot;true&quot;,
     &quot;null&quot;
   ]
-}</pre></div></div><div class="k">Command</div><pre>fastmcp call &#x27;&lt;tmp&gt;/mcp.json&#x27; collect &#x27;tags=[&quot;1&quot;,&quot;true&quot;,&quot;null&quot;]&#x27; --json</pre><div class="k">Exit code 0 · 6.106 s</div><details><summary class="k">stdout</summary><pre>{
+}</pre></div></div><div class="k">Command</div><pre>fastmcp call &#x27;&lt;tmp&gt;/mcp.json&#x27; collect &#x27;tags=[&quot;1&quot;,&quot;true&quot;,&quot;null&quot;]&#x27; --json</pre><div class="k">Exit code 0 · 4.774 s</div><details><summary class="k">stdout</summary><pre>{
   &quot;content&quot;: [
     {
       &quot;type&quot;: &quot;text&quot;,
@@ -434,7 +434,7 @@ details{background:var(--panel);border:1px solid var(--line);border-radius:8px;m
     true,
     null
   ]
-}</pre></div></div><div class="k">Command</div><pre>fastmcp call &#x27;&lt;tmp&gt;/mcp.json&#x27; collect &#x27;anything=[1,&quot;ok&quot;,true,null]&#x27; --json</pre><div class="k">Exit code 0 · 5.807 s</div><details><summary class="k">stdout</summary><pre>{
+}</pre></div></div><div class="k">Command</div><pre>fastmcp call &#x27;&lt;tmp&gt;/mcp.json&#x27; collect &#x27;anything=[1,&quot;ok&quot;,true,null]&#x27; --json</pre><div class="k">Exit code 0 · 4.931 s</div><details><summary class="k">stdout</summary><pre>{
   &quot;content&quot;: [
     {
       &quot;type&quot;: &quot;text&quot;,
@@ -476,7 +476,7 @@ details{background:var(--panel);border:1px solid var(--line);border-radius:8px;m
     -0.5
   ],
   &quot;tags&quot;: []
-}</pre></div></div><div class="k">Command</div><pre>fastmcp call &#x27;&lt;tmp&gt;/mcp.json&#x27; collect --input-json &#x27;{&quot;tags&quot;: [], &quot;nums&quot;: [0, -0.5], &quot;items&quot;: [{&quot;id&quot;: 1}], &quot;anything&quot;: [{}, [], &quot;x&quot;]}&#x27; --json</pre><div class="k">Exit code 0 · 5.802 s</div><details><summary class="k">stdout</summary><pre>{
+}</pre></div></div><div class="k">Command</div><pre>fastmcp call &#x27;&lt;tmp&gt;/mcp.json&#x27; collect --input-json &#x27;{&quot;tags&quot;: [], &quot;nums&quot;: [0, -0.5], &quot;items&quot;: [{&quot;id&quot;: 1}], &quot;anything&quot;: [{}, [], &quot;x&quot;]}&#x27; --json</pre><div class="k">Exit code 0 · 5.034 s</div><details><summary class="k">stdout</summary><pre>{
   &quot;content&quot;: [
     {
       &quot;type&quot;: &quot;text&quot;,
@@ -490,7 +490,7 @@ details{background:var(--panel);border:1px solid var(--line);border-radius:8px;m
   &quot;anything&quot;: &quot;hello&quot;
 }</pre></div><div><div class="k">Received by the server (tools/call params.arguments)</div><pre>{
   &quot;anything&quot;: &quot;hello&quot;
-}</pre></div></div><div class="k">Command</div><pre>fastmcp call &#x27;&lt;tmp&gt;/mcp.json&#x27; loose anything=hello --json</pre><div class="k">Exit code 0 · 3.769 s</div><details><summary class="k">stdout</summary><pre>{
+}</pre></div></div><div class="k">Command</div><pre>fastmcp call &#x27;&lt;tmp&gt;/mcp.json&#x27; loose anything=hello --json</pre><div class="k">Exit code 0 · 4.441 s</div><details><summary class="k">stdout</summary><pre>{
   &quot;content&quot;: [
     {
       &quot;type&quot;: &quot;text&quot;,
@@ -514,7 +514,7 @@ details{background:var(--panel);border:1px solid var(--line);border-radius:8px;m
       2
     ]
   }
-}</pre></div></div><div class="k">Command</div><pre>fastmcp call &#x27;&lt;tmp&gt;/mcp.json&#x27; loose --input-json &#x27;{&quot;value&quot;: {&quot;nested&quot;: [1, 2]}}&#x27; --json</pre><div class="k">Exit code 0 · 4.103 s</div><details><summary class="k">stdout</summary><pre>{
+}</pre></div></div><div class="k">Command</div><pre>fastmcp call &#x27;&lt;tmp&gt;/mcp.json&#x27; loose --input-json &#x27;{&quot;value&quot;: {&quot;nested&quot;: [1, 2]}}&#x27; --json</pre><div class="k">Exit code 0 · 4.582 s</div><details><summary class="k">stdout</summary><pre>{
   &quot;content&quot;: [
     {
       &quot;type&quot;: &quot;text&quot;,
@@ -528,7 +528,7 @@ details{background:var(--panel);border:1px solid var(--line);border-radius:8px;m
   &quot;big&quot;: 9007199254740993
 }</pre></div><div><div class="k">Received by the server (tools/call params.arguments)</div><pre>{
   &quot;big&quot;: 9007199254740993
-}</pre></div></div><div class="k">Command</div><pre>fastmcp call &#x27;&lt;tmp&gt;/mcp.json&#x27; bigint big=9007199254740993 --json</pre><div class="k">Exit code 0 · 4.032 s</div><details><summary class="k">stdout</summary><pre>{
+}</pre></div></div><div class="k">Command</div><pre>fastmcp call &#x27;&lt;tmp&gt;/mcp.json&#x27; bigint big=9007199254740993 --json</pre><div class="k">Exit code 0 · 3.986 s</div><details><summary class="k">stdout</summary><pre>{
   &quot;content&quot;: [
     {
       &quot;type&quot;: &quot;text&quot;,
@@ -542,7 +542,7 @@ details{background:var(--panel);border:1px solid var(--line);border-radius:8px;m
   &quot;big&quot;: 9007199254740993
 }</pre></div><div><div class="k">Received by the server (tools/call params.arguments)</div><pre>{
   &quot;big&quot;: 9007199254740993
-}</pre></div></div><div class="k">Command</div><pre>fastmcp call &#x27;&lt;tmp&gt;/mcp.json&#x27; bigint --input-json &#x27;{&quot;big&quot;: 9007199254740993}&#x27; --json</pre><div class="k">Exit code 0 · 3.923 s</div><details><summary class="k">stdout</summary><pre>{
+}</pre></div></div><div class="k">Command</div><pre>fastmcp call &#x27;&lt;tmp&gt;/mcp.json&#x27; bigint --input-json &#x27;{&quot;big&quot;: 9007199254740993}&#x27; --json</pre><div class="k">Exit code 0 · 4.365 s</div><details><summary class="k">stdout</summary><pre>{
   &quot;content&quot;: [
     {
       &quot;type&quot;: &quot;text&quot;,
@@ -568,7 +568,7 @@ details{background:var(--panel);border:1px solid var(--line);border-radius:8px;m
       }
     }
   }
-}</pre></div></div><div class="k">Command</div><pre>fastmcp call &#x27;&lt;tmp&gt;/mcp.json&#x27; configure &#x27;options={&quot;a&quot;:{&quot;b&quot;:{&quot;c&quot;:1}}}&#x27; --json</pre><div class="k">Exit code 0 · 3.725 s</div><details><summary class="k">stdout</summary><pre>{
+}</pre></div></div><div class="k">Command</div><pre>fastmcp call &#x27;&lt;tmp&gt;/mcp.json&#x27; configure &#x27;options={&quot;a&quot;:{&quot;b&quot;:{&quot;c&quot;:1}}}&#x27; --json</pre><div class="k">Exit code 0 · 4.5 s</div><details><summary class="k">stdout</summary><pre>{
   &quot;content&quot;: [
     {
       &quot;type&quot;: &quot;text&quot;,
@@ -582,7 +582,7 @@ details{background:var(--panel);border:1px solid var(--line);border-radius:8px;m
   &quot;options&quot;: {}
 }</pre></div><div><div class="k">Received by the server (tools/call params.arguments)</div><pre>{
   &quot;options&quot;: {}
-}</pre></div></div><div class="k">Command</div><pre>fastmcp call &#x27;&lt;tmp&gt;/mcp.json&#x27; configure &#x27;options={}&#x27; --json</pre><div class="k">Exit code 0 · 3.633 s</div><details><summary class="k">stdout</summary><pre>{
+}</pre></div></div><div class="k">Command</div><pre>fastmcp call &#x27;&lt;tmp&gt;/mcp.json&#x27; configure &#x27;options={}&#x27; --json</pre><div class="k">Exit code 0 · 3.913 s</div><details><summary class="k">stdout</summary><pre>{
   &quot;content&quot;: [
     {
       &quot;type&quot;: &quot;text&quot;,
@@ -612,7 +612,7 @@ details{background:var(--panel);border:1px solid var(--line);border-radius:8px;m
     &quot;constructor&quot;: &quot;x&quot;,
     &quot;ünï&quot;: &quot;ok&quot;
   }
-}</pre></div></div><div class="k">Command</div><pre>fastmcp call &#x27;&lt;tmp&gt;/mcp.json&#x27; configure &#x27;options={&quot;__proto__&quot;:{&quot;polluted&quot;:true},&quot;constructor&quot;:&quot;x&quot;,&quot;a.b&quot;:1,&quot;&quot;:&quot;empty&quot;,&quot;ünï&quot;:&quot;ok&quot;}&#x27; --json</pre><div class="k">Exit code 0 · 3.831 s</div><details><summary class="k">stdout</summary><pre>{
+}</pre></div></div><div class="k">Command</div><pre>fastmcp call &#x27;&lt;tmp&gt;/mcp.json&#x27; configure &#x27;options={&quot;__proto__&quot;:{&quot;polluted&quot;:true},&quot;constructor&quot;:&quot;x&quot;,&quot;a.b&quot;:1,&quot;&quot;:&quot;empty&quot;,&quot;ünï&quot;:&quot;ok&quot;}&#x27; --json</pre><div class="k">Exit code 0 · 3.414 s</div><details><summary class="k">stdout</summary><pre>{
   &quot;content&quot;: [
     {
       &quot;type&quot;: &quot;text&quot;,
@@ -634,7 +634,7 @@ details{background:var(--panel);border:1px solid var(--line);border-radius:8px;m
       &quot;max&quot;: 3
     }
   }
-}</pre></div></div><div class="k">Command</div><pre>fastmcp call &#x27;&lt;tmp&gt;/mcp.json&#x27; configure &#x27;settings={&quot;retry&quot;:{&quot;max&quot;:3}}&#x27; --json</pre><div class="k">Exit code 0 · 3.437 s</div><details><summary class="k">stdout</summary><pre>{
+}</pre></div></div><div class="k">Command</div><pre>fastmcp call &#x27;&lt;tmp&gt;/mcp.json&#x27; configure &#x27;settings={&quot;retry&quot;:{&quot;max&quot;:3}}&#x27; --json</pre><div class="k">Exit code 0 · 3.646 s</div><details><summary class="k">stdout</summary><pre>{
   &quot;content&quot;: [
     {
       &quot;type&quot;: &quot;text&quot;,
@@ -678,7 +678,7 @@ details{background:var(--panel);border:1px solid var(--line);border-radius:8px;m
       &quot;max&quot;: 0
     }
   }
-}</pre></div></div><div class="k">Command</div><pre>fastmcp call &#x27;&lt;tmp&gt;/mcp.json&#x27; configure --input-json &#x27;{&quot;options&quot;: {&quot;a&quot;: [1, {&quot;b&quot;: null}], &quot;__proto__&quot;: {&quot;x&quot;: 1}}, &quot;settings&quot;: {&quot;retry&quot;: {&quot;max&quot;: 0}}}&#x27; --json</pre><div class="k">Exit code 0 · 3.655 s</div><details><summary class="k">stdout</summary><pre>{
+}</pre></div></div><div class="k">Command</div><pre>fastmcp call &#x27;&lt;tmp&gt;/mcp.json&#x27; configure --input-json &#x27;{&quot;options&quot;: {&quot;a&quot;: [1, {&quot;b&quot;: null}], &quot;__proto__&quot;: {&quot;x&quot;: 1}}, &quot;settings&quot;: {&quot;retry&quot;: {&quot;max&quot;: 0}}}&#x27; --json</pre><div class="k">Exit code 0 · 2.87 s</div><details><summary class="k">stdout</summary><pre>{
   &quot;content&quot;: [
     {
       &quot;type&quot;: &quot;text&quot;,
@@ -706,7 +706,7 @@ details{background:var(--panel);border:1px solid var(--line);border-radius:8px;m
     ],
     &quot;name&quot;: &quot;a&quot;
   }
-}</pre></div></div><div class="k">Command</div><pre>fastmcp call &#x27;&lt;tmp&gt;/mcp.json&#x27; tree_ops &#x27;tree={&quot;name&quot;:&quot;a&quot;,&quot;children&quot;:[{&quot;name&quot;:&quot;b&quot;}]}&#x27; --json</pre><div class="k">Exit code 0 · 3.032 s</div><details><summary class="k">stdout</summary><pre>{
+}</pre></div></div><div class="k">Command</div><pre>fastmcp call &#x27;&lt;tmp&gt;/mcp.json&#x27; tree_ops &#x27;tree={&quot;name&quot;:&quot;a&quot;,&quot;children&quot;:[{&quot;name&quot;:&quot;b&quot;}]}&#x27; --json</pre><div class="k">Exit code 0 · 3.972 s</div><details><summary class="k">stdout</summary><pre>{
   &quot;content&quot;: [
     {
       &quot;type&quot;: &quot;text&quot;,
@@ -724,7 +724,7 @@ details{background:var(--panel);border:1px solid var(--line);border-radius:8px;m
   &quot;maybe_tree&quot;: {
     &quot;name&quot;: &quot;x&quot;
   }
-}</pre></div></div><div class="k">Command</div><pre>fastmcp call &#x27;&lt;tmp&gt;/mcp.json&#x27; tree_ops &#x27;maybe_tree={&quot;name&quot;:&quot;x&quot;}&#x27; --json</pre><div class="k">Exit code 0 · 3.899 s</div><details><summary class="k">stdout</summary><pre>{
+}</pre></div></div><div class="k">Command</div><pre>fastmcp call &#x27;&lt;tmp&gt;/mcp.json&#x27; tree_ops &#x27;maybe_tree={&quot;name&quot;:&quot;x&quot;}&#x27; --json</pre><div class="k">Exit code 0 · 3.053 s</div><details><summary class="k">stdout</summary><pre>{
   &quot;content&quot;: [
     {
       &quot;type&quot;: &quot;text&quot;,
@@ -738,7 +738,7 @@ details{background:var(--panel);border:1px solid var(--line);border-radius:8px;m
   &quot;count&quot;: 5
 }</pre></div><div><div class="k">Received by the server (tools/call params.arguments)</div><pre>{
   &quot;count&quot;: 5
-}</pre></div></div><div class="k">Command</div><pre>fastmcp call &#x27;&lt;tmp&gt;/mcp.json&#x27; tree_ops count=5 --json</pre><div class="k">Exit code 0 · 3.219 s</div><details><summary class="k">stdout</summary><pre>{
+}</pre></div></div><div class="k">Command</div><pre>fastmcp call &#x27;&lt;tmp&gt;/mcp.json&#x27; tree_ops count=5 --json</pre><div class="k">Exit code 0 · 3.848 s</div><details><summary class="k">stdout</summary><pre>{
   &quot;content&quot;: [
     {
       &quot;type&quot;: &quot;text&quot;,
@@ -758,7 +758,7 @@ details{background:var(--panel);border:1px solid var(--line);border-radius:8px;m
     &quot;a&quot;,
     &quot;b&quot;
   ]
-}</pre></div></div><div class="k">Command</div><pre>fastmcp call &#x27;&lt;tmp&gt;/mcp.json&#x27; tree_ops &#x27;tags=[&quot;a&quot;,&quot;b&quot;]&#x27; --json</pre><div class="k">Exit code 0 · 3.087 s</div><details><summary class="k">stdout</summary><pre>{
+}</pre></div></div><div class="k">Command</div><pre>fastmcp call &#x27;&lt;tmp&gt;/mcp.json&#x27; tree_ops &#x27;tags=[&quot;a&quot;,&quot;b&quot;]&#x27; --json</pre><div class="k">Exit code 0 · 4.198 s</div><details><summary class="k">stdout</summary><pre>{
   &quot;content&quot;: [
     {
       &quot;type&quot;: &quot;text&quot;,
@@ -772,7 +772,7 @@ details{background:var(--panel);border:1px solid var(--line);border-radius:8px;m
   &quot;ratio&quot;: 2.5
 }</pre></div><div><div class="k">Received by the server (tools/call params.arguments)</div><pre>{
   &quot;ratio&quot;: 2.5
-}</pre></div></div><div class="k">Command</div><pre>fastmcp call &#x27;&lt;tmp&gt;/mcp.json&#x27; tree_ops ratio=2.5 --json</pre><div class="k">Exit code 0 · 3.286 s</div><details><summary class="k">stdout</summary><pre>{
+}</pre></div></div><div class="k">Command</div><pre>fastmcp call &#x27;&lt;tmp&gt;/mcp.json&#x27; tree_ops ratio=2.5 --json</pre><div class="k">Exit code 0 · 4.883 s</div><details><summary class="k">stdout</summary><pre>{
   &quot;content&quot;: [
     {
       &quot;type&quot;: &quot;text&quot;,
@@ -786,7 +786,7 @@ details{background:var(--panel);border:1px solid var(--line);border-radius:8px;m
   &quot;flag&quot;: true
 }</pre></div><div><div class="k">Received by the server (tools/call params.arguments)</div><pre>{
   &quot;flag&quot;: true
-}</pre></div></div><div class="k">Command</div><pre>fastmcp call &#x27;&lt;tmp&gt;/mcp.json&#x27; tree_ops flag=true --json</pre><div class="k">Exit code 0 · 3.5 s</div><details><summary class="k">stdout</summary><pre>{
+}</pre></div></div><div class="k">Command</div><pre>fastmcp call &#x27;&lt;tmp&gt;/mcp.json&#x27; tree_ops flag=true --json</pre><div class="k">Exit code 0 · 3.56 s</div><details><summary class="k">stdout</summary><pre>{
   &quot;content&quot;: [
     {
       &quot;type&quot;: &quot;text&quot;,
@@ -800,7 +800,7 @@ details{background:var(--panel);border:1px solid var(--line);border-radius:8px;m
   &quot;mode&quot;: &quot;fast&quot;
 }</pre></div><div><div class="k">Received by the server (tools/call params.arguments)</div><pre>{
   &quot;mode&quot;: &quot;fast&quot;
-}</pre></div></div><div class="k">Command</div><pre>fastmcp call &#x27;&lt;tmp&gt;/mcp.json&#x27; tree_ops mode=fast --json</pre><div class="k">Exit code 0 · 3.219 s</div><details><summary class="k">stdout</summary><pre>{
+}</pre></div></div><div class="k">Command</div><pre>fastmcp call &#x27;&lt;tmp&gt;/mcp.json&#x27; tree_ops mode=fast --json</pre><div class="k">Exit code 0 · 4.769 s</div><details><summary class="k">stdout</summary><pre>{
   &quot;content&quot;: [
     {
       &quot;type&quot;: &quot;text&quot;,
@@ -828,7 +828,7 @@ details{background:var(--panel);border:1px solid var(--line);border-radius:8px;m
     ],
     &quot;name&quot;: &quot;a&quot;
   }
-}</pre></div></div><div class="k">Command</div><pre>fastmcp call &#x27;&lt;tmp&gt;/mcp.json&#x27; tree_ops &#x27;typed_tree={&quot;name&quot;:&quot;a&quot;,&quot;children&quot;:[{&quot;name&quot;:&quot;b&quot;}]}&#x27; --json</pre><div class="k">Exit code 0 · 3.756 s</div><details><summary class="k">stdout</summary><pre>{
+}</pre></div></div><div class="k">Command</div><pre>fastmcp call &#x27;&lt;tmp&gt;/mcp.json&#x27; tree_ops &#x27;typed_tree={&quot;name&quot;:&quot;a&quot;,&quot;children&quot;:[{&quot;name&quot;:&quot;b&quot;}]}&#x27; --json</pre><div class="k">Exit code 0 · 3.905 s</div><details><summary class="k">stdout</summary><pre>{
   &quot;content&quot;: [
     {
       &quot;type&quot;: &quot;text&quot;,
@@ -864,7 +864,7 @@ details{background:var(--panel);border:1px solid var(--line);border-radius:8px;m
     ],
     &quot;name&quot;: &quot;root&quot;
   }
-}</pre></div></div><div class="k">Command</div><pre>fastmcp call &#x27;&lt;tmp&gt;/mcp.json&#x27; tree_ops --input-json &#x27;{&quot;tree&quot;: {&quot;name&quot;: &quot;root&quot;, &quot;children&quot;: [{&quot;name&quot;: &quot;leaf&quot;, &quot;children&quot;: []}]}, &quot;maybe_tree&quot;: null, &quot;count&quot;: 0, &quot;mode&quot;: &quot;safe&quot;}&#x27; --json</pre><div class="k">Exit code 0 · 3.285 s</div><details><summary class="k">stdout</summary><pre>{
+}</pre></div></div><div class="k">Command</div><pre>fastmcp call &#x27;&lt;tmp&gt;/mcp.json&#x27; tree_ops --input-json &#x27;{&quot;tree&quot;: {&quot;name&quot;: &quot;root&quot;, &quot;children&quot;: [{&quot;name&quot;: &quot;leaf&quot;, &quot;children&quot;: []}]}, &quot;maybe_tree&quot;: null, &quot;count&quot;: 0, &quot;mode&quot;: &quot;safe&quot;}&#x27; --json</pre><div class="k">Exit code 0 · 4.114 s</div><details><summary class="k">stdout</summary><pre>{
   &quot;content&quot;: [
     {
       &quot;type&quot;: &quot;text&quot;,
@@ -878,7 +878,7 @@ details{background:var(--panel);border:1px solid var(--line);border-radius:8px;m
   &quot;text&quot;: &quot;{}&quot;
 }</pre></div><div><div class="k">Received by the server (tools/call params.arguments)</div><pre>{
   &quot;text&quot;: &quot;{}&quot;
-}</pre></div></div><div class="k">Command</div><pre>fastmcp call &#x27;&lt;tmp&gt;/mcp.json&#x27; annotate &#x27;text={}&#x27; --json</pre><div class="k">Exit code 0 · 3.466 s</div><details><summary class="k">stdout</summary><pre>{
+}</pre></div></div><div class="k">Command</div><pre>fastmcp call &#x27;&lt;tmp&gt;/mcp.json&#x27; annotate &#x27;text={}&#x27; --json</pre><div class="k">Exit code 0 · 3.703 s</div><details><summary class="k">stdout</summary><pre>{
   &quot;content&quot;: [
     {
       &quot;type&quot;: &quot;text&quot;,
@@ -892,7 +892,7 @@ details{background:var(--panel);border:1px solid var(--line);border-radius:8px;m
   &quot;text&quot;: &quot;[1,2]&quot;
 }</pre></div><div><div class="k">Received by the server (tools/call params.arguments)</div><pre>{
   &quot;text&quot;: &quot;[1,2]&quot;
-}</pre></div></div><div class="k">Command</div><pre>fastmcp call &#x27;&lt;tmp&gt;/mcp.json&#x27; annotate &#x27;text=[1,2]&#x27; --json</pre><div class="k">Exit code 0 · 3.738 s</div><details><summary class="k">stdout</summary><pre>{
+}</pre></div></div><div class="k">Command</div><pre>fastmcp call &#x27;&lt;tmp&gt;/mcp.json&#x27; annotate &#x27;text=[1,2]&#x27; --json</pre><div class="k">Exit code 0 · 2.802 s</div><details><summary class="k">stdout</summary><pre>{
   &quot;content&quot;: [
     {
       &quot;type&quot;: &quot;text&quot;,
@@ -906,7 +906,7 @@ details{background:var(--panel);border:1px solid var(--line);border-radius:8px;m
   &quot;text&quot;: &quot;{\&quot;a\&quot;:1}&quot;
 }</pre></div><div><div class="k">Received by the server (tools/call params.arguments)</div><pre>{
   &quot;text&quot;: &quot;{\&quot;a\&quot;:1}&quot;
-}</pre></div></div><div class="k">Command</div><pre>fastmcp call &#x27;&lt;tmp&gt;/mcp.json&#x27; annotate &#x27;text={&quot;a&quot;:1}&#x27; --json</pre><div class="k">Exit code 0 · 3.987 s</div><details><summary class="k">stdout</summary><pre>{
+}</pre></div></div><div class="k">Command</div><pre>fastmcp call &#x27;&lt;tmp&gt;/mcp.json&#x27; annotate &#x27;text={&quot;a&quot;:1}&#x27; --json</pre><div class="k">Exit code 0 · 3.862 s</div><details><summary class="k">stdout</summary><pre>{
   &quot;content&quot;: [
     {
       &quot;type&quot;: &quot;text&quot;,
@@ -920,7 +920,7 @@ details{background:var(--panel);border:1px solid var(--line);border-radius:8px;m
   &quot;text&quot;: &quot;  padded  &quot;
 }</pre></div><div><div class="k">Received by the server (tools/call params.arguments)</div><pre>{
   &quot;text&quot;: &quot;  padded  &quot;
-}</pre></div></div><div class="k">Command</div><pre>fastmcp call &#x27;&lt;tmp&gt;/mcp.json&#x27; annotate &#x27;text=  padded  &#x27; --json</pre><div class="k">Exit code 0 · 3.769 s</div><details><summary class="k">stdout</summary><pre>{
+}</pre></div></div><div class="k">Command</div><pre>fastmcp call &#x27;&lt;tmp&gt;/mcp.json&#x27; annotate &#x27;text=  padded  &#x27; --json</pre><div class="k">Exit code 0 · 3.708 s</div><details><summary class="k">stdout</summary><pre>{
   &quot;content&quot;: [
     {
       &quot;type&quot;: &quot;text&quot;,
@@ -934,7 +934,7 @@ details{background:var(--panel);border:1px solid var(--line);border-radius:8px;m
   &quot;text&quot;: &quot;&quot;
 }</pre></div><div><div class="k">Received by the server (tools/call params.arguments)</div><pre>{
   &quot;text&quot;: &quot;&quot;
-}</pre></div></div><div class="k">Command</div><pre>fastmcp call &#x27;&lt;tmp&gt;/mcp.json&#x27; annotate text= --json</pre><div class="k">Exit code 0 · 3.979 s</div><details><summary class="k">stdout</summary><pre>{
+}</pre></div></div><div class="k">Command</div><pre>fastmcp call &#x27;&lt;tmp&gt;/mcp.json&#x27; annotate text= --json</pre><div class="k">Exit code 0 · 3.711 s</div><details><summary class="k">stdout</summary><pre>{
   &quot;content&quot;: [
     {
       &quot;type&quot;: &quot;text&quot;,
@@ -948,7 +948,7 @@ details{background:var(--panel);border:1px solid var(--line);border-radius:8px;m
   &quot;text&quot;: &quot;a=b:c&quot;
 }</pre></div><div><div class="k">Received by the server (tools/call params.arguments)</div><pre>{
   &quot;text&quot;: &quot;a=b:c&quot;
-}</pre></div></div><div class="k">Command</div><pre>fastmcp call &#x27;&lt;tmp&gt;/mcp.json&#x27; annotate text=a=b:c --json</pre><div class="k">Exit code 0 · 3.379 s</div><details><summary class="k">stdout</summary><pre>{
+}</pre></div></div><div class="k">Command</div><pre>fastmcp call &#x27;&lt;tmp&gt;/mcp.json&#x27; annotate text=a=b:c --json</pre><div class="k">Exit code 0 · 4.204 s</div><details><summary class="k">stdout</summary><pre>{
   &quot;content&quot;: [
     {
       &quot;type&quot;: &quot;text&quot;,
@@ -962,7 +962,7 @@ details{background:var(--panel);border:1px solid var(--line);border-radius:8px;m
   &quot;text&quot;: &quot;https://example.com/?a=b&amp;c=d&quot;
 }</pre></div><div><div class="k">Received by the server (tools/call params.arguments)</div><pre>{
   &quot;text&quot;: &quot;https://example.com/?a=b&amp;c=d&quot;
-}</pre></div></div><div class="k">Command</div><pre>fastmcp call &#x27;&lt;tmp&gt;/mcp.json&#x27; annotate &#x27;text=https://example.com/?a=b&amp;c=d&#x27; --json</pre><div class="k">Exit code 0 · 4.324 s</div><details><summary class="k">stdout</summary><pre>{
+}</pre></div></div><div class="k">Command</div><pre>fastmcp call &#x27;&lt;tmp&gt;/mcp.json&#x27; annotate &#x27;text=https://example.com/?a=b&amp;c=d&#x27; --json</pre><div class="k">Exit code 0 · 3.477 s</div><details><summary class="k">stdout</summary><pre>{
   &quot;content&quot;: [
     {
       &quot;type&quot;: &quot;text&quot;,
@@ -976,7 +976,7 @@ details{background:var(--panel);border:1px solid var(--line);border-radius:8px;m
   &quot;id&quot;: &quot;12345678901234567890&quot;
 }</pre></div><div><div class="k">Received by the server (tools/call params.arguments)</div><pre>{
   &quot;id&quot;: &quot;12345678901234567890&quot;
-}</pre></div></div><div class="k">Command</div><pre>fastmcp call &#x27;&lt;tmp&gt;/mcp.json&#x27; annotate id=12345678901234567890 --json</pre><div class="k">Exit code 0 · 3.176 s</div><details><summary class="k">stdout</summary><pre>{
+}</pre></div></div><div class="k">Command</div><pre>fastmcp call &#x27;&lt;tmp&gt;/mcp.json&#x27; annotate id=12345678901234567890 --json</pre><div class="k">Exit code 0 · 4.231 s</div><details><summary class="k">stdout</summary><pre>{
   &quot;content&quot;: [
     {
       &quot;type&quot;: &quot;text&quot;,
@@ -990,7 +990,7 @@ details{background:var(--panel);border:1px solid var(--line);border-radius:8px;m
   &quot;note&quot;: &quot;hello&quot;
 }</pre></div><div><div class="k">Received by the server (tools/call params.arguments)</div><pre>{
   &quot;note&quot;: &quot;hello&quot;
-}</pre></div></div><div class="k">Command</div><pre>fastmcp call &#x27;&lt;tmp&gt;/mcp.json&#x27; annotate note=hello --json</pre><div class="k">Exit code 0 · 3.293 s</div><details><summary class="k">stdout</summary><pre>{
+}</pre></div></div><div class="k">Command</div><pre>fastmcp call &#x27;&lt;tmp&gt;/mcp.json&#x27; annotate note=hello --json</pre><div class="k">Exit code 0 · 3.768 s</div><details><summary class="k">stdout</summary><pre>{
   &quot;content&quot;: [
     {
       &quot;type&quot;: &quot;text&quot;,
@@ -1009,7 +1009,7 @@ details{background:var(--panel);border:1px solid var(--line);border-radius:8px;m
   }
 ]</pre></div><div><div class="k">Received by the server (tools/call params.arguments)</div><pre>{
   &quot;note&quot;: &quot;null&quot;
-}</pre></div></div><div class="k">Command</div><pre>fastmcp call &#x27;&lt;tmp&gt;/mcp.json&#x27; annotate note=null --json</pre><div class="k">Exit code 0 · 3.74 s</div><details><summary class="k">stdout</summary><pre>{
+}</pre></div></div><div class="k">Command</div><pre>fastmcp call &#x27;&lt;tmp&gt;/mcp.json&#x27; annotate note=null --json</pre><div class="k">Exit code 0 · 3.88 s</div><details><summary class="k">stdout</summary><pre>{
   &quot;content&quot;: [
     {
       &quot;type&quot;: &quot;text&quot;,
@@ -1023,7 +1023,7 @@ details{background:var(--panel);border:1px solid var(--line);border-radius:8px;m
   &quot;flag&quot;: true
 }</pre></div><div><div class="k">Received by the server (tools/call params.arguments)</div><pre>{
   &quot;flag&quot;: true
-}</pre></div></div><div class="k">Command</div><pre>fastmcp call &#x27;&lt;tmp&gt;/mcp.json&#x27; primitives flag=true --json</pre><div class="k">Exit code 0 · 2.759 s</div><details><summary class="k">stdout</summary><pre>{
+}</pre></div></div><div class="k">Command</div><pre>fastmcp call &#x27;&lt;tmp&gt;/mcp.json&#x27; primitives flag=true --json</pre><div class="k">Exit code 0 · 4.124 s</div><details><summary class="k">stdout</summary><pre>{
   &quot;content&quot;: [
     {
       &quot;type&quot;: &quot;text&quot;,
@@ -1037,7 +1037,7 @@ details{background:var(--panel);border:1px solid var(--line);border-radius:8px;m
   &quot;flag&quot;: false
 }</pre></div><div><div class="k">Received by the server (tools/call params.arguments)</div><pre>{
   &quot;flag&quot;: false
-}</pre></div></div><div class="k">Command</div><pre>fastmcp call &#x27;&lt;tmp&gt;/mcp.json&#x27; primitives flag=false --json</pre><div class="k">Exit code 0 · 3.831 s</div><details><summary class="k">stdout</summary><pre>{
+}</pre></div></div><div class="k">Command</div><pre>fastmcp call &#x27;&lt;tmp&gt;/mcp.json&#x27; primitives flag=false --json</pre><div class="k">Exit code 0 · 4.358 s</div><details><summary class="k">stdout</summary><pre>{
   &quot;content&quot;: [
     {
       &quot;type&quot;: &quot;text&quot;,
@@ -1051,7 +1051,7 @@ details{background:var(--panel);border:1px solid var(--line);border-radius:8px;m
   &quot;count&quot;: 42
 }</pre></div><div><div class="k">Received by the server (tools/call params.arguments)</div><pre>{
   &quot;count&quot;: 42
-}</pre></div></div><div class="k">Command</div><pre>fastmcp call &#x27;&lt;tmp&gt;/mcp.json&#x27; primitives count=42 --json</pre><div class="k">Exit code 0 · 3.292 s</div><details><summary class="k">stdout</summary><pre>{
+}</pre></div></div><div class="k">Command</div><pre>fastmcp call &#x27;&lt;tmp&gt;/mcp.json&#x27; primitives count=42 --json</pre><div class="k">Exit code 0 · 4.36 s</div><details><summary class="k">stdout</summary><pre>{
   &quot;content&quot;: [
     {
       &quot;type&quot;: &quot;text&quot;,
@@ -1065,7 +1065,7 @@ details{background:var(--panel);border:1px solid var(--line);border-radius:8px;m
   &quot;count&quot;: -7
 }</pre></div><div><div class="k">Received by the server (tools/call params.arguments)</div><pre>{
   &quot;count&quot;: -7
-}</pre></div></div><div class="k">Command</div><pre>fastmcp call &#x27;&lt;tmp&gt;/mcp.json&#x27; primitives count=-7 --json</pre><div class="k">Exit code 0 · 3.847 s</div><details><summary class="k">stdout</summary><pre>{
+}</pre></div></div><div class="k">Command</div><pre>fastmcp call &#x27;&lt;tmp&gt;/mcp.json&#x27; primitives count=-7 --json</pre><div class="k">Exit code 0 · 4.195 s</div><details><summary class="k">stdout</summary><pre>{
   &quot;content&quot;: [
     {
       &quot;type&quot;: &quot;text&quot;,
@@ -1079,7 +1079,7 @@ details{background:var(--panel);border:1px solid var(--line);border-radius:8px;m
   &quot;ratio&quot;: 3.25
 }</pre></div><div><div class="k">Received by the server (tools/call params.arguments)</div><pre>{
   &quot;ratio&quot;: 3.25
-}</pre></div></div><div class="k">Command</div><pre>fastmcp call &#x27;&lt;tmp&gt;/mcp.json&#x27; primitives ratio=3.25 --json</pre><div class="k">Exit code 0 · 3.299 s</div><details><summary class="k">stdout</summary><pre>{
+}</pre></div></div><div class="k">Command</div><pre>fastmcp call &#x27;&lt;tmp&gt;/mcp.json&#x27; primitives ratio=3.25 --json</pre><div class="k">Exit code 0 · 5.142 s</div><details><summary class="k">stdout</summary><pre>{
   &quot;content&quot;: [
     {
       &quot;type&quot;: &quot;text&quot;,
@@ -1093,7 +1093,7 @@ details{background:var(--panel);border:1px solid var(--line);border-radius:8px;m
   &quot;ratio&quot;: 10
 }</pre></div><div><div class="k">Received by the server (tools/call params.arguments)</div><pre>{
   &quot;ratio&quot;: 10.0
-}</pre></div></div><div class="k">Command</div><pre>fastmcp call &#x27;&lt;tmp&gt;/mcp.json&#x27; primitives ratio=10 --json</pre><div class="k">Exit code 0 · 3.622 s</div><details><summary class="k">stdout</summary><pre>{
+}</pre></div></div><div class="k">Command</div><pre>fastmcp call &#x27;&lt;tmp&gt;/mcp.json&#x27; primitives ratio=10 --json</pre><div class="k">Exit code 0 · 4.284 s</div><details><summary class="k">stdout</summary><pre>{
   &quot;content&quot;: [
     {
       &quot;type&quot;: &quot;text&quot;,
@@ -1107,7 +1107,7 @@ details{background:var(--panel);border:1px solid var(--line);border-radius:8px;m
   &quot;label&quot;: &quot;123&quot;
 }</pre></div><div><div class="k">Received by the server (tools/call params.arguments)</div><pre>{
   &quot;label&quot;: &quot;123&quot;
-}</pre></div></div><div class="k">Command</div><pre>fastmcp call &#x27;&lt;tmp&gt;/mcp.json&#x27; primitives label=123 --json</pre><div class="k">Exit code 0 · 3.967 s</div><details><summary class="k">stdout</summary><pre>{
+}</pre></div></div><div class="k">Command</div><pre>fastmcp call &#x27;&lt;tmp&gt;/mcp.json&#x27; primitives label=123 --json</pre><div class="k">Exit code 0 · 5.362 s</div><details><summary class="k">stdout</summary><pre>{
   &quot;content&quot;: [
     {
       &quot;type&quot;: &quot;text&quot;,
@@ -1121,7 +1121,7 @@ details{background:var(--panel);border:1px solid var(--line);border-radius:8px;m
   &quot;label&quot;: &quot;true&quot;
 }</pre></div><div><div class="k">Received by the server (tools/call params.arguments)</div><pre>{
   &quot;label&quot;: &quot;true&quot;
-}</pre></div></div><div class="k">Command</div><pre>fastmcp call &#x27;&lt;tmp&gt;/mcp.json&#x27; primitives label=true --json</pre><div class="k">Exit code 0 · 3.579 s</div><details><summary class="k">stdout</summary><pre>{
+}</pre></div></div><div class="k">Command</div><pre>fastmcp call &#x27;&lt;tmp&gt;/mcp.json&#x27; primitives label=true --json</pre><div class="k">Exit code 0 · 4.724 s</div><details><summary class="k">stdout</summary><pre>{
   &quot;content&quot;: [
     {
       &quot;type&quot;: &quot;text&quot;,
@@ -1135,7 +1135,7 @@ details{background:var(--panel);border:1px solid var(--line);border-radius:8px;m
   &quot;label&quot;: &quot;null&quot;
 }</pre></div><div><div class="k">Received by the server (tools/call params.arguments)</div><pre>{
   &quot;label&quot;: &quot;null&quot;
-}</pre></div></div><div class="k">Command</div><pre>fastmcp call &#x27;&lt;tmp&gt;/mcp.json&#x27; primitives label=null --json</pre><div class="k">Exit code 0 · 3.466 s</div><details><summary class="k">stdout</summary><pre>{
+}</pre></div></div><div class="k">Command</div><pre>fastmcp call &#x27;&lt;tmp&gt;/mcp.json&#x27; primitives label=null --json</pre><div class="k">Exit code 0 · 4.858 s</div><details><summary class="k">stdout</summary><pre>{
   &quot;content&quot;: [
     {
       &quot;type&quot;: &quot;text&quot;,
@@ -1149,7 +1149,7 @@ details{background:var(--panel);border:1px solid var(--line);border-radius:8px;m
   &quot;label&quot;: &quot;007&quot;
 }</pre></div><div><div class="k">Received by the server (tools/call params.arguments)</div><pre>{
   &quot;label&quot;: &quot;007&quot;
-}</pre></div></div><div class="k">Command</div><pre>fastmcp call &#x27;&lt;tmp&gt;/mcp.json&#x27; primitives label=007 --json</pre><div class="k">Exit code 0 · 3.686 s</div><details><summary class="k">stdout</summary><pre>{
+}</pre></div></div><div class="k">Command</div><pre>fastmcp call &#x27;&lt;tmp&gt;/mcp.json&#x27; primitives label=007 --json</pre><div class="k">Exit code 0 · 4.526 s</div><details><summary class="k">stdout</summary><pre>{
   &quot;content&quot;: [
     {
       &quot;type&quot;: &quot;text&quot;,
@@ -1163,7 +1163,7 @@ details{background:var(--panel);border:1px solid var(--line);border-radius:8px;m
   &quot;label&quot;: &quot;1234567890.123456&quot;
 }</pre></div><div><div class="k">Received by the server (tools/call params.arguments)</div><pre>{
   &quot;label&quot;: &quot;1234567890.123456&quot;
-}</pre></div></div><div class="k">Command</div><pre>fastmcp call &#x27;&lt;tmp&gt;/mcp.json&#x27; primitives label=1234567890.123456 --json</pre><div class="k">Exit code 0 · 4.447 s</div><details><summary class="k">stdout</summary><pre>{
+}</pre></div></div><div class="k">Command</div><pre>fastmcp call &#x27;&lt;tmp&gt;/mcp.json&#x27; primitives label=1234567890.123456 --json</pre><div class="k">Exit code 0 · 4.03 s</div><details><summary class="k">stdout</summary><pre>{
   &quot;content&quot;: [
     {
       &quot;type&quot;: &quot;text&quot;,
@@ -1183,7 +1183,7 @@ details{background:var(--panel);border:1px solid var(--line);border-radius:8px;m
   &quot;flag&quot;: true,
   &quot;label&quot;: &quot;hello&quot;,
   &quot;ratio&quot;: 0.5
-}</pre></div></div><div class="k">Command</div><pre>fastmcp call &#x27;&lt;tmp&gt;/mcp.json&#x27; primitives flag=true count=3 ratio=0.5 label=hello --json</pre><div class="k">Exit code 0 · 4.242 s</div><details><summary class="k">stdout</summary><pre>{
+}</pre></div></div><div class="k">Command</div><pre>fastmcp call &#x27;&lt;tmp&gt;/mcp.json&#x27; primitives flag=true count=3 ratio=0.5 label=hello --json</pre><div class="k">Exit code 0 · 4.77 s</div><details><summary class="k">stdout</summary><pre>{
   &quot;content&quot;: [
     {
       &quot;type&quot;: &quot;text&quot;,
@@ -1197,7 +1197,7 @@ details{background:var(--panel);border:1px solid var(--line);border-radius:8px;m
   &quot;maybe_int&quot;: 5
 }</pre></div><div><div class="k">Received by the server (tools/call params.arguments)</div><pre>{
   &quot;maybe_int&quot;: 5
-}</pre></div></div><div class="k">Command</div><pre>fastmcp call &#x27;&lt;tmp&gt;/mcp.json&#x27; pick maybe_int=5 --json</pre><div class="k">Exit code 0 · 3.927 s</div><details><summary class="k">stdout</summary><pre>{
+}</pre></div></div><div class="k">Command</div><pre>fastmcp call &#x27;&lt;tmp&gt;/mcp.json&#x27; pick maybe_int=5 --json</pre><div class="k">Exit code 0 · 4.667 s</div><details><summary class="k">stdout</summary><pre>{
   &quot;content&quot;: [
     {
       &quot;type&quot;: &quot;text&quot;,
@@ -1211,7 +1211,7 @@ details{background:var(--panel);border:1px solid var(--line);border-radius:8px;m
   &quot;maybe_int&quot;: null
 }</pre></div><div><div class="k">Received by the server (tools/call params.arguments)</div><pre>{
   &quot;maybe_int&quot;: null
-}</pre></div></div><div class="k">Command</div><pre>fastmcp call &#x27;&lt;tmp&gt;/mcp.json&#x27; pick maybe_int=null --json</pre><div class="k">Exit code 0 · 2.756 s</div><details><summary class="k">stdout</summary><pre>{
+}</pre></div></div><div class="k">Command</div><pre>fastmcp call &#x27;&lt;tmp&gt;/mcp.json&#x27; pick maybe_int=null --json</pre><div class="k">Exit code 0 · 4.35 s</div><details><summary class="k">stdout</summary><pre>{
   &quot;content&quot;: [
     {
       &quot;type&quot;: &quot;text&quot;,
@@ -1229,7 +1229,7 @@ details{background:var(--panel);border:1px solid var(--line);border-radius:8px;m
   &quot;obj_or_null&quot;: {
     &quot;a&quot;: 1
   }
-}</pre></div></div><div class="k">Command</div><pre>fastmcp call &#x27;&lt;tmp&gt;/mcp.json&#x27; pick &#x27;obj_or_null={&quot;a&quot;:1}&#x27; --json</pre><div class="k">Exit code 0 · 4.407 s</div><details><summary class="k">stdout</summary><pre>{
+}</pre></div></div><div class="k">Command</div><pre>fastmcp call &#x27;&lt;tmp&gt;/mcp.json&#x27; pick &#x27;obj_or_null={&quot;a&quot;:1}&#x27; --json</pre><div class="k">Exit code 0 · 4.029 s</div><details><summary class="k">stdout</summary><pre>{
   &quot;content&quot;: [
     {
       &quot;type&quot;: &quot;text&quot;,
@@ -1243,7 +1243,7 @@ details{background:var(--panel);border:1px solid var(--line);border-radius:8px;m
   &quot;obj_or_null&quot;: null
 }</pre></div><div><div class="k">Received by the server (tools/call params.arguments)</div><pre>{
   &quot;obj_or_null&quot;: null
-}</pre></div></div><div class="k">Command</div><pre>fastmcp call &#x27;&lt;tmp&gt;/mcp.json&#x27; pick obj_or_null=null --json</pre><div class="k">Exit code 0 · 3.699 s</div><details><summary class="k">stdout</summary><pre>{
+}</pre></div></div><div class="k">Command</div><pre>fastmcp call &#x27;&lt;tmp&gt;/mcp.json&#x27; pick obj_or_null=null --json</pre><div class="k">Exit code 0 · 3.536 s</div><details><summary class="k">stdout</summary><pre>{
   &quot;content&quot;: [
     {
       &quot;type&quot;: &quot;text&quot;,
@@ -1262,7 +1262,7 @@ details{background:var(--panel);border:1px solid var(--line);border-radius:8px;m
   }
 ]</pre></div><div><div class="k">Received by the server (tools/call params.arguments)</div><pre>{
   &quot;int_or_str&quot;: &quot;42&quot;
-}</pre></div></div><div class="k">Command</div><pre>fastmcp call &#x27;&lt;tmp&gt;/mcp.json&#x27; pick int_or_str=42 --json</pre><div class="k">Exit code 0 · 3.83 s</div><details><summary class="k">stdout</summary><pre>{
+}</pre></div></div><div class="k">Command</div><pre>fastmcp call &#x27;&lt;tmp&gt;/mcp.json&#x27; pick int_or_str=42 --json</pre><div class="k">Exit code 0 · 4.026 s</div><details><summary class="k">stdout</summary><pre>{
   &quot;content&quot;: [
     {
       &quot;type&quot;: &quot;text&quot;,
@@ -1282,7 +1282,7 @@ details{background:var(--panel);border:1px solid var(--line);border-radius:8px;m
     &quot;a&quot;,
     &quot;b&quot;
   ]
-}</pre></div></div><div class="k">Command</div><pre>fastmcp call &#x27;&lt;tmp&gt;/mcp.json&#x27; pick &#x27;arr_or_null=[&quot;a&quot;,&quot;b&quot;]&#x27; --json</pre><div class="k">Exit code 0 · 3.133 s</div><details><summary class="k">stdout</summary><pre>{
+}</pre></div></div><div class="k">Command</div><pre>fastmcp call &#x27;&lt;tmp&gt;/mcp.json&#x27; pick &#x27;arr_or_null=[&quot;a&quot;,&quot;b&quot;]&#x27; --json</pre><div class="k">Exit code 0 · 3.991 s</div><details><summary class="k">stdout</summary><pre>{
   &quot;content&quot;: [
     {
       &quot;type&quot;: &quot;text&quot;,
@@ -1296,7 +1296,7 @@ details{background:var(--panel);border:1px solid var(--line);border-radius:8px;m
   &quot;arr_or_null&quot;: null
 }</pre></div><div><div class="k">Received by the server (tools/call params.arguments)</div><pre>{
   &quot;arr_or_null&quot;: null
-}</pre></div></div><div class="k">Command</div><pre>fastmcp call &#x27;&lt;tmp&gt;/mcp.json&#x27; pick arr_or_null=null --json</pre><div class="k">Exit code 0 · 3.728 s</div><details><summary class="k">stdout</summary><pre>{
+}</pre></div></div><div class="k">Command</div><pre>fastmcp call &#x27;&lt;tmp&gt;/mcp.json&#x27; pick arr_or_null=null --json</pre><div class="k">Exit code 0 · 4.735 s</div><details><summary class="k">stdout</summary><pre>{
   &quot;content&quot;: [
     {
       &quot;type&quot;: &quot;text&quot;,
@@ -1310,7 +1310,7 @@ details{background:var(--panel);border:1px solid var(--line);border-radius:8px;m
   &quot;maybe_num&quot;: 2.5
 }</pre></div><div><div class="k">Received by the server (tools/call params.arguments)</div><pre>{
   &quot;maybe_num&quot;: 2.5
-}</pre></div></div><div class="k">Command</div><pre>fastmcp call &#x27;&lt;tmp&gt;/mcp.json&#x27; pick maybe_num=2.5 --json</pre><div class="k">Exit code 0 · 3.194 s</div><details><summary class="k">stdout</summary><pre>{
+}</pre></div></div><div class="k">Command</div><pre>fastmcp call &#x27;&lt;tmp&gt;/mcp.json&#x27; pick maybe_num=2.5 --json</pre><div class="k">Exit code 0 · 5.402 s</div><details><summary class="k">stdout</summary><pre>{
   &quot;content&quot;: [
     {
       &quot;type&quot;: &quot;text&quot;,
@@ -1324,7 +1324,7 @@ details{background:var(--panel);border:1px solid var(--line);border-radius:8px;m
   &quot;maybe_bool&quot;: true
 }</pre></div><div><div class="k">Received by the server (tools/call params.arguments)</div><pre>{
   &quot;maybe_bool&quot;: true
-}</pre></div></div><div class="k">Command</div><pre>fastmcp call &#x27;&lt;tmp&gt;/mcp.json&#x27; pick maybe_bool=true --json</pre><div class="k">Exit code 0 · 3.158 s</div><details><summary class="k">stdout</summary><pre>{
+}</pre></div></div><div class="k">Command</div><pre>fastmcp call &#x27;&lt;tmp&gt;/mcp.json&#x27; pick maybe_bool=true --json</pre><div class="k">Exit code 0 · 5.421 s</div><details><summary class="k">stdout</summary><pre>{
   &quot;content&quot;: [
     {
       &quot;type&quot;: &quot;text&quot;,
@@ -1343,7 +1343,7 @@ details{background:var(--panel);border:1px solid var(--line);border-radius:8px;m
 <tr><th>node</th><td><code>v24.22.3</code></td></tr>
 <tr><th>npm</th><td><code>11.21.1</code></td></tr>
 <tr><th>uv</th><td><code>uv 0.13.8 (x86_64-unknown-linux-gnu)</code></td></tr>
-<tr><th>git_commit</th><td><code>f5aa88be3e454c31360e66886b7279bd8a73535e</code></td></tr>
+<tr><th>git_commit</th><td><code>8080a7d79d7a103121afd018c2195eb2d8c6389e</code></td></tr>
 <tr><th>git_dirty</th><td><code>False</code></td></tr>
 </table><h3>Clients</h3><table><tr><th>Client</th><th>Version detail</th></tr>
 <tr><td><b>fastmcp@pr6932</b></td><td><code>reported_version=4.2.7a3.dev52+4c31863, package:fastmcp=4.2.7a3.dev52+4c31863, package:mcp=2.3.0, package:mcp-types=2.3.0, package:pydantic=2.14.4</code></td></tr>

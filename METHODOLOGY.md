@@ -74,3 +74,19 @@ Comparison is type-strict. Booleans are never numbers, and integers equal floats
 - There are two CLI clients, one transport (stdio) and only tool-call arguments. Listing and signature display, resources, prompts, elicitation and HTTP transports aren't covered.
 - Documented-limitation citations point at current documentation, so an older release may not have documented the same behavior.
 - The expectations are this project's reading of the schema and the client docs. They aren't spec requirements.
+
+## Source revision of results
+
+Each results file records `environment.git_commit`, the output of `git rev-parse HEAD` when the run started, and
+`environment.git_dirty`, which is true when tracked files had uncommitted changes. A results file is committed after the run that
+produced it, so `git_commit` names the parent revision: the exact code, scenarios and client pins that generated the data.
+To reproduce a file, check out that commit and run the same command.
+
+- **Current results:** `results/latest.json`, the newest snapshot, both `results/upstream-prs/*.json` files, and
+  `arl/data/evidence.json` and `report/*.html` (which derive from them) come from clean runs (`git_dirty: false`) at
+  `8080a7d`.
+- **The 408-result snapshot** (`2026-12-13T123431Z`) was produced from a clean clone before publication. The repository history was
+  then rewritten to change the author name and absolute paths only. Its `git_commit` has been updated to the rewritten revision of the
+  same source, `ec7192b`, and the snapshot notes this.
+- **The fresh clean run at `8080a7d`** matched the previous 496-result run exactly, in status, wire arguments and diff, so it replaced
+  that run's snapshot.
