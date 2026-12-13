@@ -1,0 +1,1146 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Agent Reliability Lab — MCP client interoperability report</title><meta name="description" content="Version-pinned, reproducible interoperability tests for MCP CLI clients: fastmcp@pr6932."><style>
+:root{--bg:#0b0d12;--panel:#131722;--line:#232a3a;--text:#e6e9ef;--muted:#9aa4b8;--pass:#1f9d55;--fail:#e5484d;
+--doc:#d29922;--unsup:#5b6475;--err:#a855f7;--accent:#5b8def}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 -apple-system,BlinkMacSystemFont,
+"Segoe UI",Roboto,Helvetica,Arial,sans-serif}a{color:var(--accent)}main{max-width:1280px;margin:0 auto;padding:32px 24px 64px}
+h1{font-size:26px;margin:0 0 4px}h2{font-size:19px;margin:40px 0 12px;border-bottom:1px solid var(--line);padding-bottom:6px}
+h3{font-size:15px;margin:20px 0 8px}.sub{color:var(--muted);margin:0 0 24px}code,pre{font-family:ui-monospace,SFMono-Regular,
+Menlo,Consolas,monospace;font-size:12.5px}pre{background:#0e121b;border:1px solid var(--line);border-radius:6px;padding:10px;
+overflow:auto;white-space:pre-wrap;word-break:break-word;margin:6px 0}.cards{display:grid;grid-template-columns:repeat(auto-fit,
+minmax(170px,1fr));gap:12px}.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.card .n{font-size:26px;font-weight:700}.card .l{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+.card.pass .n{color:var(--pass)}.card.fail .n{color:var(--fail)}.card.doc .n{color:var(--doc)}.card.err .n{color:var(--err)}
+table{border-collapse:collapse;width:100%;background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+th,td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{font-size:12px;color:var(--muted);
+font-weight:600;background:#0f131c;position:sticky;top:0}td.c{text-align:center;white-space:nowrap}tr.scen td{background:#0f131c;
+font-weight:600}.b{display:inline-block;min-width:44px;text-align:center;padding:1px 8px;border-radius:999px;font-size:11.5px;
+font-weight:700;color:#fff;text-decoration:none}.b.pass{background:var(--pass)}.b.fail{background:var(--fail)}.b.doc{background:var(--doc)}
+.b.unsup{background:var(--unsup)}.b.err{background:var(--err)}.muted{color:var(--muted)}.k{color:var(--muted);font-size:12px}
+details{background:var(--panel);border:1px solid var(--line);border-radius:8px;margin:8px 0;padding:8px 12px}summary{cursor:pointer}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:800px){.grid2{grid-template-columns:1fr}}
+.tag{font-size:11px;border:1px solid var(--line);border-radius:4px;padding:0 5px;color:var(--muted);margin-left:6px}
+.scroll{overflow-x:auto}
+</style></head><body><main>
+<h1>MCP client interoperability report</h1>
+<p class="sub">Agent Reliability Lab 0.1.0 · run 2026-12-13T12:07:29+00:00 (18.5 s) · commit <code>312536c0b35e</code> (uncommitted changes)</p>
+<div class="cards">
+<div class="card"><div class="n">1</div><div class="l">client versions</div></div>
+<div class="card"><div class="n">51</div><div class="l">cases in 8 scenarios</div></div>
+<div class="card pass"><div class="n">48</div><div class="l">pass</div></div>
+<div class="card fail"><div class="n">1</div><div class="l">unexpected behavior</div></div>
+<div class="card doc"><div class="n">2</div><div class="l">documented limitation</div></div>
+<div class="card err"><div class="n">0</div><div class="l">harness errors</div></div>
+</div>
+<h2>Summary by client version</h2><div class="scroll"><table><tr><th>Client</th><th>Pass</th><th>Fail</th><th>Documented</th><th>Unsupported</th><th>Error</th><th>Total</th></tr>
+<tr><td><b>fastmcp@pr6932</b></td><td>48</td><td>1</td><td>2</td><td>0</td><td>0</td><td>51</td></tr>
+</table></div>
+<h2>Compatibility matrix</h2><div class="scroll"><table><tr><th>Scenario / case</th><th>Style</th>
+<th class="c">fastmcp@pr6932</th>
+</tr>
+<tr class="scen"><td colspan="3">Arrays <span class="tag">arrays</span></td></tr>
+<tr><td>array of strings<div class="k">string-array</div></td><td>kv</td>
+<td class="c"><a class="b pass" href="#r-fastmcp-pr6932-arrays-string-array" title="received arguments match the expected wire values">PASS</a></td>
+</tr>
+<tr><td>array of numbers<div class="k">number-array</div></td><td>kv</td>
+<td class="c"><a class="b pass" href="#r-fastmcp-pr6932-arrays-number-array" title="received arguments match the expected wire values">PASS</a></td>
+</tr>
+<tr><td>array of objects<div class="k">object-array</div></td><td>kv</td>
+<td class="c"><a class="b pass" href="#r-fastmcp-pr6932-arrays-object-array" title="received arguments match the expected wire values">PASS</a></td>
+</tr>
+<tr><td>empty array<div class="k">empty-array</div></td><td>kv</td>
+<td class="c"><a class="b pass" href="#r-fastmcp-pr6932-arrays-empty-array" title="received arguments match the expected wire values">PASS</a></td>
+</tr>
+<tr><td>string members that look like other types<div class="k">json-looking-members</div></td><td>kv</td>
+<td class="c"><a class="b pass" href="#r-fastmcp-pr6932-arrays-json-looking-members" title="received arguments match the expected wire values">PASS</a></td>
+</tr>
+<tr><td>items: true (boolean subschema)<div class="k">unconstrained-items</div></td><td>kv</td>
+<td class="c"><a class="b pass" href="#r-fastmcp-pr6932-arrays-unconstrained-items" title="received arguments match the expected wire values">PASS</a></td>
+</tr>
+<tr><td>full JSON payload<div class="k">json-payload</div></td><td>json</td>
+<td class="c"><a class="b pass" href="#r-fastmcp-pr6932-arrays-json-payload" title="received arguments match the expected wire values">PASS</a></td>
+</tr>
+<tr class="scen"><td colspan="3">Boolean and empty subschemas <span class="tag">boolean-subschemas</span></td></tr>
+<tr><td>property: true ← hello<div class="k">true-schema-text</div></td><td>kv</td>
+<td class="c"><a class="b fail" href="#r-fastmcp-pr6932-boolean-subschemas-true-schema-text" title="client exited with code 1 without sending tools/call">FAIL</a></td>
+</tr>
+<tr><td>property: {} ← hello (control)<div class="k">empty-schema-text</div></td><td>kv</td>
+<td class="c"><a class="b pass" href="#r-fastmcp-pr6932-boolean-subschemas-empty-schema-text" title="received arguments match the expected wire values">PASS</a></td>
+</tr>
+<tr><td>property: true, full JSON payload<div class="k">true-schema-payload</div></td><td>json</td>
+<td class="c"><a class="b pass" href="#r-fastmcp-pr6932-boolean-subschemas-true-schema-payload" title="received arguments match the expected wire values">PASS</a></td>
+</tr>
+<tr class="scen"><td colspan="3">Large integers <span class="tag">large-numbers</span></td></tr>
+<tr><td>integer ← 9007199254740993 (key=value)<div class="k">unsafe-integer-kv</div></td><td>kv</td>
+<td class="c"><a class="b pass" href="#r-fastmcp-pr6932-large-numbers-unsafe-integer-kv" title="received arguments match the expected wire values">PASS</a></td>
+</tr>
+<tr><td>integer ← 9007199254740993 (JSON payload)<div class="k">unsafe-integer-json</div></td><td>json</td>
+<td class="c"><a class="b pass" href="#r-fastmcp-pr6932-large-numbers-unsafe-integer-json" title="received arguments match the expected wire values">PASS</a></td>
+</tr>
+<tr class="scen"><td colspan="3">Nested objects <span class="tag">nested-objects</span></td></tr>
+<tr><td>three-level object<div class="k">deep-object</div></td><td>kv</td>
+<td class="c"><a class="b pass" href="#r-fastmcp-pr6932-nested-objects-deep-object" title="received arguments match the expected wire values">PASS</a></td>
+</tr>
+<tr><td>empty object<div class="k">empty-object</div></td><td>kv</td>
+<td class="c"><a class="b pass" href="#r-fastmcp-pr6932-nested-objects-empty-object" title="received arguments match the expected wire values">PASS</a></td>
+</tr>
+<tr><td>__proto__, constructor, dotted, empty and non-ASCII keys<div class="k">special-keys</div></td><td>kv</td>
+<td class="c"><a class="b pass" href="#r-fastmcp-pr6932-nested-objects-special-keys" title="received arguments match the expected wire values">PASS</a></td>
+</tr>
+<tr><td>object with declared nested integer<div class="k">typed-nested</div></td><td>kv</td>
+<td class="c"><a class="b pass" href="#r-fastmcp-pr6932-nested-objects-typed-nested" title="received arguments match the expected wire values">PASS</a></td>
+</tr>
+<tr><td>full JSON payload<div class="k">json-payload</div></td><td>json</td>
+<td class="c"><a class="b pass" href="#r-fastmcp-pr6932-nested-objects-json-payload" title="received arguments match the expected wire values">PASS</a></td>
+</tr>
+<tr class="scen"><td colspan="3">JSON Schema $ref / $defs <span class="tag">schema-refs</span></td></tr>
+<tr><td>$ref → recursive object<div class="k">ref-object</div></td><td>kv</td>
+<td class="c"><a class="b pass" href="#r-fastmcp-pr6932-schema-refs-ref-object" title="received arguments match the expected wire values">PASS</a></td>
+</tr>
+<tr><td>anyOf[$ref, null] → object<div class="k">ref-nullable-object</div></td><td>kv</td>
+<td class="c"><a class="b pass" href="#r-fastmcp-pr6932-schema-refs-ref-nullable-object" title="received arguments match the expected wire values">PASS</a></td>
+</tr>
+<tr><td>$ref → integer<div class="k">ref-integer</div></td><td>kv</td>
+<td class="c"><a class="b pass" href="#r-fastmcp-pr6932-schema-refs-ref-integer" title="received arguments match the expected wire values">PASS</a></td>
+</tr>
+<tr><td>$ref → string enum<div class="k">ref-enum</div></td><td>kv</td>
+<td class="c"><a class="b pass" href="#r-fastmcp-pr6932-schema-refs-ref-enum" title="received arguments match the expected wire values">PASS</a></td>
+</tr>
+<tr><td>full JSON payload<div class="k">json-payload</div></td><td>json</td>
+<td class="c"><a class="b pass" href="#r-fastmcp-pr6932-schema-refs-json-payload" title="received arguments match the expected wire values">PASS</a></td>
+</tr>
+<tr class="scen"><td colspan="3">JSON-looking strings and string edge cases <span class="tag">string-edge-cases</span></td></tr>
+<tr><td>string ← {}<div class="k">empty-object-text</div></td><td>kv</td>
+<td class="c"><a class="b pass" href="#r-fastmcp-pr6932-string-edge-cases-empty-object-text" title="received arguments match the expected wire values">PASS</a></td>
+</tr>
+<tr><td>string ← [1,2]<div class="k">array-text</div></td><td>kv</td>
+<td class="c"><a class="b pass" href="#r-fastmcp-pr6932-string-edge-cases-array-text" title="received arguments match the expected wire values">PASS</a></td>
+</tr>
+<tr><td>string ← {&quot;a&quot;:1}<div class="k">object-text</div></td><td>kv</td>
+<td class="c"><a class="b pass" href="#r-fastmcp-pr6932-string-edge-cases-object-text" title="received arguments match the expected wire values">PASS</a></td>
+</tr>
+<tr><td>string ← &#x27;  padded  &#x27;<div class="k">padded</div></td><td>kv</td>
+<td class="c"><a class="b pass" href="#r-fastmcp-pr6932-string-edge-cases-padded" title="received arguments match the expected wire values">PASS</a></td>
+</tr>
+<tr><td>string ← &#x27;&#x27; (empty)<div class="k">empty</div></td><td>kv</td>
+<td class="c"><a class="b pass" href="#r-fastmcp-pr6932-string-edge-cases-empty" title="received arguments match the expected wire values">PASS</a></td>
+</tr>
+<tr><td>string ← a=b:c<div class="k">separators</div></td><td>kv</td>
+<td class="c"><a class="b pass" href="#r-fastmcp-pr6932-string-edge-cases-separators" title="received arguments match the expected wire values">PASS</a></td>
+</tr>
+<tr><td>string ← URL with query<div class="k">url</div></td><td>kv</td>
+<td class="c"><a class="b pass" href="#r-fastmcp-pr6932-string-edge-cases-url" title="received arguments match the expected wire values">PASS</a></td>
+</tr>
+<tr><td>string ← 20-digit number<div class="k">long-numeric-id</div></td><td>kv</td>
+<td class="c"><a class="b pass" href="#r-fastmcp-pr6932-string-edge-cases-long-numeric-id" title="received arguments match the expected wire values">PASS</a></td>
+</tr>
+<tr><td>string|null ← hello<div class="k">nullable-text</div></td><td>kv</td>
+<td class="c"><a class="b pass" href="#r-fastmcp-pr6932-string-edge-cases-nullable-text" title="received arguments match the expected wire values">PASS</a></td>
+</tr>
+<tr><td>string|null ← null (ambiguous) <span class="tag">either reading passes</span><div class="k">nullable-null</div></td><td>kv</td>
+<td class="c"><a class="b pass" href="#r-fastmcp-pr6932-string-edge-cases-nullable-null" title="received arguments match the expected wire values">PASS</a></td>
+</tr>
+<tr class="scen"><td colspan="3">Typed primitives <span class="tag">typed-primitives</span></td></tr>
+<tr><td>boolean ← true<div class="k">boolean-true</div></td><td>kv</td>
+<td class="c"><a class="b pass" href="#r-fastmcp-pr6932-typed-primitives-boolean-true" title="received arguments match the expected wire values">PASS</a></td>
+</tr>
+<tr><td>boolean ← false<div class="k">boolean-false</div></td><td>kv</td>
+<td class="c"><a class="b pass" href="#r-fastmcp-pr6932-typed-primitives-boolean-false" title="received arguments match the expected wire values">PASS</a></td>
+</tr>
+<tr><td>integer ← 42<div class="k">integer</div></td><td>kv</td>
+<td class="c"><a class="b pass" href="#r-fastmcp-pr6932-typed-primitives-integer" title="received arguments match the expected wire values">PASS</a></td>
+</tr>
+<tr><td>integer ← -7<div class="k">integer-negative</div></td><td>kv</td>
+<td class="c"><a class="b pass" href="#r-fastmcp-pr6932-typed-primitives-integer-negative" title="received arguments match the expected wire values">PASS</a></td>
+</tr>
+<tr><td>number ← 3.25<div class="k">number-decimal</div></td><td>kv</td>
+<td class="c"><a class="b pass" href="#r-fastmcp-pr6932-typed-primitives-number-decimal" title="received arguments match the expected wire values">PASS</a></td>
+</tr>
+<tr><td>number ← 10<div class="k">number-integral</div></td><td>kv</td>
+<td class="c"><a class="b pass" href="#r-fastmcp-pr6932-typed-primitives-number-integral" title="received arguments match the expected wire values">PASS</a></td>
+</tr>
+<tr><td>string ← 123<div class="k">string-numeric-text</div></td><td>kv</td>
+<td class="c"><a class="b pass" href="#r-fastmcp-pr6932-typed-primitives-string-numeric-text" title="received arguments match the expected wire values">PASS</a></td>
+</tr>
+<tr><td>string ← true<div class="k">string-boolean-text</div></td><td>kv</td>
+<td class="c"><a class="b pass" href="#r-fastmcp-pr6932-typed-primitives-string-boolean-text" title="received arguments match the expected wire values">PASS</a></td>
+</tr>
+<tr><td>string ← null<div class="k">string-null-text</div></td><td>kv</td>
+<td class="c"><a class="b pass" href="#r-fastmcp-pr6932-typed-primitives-string-null-text" title="received arguments match the expected wire values">PASS</a></td>
+</tr>
+<tr><td>string ← 007<div class="k">string-leading-zero</div></td><td>kv</td>
+<td class="c"><a class="b pass" href="#r-fastmcp-pr6932-typed-primitives-string-leading-zero" title="received arguments match the expected wire values">PASS</a></td>
+</tr>
+<tr><td>string ← 1234567890.123456<div class="k">string-decimal-id</div></td><td>kv</td>
+<td class="c"><a class="b pass" href="#r-fastmcp-pr6932-typed-primitives-string-decimal-id" title="received arguments match the expected wire values">PASS</a></td>
+</tr>
+<tr><td>all four types in one call<div class="k">mixed</div></td><td>kv</td>
+<td class="c"><a class="b pass" href="#r-fastmcp-pr6932-typed-primitives-mixed" title="received arguments match the expected wire values">PASS</a></td>
+</tr>
+<tr class="scen"><td colspan="3">Unions and nullable types <span class="tag">unions-and-nullables</span></td></tr>
+<tr><td>[integer, null] ← 5<div class="k">nullable-int-value</div></td><td>kv</td>
+<td class="c"><a class="b pass" href="#r-fastmcp-pr6932-unions-and-nullables-nullable-int-value" title="received arguments match the expected wire values">PASS</a></td>
+</tr>
+<tr><td>[integer, null] ← null<div class="k">nullable-int-null</div></td><td>kv</td>
+<td class="c"><a class="b pass" href="#r-fastmcp-pr6932-unions-and-nullables-nullable-int-null" title="received arguments match the expected wire values">PASS</a></td>
+</tr>
+<tr><td>anyOf[object, null] ← {&quot;a&quot;:1}<div class="k">object-or-null-object</div></td><td>kv</td>
+<td class="c"><a class="b pass" href="#r-fastmcp-pr6932-unions-and-nullables-object-or-null-object" title="received arguments match the expected wire values">PASS</a></td>
+</tr>
+<tr><td>anyOf[object, null] ← null<div class="k">object-or-null-null</div></td><td>kv</td>
+<td class="c"><a class="b pass" href="#r-fastmcp-pr6932-unions-and-nullables-object-or-null-null" title="received arguments match the expected wire values">PASS</a></td>
+</tr>
+<tr><td>anyOf[number, boolean] ← true<div class="k">number-or-boolean-true</div></td><td>kv</td>
+<td class="c"><a class="b doc" href="#r-fastmcp-pr6932-unions-and-nullables-number-or-boolean-true" title="documented: FastMCP intentionally passes scalar values for unions with several non-null branches through as raw strings for the server to validate; only JSON arrays and objects are decoded (coerce_value() in fastmcp/cli/client.py; scope set by #6010/#6012). Not stated in the user-facing CLI docs.">DOC</a></td>
+</tr>
+<tr><td>anyOf[number, boolean] ← 2.5<div class="k">number-or-boolean-number</div></td><td>kv</td>
+<td class="c"><a class="b doc" href="#r-fastmcp-pr6932-unions-and-nullables-number-or-boolean-number" title="documented: FastMCP intentionally passes scalar values for unions with several non-null branches through as raw strings for the server to validate; only JSON arrays and objects are decoded (coerce_value() in fastmcp/cli/client.py; scope set by #6010/#6012). Not stated in the user-facing CLI docs.">DOC</a></td>
+</tr>
+<tr><td>anyOf[integer, string] ← 42 (ambiguous) <span class="tag">either reading passes</span><div class="k">int-or-string</div></td><td>kv</td>
+<td class="c"><a class="b pass" href="#r-fastmcp-pr6932-unions-and-nullables-int-or-string" title="received arguments match the expected wire values">PASS</a></td>
+</tr>
+</table></div>
+<h2>Findings (3)</h2>
+<details id="r-fastmcp-pr6932-boolean-subschemas-true-schema-text"><summary><span class="b fail">FAIL</span> <b>fastmcp@pr6932</b> · boolean-subschemas / true-schema-text <span class="muted">— property: true ← hello</span></summary><p>client exited with code 1 without sending tools/call</p><p class="k">Known upstream report: <a href="https://github.com/PrefectHQ/fastmcp/issues/6954">PrefectHQ/fastmcp/issues/6954</a></p><p class="k">Expectation basis: &#x27;hello&#x27; is not valid JSON, so the only faithful value is the string.</p><div class="grid2"><div><div class="k">Expected arguments on the wire</div><pre>{
+  &quot;value&quot;: &quot;hello&quot;
+}</pre></div><div><div class="k">Received by the server (tools/call params.arguments)</div><pre>no tools/call received</pre></div></div><div class="k">Command</div><pre>fastmcp call &#x27;&lt;tmp&gt;/mcp.json&#x27; loose value=hello --json</pre><div class="k">Exit code 1 · 2.898 s</div><details><summary class="k">stdout</summary><pre>Error: &#x27;bool&#x27; object has no attribute &#x27;get&#x27;
+</pre></details></details>
+<details id="r-fastmcp-pr6932-unions-and-nullables-number-or-boolean-true"><summary><span class="b doc">DOC</span> <b>fastmcp@pr6932</b> · unions-and-nullables / number-or-boolean-true <span class="muted">— anyOf[number, boolean] ← true</span></summary><p>documented: FastMCP intentionally passes scalar values for unions with several non-null branches through as raw strings for the server to validate; only JSON arrays and objects are decoded (coerce_value() in fastmcp/cli/client.py; scope set by #6010/#6012). Not stated in the user-facing CLI docs.</p><p class="k">Documented behavior: FastMCP intentionally passes scalar values for unions with several non-null branches through as raw strings for the server to validate; only JSON arrays and objects are decoded (coerce_value() in fastmcp/cli/client.py; scope set by #6010/#6012). Not stated in the user-facing CLI docs. — <a href="https://github.com/PrefectHQ/fastmcp/pull/6012">source</a></p><p class="k">Expectation basis: Neither branch accepts a string.</p><h3>Difference</h3><pre>$.num_or_bool: expected boolean true, received string &quot;true&quot;</pre><div class="grid2"><div><div class="k">Expected arguments on the wire</div><pre>{
+  &quot;num_or_bool&quot;: true
+}</pre></div><div><div class="k">Received by the server (tools/call params.arguments)</div><pre>{
+  &quot;num_or_bool&quot;: &quot;true&quot;
+}</pre></div></div><div class="k">Command</div><pre>fastmcp call &#x27;&lt;tmp&gt;/mcp.json&#x27; pick num_or_bool=true --json</pre><div class="k">Exit code 0 · 2.695 s</div><details><summary class="k">stdout</summary><pre>{
+  &quot;content&quot;: [
+    {
+      &quot;type&quot;: &quot;text&quot;,
+      &quot;text&quot;: &quot;{\&quot;received\&quot;: {\&quot;num_or_bool\&quot;: \&quot;true\&quot;}, \&quot;tool\&quot;: \&quot;pick\&quot;}&quot;
+    }
+  ],
+  &quot;is_error&quot;: false
+}
+</pre></details></details>
+<details id="r-fastmcp-pr6932-unions-and-nullables-number-or-boolean-number"><summary><span class="b doc">DOC</span> <b>fastmcp@pr6932</b> · unions-and-nullables / number-or-boolean-number <span class="muted">— anyOf[number, boolean] ← 2.5</span></summary><p>documented: FastMCP intentionally passes scalar values for unions with several non-null branches through as raw strings for the server to validate; only JSON arrays and objects are decoded (coerce_value() in fastmcp/cli/client.py; scope set by #6010/#6012). Not stated in the user-facing CLI docs.</p><p class="k">Documented behavior: FastMCP intentionally passes scalar values for unions with several non-null branches through as raw strings for the server to validate; only JSON arrays and objects are decoded (coerce_value() in fastmcp/cli/client.py; scope set by #6010/#6012). Not stated in the user-facing CLI docs. — <a href="https://github.com/PrefectHQ/fastmcp/pull/6012">source</a></p><p class="k">Expectation basis: Neither branch accepts a string.</p><h3>Difference</h3><pre>$.num_or_bool: expected number 2.5, received string &quot;2.5&quot;</pre><div class="grid2"><div><div class="k">Expected arguments on the wire</div><pre>{
+  &quot;num_or_bool&quot;: 2.5
+}</pre></div><div><div class="k">Received by the server (tools/call params.arguments)</div><pre>{
+  &quot;num_or_bool&quot;: &quot;2.5&quot;
+}</pre></div></div><div class="k">Command</div><pre>fastmcp call &#x27;&lt;tmp&gt;/mcp.json&#x27; pick num_or_bool=2.5 --json</pre><div class="k">Exit code 0 · 2.712 s</div><details><summary class="k">stdout</summary><pre>{
+  &quot;content&quot;: [
+    {
+      &quot;type&quot;: &quot;text&quot;,
+      &quot;text&quot;: &quot;{\&quot;received\&quot;: {\&quot;num_or_bool\&quot;: \&quot;2.5\&quot;}, \&quot;tool\&quot;: \&quot;pick\&quot;}&quot;
+    }
+  ],
+  &quot;is_error&quot;: false
+}
+</pre></details></details>
+<h2>All results</h2>
+<details><summary><b>fastmcp@pr6932</b> — 48 passing or unsupported results</summary>
+<details id="r-fastmcp-pr6932-arrays-string-array"><summary><span class="b pass">PASS</span> <b>fastmcp@pr6932</b> · arrays / string-array <span class="muted">— array of strings</span></summary><p>received arguments match the expected wire values</p><p class="k">Expectation basis: FastMCP docs: arrays are parsed as JSON.</p><div class="grid2"><div><div class="k">Expected arguments on the wire</div><pre>{
+  &quot;tags&quot;: [
+    &quot;a&quot;,
+    &quot;b&quot;
+  ]
+}</pre></div><div><div class="k">Received by the server (tools/call params.arguments)</div><pre>{
+  &quot;tags&quot;: [
+    &quot;a&quot;,
+    &quot;b&quot;
+  ]
+}</pre></div></div><div class="k">Command</div><pre>fastmcp call &#x27;&lt;tmp&gt;/mcp.json&#x27; collect &#x27;tags=[&quot;a&quot;,&quot;b&quot;]&#x27; --json</pre><div class="k">Exit code 0 · 3.319 s</div><details><summary class="k">stdout</summary><pre>{
+  &quot;content&quot;: [
+    {
+      &quot;type&quot;: &quot;text&quot;,
+      &quot;text&quot;: &quot;{\&quot;received\&quot;: {\&quot;tags\&quot;: [\&quot;a\&quot;, \&quot;b\&quot;]}, \&quot;tool\&quot;: \&quot;collect\&quot;}&quot;
+    }
+  ],
+  &quot;is_error&quot;: false
+}
+</pre></details></details>
+<details id="r-fastmcp-pr6932-arrays-number-array"><summary><span class="b pass">PASS</span> <b>fastmcp@pr6932</b> · arrays / number-array <span class="muted">— array of numbers</span></summary><p>received arguments match the expected wire values</p><p class="k">Expectation basis: Arrays are parsed as JSON.</p><div class="grid2"><div><div class="k">Expected arguments on the wire</div><pre>{
+  &quot;nums&quot;: [
+    1,
+    2.5,
+    -3
+  ]
+}</pre></div><div><div class="k">Received by the server (tools/call params.arguments)</div><pre>{
+  &quot;nums&quot;: [
+    1,
+    2.5,
+    -3
+  ]
+}</pre></div></div><div class="k">Command</div><pre>fastmcp call &#x27;&lt;tmp&gt;/mcp.json&#x27; collect &#x27;nums=[1,2.5,-3]&#x27; --json</pre><div class="k">Exit code 0 · 2.449 s</div><details><summary class="k">stdout</summary><pre>{
+  &quot;content&quot;: [
+    {
+      &quot;type&quot;: &quot;text&quot;,
+      &quot;text&quot;: &quot;{\&quot;received\&quot;: {\&quot;nums\&quot;: [1, 2.5, -3]}, \&quot;tool\&quot;: \&quot;collect\&quot;}&quot;
+    }
+  ],
+  &quot;is_error&quot;: false
+}
+</pre></details></details>
+<details id="r-fastmcp-pr6932-arrays-object-array"><summary><span class="b pass">PASS</span> <b>fastmcp@pr6932</b> · arrays / object-array <span class="muted">— array of objects</span></summary><p>received arguments match the expected wire values</p><p class="k">Expectation basis: Arrays are parsed as JSON.</p><div class="grid2"><div><div class="k">Expected arguments on the wire</div><pre>{
+  &quot;items&quot;: [
+    {
+      &quot;id&quot;: 1
+    },
+    {
+      &quot;id&quot;: 2
+    }
+  ]
+}</pre></div><div><div class="k">Received by the server (tools/call params.arguments)</div><pre>{
+  &quot;items&quot;: [
+    {
+      &quot;id&quot;: 1
+    },
+    {
+      &quot;id&quot;: 2
+    }
+  ]
+}</pre></div></div><div class="k">Command</div><pre>fastmcp call &#x27;&lt;tmp&gt;/mcp.json&#x27; collect &#x27;items=[{&quot;id&quot;:1},{&quot;id&quot;:2}]&#x27; --json</pre><div class="k">Exit code 0 · 2.513 s</div><details><summary class="k">stdout</summary><pre>{
+  &quot;content&quot;: [
+    {
+      &quot;type&quot;: &quot;text&quot;,
+      &quot;text&quot;: &quot;{\&quot;received\&quot;: {\&quot;items\&quot;: [{\&quot;id\&quot;: 1}, {\&quot;id\&quot;: 2}]}, \&quot;tool\&quot;: \&quot;collect\&quot;}&quot;
+    }
+  ],
+  &quot;is_error&quot;: false
+}
+</pre></details></details>
+<details id="r-fastmcp-pr6932-arrays-empty-array"><summary><span class="b pass">PASS</span> <b>fastmcp@pr6932</b> · arrays / empty-array <span class="muted">— empty array</span></summary><p>received arguments match the expected wire values</p><p class="k">Expectation basis: An empty JSON array for an array-typed parameter.</p><div class="grid2"><div><div class="k">Expected arguments on the wire</div><pre>{
+  &quot;tags&quot;: []
+}</pre></div><div><div class="k">Received by the server (tools/call params.arguments)</div><pre>{
+  &quot;tags&quot;: []
+}</pre></div></div><div class="k">Command</div><pre>fastmcp call &#x27;&lt;tmp&gt;/mcp.json&#x27; collect &#x27;tags=[]&#x27; --json</pre><div class="k">Exit code 0 · 3.61 s</div><details><summary class="k">stdout</summary><pre>{
+  &quot;content&quot;: [
+    {
+      &quot;type&quot;: &quot;text&quot;,
+      &quot;text&quot;: &quot;{\&quot;received\&quot;: {\&quot;tags\&quot;: []}, \&quot;tool\&quot;: \&quot;collect\&quot;}&quot;
+    }
+  ],
+  &quot;is_error&quot;: false
+}
+</pre></details></details>
+<details id="r-fastmcp-pr6932-arrays-json-looking-members"><summary><span class="b pass">PASS</span> <b>fastmcp@pr6932</b> · arrays / json-looking-members <span class="muted">— string members that look like other types</span></summary><p>received arguments match the expected wire values</p><p class="k">Expectation basis: Members are JSON strings and must stay strings.</p><div class="grid2"><div><div class="k">Expected arguments on the wire</div><pre>{
+  &quot;tags&quot;: [
+    &quot;1&quot;,
+    &quot;true&quot;,
+    &quot;null&quot;
+  ]
+}</pre></div><div><div class="k">Received by the server (tools/call params.arguments)</div><pre>{
+  &quot;tags&quot;: [
+    &quot;1&quot;,
+    &quot;true&quot;,
+    &quot;null&quot;
+  ]
+}</pre></div></div><div class="k">Command</div><pre>fastmcp call &#x27;&lt;tmp&gt;/mcp.json&#x27; collect &#x27;tags=[&quot;1&quot;,&quot;true&quot;,&quot;null&quot;]&#x27; --json</pre><div class="k">Exit code 0 · 3.174 s</div><details><summary class="k">stdout</summary><pre>{
+  &quot;content&quot;: [
+    {
+      &quot;type&quot;: &quot;text&quot;,
+      &quot;text&quot;: &quot;{\&quot;received\&quot;: {\&quot;tags\&quot;: [\&quot;1\&quot;, \&quot;true\&quot;, \&quot;null\&quot;]}, \&quot;tool\&quot;: \&quot;collect\&quot;}&quot;
+    }
+  ],
+  &quot;is_error&quot;: false
+}
+</pre></details></details>
+<details id="r-fastmcp-pr6932-arrays-unconstrained-items"><summary><span class="b pass">PASS</span> <b>fastmcp@pr6932</b> · arrays / unconstrained-items <span class="muted">— items: true (boolean subschema)</span></summary><p>received arguments match the expected wire values</p><p class="k">Expectation basis: &quot;items&quot;: true is a valid JSON Schema boolean subschema. FastMCP #6916 reports that fastmcp call handles it (only generate-cli crashes).</p><div class="grid2"><div><div class="k">Expected arguments on the wire</div><pre>{
+  &quot;anything&quot;: [
+    1,
+    &quot;ok&quot;,
+    true,
+    null
+  ]
+}</pre></div><div><div class="k">Received by the server (tools/call params.arguments)</div><pre>{
+  &quot;anything&quot;: [
+    1,
+    &quot;ok&quot;,
+    true,
+    null
+  ]
+}</pre></div></div><div class="k">Command</div><pre>fastmcp call &#x27;&lt;tmp&gt;/mcp.json&#x27; collect &#x27;anything=[1,&quot;ok&quot;,true,null]&#x27; --json</pre><div class="k">Exit code 0 · 3.206 s</div><details><summary class="k">stdout</summary><pre>{
+  &quot;content&quot;: [
+    {
+      &quot;type&quot;: &quot;text&quot;,
+      &quot;text&quot;: &quot;{\&quot;received\&quot;: {\&quot;anything\&quot;: [1, \&quot;ok\&quot;, true, null]}, \&quot;tool\&quot;: \&quot;collect\&quot;}&quot;
+    }
+  ],
+  &quot;is_error&quot;: false
+}
+</pre></details></details>
+<details id="r-fastmcp-pr6932-arrays-json-payload"><summary><span class="b pass">PASS</span> <b>fastmcp@pr6932</b> · arrays / json-payload <span class="muted">— full JSON payload</span></summary><p>received arguments match the expected wire values</p><p class="k">Expectation basis: A complete JSON argument object should be forwarded unchanged.</p><div class="grid2"><div><div class="k">Expected arguments on the wire</div><pre>{
+  &quot;anything&quot;: [
+    {},
+    [],
+    &quot;x&quot;
+  ],
+  &quot;items&quot;: [
+    {
+      &quot;id&quot;: 1
+    }
+  ],
+  &quot;nums&quot;: [
+    0,
+    -0.5
+  ],
+  &quot;tags&quot;: []
+}</pre></div><div><div class="k">Received by the server (tools/call params.arguments)</div><pre>{
+  &quot;anything&quot;: [
+    {},
+    [],
+    &quot;x&quot;
+  ],
+  &quot;items&quot;: [
+    {
+      &quot;id&quot;: 1
+    }
+  ],
+  &quot;nums&quot;: [
+    0,
+    -0.5
+  ],
+  &quot;tags&quot;: []
+}</pre></div></div><div class="k">Command</div><pre>fastmcp call &#x27;&lt;tmp&gt;/mcp.json&#x27; collect --input-json &#x27;{&quot;tags&quot;: [], &quot;nums&quot;: [0, -0.5], &quot;items&quot;: [{&quot;id&quot;: 1}], &quot;anything&quot;: [{}, [], &quot;x&quot;]}&#x27; --json</pre><div class="k">Exit code 0 · 2.801 s</div><details><summary class="k">stdout</summary><pre>{
+  &quot;content&quot;: [
+    {
+      &quot;type&quot;: &quot;text&quot;,
+      &quot;text&quot;: &quot;{\&quot;received\&quot;: {\&quot;anything\&quot;: [{}, [], \&quot;x\&quot;], \&quot;items\&quot;: [{\&quot;id\&quot;: 1}], \&quot;nums\&quot;: [0, -0.5], \&quot;tags\&quot;: []}, \&quot;tool\&quot;: \&quot;collect\&quot;}&quot;
+    }
+  ],
+  &quot;is_error&quot;: false
+}
+</pre></details></details>
+<details id="r-fastmcp-pr6932-boolean-subschemas-empty-schema-text"><summary><span class="b pass">PASS</span> <b>fastmcp@pr6932</b> · boolean-subschemas / empty-schema-text <span class="muted">— property: {} ← hello (control)</span></summary><p>received arguments match the expected wire values</p><p class="k">Expectation basis: Control case for the same input against an empty-object schema.</p><div class="grid2"><div><div class="k">Expected arguments on the wire</div><pre>{
+  &quot;anything&quot;: &quot;hello&quot;
+}</pre></div><div><div class="k">Received by the server (tools/call params.arguments)</div><pre>{
+  &quot;anything&quot;: &quot;hello&quot;
+}</pre></div></div><div class="k">Command</div><pre>fastmcp call &#x27;&lt;tmp&gt;/mcp.json&#x27; loose anything=hello --json</pre><div class="k">Exit code 0 · 2.643 s</div><details><summary class="k">stdout</summary><pre>{
+  &quot;content&quot;: [
+    {
+      &quot;type&quot;: &quot;text&quot;,
+      &quot;text&quot;: &quot;{\&quot;received\&quot;: {\&quot;anything\&quot;: \&quot;hello\&quot;}, \&quot;tool\&quot;: \&quot;loose\&quot;}&quot;
+    }
+  ],
+  &quot;is_error&quot;: false
+}
+</pre></details></details>
+<details id="r-fastmcp-pr6932-boolean-subschemas-true-schema-payload"><summary><span class="b pass">PASS</span> <b>fastmcp@pr6932</b> · boolean-subschemas / true-schema-payload <span class="muted">— property: true, full JSON payload</span></summary><p>received arguments match the expected wire values</p><p class="k">Expectation basis: The JSON payload path should not need to interpret the property schema.</p><div class="grid2"><div><div class="k">Expected arguments on the wire</div><pre>{
+  &quot;value&quot;: {
+    &quot;nested&quot;: [
+      1,
+      2
+    ]
+  }
+}</pre></div><div><div class="k">Received by the server (tools/call params.arguments)</div><pre>{
+  &quot;value&quot;: {
+    &quot;nested&quot;: [
+      1,
+      2
+    ]
+  }
+}</pre></div></div><div class="k">Command</div><pre>fastmcp call &#x27;&lt;tmp&gt;/mcp.json&#x27; loose --input-json &#x27;{&quot;value&quot;: {&quot;nested&quot;: [1, 2]}}&#x27; --json</pre><div class="k">Exit code 0 · 3.038 s</div><details><summary class="k">stdout</summary><pre>{
+  &quot;content&quot;: [
+    {
+      &quot;type&quot;: &quot;text&quot;,
+      &quot;text&quot;: &quot;{\&quot;received\&quot;: {\&quot;value\&quot;: {\&quot;nested\&quot;: [1, 2]}}, \&quot;tool\&quot;: \&quot;loose\&quot;}&quot;
+    }
+  ],
+  &quot;is_error&quot;: false
+}
+</pre></details></details>
+<details id="r-fastmcp-pr6932-large-numbers-unsafe-integer-kv"><summary><span class="b pass">PASS</span> <b>fastmcp@pr6932</b> · large-numbers / unsafe-integer-kv <span class="muted">— integer ← 9007199254740993 (key=value)</span></summary><p>received arguments match the expected wire values</p><p class="k">Expectation basis: JSON allows arbitrary-precision integers; silently rounding to 9007199254740993 would corrupt the value.</p><div class="grid2"><div><div class="k">Expected arguments on the wire</div><pre>{
+  &quot;big&quot;: 9007199254740993
+}</pre></div><div><div class="k">Received by the server (tools/call params.arguments)</div><pre>{
+  &quot;big&quot;: 9007199254740993
+}</pre></div></div><div class="k">Command</div><pre>fastmcp call &#x27;&lt;tmp&gt;/mcp.json&#x27; bigint big=9007199254740993 --json</pre><div class="k">Exit code 0 · 2.952 s</div><details><summary class="k">stdout</summary><pre>{
+  &quot;content&quot;: [
+    {
+      &quot;type&quot;: &quot;text&quot;,
+      &quot;text&quot;: &quot;{\&quot;received\&quot;: {\&quot;big\&quot;: 9007199254740993}, \&quot;tool\&quot;: \&quot;bigint\&quot;}&quot;
+    }
+  ],
+  &quot;is_error&quot;: false
+}
+</pre></details></details>
+<details id="r-fastmcp-pr6932-large-numbers-unsafe-integer-json"><summary><span class="b pass">PASS</span> <b>fastmcp@pr6932</b> · large-numbers / unsafe-integer-json <span class="muted">— integer ← 9007199254740993 (JSON payload)</span></summary><p>received arguments match the expected wire values</p><p class="k">Expectation basis: Same value through the JSON payload path.</p><div class="grid2"><div><div class="k">Expected arguments on the wire</div><pre>{
+  &quot;big&quot;: 9007199254740993
+}</pre></div><div><div class="k">Received by the server (tools/call params.arguments)</div><pre>{
+  &quot;big&quot;: 9007199254740993
+}</pre></div></div><div class="k">Command</div><pre>fastmcp call &#x27;&lt;tmp&gt;/mcp.json&#x27; bigint --input-json &#x27;{&quot;big&quot;: 9007199254740993}&#x27; --json</pre><div class="k">Exit code 0 · 2.289 s</div><details><summary class="k">stdout</summary><pre>{
+  &quot;content&quot;: [
+    {
+      &quot;type&quot;: &quot;text&quot;,
+      &quot;text&quot;: &quot;{\&quot;received\&quot;: {\&quot;big\&quot;: 9007199254740993}, \&quot;tool\&quot;: \&quot;bigint\&quot;}&quot;
+    }
+  ],
+  &quot;is_error&quot;: false
+}
+</pre></details></details>
+<details id="r-fastmcp-pr6932-nested-objects-deep-object"><summary><span class="b pass">PASS</span> <b>fastmcp@pr6932</b> · nested-objects / deep-object <span class="muted">— three-level object</span></summary><p>received arguments match the expected wire values</p><p class="k">Expectation basis: FastMCP docs: &quot;Arrays and objects are parsed as JSON.&quot; mcporter documents JSON-looking key=value values as decoded unless the schema allows a string.</p><div class="grid2"><div><div class="k">Expected arguments on the wire</div><pre>{
+  &quot;options&quot;: {
+    &quot;a&quot;: {
+      &quot;b&quot;: {
+        &quot;c&quot;: 1
+      }
+    }
+  }
+}</pre></div><div><div class="k">Received by the server (tools/call params.arguments)</div><pre>{
+  &quot;options&quot;: {
+    &quot;a&quot;: {
+      &quot;b&quot;: {
+        &quot;c&quot;: 1
+      }
+    }
+  }
+}</pre></div></div><div class="k">Command</div><pre>fastmcp call &#x27;&lt;tmp&gt;/mcp.json&#x27; configure &#x27;options={&quot;a&quot;:{&quot;b&quot;:{&quot;c&quot;:1}}}&#x27; --json</pre><div class="k">Exit code 0 · 2.681 s</div><details><summary class="k">stdout</summary><pre>{
+  &quot;content&quot;: [
+    {
+      &quot;type&quot;: &quot;text&quot;,
+      &quot;text&quot;: &quot;{\&quot;received\&quot;: {\&quot;options\&quot;: {\&quot;a\&quot;: {\&quot;b\&quot;: {\&quot;c\&quot;: 1}}}}, \&quot;tool\&quot;: \&quot;configure\&quot;}&quot;
+    }
+  ],
+  &quot;is_error&quot;: false
+}
+</pre></details></details>
+<details id="r-fastmcp-pr6932-nested-objects-empty-object"><summary><span class="b pass">PASS</span> <b>fastmcp@pr6932</b> · nested-objects / empty-object <span class="muted">— empty object</span></summary><p>received arguments match the expected wire values</p><p class="k">Expectation basis: An empty JSON object for an object-typed parameter.</p><div class="grid2"><div><div class="k">Expected arguments on the wire</div><pre>{
+  &quot;options&quot;: {}
+}</pre></div><div><div class="k">Received by the server (tools/call params.arguments)</div><pre>{
+  &quot;options&quot;: {}
+}</pre></div></div><div class="k">Command</div><pre>fastmcp call &#x27;&lt;tmp&gt;/mcp.json&#x27; configure &#x27;options={}&#x27; --json</pre><div class="k">Exit code 0 · 3.063 s</div><details><summary class="k">stdout</summary><pre>{
+  &quot;content&quot;: [
+    {
+      &quot;type&quot;: &quot;text&quot;,
+      &quot;text&quot;: &quot;{\&quot;received\&quot;: {\&quot;options\&quot;: {}}, \&quot;tool\&quot;: \&quot;configure\&quot;}&quot;
+    }
+  ],
+  &quot;is_error&quot;: false
+}
+</pre></details></details>
+<details id="r-fastmcp-pr6932-nested-objects-special-keys"><summary><span class="b pass">PASS</span> <b>fastmcp@pr6932</b> · nested-objects / special-keys <span class="muted">— __proto__, constructor, dotted, empty and non-ASCII keys</span></summary><p>received arguments match the expected wire values</p><p class="k">Expectation basis: Keys are data and must arrive unchanged. mcporter explicitly documents preserving __proto__ in nested objects.</p><div class="grid2"><div><div class="k">Expected arguments on the wire</div><pre>{
+  &quot;options&quot;: {
+    &quot;&quot;: &quot;empty&quot;,
+    &quot;__proto__&quot;: {
+      &quot;polluted&quot;: true
+    },
+    &quot;a.b&quot;: 1,
+    &quot;constructor&quot;: &quot;x&quot;,
+    &quot;ünï&quot;: &quot;ok&quot;
+  }
+}</pre></div><div><div class="k">Received by the server (tools/call params.arguments)</div><pre>{
+  &quot;options&quot;: {
+    &quot;&quot;: &quot;empty&quot;,
+    &quot;__proto__&quot;: {
+      &quot;polluted&quot;: true
+    },
+    &quot;a.b&quot;: 1,
+    &quot;constructor&quot;: &quot;x&quot;,
+    &quot;ünï&quot;: &quot;ok&quot;
+  }
+}</pre></div></div><div class="k">Command</div><pre>fastmcp call &#x27;&lt;tmp&gt;/mcp.json&#x27; configure &#x27;options={&quot;__proto__&quot;:{&quot;polluted&quot;:true},&quot;constructor&quot;:&quot;x&quot;,&quot;a.b&quot;:1,&quot;&quot;:&quot;empty&quot;,&quot;ünï&quot;:&quot;ok&quot;}&#x27; --json</pre><div class="k">Exit code 0 · 3.113 s</div><details><summary class="k">stdout</summary><pre>{
+  &quot;content&quot;: [
+    {
+      &quot;type&quot;: &quot;text&quot;,
+      &quot;text&quot;: &quot;{\&quot;received\&quot;: {\&quot;options\&quot;: {\&quot;\&quot;: \&quot;empty\&quot;, \&quot;__proto__\&quot;: {\&quot;polluted\&quot;: true}, \&quot;a.b\&quot;: 1, \&quot;constructor\&quot;: \&quot;x\&quot;, \&quot;ünï\&quot;: \&quot;ok\&quot;}}, \&quot;tool\&quot;: \&quot;configure\&quot;}&quot;
+    }
+  ],
+  &quot;is_error&quot;: false
+}
+</pre></details></details>
+<details id="r-fastmcp-pr6932-nested-objects-typed-nested"><summary><span class="b pass">PASS</span> <b>fastmcp@pr6932</b> · nested-objects / typed-nested <span class="muted">— object with declared nested integer</span></summary><p>received arguments match the expected wire values</p><p class="k">Expectation basis: Nested values inside parsed JSON keep their JSON types.</p><div class="grid2"><div><div class="k">Expected arguments on the wire</div><pre>{
+  &quot;settings&quot;: {
+    &quot;retry&quot;: {
+      &quot;max&quot;: 3
+    }
+  }
+}</pre></div><div><div class="k">Received by the server (tools/call params.arguments)</div><pre>{
+  &quot;settings&quot;: {
+    &quot;retry&quot;: {
+      &quot;max&quot;: 3
+    }
+  }
+}</pre></div></div><div class="k">Command</div><pre>fastmcp call &#x27;&lt;tmp&gt;/mcp.json&#x27; configure &#x27;settings={&quot;retry&quot;:{&quot;max&quot;:3}}&#x27; --json</pre><div class="k">Exit code 0 · 2.501 s</div><details><summary class="k">stdout</summary><pre>{
+  &quot;content&quot;: [
+    {
+      &quot;type&quot;: &quot;text&quot;,
+      &quot;text&quot;: &quot;{\&quot;received\&quot;: {\&quot;settings\&quot;: {\&quot;retry\&quot;: {\&quot;max\&quot;: 3}}}, \&quot;tool\&quot;: \&quot;configure\&quot;}&quot;
+    }
+  ],
+  &quot;is_error&quot;: false
+}
+</pre></details></details>
+<details id="r-fastmcp-pr6932-nested-objects-json-payload"><summary><span class="b pass">PASS</span> <b>fastmcp@pr6932</b> · nested-objects / json-payload <span class="muted">— full JSON payload</span></summary><p>received arguments match the expected wire values</p><p class="k">Expectation basis: A complete JSON argument object (FastMCP --input-json, mcporter --args) should be forwarded unchanged.</p><div class="grid2"><div><div class="k">Expected arguments on the wire</div><pre>{
+  &quot;options&quot;: {
+    &quot;__proto__&quot;: {
+      &quot;x&quot;: 1
+    },
+    &quot;a&quot;: [
+      1,
+      {
+        &quot;b&quot;: null
+      }
+    ]
+  },
+  &quot;settings&quot;: {
+    &quot;retry&quot;: {
+      &quot;max&quot;: 0
+    }
+  }
+}</pre></div><div><div class="k">Received by the server (tools/call params.arguments)</div><pre>{
+  &quot;options&quot;: {
+    &quot;__proto__&quot;: {
+      &quot;x&quot;: 1
+    },
+    &quot;a&quot;: [
+      1,
+      {
+        &quot;b&quot;: null
+      }
+    ]
+  },
+  &quot;settings&quot;: {
+    &quot;retry&quot;: {
+      &quot;max&quot;: 0
+    }
+  }
+}</pre></div></div><div class="k">Command</div><pre>fastmcp call &#x27;&lt;tmp&gt;/mcp.json&#x27; configure --input-json &#x27;{&quot;options&quot;: {&quot;a&quot;: [1, {&quot;b&quot;: null}], &quot;__proto__&quot;: {&quot;x&quot;: 1}}, &quot;settings&quot;: {&quot;retry&quot;: {&quot;max&quot;: 0}}}&#x27; --json</pre><div class="k">Exit code 0 · 3.023 s</div><details><summary class="k">stdout</summary><pre>{
+  &quot;content&quot;: [
+    {
+      &quot;type&quot;: &quot;text&quot;,
+      &quot;text&quot;: &quot;{\&quot;received\&quot;: {\&quot;options\&quot;: {\&quot;__proto__\&quot;: {\&quot;x\&quot;: 1}, \&quot;a\&quot;: [1, {\&quot;b\&quot;: null}]}, \&quot;settings\&quot;: {\&quot;retry\&quot;: {\&quot;max\&quot;: 0}}}, \&quot;tool\&quot;: \&quot;configure\&quot;}&quot;
+    }
+  ],
+  &quot;is_error&quot;: false
+}
+</pre></details></details>
+<details id="r-fastmcp-pr6932-schema-refs-ref-object"><summary><span class="b pass">PASS</span> <b>fastmcp@pr6932</b> · schema-refs / ref-object <span class="muted">— $ref → recursive object</span></summary><p>received arguments match the expected wire values</p><p class="k">Known upstream report: <a href="https://github.com/PrefectHQ/fastmcp/issues/6929">PrefectHQ/fastmcp/issues/6929</a></p><p class="k">Expectation basis: The $ref resolves to type: object, so the JSON text must be decoded into an object.</p><div class="grid2"><div><div class="k">Expected arguments on the wire</div><pre>{
+  &quot;tree&quot;: {
+    &quot;children&quot;: [
+      {
+        &quot;name&quot;: &quot;b&quot;
+      }
+    ],
+    &quot;name&quot;: &quot;a&quot;
+  }
+}</pre></div><div><div class="k">Received by the server (tools/call params.arguments)</div><pre>{
+  &quot;tree&quot;: {
+    &quot;children&quot;: [
+      {
+        &quot;name&quot;: &quot;b&quot;
+      }
+    ],
+    &quot;name&quot;: &quot;a&quot;
+  }
+}</pre></div></div><div class="k">Command</div><pre>fastmcp call &#x27;&lt;tmp&gt;/mcp.json&#x27; tree_ops &#x27;tree={&quot;name&quot;:&quot;a&quot;,&quot;children&quot;:[{&quot;name&quot;:&quot;b&quot;}]}&#x27; --json</pre><div class="k">Exit code 0 · 2.672 s</div><details><summary class="k">stdout</summary><pre>{
+  &quot;content&quot;: [
+    {
+      &quot;type&quot;: &quot;text&quot;,
+      &quot;text&quot;: &quot;{\&quot;received\&quot;: {\&quot;tree\&quot;: {\&quot;children\&quot;: [{\&quot;name\&quot;: \&quot;b\&quot;}], \&quot;name\&quot;: \&quot;a\&quot;}}, \&quot;tool\&quot;: \&quot;tree_ops\&quot;}&quot;
+    }
+  ],
+  &quot;is_error&quot;: false
+}
+</pre></details></details>
+<details id="r-fastmcp-pr6932-schema-refs-ref-nullable-object"><summary><span class="b pass">PASS</span> <b>fastmcp@pr6932</b> · schema-refs / ref-nullable-object <span class="muted">— anyOf[$ref, null] → object</span></summary><p>received arguments match the expected wire values</p><p class="k">Known upstream report: <a href="https://github.com/PrefectHQ/fastmcp/issues/6929">PrefectHQ/fastmcp/issues/6929</a></p><p class="k">Expectation basis: Optional[Node]: neither branch accepts a string, so the JSON text must be decoded.</p><div class="grid2"><div><div class="k">Expected arguments on the wire</div><pre>{
+  &quot;maybe_tree&quot;: {
+    &quot;name&quot;: &quot;x&quot;
+  }
+}</pre></div><div><div class="k">Received by the server (tools/call params.arguments)</div><pre>{
+  &quot;maybe_tree&quot;: {
+    &quot;name&quot;: &quot;x&quot;
+  }
+}</pre></div></div><div class="k">Command</div><pre>fastmcp call &#x27;&lt;tmp&gt;/mcp.json&#x27; tree_ops &#x27;maybe_tree={&quot;name&quot;:&quot;x&quot;}&#x27; --json</pre><div class="k">Exit code 0 · 2.255 s</div><details><summary class="k">stdout</summary><pre>{
+  &quot;content&quot;: [
+    {
+      &quot;type&quot;: &quot;text&quot;,
+      &quot;text&quot;: &quot;{\&quot;received\&quot;: {\&quot;maybe_tree\&quot;: {\&quot;name\&quot;: \&quot;x\&quot;}}, \&quot;tool\&quot;: \&quot;tree_ops\&quot;}&quot;
+    }
+  ],
+  &quot;is_error&quot;: false
+}
+</pre></details></details>
+<details id="r-fastmcp-pr6932-schema-refs-ref-integer"><summary><span class="b pass">PASS</span> <b>fastmcp@pr6932</b> · schema-refs / ref-integer <span class="muted">— $ref → integer</span></summary><p>received arguments match the expected wire values</p><p class="k">Known upstream report: <a href="https://github.com/PrefectHQ/fastmcp/issues/6929">PrefectHQ/fastmcp/issues/6929</a></p><p class="k">Expectation basis: The $ref resolves to type: integer. FastMCP #6929 describes the root cause: a schema without a top-level type is treated as a string.</p><div class="grid2"><div><div class="k">Expected arguments on the wire</div><pre>{
+  &quot;count&quot;: 5
+}</pre></div><div><div class="k">Received by the server (tools/call params.arguments)</div><pre>{
+  &quot;count&quot;: 5
+}</pre></div></div><div class="k">Command</div><pre>fastmcp call &#x27;&lt;tmp&gt;/mcp.json&#x27; tree_ops count=5 --json</pre><div class="k">Exit code 0 · 2.374 s</div><details><summary class="k">stdout</summary><pre>{
+  &quot;content&quot;: [
+    {
+      &quot;type&quot;: &quot;text&quot;,
+      &quot;text&quot;: &quot;{\&quot;received\&quot;: {\&quot;count\&quot;: 5}, \&quot;tool\&quot;: \&quot;tree_ops\&quot;}&quot;
+    }
+  ],
+  &quot;is_error&quot;: false
+}
+</pre></details></details>
+<details id="r-fastmcp-pr6932-schema-refs-ref-enum"><summary><span class="b pass">PASS</span> <b>fastmcp@pr6932</b> · schema-refs / ref-enum <span class="muted">— $ref → string enum</span></summary><p>received arguments match the expected wire values</p><p class="k">Expectation basis: The $ref resolves to a string enum.</p><div class="grid2"><div><div class="k">Expected arguments on the wire</div><pre>{
+  &quot;mode&quot;: &quot;fast&quot;
+}</pre></div><div><div class="k">Received by the server (tools/call params.arguments)</div><pre>{
+  &quot;mode&quot;: &quot;fast&quot;
+}</pre></div></div><div class="k">Command</div><pre>fastmcp call &#x27;&lt;tmp&gt;/mcp.json&#x27; tree_ops mode=fast --json</pre><div class="k">Exit code 0 · 2.367 s</div><details><summary class="k">stdout</summary><pre>{
+  &quot;content&quot;: [
+    {
+      &quot;type&quot;: &quot;text&quot;,
+      &quot;text&quot;: &quot;{\&quot;received\&quot;: {\&quot;mode\&quot;: \&quot;fast\&quot;}, \&quot;tool\&quot;: \&quot;tree_ops\&quot;}&quot;
+    }
+  ],
+  &quot;is_error&quot;: false
+}
+</pre></details></details>
+<details id="r-fastmcp-pr6932-schema-refs-json-payload"><summary><span class="b pass">PASS</span> <b>fastmcp@pr6932</b> · schema-refs / json-payload <span class="muted">— full JSON payload</span></summary><p>received arguments match the expected wire values</p><p class="k">Expectation basis: The documented workaround for $ref parameters: pass the whole argument object as JSON.</p><div class="grid2"><div><div class="k">Expected arguments on the wire</div><pre>{
+  &quot;count&quot;: 0,
+  &quot;maybe_tree&quot;: null,
+  &quot;mode&quot;: &quot;safe&quot;,
+  &quot;tree&quot;: {
+    &quot;children&quot;: [
+      {
+        &quot;children&quot;: [],
+        &quot;name&quot;: &quot;leaf&quot;
+      }
+    ],
+    &quot;name&quot;: &quot;root&quot;
+  }
+}</pre></div><div><div class="k">Received by the server (tools/call params.arguments)</div><pre>{
+  &quot;count&quot;: 0,
+  &quot;maybe_tree&quot;: null,
+  &quot;mode&quot;: &quot;safe&quot;,
+  &quot;tree&quot;: {
+    &quot;children&quot;: [
+      {
+        &quot;children&quot;: [],
+        &quot;name&quot;: &quot;leaf&quot;
+      }
+    ],
+    &quot;name&quot;: &quot;root&quot;
+  }
+}</pre></div></div><div class="k">Command</div><pre>fastmcp call &#x27;&lt;tmp&gt;/mcp.json&#x27; tree_ops --input-json &#x27;{&quot;tree&quot;: {&quot;name&quot;: &quot;root&quot;, &quot;children&quot;: [{&quot;name&quot;: &quot;leaf&quot;, &quot;children&quot;: []}]}, &quot;maybe_tree&quot;: null, &quot;count&quot;: 0, &quot;mode&quot;: &quot;safe&quot;}&#x27; --json</pre><div class="k">Exit code 0 · 3.004 s</div><details><summary class="k">stdout</summary><pre>{
+  &quot;content&quot;: [
+    {
+      &quot;type&quot;: &quot;text&quot;,
+      &quot;text&quot;: &quot;{\&quot;received\&quot;: {\&quot;count\&quot;: 0, \&quot;maybe_tree\&quot;: null, \&quot;mode\&quot;: \&quot;safe\&quot;, \&quot;tree\&quot;: {\&quot;children\&quot;: [{\&quot;children\&quot;: [], \&quot;name\&quot;: \&quot;leaf\&quot;}], \&quot;name\&quot;: \&quot;root\&quot;}}, \&quot;tool\&quot;: \&quot;tree_ops\&quot;}&quot;
+    }
+  ],
+  &quot;is_error&quot;: false
+}
+</pre></details></details>
+<details id="r-fastmcp-pr6932-string-edge-cases-empty-object-text"><summary><span class="b pass">PASS</span> <b>fastmcp@pr6932</b> · string-edge-cases / empty-object-text <span class="muted">— string ← {}</span></summary><p>received arguments match the expected wire values</p><p class="k">Expectation basis: The schema declares a string.</p><div class="grid2"><div><div class="k">Expected arguments on the wire</div><pre>{
+  &quot;text&quot;: &quot;{}&quot;
+}</pre></div><div><div class="k">Received by the server (tools/call params.arguments)</div><pre>{
+  &quot;text&quot;: &quot;{}&quot;
+}</pre></div></div><div class="k">Command</div><pre>fastmcp call &#x27;&lt;tmp&gt;/mcp.json&#x27; annotate &#x27;text={}&#x27; --json</pre><div class="k">Exit code 0 · 3.041 s</div><details><summary class="k">stdout</summary><pre>{
+  &quot;content&quot;: [
+    {
+      &quot;type&quot;: &quot;text&quot;,
+      &quot;text&quot;: &quot;{\&quot;received\&quot;: {\&quot;text\&quot;: \&quot;{}\&quot;}, \&quot;tool\&quot;: \&quot;annotate\&quot;}&quot;
+    }
+  ],
+  &quot;is_error&quot;: false
+}
+</pre></details></details>
+<details id="r-fastmcp-pr6932-string-edge-cases-array-text"><summary><span class="b pass">PASS</span> <b>fastmcp@pr6932</b> · string-edge-cases / array-text <span class="muted">— string ← [1,2]</span></summary><p>received arguments match the expected wire values</p><p class="k">Expectation basis: The schema declares a string.</p><div class="grid2"><div><div class="k">Expected arguments on the wire</div><pre>{
+  &quot;text&quot;: &quot;[1,2]&quot;
+}</pre></div><div><div class="k">Received by the server (tools/call params.arguments)</div><pre>{
+  &quot;text&quot;: &quot;[1,2]&quot;
+}</pre></div></div><div class="k">Command</div><pre>fastmcp call &#x27;&lt;tmp&gt;/mcp.json&#x27; annotate &#x27;text=[1,2]&#x27; --json</pre><div class="k">Exit code 0 · 2.733 s</div><details><summary class="k">stdout</summary><pre>{
+  &quot;content&quot;: [
+    {
+      &quot;type&quot;: &quot;text&quot;,
+      &quot;text&quot;: &quot;{\&quot;received\&quot;: {\&quot;text\&quot;: \&quot;[1,2]\&quot;}, \&quot;tool\&quot;: \&quot;annotate\&quot;}&quot;
+    }
+  ],
+  &quot;is_error&quot;: false
+}
+</pre></details></details>
+<details id="r-fastmcp-pr6932-string-edge-cases-object-text"><summary><span class="b pass">PASS</span> <b>fastmcp@pr6932</b> · string-edge-cases / object-text <span class="muted">— string ← {&quot;a&quot;:1}</span></summary><p>received arguments match the expected wire values</p><p class="k">Expectation basis: The schema declares a string; JSON text must not be decoded.</p><div class="grid2"><div><div class="k">Expected arguments on the wire</div><pre>{
+  &quot;text&quot;: &quot;{\&quot;a\&quot;:1}&quot;
+}</pre></div><div><div class="k">Received by the server (tools/call params.arguments)</div><pre>{
+  &quot;text&quot;: &quot;{\&quot;a\&quot;:1}&quot;
+}</pre></div></div><div class="k">Command</div><pre>fastmcp call &#x27;&lt;tmp&gt;/mcp.json&#x27; annotate &#x27;text={&quot;a&quot;:1}&#x27; --json</pre><div class="k">Exit code 0 · 2.452 s</div><details><summary class="k">stdout</summary><pre>{
+  &quot;content&quot;: [
+    {
+      &quot;type&quot;: &quot;text&quot;,
+      &quot;text&quot;: &quot;{\&quot;received\&quot;: {\&quot;text\&quot;: \&quot;{\\\&quot;a\\\&quot;:1}\&quot;}, \&quot;tool\&quot;: \&quot;annotate\&quot;}&quot;
+    }
+  ],
+  &quot;is_error&quot;: false
+}
+</pre></details></details>
+<details id="r-fastmcp-pr6932-string-edge-cases-padded"><summary><span class="b pass">PASS</span> <b>fastmcp@pr6932</b> · string-edge-cases / padded <span class="muted">— string ← &#x27;  padded  &#x27;</span></summary><p>received arguments match the expected wire values</p><p class="k">Expectation basis: Whitespace is data. mcporter documents preserving it.</p><div class="grid2"><div><div class="k">Expected arguments on the wire</div><pre>{
+  &quot;text&quot;: &quot;  padded  &quot;
+}</pre></div><div><div class="k">Received by the server (tools/call params.arguments)</div><pre>{
+  &quot;text&quot;: &quot;  padded  &quot;
+}</pre></div></div><div class="k">Command</div><pre>fastmcp call &#x27;&lt;tmp&gt;/mcp.json&#x27; annotate &#x27;text=  padded  &#x27; --json</pre><div class="k">Exit code 0 · 2.364 s</div><details><summary class="k">stdout</summary><pre>{
+  &quot;content&quot;: [
+    {
+      &quot;type&quot;: &quot;text&quot;,
+      &quot;text&quot;: &quot;{\&quot;received\&quot;: {\&quot;text\&quot;: \&quot;  padded  \&quot;}, \&quot;tool\&quot;: \&quot;annotate\&quot;}&quot;
+    }
+  ],
+  &quot;is_error&quot;: false
+}
+</pre></details></details>
+<details id="r-fastmcp-pr6932-string-edge-cases-empty"><summary><span class="b pass">PASS</span> <b>fastmcp@pr6932</b> · string-edge-cases / empty <span class="muted">— string ← &#x27;&#x27; (empty)</span></summary><p>received arguments match the expected wire values</p><p class="k">Expectation basis: An explicit empty string is a valid string value.</p><div class="grid2"><div><div class="k">Expected arguments on the wire</div><pre>{
+  &quot;text&quot;: &quot;&quot;
+}</pre></div><div><div class="k">Received by the server (tools/call params.arguments)</div><pre>{
+  &quot;text&quot;: &quot;&quot;
+}</pre></div></div><div class="k">Command</div><pre>fastmcp call &#x27;&lt;tmp&gt;/mcp.json&#x27; annotate text= --json</pre><div class="k">Exit code 0 · 2.792 s</div><details><summary class="k">stdout</summary><pre>{
+  &quot;content&quot;: [
+    {
+      &quot;type&quot;: &quot;text&quot;,
+      &quot;text&quot;: &quot;{\&quot;received\&quot;: {\&quot;text\&quot;: \&quot;\&quot;}, \&quot;tool\&quot;: \&quot;annotate\&quot;}&quot;
+    }
+  ],
+  &quot;is_error&quot;: false
+}
+</pre></details></details>
+<details id="r-fastmcp-pr6932-string-edge-cases-separators"><summary><span class="b pass">PASS</span> <b>fastmcp@pr6932</b> · string-edge-cases / separators <span class="muted">— string ← a=b:c</span></summary><p>received arguments match the expected wire values</p><p class="k">Expectation basis: Only the first separator splits key from value.</p><div class="grid2"><div><div class="k">Expected arguments on the wire</div><pre>{
+  &quot;text&quot;: &quot;a=b:c&quot;
+}</pre></div><div><div class="k">Received by the server (tools/call params.arguments)</div><pre>{
+  &quot;text&quot;: &quot;a=b:c&quot;
+}</pre></div></div><div class="k">Command</div><pre>fastmcp call &#x27;&lt;tmp&gt;/mcp.json&#x27; annotate text=a=b:c --json</pre><div class="k">Exit code 0 · 2.664 s</div><details><summary class="k">stdout</summary><pre>{
+  &quot;content&quot;: [
+    {
+      &quot;type&quot;: &quot;text&quot;,
+      &quot;text&quot;: &quot;{\&quot;received\&quot;: {\&quot;text\&quot;: \&quot;a=b:c\&quot;}, \&quot;tool\&quot;: \&quot;annotate\&quot;}&quot;
+    }
+  ],
+  &quot;is_error&quot;: false
+}
+</pre></details></details>
+<details id="r-fastmcp-pr6932-string-edge-cases-url"><summary><span class="b pass">PASS</span> <b>fastmcp@pr6932</b> · string-edge-cases / url <span class="muted">— string ← URL with query</span></summary><p>received arguments match the expected wire values</p><p class="k">Expectation basis: URLs contain = and : and must arrive intact.</p><div class="grid2"><div><div class="k">Expected arguments on the wire</div><pre>{
+  &quot;text&quot;: &quot;https://example.com/?a=b&amp;c=d&quot;
+}</pre></div><div><div class="k">Received by the server (tools/call params.arguments)</div><pre>{
+  &quot;text&quot;: &quot;https://example.com/?a=b&amp;c=d&quot;
+}</pre></div></div><div class="k">Command</div><pre>fastmcp call &#x27;&lt;tmp&gt;/mcp.json&#x27; annotate &#x27;text=https://example.com/?a=b&amp;c=d&#x27; --json</pre><div class="k">Exit code 0 · 2.807 s</div><details><summary class="k">stdout</summary><pre>{
+  &quot;content&quot;: [
+    {
+      &quot;type&quot;: &quot;text&quot;,
+      &quot;text&quot;: &quot;{\&quot;received\&quot;: {\&quot;text\&quot;: \&quot;https://example.com/?a=b&amp;c=d\&quot;}, \&quot;tool\&quot;: \&quot;annotate\&quot;}&quot;
+    }
+  ],
+  &quot;is_error&quot;: false
+}
+</pre></details></details>
+<details id="r-fastmcp-pr6932-string-edge-cases-long-numeric-id"><summary><span class="b pass">PASS</span> <b>fastmcp@pr6932</b> · string-edge-cases / long-numeric-id <span class="muted">— string ← 20-digit number</span></summary><p>received arguments match the expected wire values</p><p class="k">Expectation basis: A numeric ID beyond 2^64 must stay a string when the schema says string.</p><div class="grid2"><div><div class="k">Expected arguments on the wire</div><pre>{
+  &quot;id&quot;: &quot;12345678901234567890&quot;
+}</pre></div><div><div class="k">Received by the server (tools/call params.arguments)</div><pre>{
+  &quot;id&quot;: &quot;12345678901234567890&quot;
+}</pre></div></div><div class="k">Command</div><pre>fastmcp call &#x27;&lt;tmp&gt;/mcp.json&#x27; annotate id=12345678901234567890 --json</pre><div class="k">Exit code 0 · 2.6 s</div><details><summary class="k">stdout</summary><pre>{
+  &quot;content&quot;: [
+    {
+      &quot;type&quot;: &quot;text&quot;,
+      &quot;text&quot;: &quot;{\&quot;received\&quot;: {\&quot;id\&quot;: \&quot;12345678901234567890\&quot;}, \&quot;tool\&quot;: \&quot;annotate\&quot;}&quot;
+    }
+  ],
+  &quot;is_error&quot;: false
+}
+</pre></details></details>
+<details id="r-fastmcp-pr6932-string-edge-cases-nullable-text"><summary><span class="b pass">PASS</span> <b>fastmcp@pr6932</b> · string-edge-cases / nullable-text <span class="muted">— string|null ← hello</span></summary><p>received arguments match the expected wire values</p><p class="k">Expectation basis: Plain text for a nullable string.</p><div class="grid2"><div><div class="k">Expected arguments on the wire</div><pre>{
+  &quot;note&quot;: &quot;hello&quot;
+}</pre></div><div><div class="k">Received by the server (tools/call params.arguments)</div><pre>{
+  &quot;note&quot;: &quot;hello&quot;
+}</pre></div></div><div class="k">Command</div><pre>fastmcp call &#x27;&lt;tmp&gt;/mcp.json&#x27; annotate note=hello --json</pre><div class="k">Exit code 0 · 2.847 s</div><details><summary class="k">stdout</summary><pre>{
+  &quot;content&quot;: [
+    {
+      &quot;type&quot;: &quot;text&quot;,
+      &quot;text&quot;: &quot;{\&quot;received\&quot;: {\&quot;note\&quot;: \&quot;hello\&quot;}, \&quot;tool\&quot;: \&quot;annotate\&quot;}&quot;
+    }
+  ],
+  &quot;is_error&quot;: false
+}
+</pre></details></details>
+<details id="r-fastmcp-pr6932-string-edge-cases-nullable-null"><summary><span class="b pass">PASS</span> <b>fastmcp@pr6932</b> · string-edge-cases / nullable-null <span class="muted">— string|null ← null (ambiguous)</span></summary><p>received arguments match the expected wire values</p><p class="k">Expectation basis: Both readings are defensible when the schema allows a string and null; the observed choice is recorded but either passes.</p><div class="grid2"><div><div class="k">Expected arguments on the wire</div><pre>[
+  {
+    &quot;note&quot;: null
+  },
+  {
+    &quot;note&quot;: &quot;null&quot;
+  }
+]</pre></div><div><div class="k">Received by the server (tools/call params.arguments)</div><pre>{
+  &quot;note&quot;: &quot;null&quot;
+}</pre></div></div><div class="k">Command</div><pre>fastmcp call &#x27;&lt;tmp&gt;/mcp.json&#x27; annotate note=null --json</pre><div class="k">Exit code 0 · 2.893 s</div><details><summary class="k">stdout</summary><pre>{
+  &quot;content&quot;: [
+    {
+      &quot;type&quot;: &quot;text&quot;,
+      &quot;text&quot;: &quot;{\&quot;received\&quot;: {\&quot;note\&quot;: \&quot;null\&quot;}, \&quot;tool\&quot;: \&quot;annotate\&quot;}&quot;
+    }
+  ],
+  &quot;is_error&quot;: false
+}
+</pre></details></details>
+<details id="r-fastmcp-pr6932-typed-primitives-boolean-true"><summary><span class="b pass">PASS</span> <b>fastmcp@pr6932</b> · typed-primitives / boolean-true <span class="muted">— boolean ← true</span></summary><p>received arguments match the expected wire values</p><p class="k">Expectation basis: Both CLIs document schema-driven coercion of key=value input (FastMCP: &quot;Type coercion is schema-driven&quot;; mcporter: numbers and booleans are coerced and values are restored to strings when the schema declares a string).</p><div class="grid2"><div><div class="k">Expected arguments on the wire</div><pre>{
+  &quot;flag&quot;: true
+}</pre></div><div><div class="k">Received by the server (tools/call params.arguments)</div><pre>{
+  &quot;flag&quot;: true
+}</pre></div></div><div class="k">Command</div><pre>fastmcp call &#x27;&lt;tmp&gt;/mcp.json&#x27; primitives flag=true --json</pre><div class="k">Exit code 0 · 2.727 s</div><details><summary class="k">stdout</summary><pre>{
+  &quot;content&quot;: [
+    {
+      &quot;type&quot;: &quot;text&quot;,
+      &quot;text&quot;: &quot;{\&quot;received\&quot;: {\&quot;flag\&quot;: true}, \&quot;tool\&quot;: \&quot;primitives\&quot;}&quot;
+    }
+  ],
+  &quot;is_error&quot;: false
+}
+</pre></details></details>
+<details id="r-fastmcp-pr6932-typed-primitives-boolean-false"><summary><span class="b pass">PASS</span> <b>fastmcp@pr6932</b> · typed-primitives / boolean-false <span class="muted">— boolean ← false</span></summary><p>received arguments match the expected wire values</p><p class="k">Expectation basis: Both CLIs document schema-driven coercion of key=value input (FastMCP: &quot;Type coercion is schema-driven&quot;; mcporter: numbers and booleans are coerced and values are restored to strings when the schema declares a string).</p><div class="grid2"><div><div class="k">Expected arguments on the wire</div><pre>{
+  &quot;flag&quot;: false
+}</pre></div><div><div class="k">Received by the server (tools/call params.arguments)</div><pre>{
+  &quot;flag&quot;: false
+}</pre></div></div><div class="k">Command</div><pre>fastmcp call &#x27;&lt;tmp&gt;/mcp.json&#x27; primitives flag=false --json</pre><div class="k">Exit code 0 · 2.738 s</div><details><summary class="k">stdout</summary><pre>{
+  &quot;content&quot;: [
+    {
+      &quot;type&quot;: &quot;text&quot;,
+      &quot;text&quot;: &quot;{\&quot;received\&quot;: {\&quot;flag\&quot;: false}, \&quot;tool\&quot;: \&quot;primitives\&quot;}&quot;
+    }
+  ],
+  &quot;is_error&quot;: false
+}
+</pre></details></details>
+<details id="r-fastmcp-pr6932-typed-primitives-integer"><summary><span class="b pass">PASS</span> <b>fastmcp@pr6932</b> · typed-primitives / integer <span class="muted">— integer ← 42</span></summary><p>received arguments match the expected wire values</p><p class="k">Expectation basis: Both CLIs document schema-driven coercion of key=value input (FastMCP: &quot;Type coercion is schema-driven&quot;; mcporter: numbers and booleans are coerced and values are restored to strings when the schema declares a string).</p><div class="grid2"><div><div class="k">Expected arguments on the wire</div><pre>{
+  &quot;count&quot;: 42
+}</pre></div><div><div class="k">Received by the server (tools/call params.arguments)</div><pre>{
+  &quot;count&quot;: 42
+}</pre></div></div><div class="k">Command</div><pre>fastmcp call &#x27;&lt;tmp&gt;/mcp.json&#x27; primitives count=42 --json</pre><div class="k">Exit code 0 · 2.731 s</div><details><summary class="k">stdout</summary><pre>{
+  &quot;content&quot;: [
+    {
+      &quot;type&quot;: &quot;text&quot;,
+      &quot;text&quot;: &quot;{\&quot;received\&quot;: {\&quot;count\&quot;: 42}, \&quot;tool\&quot;: \&quot;primitives\&quot;}&quot;
+    }
+  ],
+  &quot;is_error&quot;: false
+}
+</pre></details></details>
+<details id="r-fastmcp-pr6932-typed-primitives-integer-negative"><summary><span class="b pass">PASS</span> <b>fastmcp@pr6932</b> · typed-primitives / integer-negative <span class="muted">— integer ← -7</span></summary><p>received arguments match the expected wire values</p><p class="k">Expectation basis: Both CLIs document schema-driven coercion of key=value input (FastMCP: &quot;Type coercion is schema-driven&quot;; mcporter: numbers and booleans are coerced and values are restored to strings when the schema declares a string).</p><div class="grid2"><div><div class="k">Expected arguments on the wire</div><pre>{
+  &quot;count&quot;: -7
+}</pre></div><div><div class="k">Received by the server (tools/call params.arguments)</div><pre>{
+  &quot;count&quot;: -7
+}</pre></div></div><div class="k">Command</div><pre>fastmcp call &#x27;&lt;tmp&gt;/mcp.json&#x27; primitives count=-7 --json</pre><div class="k">Exit code 0 · 2.228 s</div><details><summary class="k">stdout</summary><pre>{
+  &quot;content&quot;: [
+    {
+      &quot;type&quot;: &quot;text&quot;,
+      &quot;text&quot;: &quot;{\&quot;received\&quot;: {\&quot;count\&quot;: -7}, \&quot;tool\&quot;: \&quot;primitives\&quot;}&quot;
+    }
+  ],
+  &quot;is_error&quot;: false
+}
+</pre></details></details>
+<details id="r-fastmcp-pr6932-typed-primitives-number-decimal"><summary><span class="b pass">PASS</span> <b>fastmcp@pr6932</b> · typed-primitives / number-decimal <span class="muted">— number ← 3.25</span></summary><p>received arguments match the expected wire values</p><p class="k">Expectation basis: Both CLIs document schema-driven coercion of key=value input (FastMCP: &quot;Type coercion is schema-driven&quot;; mcporter: numbers and booleans are coerced and values are restored to strings when the schema declares a string).</p><div class="grid2"><div><div class="k">Expected arguments on the wire</div><pre>{
+  &quot;ratio&quot;: 3.25
+}</pre></div><div><div class="k">Received by the server (tools/call params.arguments)</div><pre>{
+  &quot;ratio&quot;: 3.25
+}</pre></div></div><div class="k">Command</div><pre>fastmcp call &#x27;&lt;tmp&gt;/mcp.json&#x27; primitives ratio=3.25 --json</pre><div class="k">Exit code 0 · 2.805 s</div><details><summary class="k">stdout</summary><pre>{
+  &quot;content&quot;: [
+    {
+      &quot;type&quot;: &quot;text&quot;,
+      &quot;text&quot;: &quot;{\&quot;received\&quot;: {\&quot;ratio\&quot;: 3.25}, \&quot;tool\&quot;: \&quot;primitives\&quot;}&quot;
+    }
+  ],
+  &quot;is_error&quot;: false
+}
+</pre></details></details>
+<details id="r-fastmcp-pr6932-typed-primitives-number-integral"><summary><span class="b pass">PASS</span> <b>fastmcp@pr6932</b> · typed-primitives / number-integral <span class="muted">— number ← 10</span></summary><p>received arguments match the expected wire values</p><p class="k">Expectation basis: Both CLIs document schema-driven coercion of key=value input (FastMCP: &quot;Type coercion is schema-driven&quot;; mcporter: numbers and booleans are coerced and values are restored to strings when the schema declares a string).</p><div class="grid2"><div><div class="k">Expected arguments on the wire</div><pre>{
+  &quot;ratio&quot;: 10
+}</pre></div><div><div class="k">Received by the server (tools/call params.arguments)</div><pre>{
+  &quot;ratio&quot;: 10.0
+}</pre></div></div><div class="k">Command</div><pre>fastmcp call &#x27;&lt;tmp&gt;/mcp.json&#x27; primitives ratio=10 --json</pre><div class="k">Exit code 0 · 2.739 s</div><details><summary class="k">stdout</summary><pre>{
+  &quot;content&quot;: [
+    {
+      &quot;type&quot;: &quot;text&quot;,
+      &quot;text&quot;: &quot;{\&quot;received\&quot;: {\&quot;ratio\&quot;: 10.0}, \&quot;tool\&quot;: \&quot;primitives\&quot;}&quot;
+    }
+  ],
+  &quot;is_error&quot;: false
+}
+</pre></details></details>
+<details id="r-fastmcp-pr6932-typed-primitives-string-numeric-text"><summary><span class="b pass">PASS</span> <b>fastmcp@pr6932</b> · typed-primitives / string-numeric-text <span class="muted">— string ← 123</span></summary><p>received arguments match the expected wire values</p><p class="k">Expectation basis: The schema declares a string, so numeric-looking text must stay a string. Both CLIs document schema-driven coercion of key=value input (FastMCP: &quot;Type coercion is schema-driven&quot;; mcporter: numbers and booleans are coerced and values are restored to strings when the schema declares a string).</p><div class="grid2"><div><div class="k">Expected arguments on the wire</div><pre>{
+  &quot;label&quot;: &quot;123&quot;
+}</pre></div><div><div class="k">Received by the server (tools/call params.arguments)</div><pre>{
+  &quot;label&quot;: &quot;123&quot;
+}</pre></div></div><div class="k">Command</div><pre>fastmcp call &#x27;&lt;tmp&gt;/mcp.json&#x27; primitives label=123 --json</pre><div class="k">Exit code 0 · 2.576 s</div><details><summary class="k">stdout</summary><pre>{
+  &quot;content&quot;: [
+    {
+      &quot;type&quot;: &quot;text&quot;,
+      &quot;text&quot;: &quot;{\&quot;received\&quot;: {\&quot;label\&quot;: \&quot;123\&quot;}, \&quot;tool\&quot;: \&quot;primitives\&quot;}&quot;
+    }
+  ],
+  &quot;is_error&quot;: false
+}
+</pre></details></details>
+<details id="r-fastmcp-pr6932-typed-primitives-string-boolean-text"><summary><span class="b pass">PASS</span> <b>fastmcp@pr6932</b> · typed-primitives / string-boolean-text <span class="muted">— string ← true</span></summary><p>received arguments match the expected wire values</p><p class="k">Expectation basis: The schema declares a string, so the text &#x27;true&#x27; must stay a string.</p><div class="grid2"><div><div class="k">Expected arguments on the wire</div><pre>{
+  &quot;label&quot;: &quot;true&quot;
+}</pre></div><div><div class="k">Received by the server (tools/call params.arguments)</div><pre>{
+  &quot;label&quot;: &quot;true&quot;
+}</pre></div></div><div class="k">Command</div><pre>fastmcp call &#x27;&lt;tmp&gt;/mcp.json&#x27; primitives label=true --json</pre><div class="k">Exit code 0 · 2.706 s</div><details><summary class="k">stdout</summary><pre>{
+  &quot;content&quot;: [
+    {
+      &quot;type&quot;: &quot;text&quot;,
+      &quot;text&quot;: &quot;{\&quot;received\&quot;: {\&quot;label\&quot;: \&quot;true\&quot;}, \&quot;tool\&quot;: \&quot;primitives\&quot;}&quot;
+    }
+  ],
+  &quot;is_error&quot;: false
+}
+</pre></details></details>
+<details id="r-fastmcp-pr6932-typed-primitives-string-null-text"><summary><span class="b pass">PASS</span> <b>fastmcp@pr6932</b> · typed-primitives / string-null-text <span class="muted">— string ← null</span></summary><p>received arguments match the expected wire values</p><p class="k">Expectation basis: The schema declares a non-nullable string, so the text &#x27;null&#x27; must stay a string.</p><div class="grid2"><div><div class="k">Expected arguments on the wire</div><pre>{
+  &quot;label&quot;: &quot;null&quot;
+}</pre></div><div><div class="k">Received by the server (tools/call params.arguments)</div><pre>{
+  &quot;label&quot;: &quot;null&quot;
+}</pre></div></div><div class="k">Command</div><pre>fastmcp call &#x27;&lt;tmp&gt;/mcp.json&#x27; primitives label=null --json</pre><div class="k">Exit code 0 · 2.701 s</div><details><summary class="k">stdout</summary><pre>{
+  &quot;content&quot;: [
+    {
+      &quot;type&quot;: &quot;text&quot;,
+      &quot;text&quot;: &quot;{\&quot;received\&quot;: {\&quot;label\&quot;: \&quot;null\&quot;}, \&quot;tool\&quot;: \&quot;primitives\&quot;}&quot;
+    }
+  ],
+  &quot;is_error&quot;: false
+}
+</pre></details></details>
+<details id="r-fastmcp-pr6932-typed-primitives-string-leading-zero"><summary><span class="b pass">PASS</span> <b>fastmcp@pr6932</b> · typed-primitives / string-leading-zero <span class="muted">— string ← 007</span></summary><p>received arguments match the expected wire values</p><p class="k">Expectation basis: Leading zeros are lost if the value is converted to a number.</p><div class="grid2"><div><div class="k">Expected arguments on the wire</div><pre>{
+  &quot;label&quot;: &quot;007&quot;
+}</pre></div><div><div class="k">Received by the server (tools/call params.arguments)</div><pre>{
+  &quot;label&quot;: &quot;007&quot;
+}</pre></div></div><div class="k">Command</div><pre>fastmcp call &#x27;&lt;tmp&gt;/mcp.json&#x27; primitives label=007 --json</pre><div class="k">Exit code 0 · 2.82 s</div><details><summary class="k">stdout</summary><pre>{
+  &quot;content&quot;: [
+    {
+      &quot;type&quot;: &quot;text&quot;,
+      &quot;text&quot;: &quot;{\&quot;received\&quot;: {\&quot;label\&quot;: \&quot;007\&quot;}, \&quot;tool\&quot;: \&quot;primitives\&quot;}&quot;
+    }
+  ],
+  &quot;is_error&quot;: false
+}
+</pre></details></details>
+<details id="r-fastmcp-pr6932-typed-primitives-string-decimal-id"><summary><span class="b pass">PASS</span> <b>fastmcp@pr6932</b> · typed-primitives / string-decimal-id <span class="muted">— string ← 1234567890.123456</span></summary><p>received arguments match the expected wire values</p><p class="k">Expectation basis: Timestamp-like IDs (for example Slack thread_ts) must keep their exact spelling when the schema declares a string.</p><div class="grid2"><div><div class="k">Expected arguments on the wire</div><pre>{
+  &quot;label&quot;: &quot;1234567890.123456&quot;
+}</pre></div><div><div class="k">Received by the server (tools/call params.arguments)</div><pre>{
+  &quot;label&quot;: &quot;1234567890.123456&quot;
+}</pre></div></div><div class="k">Command</div><pre>fastmcp call &#x27;&lt;tmp&gt;/mcp.json&#x27; primitives label=1234567890.123456 --json</pre><div class="k">Exit code 0 · 2.661 s</div><details><summary class="k">stdout</summary><pre>{
+  &quot;content&quot;: [
+    {
+      &quot;type&quot;: &quot;text&quot;,
+      &quot;text&quot;: &quot;{\&quot;received\&quot;: {\&quot;label\&quot;: \&quot;1234567890.123456\&quot;}, \&quot;tool\&quot;: \&quot;primitives\&quot;}&quot;
+    }
+  ],
+  &quot;is_error&quot;: false
+}
+</pre></details></details>
+<details id="r-fastmcp-pr6932-typed-primitives-mixed"><summary><span class="b pass">PASS</span> <b>fastmcp@pr6932</b> · typed-primitives / mixed <span class="muted">— all four types in one call</span></summary><p>received arguments match the expected wire values</p><p class="k">Expectation basis: Both CLIs document schema-driven coercion of key=value input (FastMCP: &quot;Type coercion is schema-driven&quot;; mcporter: numbers and booleans are coerced and values are restored to strings when the schema declares a string).</p><div class="grid2"><div><div class="k">Expected arguments on the wire</div><pre>{
+  &quot;count&quot;: 3,
+  &quot;flag&quot;: true,
+  &quot;label&quot;: &quot;hello&quot;,
+  &quot;ratio&quot;: 0.5
+}</pre></div><div><div class="k">Received by the server (tools/call params.arguments)</div><pre>{
+  &quot;count&quot;: 3,
+  &quot;flag&quot;: true,
+  &quot;label&quot;: &quot;hello&quot;,
+  &quot;ratio&quot;: 0.5
+}</pre></div></div><div class="k">Command</div><pre>fastmcp call &#x27;&lt;tmp&gt;/mcp.json&#x27; primitives flag=true count=3 ratio=0.5 label=hello --json</pre><div class="k">Exit code 0 · 2.802 s</div><details><summary class="k">stdout</summary><pre>{
+  &quot;content&quot;: [
+    {
+      &quot;type&quot;: &quot;text&quot;,
+      &quot;text&quot;: &quot;{\&quot;received\&quot;: {\&quot;count\&quot;: 3, \&quot;flag\&quot;: true, \&quot;label\&quot;: \&quot;hello\&quot;, \&quot;ratio\&quot;: 0.5}, \&quot;tool\&quot;: \&quot;primitives\&quot;}&quot;
+    }
+  ],
+  &quot;is_error&quot;: false
+}
+</pre></details></details>
+<details id="r-fastmcp-pr6932-unions-and-nullables-nullable-int-value"><summary><span class="b pass">PASS</span> <b>fastmcp@pr6932</b> · unions-and-nullables / nullable-int-value <span class="muted">— [integer, null] ← 5</span></summary><p>received arguments match the expected wire values</p><p class="k">Known upstream report: <a href="https://github.com/PrefectHQ/fastmcp/issues/5594">PrefectHQ/fastmcp/issues/5594</a>, <a href="https://github.com/PrefectHQ/fastmcp/pull/5616">PrefectHQ/fastmcp/pull/5616</a></p><p class="k">Expectation basis: Neither branch accepts a string.</p><div class="grid2"><div><div class="k">Expected arguments on the wire</div><pre>{
+  &quot;maybe_int&quot;: 5
+}</pre></div><div><div class="k">Received by the server (tools/call params.arguments)</div><pre>{
+  &quot;maybe_int&quot;: 5
+}</pre></div></div><div class="k">Command</div><pre>fastmcp call &#x27;&lt;tmp&gt;/mcp.json&#x27; pick maybe_int=5 --json</pre><div class="k">Exit code 0 · 2.731 s</div><details><summary class="k">stdout</summary><pre>{
+  &quot;content&quot;: [
+    {
+      &quot;type&quot;: &quot;text&quot;,
+      &quot;text&quot;: &quot;{\&quot;received\&quot;: {\&quot;maybe_int\&quot;: 5}, \&quot;tool\&quot;: \&quot;pick\&quot;}&quot;
+    }
+  ],
+  &quot;is_error&quot;: false
+}
+</pre></details></details>
+<details id="r-fastmcp-pr6932-unions-and-nullables-nullable-int-null"><summary><span class="b pass">PASS</span> <b>fastmcp@pr6932</b> · unions-and-nullables / nullable-int-null <span class="muted">— [integer, null] ← null</span></summary><p>received arguments match the expected wire values</p><p class="k">Known upstream report: <a href="https://github.com/PrefectHQ/fastmcp/issues/6010">PrefectHQ/fastmcp/issues/6010</a>, <a href="https://github.com/PrefectHQ/fastmcp/pull/6012">PrefectHQ/fastmcp/pull/6012</a></p><p class="k">Expectation basis: Neither branch accepts a string, so null is the only valid reading.</p><div class="grid2"><div><div class="k">Expected arguments on the wire</div><pre>{
+  &quot;maybe_int&quot;: null
+}</pre></div><div><div class="k">Received by the server (tools/call params.arguments)</div><pre>{
+  &quot;maybe_int&quot;: null
+}</pre></div></div><div class="k">Command</div><pre>fastmcp call &#x27;&lt;tmp&gt;/mcp.json&#x27; pick maybe_int=null --json</pre><div class="k">Exit code 0 · 2.821 s</div><details><summary class="k">stdout</summary><pre>{
+  &quot;content&quot;: [
+    {
+      &quot;type&quot;: &quot;text&quot;,
+      &quot;text&quot;: &quot;{\&quot;received\&quot;: {\&quot;maybe_int\&quot;: null}, \&quot;tool\&quot;: \&quot;pick\&quot;}&quot;
+    }
+  ],
+  &quot;is_error&quot;: false
+}
+</pre></details></details>
+<details id="r-fastmcp-pr6932-unions-and-nullables-object-or-null-object"><summary><span class="b pass">PASS</span> <b>fastmcp@pr6932</b> · unions-and-nullables / object-or-null-object <span class="muted">— anyOf[object, null] ← {&quot;a&quot;:1}</span></summary><p>received arguments match the expected wire values</p><p class="k">Known upstream report: <a href="https://github.com/PrefectHQ/fastmcp/issues/5594">PrefectHQ/fastmcp/issues/5594</a>, <a href="https://github.com/PrefectHQ/fastmcp/pull/5616">PrefectHQ/fastmcp/pull/5616</a></p><p class="k">Expectation basis: Neither branch accepts a string.</p><div class="grid2"><div><div class="k">Expected arguments on the wire</div><pre>{
+  &quot;obj_or_null&quot;: {
+    &quot;a&quot;: 1
+  }
+}</pre></div><div><div class="k">Received by the server (tools/call params.arguments)</div><pre>{
+  &quot;obj_or_null&quot;: {
+    &quot;a&quot;: 1
+  }
+}</pre></div></div><div class="k">Command</div><pre>fastmcp call &#x27;&lt;tmp&gt;/mcp.json&#x27; pick &#x27;obj_or_null={&quot;a&quot;:1}&#x27; --json</pre><div class="k">Exit code 0 · 2.724 s</div><details><summary class="k">stdout</summary><pre>{
+  &quot;content&quot;: [
+    {
+      &quot;type&quot;: &quot;text&quot;,
+      &quot;text&quot;: &quot;{\&quot;received\&quot;: {\&quot;obj_or_null\&quot;: {\&quot;a\&quot;: 1}}, \&quot;tool\&quot;: \&quot;pick\&quot;}&quot;
+    }
+  ],
+  &quot;is_error&quot;: false
+}
+</pre></details></details>
+<details id="r-fastmcp-pr6932-unions-and-nullables-object-or-null-null"><summary><span class="b pass">PASS</span> <b>fastmcp@pr6932</b> · unions-and-nullables / object-or-null-null <span class="muted">— anyOf[object, null] ← null</span></summary><p>received arguments match the expected wire values</p><p class="k">Known upstream report: <a href="https://github.com/PrefectHQ/fastmcp/issues/5594">PrefectHQ/fastmcp/issues/5594</a>, <a href="https://github.com/PrefectHQ/fastmcp/pull/5616">PrefectHQ/fastmcp/pull/5616</a></p><p class="k">Expectation basis: Neither branch accepts a string.</p><div class="grid2"><div><div class="k">Expected arguments on the wire</div><pre>{
+  &quot;obj_or_null&quot;: null
+}</pre></div><div><div class="k">Received by the server (tools/call params.arguments)</div><pre>{
+  &quot;obj_or_null&quot;: null
+}</pre></div></div><div class="k">Command</div><pre>fastmcp call &#x27;&lt;tmp&gt;/mcp.json&#x27; pick obj_or_null=null --json</pre><div class="k">Exit code 0 · 2.675 s</div><details><summary class="k">stdout</summary><pre>{
+  &quot;content&quot;: [
+    {
+      &quot;type&quot;: &quot;text&quot;,
+      &quot;text&quot;: &quot;{\&quot;received\&quot;: {\&quot;obj_or_null\&quot;: null}, \&quot;tool\&quot;: \&quot;pick\&quot;}&quot;
+    }
+  ],
+  &quot;is_error&quot;: false
+}
+</pre></details></details>
+<details id="r-fastmcp-pr6932-unions-and-nullables-int-or-string"><summary><span class="b pass">PASS</span> <b>fastmcp@pr6932</b> · unions-and-nullables / int-or-string <span class="muted">— anyOf[integer, string] ← 42 (ambiguous)</span></summary><p>received arguments match the expected wire values</p><p class="k">Expectation basis: Both readings are valid against the schema; the observed choice is recorded but either passes.</p><div class="grid2"><div><div class="k">Expected arguments on the wire</div><pre>[
+  {
+    &quot;int_or_str&quot;: 42
+  },
+  {
+    &quot;int_or_str&quot;: &quot;42&quot;
+  }
+]</pre></div><div><div class="k">Received by the server (tools/call params.arguments)</div><pre>{
+  &quot;int_or_str&quot;: &quot;42&quot;
+}</pre></div></div><div class="k">Command</div><pre>fastmcp call &#x27;&lt;tmp&gt;/mcp.json&#x27; pick int_or_str=42 --json</pre><div class="k">Exit code 0 · 2.643 s</div><details><summary class="k">stdout</summary><pre>{
+  &quot;content&quot;: [
+    {
+      &quot;type&quot;: &quot;text&quot;,
+      &quot;text&quot;: &quot;{\&quot;received\&quot;: {\&quot;int_or_str\&quot;: \&quot;42\&quot;}, \&quot;tool\&quot;: \&quot;pick\&quot;}&quot;
+    }
+  ],
+  &quot;is_error&quot;: false
+}
+</pre></details></details>
+</details>
+<h2>Environment</h2><table>
+<tr><th>os</th><td><code>Linux-6.12.115+-x86_64-with-glibc2.41</code></td></tr>
+<tr><th>machine</th><td><code>x86_64</code></td></tr>
+<tr><th>python</th><td><code>3.12.16</code></td></tr>
+<tr><th>python_implementation</th><td><code>CPython</code></td></tr>
+<tr><th>node</th><td><code>v24.22.3</code></td></tr>
+<tr><th>npm</th><td><code>11.21.1</code></td></tr>
+<tr><th>uv</th><td><code>uv 0.13.8 (x86_64-unknown-linux-gnu)</code></td></tr>
+<tr><th>git_commit</th><td><code>312536c0b35eee4e1dc99ea5a7e4f788139cba96</code></td></tr>
+<tr><th>git_dirty</th><td><code>True</code></td></tr>
+</table><h3>Clients</h3><table><tr><th>Client</th><th>Version detail</th></tr>
+<tr><td><b>fastmcp@pr6932</b></td><td><code>reported_version=4.2.7a3.dev52+4c31863, package:fastmcp=4.2.7a3.dev52+4c31863, package:mcp=2.3.0, package:mcp-types=2.3.0, package:pydantic=2.14.4</code></td></tr>
+</table>
+<h2>Methodology</h2>
+<p>Each case starts a synthetic MCP server over stdio. The server uses no MCP SDK, so it never validates or rewrites input;
+it records every JSON-RPC message it receives and echoes the arguments of <code>tools/call</code>. The client under test is the
+real, pinned CLI (installed in an isolated prefix) invoked the way a developer or a shell-capable agent would invoke it.
+The arguments that reached the server are compared with the expected wire values using strict JSON typing
+(<code>true</code> is not <code>1</code>, <code>"42"</code> is not <code>42</code>).</p>
+<ul><li><b>PASS</b> — the server received the expected arguments (or one of the explicitly accepted readings for ambiguous cases).</li>
+<li><b>FAIL</b> — the server received different arguments, or the client failed without sending a valid call. Each expectation
+states its basis (schema plus the client's own documentation). Known upstream reports are linked; a FAIL is not a claim that
+maintainers have confirmed a bug.</li>
+<li><b>DOC</b> — the deviation matches behavior the client documents, with a link to the source.</li>
+<li><b>N/A</b> — the client does not offer the invocation style. <b>ERR</b> — a harness problem such as a timeout.</li></ul>
+<p>Results are generated from <code>results/latest.json</code>; run <code>./scripts/reproduce.sh</code> to regenerate them.</p>
+</main></body></html>

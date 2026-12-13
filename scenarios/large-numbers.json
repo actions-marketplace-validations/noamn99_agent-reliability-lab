@@ -1,0 +1,65 @@
+{
+  "id": "large-numbers",
+  "title": "Large integers",
+  "description": "Integers beyond the IEEE-754 safe range (2^53 + 1). JavaScript clients cannot represent them exactly as numbers.",
+  "tools": [
+    {
+      "name": "bigint",
+      "description": "Echo large integers.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "big": {
+            "type": "integer"
+          }
+        }
+      }
+    }
+  ],
+  "cases": [
+    {
+      "id": "unsafe-integer-kv",
+      "title": "integer ← 9007199254740993 (key=value)",
+      "args": [
+        "big=9007199254740993"
+      ],
+      "expect": {
+        "big": 9007199254740993
+      },
+      "basis": "JSON allows arbitrary-precision integers; silently rounding to 9007199254740993 would corrupt the value.",
+      "documented": {
+        "mcporter": {
+          "reason": "mcporter rejects integers outside the IEEE-754 safe range instead of rounding them (UNSUPPORTED_NUMERIC_PRECISION); its docs say to keep large identifiers as strings.",
+          "source": "https://github.com/openclaw/mcporter/blob/main/docs/call-syntax.md",
+          "observed": "rejected"
+        }
+      },
+      "known_issues": {
+        "mcporter": [
+          "https://github.com/openclaw/mcporter/issues/515"
+        ]
+      }
+    },
+    {
+      "id": "unsafe-integer-json",
+      "title": "integer ← 9007199254740993 (JSON payload)",
+      "style": "json",
+      "payload": {
+        "big": 9007199254740993
+      },
+      "basis": "Same value through the JSON payload path.",
+      "documented": {
+        "mcporter": {
+          "reason": "mcporter rejects integers outside the IEEE-754 safe range instead of rounding them (UNSUPPORTED_NUMERIC_PRECISION); its docs say to keep large identifiers as strings.",
+          "source": "https://github.com/openclaw/mcporter/blob/main/docs/call-syntax.md",
+          "observed": "rejected"
+        }
+      },
+      "known_issues": {
+        "mcporter": [
+          "https://github.com/openclaw/mcporter/issues/515"
+        ]
+      }
+    }
+  ]
+}

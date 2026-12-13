@@ -1,0 +1,181 @@
+{
+  "id": "unions-and-nullables",
+  "title": "Unions and nullable types",
+  "description": "Type arrays and anyOf unions with null, objects and mixed primitives.",
+  "tools": [
+    {
+      "name": "pick",
+      "description": "Echo union-typed values.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "maybe_int": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "obj_or_null": {
+            "anyOf": [
+              {
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "num_or_bool": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "boolean"
+              }
+            ]
+          },
+          "int_or_str": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "string"
+              }
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "cases": [
+    {
+      "id": "nullable-int-value",
+      "title": "[integer, null] ← 5",
+      "args": [
+        "maybe_int=5"
+      ],
+      "expect": {
+        "maybe_int": 5
+      },
+      "basis": "Neither branch accepts a string.",
+      "known_issues": {
+        "fastmcp": [
+          "https://github.com/PrefectHQ/fastmcp/issues/5594",
+          "https://github.com/PrefectHQ/fastmcp/pull/5616"
+        ]
+      }
+    },
+    {
+      "id": "nullable-int-null",
+      "title": "[integer, null] ← null",
+      "args": [
+        "maybe_int=null"
+      ],
+      "expect": {
+        "maybe_int": null
+      },
+      "basis": "Neither branch accepts a string, so null is the only valid reading.",
+      "known_issues": {
+        "fastmcp": [
+          "https://github.com/PrefectHQ/fastmcp/issues/6010",
+          "https://github.com/PrefectHQ/fastmcp/pull/6012"
+        ]
+      }
+    },
+    {
+      "id": "object-or-null-object",
+      "title": "anyOf[object, null] ← {\"a\":1}",
+      "args": [
+        "obj_or_null={\"a\":1}"
+      ],
+      "expect": {
+        "obj_or_null": {
+          "a": 1
+        }
+      },
+      "basis": "Neither branch accepts a string.",
+      "known_issues": {
+        "fastmcp": [
+          "https://github.com/PrefectHQ/fastmcp/issues/5594",
+          "https://github.com/PrefectHQ/fastmcp/pull/5616"
+        ]
+      }
+    },
+    {
+      "id": "object-or-null-null",
+      "title": "anyOf[object, null] ← null",
+      "args": [
+        "obj_or_null=null"
+      ],
+      "expect": {
+        "obj_or_null": null
+      },
+      "basis": "Neither branch accepts a string.",
+      "known_issues": {
+        "fastmcp": [
+          "https://github.com/PrefectHQ/fastmcp/issues/5594",
+          "https://github.com/PrefectHQ/fastmcp/pull/5616"
+        ]
+      }
+    },
+    {
+      "id": "number-or-boolean-true",
+      "title": "anyOf[number, boolean] ← true",
+      "args": [
+        "num_or_bool=true"
+      ],
+      "expect": {
+        "num_or_bool": true
+      },
+      "basis": "Neither branch accepts a string.",
+      "documented": {
+        "fastmcp": {
+          "reason": "FastMCP intentionally passes scalar values for unions with several non-null branches through as raw strings for the server to validate; only JSON arrays and objects are decoded (coerce_value() in fastmcp/cli/client.py; scope set by #6010/#6012). Not stated in the user-facing CLI docs.",
+          "source": "https://github.com/PrefectHQ/fastmcp/pull/6012",
+          "observed_arguments": {
+            "num_or_bool": "true"
+          }
+        }
+      }
+    },
+    {
+      "id": "number-or-boolean-number",
+      "title": "anyOf[number, boolean] ← 2.5",
+      "args": [
+        "num_or_bool=2.5"
+      ],
+      "expect": {
+        "num_or_bool": 2.5
+      },
+      "basis": "Neither branch accepts a string.",
+      "documented": {
+        "fastmcp": {
+          "reason": "FastMCP intentionally passes scalar values for unions with several non-null branches through as raw strings for the server to validate; only JSON arrays and objects are decoded (coerce_value() in fastmcp/cli/client.py; scope set by #6010/#6012). Not stated in the user-facing CLI docs.",
+          "source": "https://github.com/PrefectHQ/fastmcp/pull/6012",
+          "observed_arguments": {
+            "num_or_bool": "2.5"
+          }
+        }
+      }
+    },
+    {
+      "id": "int-or-string",
+      "title": "anyOf[integer, string] ← 42 (ambiguous)",
+      "args": [
+        "int_or_str=42"
+      ],
+      "accept": [
+        {
+          "int_or_str": 42
+        },
+        {
+          "int_or_str": "42"
+        }
+      ],
+      "informational": true,
+      "basis": "Both readings are valid against the schema; the observed choice is recorded but either passes."
+    }
+  ]
+}

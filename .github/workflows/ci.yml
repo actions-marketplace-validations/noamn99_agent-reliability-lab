@@ -1,0 +1,39 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - uses: astral-sh/setup-uv@v6
+      - name: Install test dependencies
+        run: |
+          uv venv .venv
+          uv pip install --python .venv/bin/python -r requirements-dev.lock
+      - name: Unit tests and committed-results checks
+        run: .venv/bin/python -m pytest -q
+      - name: Install default client versions
+        run: .venv/bin/python -m arl install
+      - name: Run scenarios against default client versions
+        run: .venv/bin/python -m arl run --output /tmp/arl-ci.json
+      - name: End-to-end tests with real clients
+        run: .venv/bin/python -m pytest -q tests/test_end_to_end.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ci-results
+          path: /tmp/arl-ci.json

@@ -1,0 +1,163 @@
+{
+  "id": "schema-refs",
+  "title": "JSON Schema $ref / $defs",
+  "description": "Parameters whose schema is a local $ref, as emitted by Pydantic for recursive models and by many TypeScript servers. This is the pattern behind FastMCP #6929, Claude Code #18260 and Codex #3152.",
+  "related": [
+    "https://github.com/PrefectHQ/fastmcp/issues/6929",
+    "https://github.com/PrefectHQ/fastmcp/issues/7274",
+    "https://github.com/anthropics/claude-code/issues/18260",
+    "https://github.com/openai/codex/issues/3152"
+  ],
+  "tools": [
+    {
+      "name": "tree_ops",
+      "description": "Echo parameters defined through $ref.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "tree": {
+            "$ref": "#/$defs/Node"
+          },
+          "maybe_tree": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/Node"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "count": {
+            "$ref": "#/$defs/Count"
+          },
+          "mode": {
+            "$ref": "#/$defs/Mode"
+          }
+        },
+        "$defs": {
+          "Node": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "children": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/Node"
+                },
+                "default": []
+              }
+            },
+            "required": [
+              "name"
+            ]
+          },
+          "Count": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "Mode": {
+            "type": "string",
+            "enum": [
+              "fast",
+              "safe"
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "cases": [
+    {
+      "id": "ref-object",
+      "title": "$ref → recursive object",
+      "args": [
+        "tree={\"name\":\"a\",\"children\":[{\"name\":\"b\"}]}"
+      ],
+      "expect": {
+        "tree": {
+          "name": "a",
+          "children": [
+            {
+              "name": "b"
+            }
+          ]
+        }
+      },
+      "basis": "The $ref resolves to type: object, so the JSON text must be decoded into an object.",
+      "known_issues": {
+        "fastmcp": [
+          "https://github.com/PrefectHQ/fastmcp/issues/6929"
+        ]
+      }
+    },
+    {
+      "id": "ref-nullable-object",
+      "title": "anyOf[$ref, null] → object",
+      "args": [
+        "maybe_tree={\"name\":\"x\"}"
+      ],
+      "expect": {
+        "maybe_tree": {
+          "name": "x"
+        }
+      },
+      "basis": "Optional[Node]: neither branch accepts a string, so the JSON text must be decoded.",
+      "known_issues": {
+        "fastmcp": [
+          "https://github.com/PrefectHQ/fastmcp/issues/6929"
+        ]
+      }
+    },
+    {
+      "id": "ref-integer",
+      "title": "$ref → integer",
+      "args": [
+        "count=5"
+      ],
+      "expect": {
+        "count": 5
+      },
+      "basis": "The $ref resolves to type: integer. FastMCP #6929 describes the root cause: a schema without a top-level type is treated as a string.",
+      "known_issues": {
+        "fastmcp": [
+          "https://github.com/PrefectHQ/fastmcp/issues/6929"
+        ]
+      }
+    },
+    {
+      "id": "ref-enum",
+      "title": "$ref → string enum",
+      "args": [
+        "mode=fast"
+      ],
+      "expect": {
+        "mode": "fast"
+      },
+      "basis": "The $ref resolves to a string enum."
+    },
+    {
+      "id": "json-payload",
+      "title": "full JSON payload",
+      "style": "json",
+      "payload": {
+        "tree": {
+          "name": "root",
+          "children": [
+            {
+              "name": "leaf",
+              "children": []
+            }
+          ]
+        },
+        "maybe_tree": null,
+        "count": 0,
+        "mode": "safe"
+      },
+      "basis": "The documented workaround for $ref parameters: pass the whole argument object as JSON."
+    }
+  ]
+}

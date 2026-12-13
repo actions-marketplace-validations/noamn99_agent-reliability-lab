@@ -1,0 +1,147 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/noamn99/agent-reliability-lab/schema/results.schema.json",
+  "title": "Agent Reliability Lab results",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "tool",
+    "started_at",
+    "finished_at",
+    "environment",
+    "clients",
+    "scenarios",
+    "summary",
+    "results"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "tool": {
+      "type": "object",
+      "required": [
+        "name",
+        "version"
+      ]
+    },
+    "started_at": {
+      "type": "string"
+    },
+    "finished_at": {
+      "type": "string"
+    },
+    "duration_s": {
+      "type": "number"
+    },
+    "environment": {
+      "type": "object",
+      "required": [
+        "os",
+        "python",
+        "node"
+      ]
+    },
+    "clients": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "name",
+          "version",
+          "reported_version"
+        ]
+      }
+    },
+    "scenarios": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "title",
+          "cases",
+          "tools"
+        ]
+      }
+    },
+    "summary": {
+      "type": "object",
+      "required": [
+        "totals",
+        "by_client"
+      ]
+    },
+    "results": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "client",
+          "client_version",
+          "scenario",
+          "case",
+          "style",
+          "status",
+          "reason",
+          "diff",
+          "expected",
+          "command",
+          "exit_code",
+          "duration_s",
+          "wire",
+          "known_issues"
+        ],
+        "properties": {
+          "status": {
+            "enum": [
+              "PASS",
+              "FAIL",
+              "DOCUMENTED_LIMITATION",
+              "UNSUPPORTED",
+              "ERROR"
+            ]
+          },
+          "style": {
+            "enum": [
+              "kv",
+              "json"
+            ]
+          },
+          "diff": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "known_issues": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "documented": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "required": [
+              "reason",
+              "source"
+            ]
+          },
+          "wire": {
+            "type": "object",
+            "required": [
+              "methods",
+              "initialize",
+              "tools_call_count",
+              "arguments"
+            ]
+          }
+        }
+      }
+    }
+  }
+}

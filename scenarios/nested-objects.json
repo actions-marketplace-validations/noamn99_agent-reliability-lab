@@ -1,0 +1,120 @@
+{
+  "id": "nested-objects",
+  "title": "Nested objects",
+  "description": "Object-typed parameters passed as JSON text through key=value and as a full JSON payload, including empty objects and unusual keys.",
+  "tools": [
+    {
+      "name": "configure",
+      "description": "Echo nested objects.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "options": {
+            "type": "object"
+          },
+          "settings": {
+            "type": "object",
+            "properties": {
+              "retry": {
+                "type": "object",
+                "properties": {
+                  "max": {
+                    "type": "integer"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "cases": [
+    {
+      "id": "deep-object",
+      "title": "three-level object",
+      "args": [
+        "options={\"a\":{\"b\":{\"c\":1}}}"
+      ],
+      "expect": {
+        "options": {
+          "a": {
+            "b": {
+              "c": 1
+            }
+          }
+        }
+      },
+      "basis": "FastMCP docs: \"Arrays and objects are parsed as JSON.\" mcporter documents JSON-looking key=value values as decoded unless the schema allows a string."
+    },
+    {
+      "id": "empty-object",
+      "title": "empty object",
+      "args": [
+        "options={}"
+      ],
+      "expect": {
+        "options": {}
+      },
+      "basis": "An empty JSON object for an object-typed parameter."
+    },
+    {
+      "id": "special-keys",
+      "title": "__proto__, constructor, dotted, empty and non-ASCII keys",
+      "args": [
+        "options={\"__proto__\":{\"polluted\":true},\"constructor\":\"x\",\"a.b\":1,\"\":\"empty\",\"ünï\":\"ok\"}"
+      ],
+      "expect": {
+        "options": {
+          "__proto__": {
+            "polluted": true
+          },
+          "constructor": "x",
+          "a.b": 1,
+          "": "empty",
+          "ünï": "ok"
+        }
+      },
+      "basis": "Keys are data and must arrive unchanged. mcporter explicitly documents preserving __proto__ in nested objects."
+    },
+    {
+      "id": "typed-nested",
+      "title": "object with declared nested integer",
+      "args": [
+        "settings={\"retry\":{\"max\":3}}"
+      ],
+      "expect": {
+        "settings": {
+          "retry": {
+            "max": 3
+          }
+        }
+      },
+      "basis": "Nested values inside parsed JSON keep their JSON types."
+    },
+    {
+      "id": "json-payload",
+      "title": "full JSON payload",
+      "style": "json",
+      "payload": {
+        "options": {
+          "a": [
+            1,
+            {
+              "b": null
+            }
+          ],
+          "__proto__": {
+            "x": 1
+          }
+        },
+        "settings": {
+          "retry": {
+            "max": 0
+          }
+        }
+      },
+      "basis": "A complete JSON argument object (FastMCP --input-json, mcporter --args) should be forwarded unchanged."
+    }
+  ]
+}

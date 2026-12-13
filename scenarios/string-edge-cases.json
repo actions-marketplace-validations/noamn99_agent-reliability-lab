@@ -1,0 +1,170 @@
+{
+  "id": "string-edge-cases",
+  "title": "JSON-looking strings and string edge cases",
+  "description": "String parameters receiving text that looks like JSON, contains separators, padding or is empty. A string schema must win over value sniffing.",
+  "tools": [
+    {
+      "name": "annotate",
+      "description": "Echo strings.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string"
+          },
+          "note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "id": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  ],
+  "cases": [
+    {
+      "id": "empty-object-text",
+      "title": "string ← {}",
+      "args": [
+        "text={}"
+      ],
+      "expect": {
+        "text": "{}"
+      },
+      "basis": "The schema declares a string.",
+      "known_issues": {
+        "mcporter": [
+          "https://github.com/openclaw/mcporter/pull/477"
+        ]
+      }
+    },
+    {
+      "id": "array-text",
+      "title": "string ← [1,2]",
+      "args": [
+        "text=[1,2]"
+      ],
+      "expect": {
+        "text": "[1,2]"
+      },
+      "basis": "The schema declares a string.",
+      "known_issues": {
+        "mcporter": [
+          "https://github.com/openclaw/mcporter/pull/477"
+        ]
+      }
+    },
+    {
+      "id": "object-text",
+      "title": "string ← {\"a\":1}",
+      "args": [
+        "text={\"a\":1}"
+      ],
+      "expect": {
+        "text": "{\"a\":1}"
+      },
+      "basis": "The schema declares a string; JSON text must not be decoded.",
+      "known_issues": {
+        "mcporter": [
+          "https://github.com/openclaw/mcporter/pull/477"
+        ]
+      }
+    },
+    {
+      "id": "padded",
+      "title": "string ← '  padded  '",
+      "args": [
+        "text=  padded  "
+      ],
+      "expect": {
+        "text": "  padded  "
+      },
+      "basis": "Whitespace is data. mcporter documents preserving it.",
+      "known_issues": {
+        "mcporter": [
+          "https://github.com/openclaw/mcporter/pull/504"
+        ]
+      }
+    },
+    {
+      "id": "empty",
+      "title": "string ← '' (empty)",
+      "args": [
+        "text="
+      ],
+      "expect": {
+        "text": ""
+      },
+      "basis": "An explicit empty string is a valid string value."
+    },
+    {
+      "id": "separators",
+      "title": "string ← a=b:c",
+      "args": [
+        "text=a=b:c"
+      ],
+      "expect": {
+        "text": "a=b:c"
+      },
+      "basis": "Only the first separator splits key from value."
+    },
+    {
+      "id": "url",
+      "title": "string ← URL with query",
+      "args": [
+        "text=https://example.com/?a=b&c=d"
+      ],
+      "expect": {
+        "text": "https://example.com/?a=b&c=d"
+      },
+      "basis": "URLs contain = and : and must arrive intact."
+    },
+    {
+      "id": "long-numeric-id",
+      "title": "string ← 20-digit number",
+      "args": [
+        "id=12345678901234567890"
+      ],
+      "expect": {
+        "id": "12345678901234567890"
+      },
+      "basis": "A numeric ID beyond 2^64 must stay a string when the schema says string."
+    },
+    {
+      "id": "nullable-text",
+      "title": "string|null ← hello",
+      "args": [
+        "note=hello"
+      ],
+      "expect": {
+        "note": "hello"
+      },
+      "basis": "Plain text for a nullable string."
+    },
+    {
+      "id": "nullable-null",
+      "title": "string|null ← null (ambiguous)",
+      "args": [
+        "note=null"
+      ],
+      "accept": [
+        {
+          "note": null
+        },
+        {
+          "note": "null"
+        }
+      ],
+      "informational": true,
+      "basis": "Both readings are defensible when the schema allows a string and null; the observed choice is recorded but either passes."
+    }
+  ]
+}

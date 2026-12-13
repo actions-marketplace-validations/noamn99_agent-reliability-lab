@@ -1,0 +1,129 @@
+"""Adapters that turn a scenario case into a real MCP client command line."""
+from __future__ import annotations
+
+import json
+import subprocess
+import sys
+from dataclasses import dataclass
+from pathlib import Path
+
+from .scenarios import Case
+
+ROOT = Path(__file__).resolve().parent.parent
+CLIENTS_DIR = ROOT / ".clients"
+
+
+@dataclass(frozen=True)
+class ClientInstall:
+    name: str
+    version: str
+
+    @property
+    def label(self) -> str:
+        return f"{self.name}@{self.version}"
+
+    @property
+    def prefix(self) -> Path:
+        return CLIENTS_DIR / f"{self.name}-{self.version}"
+
+    @property
+    def executable(self) -> Path:
+        if self.name == "fastmcp":
+            return self.prefix / "bin" / "fastmcp"
+        if self.name == "mcporter":
+            return self.prefix / "node_modules" / ".bin" / "mcporter"
+        raise ValueError(f"unknown client {self.name}")
+
+    def installed(self) -> bool:
+        return self.executable.exists()
+
+
+def install(client: ClientInstall, python: str = sys.executable) -> None:
+    """Install one pinned client version into an isolated prefix under .clients/."""
+    client.prefix.parent.mkdir(parents=True, exist_ok=True)
+    if client.name == "fastmcp":
+        uv = _which("uv")
+        if uv:
+            subprocess.run([uv, "venv", "-q", "--python", python, str(client.prefix)], check=True)
+            subprocess.run([uv, "pip", "install", "-q", "--python", str(client.prefix / "bin" / "python"),
+                            f"fastmcp=={client.version}"], check=True)
+        else:
+            subprocess.run([python, "-m", "venv", str(client.prefix)], check=True)
+            subprocess.run([str(client.prefix / "bin" / "pip"), "install", "-q",
+                            f"fastmcp=={client.version}"], check=True)
+    elif client.name == "mcporter":
+        client.prefix.mkdir(parents=True, exist_ok=True)
+        (client.prefix / "package.json").write_text('{"private": true}\n')
+        subprocess.run(["npm", "install", "--silent", "--no-fund", "--no-audit", "--prefix", str(client.prefix),
+                        f"mcporter@{client.version}"], check=True)
+    else:
+        raise ValueError(f"unknown client {client.name}")
+
+
+def _which(name: str) -> str | None:
+    from shutil import which
+    return which(name)
+
+
+def detect_version(client: ClientInstall) -> dict[str, str]:
+    """Ask the installed client for its version instead of trusting the config."""
+    info: dict[str, str] = {}
+    try:
+        out = subprocess.run([str(client.executable), "--version"], capture_output=True, text=True, timeout=60)
+        info["reported_version"] = (out.stdout or out.stderr).strip().splitlines()[0] if (out.stdout or out.stderr) else ""
+    except Exception as exc:  # pragma: no cover - environment dependent
+        info["reported_version"] = f"error: {exc}"
+    if client.name == "fastmcp":
+        py = client.prefix / "bin" / "python"
+        code = ("import importlib.metadata as m, json\n"
+                "out={}\n"
+                "for p in ('fastmcp','mcp','mcp-types','pydantic'):\n"
+                "    try: out[p]=m.version(p)\n"
+                "    except Exception: pass\n"
+                "print(json.dumps(out))")
+        try:
+            res = subprocess.run([str(py), "-c", code], capture_output=True, text=True, timeout=60)
+            for k, v in json.loads(res.stdout).items():
+                info[f"package:{k}"] = v
+        except Exception:  # pragma: no cover
+            pass
+    elif client.name == "mcporter":
+        pkg = client.prefix / "node_modules" / "mcporter" / "package.json"
+        if pkg.exists():
+            data = json.loads(pkg.read_text())
+            info["package:mcporter"] = data.get("version", "")
+            sdk = client.prefix / "node_modules" / "@modelcontextprotocol" / "sdk" / "package.json"
+            if sdk.exists():
+                info["package:@modelcontextprotocol/sdk"] = json.loads(sdk.read_text()).get("version", "")
+    return info
+
+
+def server_config(server_cmd: list[str]) -> dict[str, object]:
+    """Standard MCPConfig describing the fixture server (understood by fastmcp and most hosts)."""
+    return {"mcpServers": {"fixture": {"command": server_cmd[0], "args": server_cmd[1:]}}}
+
+
+def build_command(client: ClientInstall, server_cmd: list[str], case: Case, config_path: Path) -> list[str] | None:
+    """Return the argv for running one case, or None if the style is unsupported.
+
+    fastmcp receives the server as an MCPConfig file: the --command option is parsed differently
+    across fastmcp releases (before 4.2 the first positional is always the server spec), while an
+    MCPConfig path is accepted as the server spec by every tested release.
+    """
+    exe = str(client.executable)
+    if client.name == "fastmcp":
+        base = [exe, "call", str(config_path), case.tool]
+        if case.style == "kv":
+            return base + list(case.args) + ["--json"]
+        if case.style == "json":
+            return base + ["--input-json", json.dumps(case.payload, ensure_ascii=False), "--json"]
+    if client.name == "mcporter":
+        base = [exe, "call", "--stdio", server_cmd[0]]
+        for arg in server_cmd[1:]:
+            base += ["--stdio-arg", arg]
+        base.append(case.tool)
+        if case.style == "kv":
+            return base + list(case.args) + ["--output", "json"]
+        if case.style == "json":
+            return base + ["--args", json.dumps(case.payload, ensure_ascii=False), "--output", "json"]
+    return None

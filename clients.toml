@@ -1,0 +1,12 @@
+# Pinned MCP client versions under test.
+# "default" is what ./scripts/reproduce.sh runs; "matrix" is the version-by-version sweep.
+
+[fastmcp]
+default = "4.2.9"
+matrix = ["3.4.15", "4.0.11", "4.1.8", "4.2.9"]
+docs = "https://github.com/PrefectHQ/fastmcp/blob/main/docs/cli/client.mdx"
+
+[mcporter]
+default = "0.18.0"
+matrix = ["0.14.3", "0.16.1", "0.17.2", "0.18.0"]
+docs = "https://github.com/openclaw/mcporter/blob/main/docs/call-syntax.md"

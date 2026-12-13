@@ -1,0 +1,64 @@
+{
+  "id": "boolean-subschemas",
+  "title": "Boolean and empty subschemas",
+  "description": "Properties declared as the boolean schema true or the empty schema {}, both meaning 'any value'. Emitted by some SDKs (for example Go) for unconstrained fields.",
+  "related": [
+    "https://github.com/PrefectHQ/fastmcp/issues/6954"
+  ],
+  "tools": [
+    {
+      "name": "loose",
+      "description": "Echo unconstrained values.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "value": true,
+          "anything": {}
+        }
+      }
+    }
+  ],
+  "cases": [
+    {
+      "id": "true-schema-text",
+      "title": "property: true ← hello",
+      "args": [
+        "value=hello"
+      ],
+      "expect": {
+        "value": "hello"
+      },
+      "basis": "'hello' is not valid JSON, so the only faithful value is the string.",
+      "known_issues": {
+        "fastmcp": [
+          "https://github.com/PrefectHQ/fastmcp/issues/6954"
+        ]
+      }
+    },
+    {
+      "id": "empty-schema-text",
+      "title": "property: {} ← hello (control)",
+      "args": [
+        "anything=hello"
+      ],
+      "expect": {
+        "anything": "hello"
+      },
+      "basis": "Control case for the same input against an empty-object schema."
+    },
+    {
+      "id": "true-schema-payload",
+      "title": "property: true, full JSON payload",
+      "style": "json",
+      "payload": {
+        "value": {
+          "nested": [
+            1,
+            2
+          ]
+        }
+      },
+      "basis": "The JSON payload path should not need to interpret the property schema."
+    }
+  ]
+}

@@ -1,0 +1,160 @@
+{
+  "id": "arrays",
+  "title": "Arrays",
+  "description": "Arrays of primitives and objects, empty arrays, string arrays with JSON-looking members, and an unconstrained items schema.",
+  "related": [
+    "https://github.com/PrefectHQ/fastmcp/issues/6916"
+  ],
+  "tools": [
+    {
+      "name": "collect",
+      "description": "Echo arrays.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "tags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "nums": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            }
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "integer"
+                }
+              }
+            }
+          },
+          "anything": {
+            "type": "array",
+            "items": true
+          }
+        }
+      }
+    }
+  ],
+  "cases": [
+    {
+      "id": "string-array",
+      "title": "array of strings",
+      "args": [
+        "tags=[\"a\",\"b\"]"
+      ],
+      "expect": {
+        "tags": [
+          "a",
+          "b"
+        ]
+      },
+      "basis": "FastMCP docs: arrays are parsed as JSON."
+    },
+    {
+      "id": "number-array",
+      "title": "array of numbers",
+      "args": [
+        "nums=[1,2.5,-3]"
+      ],
+      "expect": {
+        "nums": [
+          1,
+          2.5,
+          -3
+        ]
+      },
+      "basis": "Arrays are parsed as JSON."
+    },
+    {
+      "id": "object-array",
+      "title": "array of objects",
+      "args": [
+        "items=[{\"id\":1},{\"id\":2}]"
+      ],
+      "expect": {
+        "items": [
+          {
+            "id": 1
+          },
+          {
+            "id": 2
+          }
+        ]
+      },
+      "basis": "Arrays are parsed as JSON."
+    },
+    {
+      "id": "empty-array",
+      "title": "empty array",
+      "args": [
+        "tags=[]"
+      ],
+      "expect": {
+        "tags": []
+      },
+      "basis": "An empty JSON array for an array-typed parameter."
+    },
+    {
+      "id": "json-looking-members",
+      "title": "string members that look like other types",
+      "args": [
+        "tags=[\"1\",\"true\",\"null\"]"
+      ],
+      "expect": {
+        "tags": [
+          "1",
+          "true",
+          "null"
+        ]
+      },
+      "basis": "Members are JSON strings and must stay strings."
+    },
+    {
+      "id": "unconstrained-items",
+      "title": "items: true (boolean subschema)",
+      "args": [
+        "anything=[1,\"ok\",true,null]"
+      ],
+      "expect": {
+        "anything": [
+          1,
+          "ok",
+          true,
+          null
+        ]
+      },
+      "basis": "\"items\": true is a valid JSON Schema boolean subschema. FastMCP #6916 reports that fastmcp call handles it (only generate-cli crashes)."
+    },
+    {
+      "id": "json-payload",
+      "title": "full JSON payload",
+      "style": "json",
+      "payload": {
+        "tags": [],
+        "nums": [
+          0,
+          -0.5
+        ],
+        "items": [
+          {
+            "id": 1
+          }
+        ],
+        "anything": [
+          {},
+          [],
+          "x"
+        ]
+      },
+      "basis": "A complete JSON argument object should be forwarded unchanged."
+    }
+  ]
+}
