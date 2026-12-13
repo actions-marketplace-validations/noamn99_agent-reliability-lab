@@ -1,98 +1,5 @@
 {
  "cases": {
-  "boolean-subschemas/empty-schema-text": {
-   "basis": "Control case for the same input against an empty-object schema.",
-   "expected": {
-    "anything": "hello"
-   },
-   "outcomes": {
-    "fastmcp": {
-     "3.4.15": {
-      "documented_source": null,
-      "known_issues": [],
-      "reason": "received arguments match the expected wire values",
-      "received": {
-       "anything": "hello"
-      },
-      "sent_call": true,
-      "status": "PASS"
-     },
-     "4.0.11": {
-      "documented_source": null,
-      "known_issues": [],
-      "reason": "received arguments match the expected wire values",
-      "received": {
-       "anything": "hello"
-      },
-      "sent_call": true,
-      "status": "PASS"
-     },
-     "4.1.8": {
-      "documented_source": null,
-      "known_issues": [],
-      "reason": "received arguments match the expected wire values",
-      "received": {
-       "anything": "hello"
-      },
-      "sent_call": true,
-      "status": "PASS"
-     },
-     "4.2.9": {
-      "documented_source": null,
-      "known_issues": [],
-      "reason": "received arguments match the expected wire values",
-      "received": {
-       "anything": "hello"
-      },
-      "sent_call": true,
-      "status": "PASS"
-     }
-    },
-    "mcporter": {
-     "0.14.3": {
-      "documented_source": null,
-      "known_issues": [],
-      "reason": "received arguments match the expected wire values",
-      "received": {
-       "anything": "hello"
-      },
-      "sent_call": true,
-      "status": "PASS"
-     },
-     "0.16.1": {
-      "documented_source": null,
-      "known_issues": [],
-      "reason": "received arguments match the expected wire values",
-      "received": {
-       "anything": "hello"
-      },
-      "sent_call": true,
-      "status": "PASS"
-     },
-     "0.17.2": {
-      "documented_source": null,
-      "known_issues": [],
-      "reason": "received arguments match the expected wire values",
-      "received": {
-       "anything": "hello"
-      },
-      "sent_call": true,
-      "status": "PASS"
-     },
-     "0.18.0": {
-      "documented_source": null,
-      "known_issues": [],
-      "reason": "received arguments match the expected wire values",
-      "received": {
-       "anything": "hello"
-      },
-      "sent_call": true,
-      "status": "PASS"
-     }
-    }
-   },
-   "title": "property: {} ← hello (control)"
-  },
   "boolean-subschemas/true-schema-text": {
    "basis": "'hello' is not valid JSON, so the only faithful value is the string.",
    "expected": {
@@ -141,6 +48,26 @@
       "status": "FAIL"
      }
     },
+    "inspector": {
+     "1.0.9": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "client exited with code 1 without sending tools/call",
+      "received": null,
+      "sent_call": false,
+      "status": "FAIL"
+     },
+     "2.19.0": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "value": "hello"
+      },
+      "sent_call": true,
+      "status": "PASS"
+     }
+    },
     "mcporter": {
      "0.14.3": {
       "documented_source": null,
@@ -185,6 +112,121 @@
     }
    },
    "title": "property: true ← hello"
+  },
+  "empty-subschemas/empty-schema-text": {
+   "basis": "'hello' is not valid JSON, so the only faithful value is the string. Same input as boolean-subschemas/empty-schema-text, without the boolean-schema sibling in the same tools/list.",
+   "expected": {
+    "anything": "hello"
+   },
+   "outcomes": {
+    "fastmcp": {
+     "3.4.15": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "anything": "hello"
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "4.0.11": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "anything": "hello"
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "4.1.8": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "anything": "hello"
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "4.2.9": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "anything": "hello"
+      },
+      "sent_call": true,
+      "status": "PASS"
+     }
+    },
+    "inspector": {
+     "1.0.9": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "anything": "hello"
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "2.19.0": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "anything": "hello"
+      },
+      "sent_call": true,
+      "status": "PASS"
+     }
+    },
+    "mcporter": {
+     "0.14.3": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "anything": "hello"
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "0.16.1": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "anything": "hello"
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "0.17.2": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "anything": "hello"
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "0.18.0": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "anything": "hello"
+      },
+      "sent_call": true,
+      "status": "PASS"
+     }
+    }
+   },
+   "title": "property: {} ← hello (isolated)"
   },
   "large-numbers/unsafe-integer-json": {
    "basis": "Same value through the JSON payload path.",
@@ -232,6 +274,28 @@
       },
       "sent_call": true,
       "status": "PASS"
+     }
+    },
+    "inspector": {
+     "1.0.9": {
+      "documented_source": "https://github.com/modelcontextprotocol/inspector/pull/3088",
+      "known_issues": [
+       "https://github.com/modelcontextprotocol/inspector/issues/3068"
+      ],
+      "reason": "inspector has no invocation style 'json'",
+      "received": null,
+      "sent_call": false,
+      "status": "UNSUPPORTED"
+     },
+     "2.19.0": {
+      "documented_source": "https://github.com/modelcontextprotocol/inspector/pull/3088",
+      "known_issues": [
+       "https://github.com/modelcontextprotocol/inspector/issues/3068"
+      ],
+      "reason": "MCP Inspector 2.x rejects integers beyond +/-2^53 with a usage error that asks to quote them, instead of rounding them (fix for #3068, merged in #3088).",
+      "received": null,
+      "sent_call": false,
+      "status": "DOCUMENTED_LIMITATION"
      }
     },
     "mcporter": {
@@ -331,6 +395,30 @@
       },
       "sent_call": true,
       "status": "PASS"
+     }
+    },
+    "inspector": {
+     "1.0.9": {
+      "documented_source": "https://github.com/modelcontextprotocol/inspector/pull/3088",
+      "known_issues": [
+       "https://github.com/modelcontextprotocol/inspector/issues/3068"
+      ],
+      "reason": "received arguments differ from the expected wire values",
+      "received": {
+       "big": 9007199254740992
+      },
+      "sent_call": true,
+      "status": "FAIL"
+     },
+     "2.19.0": {
+      "documented_source": "https://github.com/modelcontextprotocol/inspector/pull/3088",
+      "known_issues": [
+       "https://github.com/modelcontextprotocol/inspector/issues/3068"
+      ],
+      "reason": "MCP Inspector 2.x rejects integers beyond +/-2^53 with a usage error that asks to quote them, instead of rounding them (fix for #3068, merged in #3088).",
+      "received": null,
+      "sent_call": false,
+      "status": "DOCUMENTED_LIMITATION"
      }
     },
     "mcporter": {
@@ -441,6 +529,34 @@
       },
       "sent_call": true,
       "status": "FAIL"
+     }
+    },
+    "inspector": {
+     "1.0.9": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "tags": [
+        "a",
+        "b"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "2.19.0": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "tags": [
+        "a",
+        "b"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
      }
     },
     "mcporter": {
@@ -556,6 +672,28 @@
       "status": "FAIL"
      }
     },
+    "inspector": {
+     "1.0.9": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "flag": true
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "2.19.0": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "flag": true
+      },
+      "sent_call": true,
+      "status": "PASS"
+     }
+    },
     "mcporter": {
      "0.14.3": {
       "documented_source": null,
@@ -655,6 +793,28 @@
       },
       "sent_call": true,
       "status": "FAIL"
+     }
+    },
+    "inspector": {
+     "1.0.9": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "count": 5
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "2.19.0": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "count": 5
+      },
+      "sent_call": true,
+      "status": "PASS"
      }
     },
     "mcporter": {
@@ -758,6 +918,32 @@
       },
       "sent_call": true,
       "status": "FAIL"
+     }
+    },
+    "inspector": {
+     "1.0.9": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "maybe_tree": {
+        "name": "x"
+       }
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "2.19.0": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "maybe_tree": {
+        "name": "x"
+       }
+      },
+      "sent_call": true,
+      "status": "PASS"
      }
     },
     "mcporter": {
@@ -869,6 +1055,28 @@
       "status": "FAIL"
      }
     },
+    "inspector": {
+     "1.0.9": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "ratio": 2.5
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "2.19.0": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "ratio": 2.5
+      },
+      "sent_call": true,
+      "status": "PASS"
+     }
+    },
     "mcporter": {
      "0.14.3": {
       "documented_source": null,
@@ -975,6 +1183,42 @@
       },
       "sent_call": true,
       "status": "FAIL"
+     }
+    },
+    "inspector": {
+     "1.0.9": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "tree": {
+        "children": [
+         {
+          "name": "b"
+         }
+        ],
+        "name": "a"
+       }
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "2.19.0": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "tree": {
+        "children": [
+         {
+          "name": "b"
+         }
+        ],
+        "name": "a"
+       }
+      },
+      "sent_call": true,
+      "status": "PASS"
      }
     },
     "mcporter": {
@@ -1133,6 +1377,42 @@
       "status": "PASS"
      }
     },
+    "inspector": {
+     "1.0.9": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "typed_tree": {
+        "children": [
+         {
+          "name": "b"
+         }
+        ],
+        "name": "a"
+       }
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "2.19.0": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "typed_tree": {
+        "children": [
+         {
+          "name": "b"
+         }
+        ],
+        "name": "a"
+       }
+      },
+      "sent_call": true,
+      "status": "PASS"
+     }
+    },
     "mcporter": {
      "0.14.3": {
       "documented_source": null,
@@ -1206,6 +1486,399 @@
    },
    "title": "$ref with sibling type: object → object"
   },
+  "unions-and-nullables/anyof-array-object-array": {
+   "basis": "anyOf form; equivalent to the type-array form measured in the paired case.",
+   "expected": {
+    "arr_or_obj_any": [
+     1
+    ]
+   },
+   "outcomes": {
+    "fastmcp": {
+     "3.4.15": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments differ from the expected wire values",
+      "received": {
+       "arr_or_obj_any": "[1]"
+      },
+      "sent_call": true,
+      "status": "FAIL"
+     },
+     "4.0.11": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments differ from the expected wire values",
+      "received": {
+       "arr_or_obj_any": "[1]"
+      },
+      "sent_call": true,
+      "status": "FAIL"
+     },
+     "4.1.8": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments differ from the expected wire values",
+      "received": {
+       "arr_or_obj_any": "[1]"
+      },
+      "sent_call": true,
+      "status": "FAIL"
+     },
+     "4.2.9": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "arr_or_obj_any": [
+        1
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     }
+    },
+    "inspector": {
+     "1.0.9": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "arr_or_obj_any": [
+        1
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "2.19.0": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "arr_or_obj_any": [
+        1
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     }
+    },
+    "mcporter": {
+     "0.14.3": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "arr_or_obj_any": [
+        1
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "0.16.1": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "arr_or_obj_any": [
+        1
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "0.17.2": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "arr_or_obj_any": [
+        1
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "0.18.0": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "arr_or_obj_any": [
+        1
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     }
+    }
+   },
+   "title": "anyOf [array, object] ← [1]"
+  },
+  "unions-and-nullables/anyof-array-object-object": {
+   "basis": "anyOf form; equivalent to the type-array form measured in the paired case.",
+   "expected": {
+    "arr_or_obj_any": {
+     "a": 1
+    }
+   },
+   "outcomes": {
+    "fastmcp": {
+     "3.4.15": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments differ from the expected wire values",
+      "received": {
+       "arr_or_obj_any": "{\"a\":1}"
+      },
+      "sent_call": true,
+      "status": "FAIL"
+     },
+     "4.0.11": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments differ from the expected wire values",
+      "received": {
+       "arr_or_obj_any": "{\"a\":1}"
+      },
+      "sent_call": true,
+      "status": "FAIL"
+     },
+     "4.1.8": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments differ from the expected wire values",
+      "received": {
+       "arr_or_obj_any": "{\"a\":1}"
+      },
+      "sent_call": true,
+      "status": "FAIL"
+     },
+     "4.2.9": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "arr_or_obj_any": {
+        "a": 1
+       }
+      },
+      "sent_call": true,
+      "status": "PASS"
+     }
+    },
+    "inspector": {
+     "1.0.9": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "arr_or_obj_any": {
+        "a": 1
+       }
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "2.19.0": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "arr_or_obj_any": {
+        "a": 1
+       }
+      },
+      "sent_call": true,
+      "status": "PASS"
+     }
+    },
+    "mcporter": {
+     "0.14.3": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "arr_or_obj_any": {
+        "a": 1
+       }
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "0.16.1": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "arr_or_obj_any": {
+        "a": 1
+       }
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "0.17.2": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "arr_or_obj_any": {
+        "a": 1
+       }
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "0.18.0": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "arr_or_obj_any": {
+        "a": 1
+       }
+      },
+      "sent_call": true,
+      "status": "PASS"
+     }
+    }
+   },
+   "title": "anyOf [array, object] ← {\"a\":1}"
+  },
+  "unions-and-nullables/anyof-integer-array-array": {
+   "basis": "anyOf form; equivalent to the type-array form measured in the paired case.",
+   "expected": {
+    "int_or_arr_any": [
+     1
+    ]
+   },
+   "outcomes": {
+    "fastmcp": {
+     "3.4.15": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments differ from the expected wire values",
+      "received": {
+       "int_or_arr_any": "[1]"
+      },
+      "sent_call": true,
+      "status": "FAIL"
+     },
+     "4.0.11": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments differ from the expected wire values",
+      "received": {
+       "int_or_arr_any": "[1]"
+      },
+      "sent_call": true,
+      "status": "FAIL"
+     },
+     "4.1.8": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments differ from the expected wire values",
+      "received": {
+       "int_or_arr_any": "[1]"
+      },
+      "sent_call": true,
+      "status": "FAIL"
+     },
+     "4.2.9": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "int_or_arr_any": [
+        1
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     }
+    },
+    "inspector": {
+     "1.0.9": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "int_or_arr_any": [
+        1
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "2.19.0": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "int_or_arr_any": [
+        1
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     }
+    },
+    "mcporter": {
+     "0.14.3": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "int_or_arr_any": [
+        1
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "0.16.1": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "int_or_arr_any": [
+        1
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "0.17.2": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "int_or_arr_any": [
+        1
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "0.18.0": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "int_or_arr_any": [
+        1
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     }
+    }
+   },
+   "title": "anyOf [integer, array] ← [1]"
+  },
   "unions-and-nullables/array-or-null-array": {
    "basis": "Valid value for the array branch.",
    "expected": {
@@ -1250,6 +1923,34 @@
       "status": "PASS"
      },
      "4.2.9": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "arr_or_null": [
+        "a",
+        "b"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     }
+    },
+    "inspector": {
+     "1.0.9": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "arr_or_null": [
+        "a",
+        "b"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "2.19.0": {
       "documented_source": null,
       "known_issues": [],
       "reason": "received arguments match the expected wire values",
@@ -1368,6 +2069,28 @@
       "status": "PASS"
      }
     },
+    "inspector": {
+     "1.0.9": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "arr_or_null": null
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "2.19.0": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "arr_or_null": null
+      },
+      "sent_call": true,
+      "status": "PASS"
+     }
+    },
     "mcporter": {
      "0.14.3": {
       "documented_source": null,
@@ -1461,6 +2184,28 @@
       "status": "DOCUMENTED_LIMITATION"
      }
     },
+    "inspector": {
+     "1.0.9": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "int_or_bool": 7
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "2.19.0": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "int_or_bool": 7
+      },
+      "sent_call": true,
+      "status": "PASS"
+     }
+    },
     "mcporter": {
      "0.14.3": {
       "documented_source": null,
@@ -1544,6 +2289,28 @@
       "status": "PASS"
      },
      "4.2.9": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "maybe_bool": true
+      },
+      "sent_call": true,
+      "status": "PASS"
+     }
+    },
+    "inspector": {
+     "1.0.9": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "maybe_bool": true
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "2.19.0": {
       "documented_source": null,
       "known_issues": [],
       "reason": "received arguments match the expected wire values",
@@ -1657,6 +2424,28 @@
       "status": "PASS"
      }
     },
+    "inspector": {
+     "1.0.9": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "maybe_int": null
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "2.19.0": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "maybe_int": null
+      },
+      "sent_call": true,
+      "status": "PASS"
+     }
+    },
     "mcporter": {
      "0.14.3": {
       "documented_source": null,
@@ -1762,6 +2551,28 @@
       "status": "PASS"
      }
     },
+    "inspector": {
+     "1.0.9": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "maybe_int": 5
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "2.19.0": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "maybe_int": 5
+      },
+      "sent_call": true,
+      "status": "PASS"
+     }
+    },
     "mcporter": {
      "0.14.3": {
       "documented_source": null,
@@ -1845,6 +2656,28 @@
       "status": "PASS"
      },
      "4.2.9": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "maybe_num": 2.5
+      },
+      "sent_call": true,
+      "status": "PASS"
+     }
+    },
+    "inspector": {
+     "1.0.9": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "maybe_num": 2.5
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "2.19.0": {
       "documented_source": null,
       "known_issues": [],
       "reason": "received arguments match the expected wire values",
@@ -1948,6 +2781,28 @@
       "status": "DOCUMENTED_LIMITATION"
      }
     },
+    "inspector": {
+     "1.0.9": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "num_or_bool": 2.5
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "2.19.0": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "num_or_bool": 2.5
+      },
+      "sent_call": true,
+      "status": "PASS"
+     }
+    },
     "mcporter": {
      "0.14.3": {
       "documented_source": null,
@@ -2039,6 +2894,28 @@
       },
       "sent_call": true,
       "status": "DOCUMENTED_LIMITATION"
+     }
+    },
+    "inspector": {
+     "1.0.9": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "num_or_bool": true
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "2.19.0": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "num_or_bool": true
+      },
+      "sent_call": true,
+      "status": "PASS"
      }
     },
     "mcporter": {
@@ -2138,6 +3015,28 @@
        "https://github.com/PrefectHQ/fastmcp/issues/5594",
        "https://github.com/PrefectHQ/fastmcp/pull/5616"
       ],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "obj_or_null": null
+      },
+      "sent_call": true,
+      "status": "PASS"
+     }
+    },
+    "inspector": {
+     "1.0.9": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "obj_or_null": null
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "2.19.0": {
+      "documented_source": null,
+      "known_issues": [],
       "reason": "received arguments match the expected wire values",
       "received": {
        "obj_or_null": null
@@ -2257,6 +3156,32 @@
       "status": "PASS"
      }
     },
+    "inspector": {
+     "1.0.9": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "obj_or_null": {
+        "a": 1
+       }
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "2.19.0": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "obj_or_null": {
+        "a": 1
+       }
+      },
+      "sent_call": true,
+      "status": "PASS"
+     }
+    },
     "mcporter": {
      "0.14.3": {
       "documented_source": null,
@@ -2310,10 +3235,12 @@
    },
    "title": "anyOf[object, null] ← {\"a\":1}"
   },
-  "unions-and-nullables/type-array-integer-boolean": {
-   "basis": "Type-array form of the integer|boolean union. FastMCP's coerce_value() only handles a string-valued 'type'; a type list falls through to the string default (not the documented union pass-through).",
+  "unions-and-nullables/type-array-array-object-array": {
+   "basis": "JSON Schema type-array form; neither type accepts a string. Inconsistent with the equivalent anyOf form: FastMCP's coerce_value() only takes the union path when the schema has anyOf/oneOf and no 'type' key, so a type list such as [\"integer\", \"array\"] falls through to the string default and the JSON text is sent as a string. Upstream tests require the anyOf form to decode JSON arrays and objects (test_non_string_union_parses_json).",
    "expected": {
-    "int_or_bool_list": 7
+    "arr_or_obj_list": [
+     1
+    ]
    },
    "outcomes": {
     "fastmcp": {
@@ -2322,7 +3249,7 @@
       "known_issues": [],
       "reason": "received arguments differ from the expected wire values",
       "received": {
-       "int_or_bool_list": "7"
+       "arr_or_obj_list": "[1]"
       },
       "sent_call": true,
       "status": "FAIL"
@@ -2332,7 +3259,7 @@
       "known_issues": [],
       "reason": "received arguments differ from the expected wire values",
       "received": {
-       "int_or_bool_list": "7"
+       "arr_or_obj_list": "[1]"
       },
       "sent_call": true,
       "status": "FAIL"
@@ -2342,7 +3269,7 @@
       "known_issues": [],
       "reason": "received arguments differ from the expected wire values",
       "received": {
-       "int_or_bool_list": "7"
+       "arr_or_obj_list": "[1]"
       },
       "sent_call": true,
       "status": "FAIL"
@@ -2352,10 +3279,532 @@
       "known_issues": [],
       "reason": "received arguments differ from the expected wire values",
       "received": {
-       "int_or_bool_list": "7"
+       "arr_or_obj_list": "[1]"
       },
       "sent_call": true,
       "status": "FAIL"
+     }
+    },
+    "inspector": {
+     "1.0.9": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "arr_or_obj_list": [
+        1
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "2.19.0": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "arr_or_obj_list": [
+        1
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     }
+    },
+    "mcporter": {
+     "0.14.3": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "arr_or_obj_list": [
+        1
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "0.16.1": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "arr_or_obj_list": [
+        1
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "0.17.2": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "arr_or_obj_list": [
+        1
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "0.18.0": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "arr_or_obj_list": [
+        1
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     }
+    }
+   },
+   "title": "type [array, object] ← [1]"
+  },
+  "unions-and-nullables/type-array-array-object-object": {
+   "basis": "JSON Schema type-array form; neither type accepts a string. Inconsistent with the equivalent anyOf form: FastMCP's coerce_value() only takes the union path when the schema has anyOf/oneOf and no 'type' key, so a type list such as [\"integer\", \"array\"] falls through to the string default and the JSON text is sent as a string. Upstream tests require the anyOf form to decode JSON arrays and objects (test_non_string_union_parses_json).",
+   "expected": {
+    "arr_or_obj_list": {
+     "a": 1
+    }
+   },
+   "outcomes": {
+    "fastmcp": {
+     "3.4.15": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments differ from the expected wire values",
+      "received": {
+       "arr_or_obj_list": "{\"a\":1}"
+      },
+      "sent_call": true,
+      "status": "FAIL"
+     },
+     "4.0.11": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments differ from the expected wire values",
+      "received": {
+       "arr_or_obj_list": "{\"a\":1}"
+      },
+      "sent_call": true,
+      "status": "FAIL"
+     },
+     "4.1.8": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments differ from the expected wire values",
+      "received": {
+       "arr_or_obj_list": "{\"a\":1}"
+      },
+      "sent_call": true,
+      "status": "FAIL"
+     },
+     "4.2.9": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments differ from the expected wire values",
+      "received": {
+       "arr_or_obj_list": "{\"a\":1}"
+      },
+      "sent_call": true,
+      "status": "FAIL"
+     }
+    },
+    "inspector": {
+     "1.0.9": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "arr_or_obj_list": {
+        "a": 1
+       }
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "2.19.0": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "arr_or_obj_list": {
+        "a": 1
+       }
+      },
+      "sent_call": true,
+      "status": "PASS"
+     }
+    },
+    "mcporter": {
+     "0.14.3": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "arr_or_obj_list": {
+        "a": 1
+       }
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "0.16.1": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "arr_or_obj_list": {
+        "a": 1
+       }
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "0.17.2": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "arr_or_obj_list": {
+        "a": 1
+       }
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "0.18.0": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "arr_or_obj_list": {
+        "a": 1
+       }
+      },
+      "sent_call": true,
+      "status": "PASS"
+     }
+    }
+   },
+   "title": "type [array, object] ← {\"a\":1}"
+  },
+  "unions-and-nullables/type-array-integer-array-array": {
+   "basis": "JSON Schema type-array form; neither type accepts a string. Inconsistent with the equivalent anyOf form: FastMCP's coerce_value() only takes the union path when the schema has anyOf/oneOf and no 'type' key, so a type list such as [\"integer\", \"array\"] falls through to the string default and the JSON text is sent as a string. Upstream tests require the anyOf form to decode JSON arrays and objects (test_non_string_union_parses_json).",
+   "expected": {
+    "int_or_arr_list": [
+     1
+    ]
+   },
+   "outcomes": {
+    "fastmcp": {
+     "3.4.15": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments differ from the expected wire values",
+      "received": {
+       "int_or_arr_list": "[1]"
+      },
+      "sent_call": true,
+      "status": "FAIL"
+     },
+     "4.0.11": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments differ from the expected wire values",
+      "received": {
+       "int_or_arr_list": "[1]"
+      },
+      "sent_call": true,
+      "status": "FAIL"
+     },
+     "4.1.8": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments differ from the expected wire values",
+      "received": {
+       "int_or_arr_list": "[1]"
+      },
+      "sent_call": true,
+      "status": "FAIL"
+     },
+     "4.2.9": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments differ from the expected wire values",
+      "received": {
+       "int_or_arr_list": "[1]"
+      },
+      "sent_call": true,
+      "status": "FAIL"
+     }
+    },
+    "inspector": {
+     "1.0.9": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "int_or_arr_list": [
+        1
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "2.19.0": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "int_or_arr_list": [
+        1
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     }
+    },
+    "mcporter": {
+     "0.14.3": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "int_or_arr_list": [
+        1
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "0.16.1": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "int_or_arr_list": [
+        1
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "0.17.2": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "int_or_arr_list": [
+        1
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "0.18.0": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "int_or_arr_list": [
+        1
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     }
+    }
+   },
+   "title": "type [integer, array] ← [1]"
+  },
+  "unions-and-nullables/type-array-integer-array-integer": {
+   "basis": "JSON Schema type-array form; equivalent to the anyOf form measured in the paired case.",
+   "expected": {
+    "int_or_arr_list": 42
+   },
+   "outcomes": {
+    "fastmcp": {
+     "3.4.15": {
+      "documented_source": "https://github.com/PrefectHQ/fastmcp/blob/v4.2.9/tests/cli/test_client_commands.py#L150-L181",
+      "known_issues": [],
+      "reason": "FastMCP passes scalar values for non-string unions through as raw strings for the server to validate; only JSON arrays and objects are decoded. Upstream tests assert this for anyOf unions (test_non_string_union_parses_json: \"plain integer in a non-string union ... falls back to the raw string\"). A type list reaches the same raw-string result through coerce_value()'s string default, so this case is consistent with the intended union behavior rather than a separate defect. Not stated in the user-facing CLI docs.",
+      "received": {
+       "int_or_arr_list": "42"
+      },
+      "sent_call": true,
+      "status": "DOCUMENTED_LIMITATION"
+     },
+     "4.0.11": {
+      "documented_source": "https://github.com/PrefectHQ/fastmcp/blob/v4.2.9/tests/cli/test_client_commands.py#L150-L181",
+      "known_issues": [],
+      "reason": "FastMCP passes scalar values for non-string unions through as raw strings for the server to validate; only JSON arrays and objects are decoded. Upstream tests assert this for anyOf unions (test_non_string_union_parses_json: \"plain integer in a non-string union ... falls back to the raw string\"). A type list reaches the same raw-string result through coerce_value()'s string default, so this case is consistent with the intended union behavior rather than a separate defect. Not stated in the user-facing CLI docs.",
+      "received": {
+       "int_or_arr_list": "42"
+      },
+      "sent_call": true,
+      "status": "DOCUMENTED_LIMITATION"
+     },
+     "4.1.8": {
+      "documented_source": "https://github.com/PrefectHQ/fastmcp/blob/v4.2.9/tests/cli/test_client_commands.py#L150-L181",
+      "known_issues": [],
+      "reason": "FastMCP passes scalar values for non-string unions through as raw strings for the server to validate; only JSON arrays and objects are decoded. Upstream tests assert this for anyOf unions (test_non_string_union_parses_json: \"plain integer in a non-string union ... falls back to the raw string\"). A type list reaches the same raw-string result through coerce_value()'s string default, so this case is consistent with the intended union behavior rather than a separate defect. Not stated in the user-facing CLI docs.",
+      "received": {
+       "int_or_arr_list": "42"
+      },
+      "sent_call": true,
+      "status": "DOCUMENTED_LIMITATION"
+     },
+     "4.2.9": {
+      "documented_source": "https://github.com/PrefectHQ/fastmcp/blob/v4.2.9/tests/cli/test_client_commands.py#L150-L181",
+      "known_issues": [],
+      "reason": "FastMCP passes scalar values for non-string unions through as raw strings for the server to validate; only JSON arrays and objects are decoded. Upstream tests assert this for anyOf unions (test_non_string_union_parses_json: \"plain integer in a non-string union ... falls back to the raw string\"). A type list reaches the same raw-string result through coerce_value()'s string default, so this case is consistent with the intended union behavior rather than a separate defect. Not stated in the user-facing CLI docs.",
+      "received": {
+       "int_or_arr_list": "42"
+      },
+      "sent_call": true,
+      "status": "DOCUMENTED_LIMITATION"
+     }
+    },
+    "inspector": {
+     "1.0.9": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "int_or_arr_list": 42
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "2.19.0": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "int_or_arr_list": 42
+      },
+      "sent_call": true,
+      "status": "PASS"
+     }
+    },
+    "mcporter": {
+     "0.14.3": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "int_or_arr_list": 42
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "0.16.1": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "int_or_arr_list": 42
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "0.17.2": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "int_or_arr_list": 42
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "0.18.0": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "int_or_arr_list": 42
+      },
+      "sent_call": true,
+      "status": "PASS"
+     }
+    }
+   },
+   "title": "type [integer, array] ← 42"
+  },
+  "unions-and-nullables/type-array-integer-boolean": {
+   "basis": "Type-array form of a non-string scalar union; neither type accepts a string.",
+   "expected": {
+    "int_or_bool_list": 7
+   },
+   "outcomes": {
+    "fastmcp": {
+     "3.4.15": {
+      "documented_source": "https://github.com/PrefectHQ/fastmcp/blob/v4.2.9/tests/cli/test_client_commands.py#L150-L181",
+      "known_issues": [],
+      "reason": "FastMCP passes scalar values for non-string unions through as raw strings for the server to validate; only JSON arrays and objects are decoded. Upstream tests assert this for anyOf unions (test_non_string_union_parses_json: \"plain integer in a non-string union ... falls back to the raw string\"). A type list reaches the same raw-string result through coerce_value()'s string default, so this case is consistent with the intended union behavior rather than a separate defect. Not stated in the user-facing CLI docs.",
+      "received": {
+       "int_or_bool_list": "7"
+      },
+      "sent_call": true,
+      "status": "DOCUMENTED_LIMITATION"
+     },
+     "4.0.11": {
+      "documented_source": "https://github.com/PrefectHQ/fastmcp/blob/v4.2.9/tests/cli/test_client_commands.py#L150-L181",
+      "known_issues": [],
+      "reason": "FastMCP passes scalar values for non-string unions through as raw strings for the server to validate; only JSON arrays and objects are decoded. Upstream tests assert this for anyOf unions (test_non_string_union_parses_json: \"plain integer in a non-string union ... falls back to the raw string\"). A type list reaches the same raw-string result through coerce_value()'s string default, so this case is consistent with the intended union behavior rather than a separate defect. Not stated in the user-facing CLI docs.",
+      "received": {
+       "int_or_bool_list": "7"
+      },
+      "sent_call": true,
+      "status": "DOCUMENTED_LIMITATION"
+     },
+     "4.1.8": {
+      "documented_source": "https://github.com/PrefectHQ/fastmcp/blob/v4.2.9/tests/cli/test_client_commands.py#L150-L181",
+      "known_issues": [],
+      "reason": "FastMCP passes scalar values for non-string unions through as raw strings for the server to validate; only JSON arrays and objects are decoded. Upstream tests assert this for anyOf unions (test_non_string_union_parses_json: \"plain integer in a non-string union ... falls back to the raw string\"). A type list reaches the same raw-string result through coerce_value()'s string default, so this case is consistent with the intended union behavior rather than a separate defect. Not stated in the user-facing CLI docs.",
+      "received": {
+       "int_or_bool_list": "7"
+      },
+      "sent_call": true,
+      "status": "DOCUMENTED_LIMITATION"
+     },
+     "4.2.9": {
+      "documented_source": "https://github.com/PrefectHQ/fastmcp/blob/v4.2.9/tests/cli/test_client_commands.py#L150-L181",
+      "known_issues": [],
+      "reason": "FastMCP passes scalar values for non-string unions through as raw strings for the server to validate; only JSON arrays and objects are decoded. Upstream tests assert this for anyOf unions (test_non_string_union_parses_json: \"plain integer in a non-string union ... falls back to the raw string\"). A type list reaches the same raw-string result through coerce_value()'s string default, so this case is consistent with the intended union behavior rather than a separate defect. Not stated in the user-facing CLI docs.",
+      "received": {
+       "int_or_bool_list": "7"
+      },
+      "sent_call": true,
+      "status": "DOCUMENTED_LIMITATION"
+     }
+    },
+    "inspector": {
+     "1.0.9": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "int_or_bool_list": 7
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "2.19.0": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "int_or_bool_list": 7
+      },
+      "sent_call": true,
+      "status": "PASS"
      }
     },
     "mcporter": {
@@ -2404,51 +3853,73 @@
    "title": "type [integer, boolean] ← 7"
   },
   "unions-and-nullables/type-array-number-boolean": {
-   "basis": "Type-array form of the number|boolean union; neither type accepts a string. FastMCP's coerce_value() only handles a string-valued 'type'; a type list falls through to the string default (not the documented union pass-through).",
+   "basis": "Type-array form of a non-string scalar union; neither type accepts a string.",
    "expected": {
     "num_or_bool_list": true
    },
    "outcomes": {
     "fastmcp": {
      "3.4.15": {
-      "documented_source": null,
+      "documented_source": "https://github.com/PrefectHQ/fastmcp/blob/v4.2.9/tests/cli/test_client_commands.py#L150-L181",
       "known_issues": [],
-      "reason": "received arguments differ from the expected wire values",
+      "reason": "FastMCP passes scalar values for non-string unions through as raw strings for the server to validate; only JSON arrays and objects are decoded. Upstream tests assert this for anyOf unions (test_non_string_union_parses_json: \"plain integer in a non-string union ... falls back to the raw string\"). A type list reaches the same raw-string result through coerce_value()'s string default, so this case is consistent with the intended union behavior rather than a separate defect. Not stated in the user-facing CLI docs.",
       "received": {
        "num_or_bool_list": "true"
       },
       "sent_call": true,
-      "status": "FAIL"
+      "status": "DOCUMENTED_LIMITATION"
      },
      "4.0.11": {
-      "documented_source": null,
+      "documented_source": "https://github.com/PrefectHQ/fastmcp/blob/v4.2.9/tests/cli/test_client_commands.py#L150-L181",
       "known_issues": [],
-      "reason": "received arguments differ from the expected wire values",
+      "reason": "FastMCP passes scalar values for non-string unions through as raw strings for the server to validate; only JSON arrays and objects are decoded. Upstream tests assert this for anyOf unions (test_non_string_union_parses_json: \"plain integer in a non-string union ... falls back to the raw string\"). A type list reaches the same raw-string result through coerce_value()'s string default, so this case is consistent with the intended union behavior rather than a separate defect. Not stated in the user-facing CLI docs.",
       "received": {
        "num_or_bool_list": "true"
       },
       "sent_call": true,
-      "status": "FAIL"
+      "status": "DOCUMENTED_LIMITATION"
      },
      "4.1.8": {
-      "documented_source": null,
+      "documented_source": "https://github.com/PrefectHQ/fastmcp/blob/v4.2.9/tests/cli/test_client_commands.py#L150-L181",
       "known_issues": [],
-      "reason": "received arguments differ from the expected wire values",
+      "reason": "FastMCP passes scalar values for non-string unions through as raw strings for the server to validate; only JSON arrays and objects are decoded. Upstream tests assert this for anyOf unions (test_non_string_union_parses_json: \"plain integer in a non-string union ... falls back to the raw string\"). A type list reaches the same raw-string result through coerce_value()'s string default, so this case is consistent with the intended union behavior rather than a separate defect. Not stated in the user-facing CLI docs.",
       "received": {
        "num_or_bool_list": "true"
       },
       "sent_call": true,
-      "status": "FAIL"
+      "status": "DOCUMENTED_LIMITATION"
      },
      "4.2.9": {
-      "documented_source": null,
+      "documented_source": "https://github.com/PrefectHQ/fastmcp/blob/v4.2.9/tests/cli/test_client_commands.py#L150-L181",
       "known_issues": [],
-      "reason": "received arguments differ from the expected wire values",
+      "reason": "FastMCP passes scalar values for non-string unions through as raw strings for the server to validate; only JSON arrays and objects are decoded. Upstream tests assert this for anyOf unions (test_non_string_union_parses_json: \"plain integer in a non-string union ... falls back to the raw string\"). A type list reaches the same raw-string result through coerce_value()'s string default, so this case is consistent with the intended union behavior rather than a separate defect. Not stated in the user-facing CLI docs.",
       "received": {
        "num_or_bool_list": "true"
       },
       "sent_call": true,
-      "status": "FAIL"
+      "status": "DOCUMENTED_LIMITATION"
+     }
+    },
+    "inspector": {
+     "1.0.9": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "num_or_bool_list": true
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "2.19.0": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "num_or_bool_list": true
+      },
+      "sent_call": true,
+      "status": "PASS"
      }
     },
     "mcporter": {
@@ -2504,6 +3975,10 @@
    "4.1.8",
    "4.2.9"
   ],
+  "inspector": [
+   "1.0.9",
+   "2.19.0"
+  ],
   "mcporter": [
    "0.14.3",
    "0.16.1",
@@ -2514,8 +3989,8 @@
  "evidence_version": "1",
  "missing_cases": [],
  "source": {
-  "git_commit": "8080a7d79d7a103121afd018c2195eb2d8c6389e",
+  "git_commit": "5a76cd1662815dec76f6ffb600e80057ec167516",
   "results_file": "results/latest.json",
-  "run_started_at": "2026-12-13T13:24:09+00:00"
+  "run_started_at": "2026-12-13T13:55:28+00:00"
  }
 }

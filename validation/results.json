@@ -1,5 +1,5 @@
 {
-  "evidence_measured_at": "2026-12-13T13:24:09+00:00",
+  "evidence_measured_at": "2026-12-13T13:55:28+00:00",
   "controls": {
     "controls/clean.json@latest": {
       "expected": [],
@@ -36,6 +36,16 @@
         [
           "ARL006",
           "nb2",
+          "info"
+        ],
+        [
+          "ARL007",
+          "ao",
+          "warning"
+        ],
+        [
+          "ARL007",
+          "ia",
           "warning"
         ]
       ],
@@ -63,6 +73,16 @@
         [
           "ARL006",
           "nb2",
+          "info"
+        ],
+        [
+          "ARL007",
+          "ao",
+          "warning"
+        ],
+        [
+          "ARL007",
+          "ia",
           "warning"
         ]
       ],
@@ -98,6 +118,16 @@
         [
           "ARL006",
           "nb2",
+          "info"
+        ],
+        [
+          "ARL007",
+          "ao",
+          "warning"
+        ],
+        [
+          "ARL007",
+          "ia",
           "warning"
         ]
       ],
@@ -130,6 +160,16 @@
         [
           "ARL006",
           "nb2",
+          "info"
+        ],
+        [
+          "ARL007",
+          "ao",
+          "warning"
+        ],
+        [
+          "ARL007",
+          "ia",
           "warning"
         ]
       ],

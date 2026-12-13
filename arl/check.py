@@ -115,19 +115,18 @@ def _impact(rule: Rule, evidence: dict[str, Any], client: str, version: str,
 
 
 def _fix_note(rule: Rule, evidence: dict[str, Any], targets: dict[str, list[str]]) -> str | None:
+    """Count targeted client versions on which every measured fix-evidence case passed."""
     if not rule.fix_evidence:
         return None
     ok, total = 0, 0
-    for cid in rule.fix_evidence:
-        case = evidence["cases"].get(cid)
-        if not case:
-            continue
-        for client, versions in targets.items():
-            for v in versions:
-                o = case["outcomes"].get(client, {}).get(v)
-                if o:
-                    total += 1
-                    ok += o["status"] == "PASS"
+    for client, versions in targets.items():
+        for v in versions:
+            outcomes = [evidence["cases"][cid]["outcomes"].get(client, {}).get(v)
+                        for cid in rule.fix_evidence if cid in evidence["cases"]]
+            outcomes = [o for o in outcomes if o]
+            if outcomes:
+                total += 1
+                ok += all(o["status"] == "PASS" for o in outcomes)
     if not total:
         return None
     return f"recommended form verified on {ok}/{total} targeted client versions ({', '.join(rule.fix_evidence)})"

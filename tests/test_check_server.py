@@ -187,7 +187,12 @@ def test_type_array_findings_follow_measured_fastmcp_behavior():
     ao = findings[("ARL007", "ao")]
     assert ao["severity"] == "warning"
     assert {a["client"] for a in ao["affected"]} == {"fastmcp"}
-    assert "anyof-array-object-array" in (ao.get("fix_evidence") or ao.get("fix_note") or str(ao))
+    assert "anyof-array-object-array" in str(ao)
+    # The note counts client versions, not (case, version) pairs.
+    assert "verified on 3/3 targeted client versions" in str(ao)
+    every = {(f["rule"], f["parameter"]): f for f in evaluate(RISKY, ["all"])["findings"]}
+    # anyOf decoding arrived in fastmcp 4.2; the three older fastmcp releases do not pass the recommended form.
+    assert "verified on 7/10 targeted client versions" in str(every[("ARL007", "ao")])
 
 
 def test_older_only_problems_are_reported_only_when_targeted():
