@@ -18,6 +18,8 @@ pygments==2.21.0
     # via pytest
 pytest==9.0.2
     # via -r requirements-dev.in
+pyyaml==6.0.3
+    # via -r requirements-dev.in
 referencing==0.37.0
     # via
     #   jsonschema

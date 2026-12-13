@@ -1,0 +1,442 @@
+{
+  "evidence_measured_at": "2026-12-13T12:46:20+00:00",
+  "controls": {
+    "controls/clean.json@latest": {
+      "expected": [],
+      "got": [],
+      "match": true
+    },
+    "controls/clean.json@all": {
+      "expected": [],
+      "got": [],
+      "match": true
+    },
+    "controls/risky.json@latest": {
+      "expected": [
+        [
+          "ARL001",
+          "tree",
+          "warning"
+        ],
+        [
+          "ARL002",
+          "anything",
+          "error"
+        ],
+        [
+          "ARL003",
+          "nb",
+          "info"
+        ],
+        [
+          "ARL005",
+          "user_id",
+          "info"
+        ],
+        [
+          "ARL006",
+          "nb2",
+          "warning"
+        ]
+      ],
+      "got": [
+        [
+          "ARL001",
+          "tree",
+          "warning"
+        ],
+        [
+          "ARL002",
+          "anything",
+          "error"
+        ],
+        [
+          "ARL003",
+          "nb",
+          "info"
+        ],
+        [
+          "ARL005",
+          "user_id",
+          "info"
+        ],
+        [
+          "ARL006",
+          "nb2",
+          "warning"
+        ]
+      ],
+      "match": true
+    },
+    "controls/risky.json@all": {
+      "expected": [
+        [
+          "ARL001",
+          "tree",
+          "warning"
+        ],
+        [
+          "ARL002",
+          "anything",
+          "error"
+        ],
+        [
+          "ARL003",
+          "nb",
+          "info"
+        ],
+        [
+          "ARL004",
+          "maybe",
+          "error"
+        ],
+        [
+          "ARL005",
+          "user_id",
+          "warning"
+        ],
+        [
+          "ARL006",
+          "nb2",
+          "warning"
+        ]
+      ],
+      "got": [
+        [
+          "ARL001",
+          "tree",
+          "warning"
+        ],
+        [
+          "ARL002",
+          "anything",
+          "error"
+        ],
+        [
+          "ARL003",
+          "nb",
+          "info"
+        ],
+        [
+          "ARL004",
+          "maybe",
+          "error"
+        ],
+        [
+          "ARL005",
+          "user_id",
+          "warning"
+        ],
+        [
+          "ARL006",
+          "nb2",
+          "warning"
+        ]
+      ],
+      "match": true
+    }
+  },
+  "corpus": [
+    {
+      "package": "@modelcontextprotocol/server-everything",
+      "version": "2.4.1",
+      "tools": 16,
+      "parameters": 18,
+      "latest": {
+        "error": 0,
+        "warning": 0,
+        "info": 0
+      },
+      "all": {
+        "error": 0,
+        "warning": 0,
+        "info": 0
+      },
+      "latest_findings": [],
+      "all_rules": []
+    },
+    {
+      "package": "@modelcontextprotocol/server-memory",
+      "version": "2.2.3",
+      "tools": 9,
+      "parameters": 13,
+      "latest": {
+        "error": 0,
+        "warning": 0,
+        "info": 0
+      },
+      "all": {
+        "error": 0,
+        "warning": 0,
+        "info": 0
+      },
+      "latest_findings": [],
+      "all_rules": []
+    },
+    {
+      "package": "@modelcontextprotocol/server-filesystem",
+      "version": "2.4.3",
+      "tools": 16,
+      "parameters": 30,
+      "latest": {
+        "error": 0,
+        "warning": 0,
+        "info": 0
+      },
+      "all": {
+        "error": 0,
+        "warning": 0,
+        "info": 0
+      },
+      "latest_findings": [],
+      "all_rules": []
+    },
+    {
+      "package": "@modelcontextprotocol/server-sequential-thinking",
+      "version": "2.2.1",
+      "tools": 1,
+      "parameters": 9,
+      "latest": {
+        "error": 0,
+        "warning": 0,
+        "info": 0
+      },
+      "all": {
+        "error": 0,
+        "warning": 0,
+        "info": 0
+      },
+      "latest_findings": [],
+      "all_rules": []
+    },
+    {
+      "package": "@notionhq/notion-mcp-server",
+      "version": "2.6.2",
+      "tools": 24,
+      "parameters": 71,
+      "latest": {
+        "error": 0,
+        "warning": 0,
+        "info": 0
+      },
+      "all": {
+        "error": 0,
+        "warning": 0,
+        "info": 0
+      },
+      "latest_findings": [],
+      "all_rules": []
+    },
+    {
+      "package": "@playwright/mcp",
+      "version": "0.0.87",
+      "tools": 25,
+      "parameters": 75,
+      "latest": {
+        "error": 0,
+        "warning": 0,
+        "info": 0
+      },
+      "all": {
+        "error": 0,
+        "warning": 0,
+        "info": 0
+      },
+      "latest_findings": [],
+      "all_rules": []
+    },
+    {
+      "package": "@upstash/context7-mcp",
+      "version": "4.9.9",
+      "tools": 2,
+      "parameters": 6,
+      "latest": {
+        "error": 0,
+        "warning": 0,
+        "info": 0
+      },
+      "all": {
+        "error": 0,
+        "warning": 0,
+        "info": 0
+      },
+      "latest_findings": [],
+      "all_rules": []
+    },
+    {
+      "package": "chrome-devtools-mcp",
+      "version": "1.16.0",
+      "tools": 37,
+      "parameters": 136,
+      "latest": {
+        "error": 0,
+        "warning": 0,
+        "info": 0
+      },
+      "all": {
+        "error": 0,
+        "warning": 0,
+        "info": 0
+      },
+      "latest_findings": [],
+      "all_rules": []
+    },
+    {
+      "package": "mcp-server-time",
+      "version": "2026.12.5",
+      "tools": 3,
+      "parameters": 9,
+      "latest": {
+        "error": 0,
+        "warning": 0,
+        "info": 0
+      },
+      "all": {
+        "error": 0,
+        "warning": 0,
+        "info": 0
+      },
+      "latest_findings": [],
+      "all_rules": []
+    },
+    {
+      "package": "mcp-server-git",
+      "version": "2026.12.11",
+      "tools": 14,
+      "parameters": 32,
+      "latest": {
+        "error": 0,
+        "warning": 0,
+        "info": 0
+      },
+      "all": {
+        "error": 0,
+        "warning": 0,
+        "info": 0
+      },
+      "latest_findings": [],
+      "all_rules": []
+    },
+    {
+      "package": "mcp-server-fetch",
+      "version": "2026.12.11",
+      "tools": 1,
+      "parameters": 5,
+      "latest": {
+        "error": 0,
+        "warning": 0,
+        "info": 0
+      },
+      "all": {
+        "error": 0,
+        "warning": 0,
+        "info": 0
+      },
+      "latest_findings": [],
+      "all_rules": []
+    },
+    {
+      "package": "awslabs.aws-documentation-mcp-server",
+      "version": "1.2.8",
+      "tools": 5,
+      "parameters": 15,
+      "latest": {
+        "error": 0,
+        "warning": 0,
+        "info": 0
+      },
+      "all": {
+        "error": 0,
+        "warning": 2,
+        "info": 0
+      },
+      "latest_findings": [],
+      "all_rules": [
+        "ARL004"
+      ]
+    },
+    {
+      "package": "awslabs.cloudwatch-mcp-server",
+      "version": "0.3.2",
+      "tools": 19,
+      "parameters": 108,
+      "latest": {
+        "error": 0,
+        "warning": 0,
+        "info": 0
+      },
+      "all": {
+        "error": 6,
+        "warning": 8,
+        "info": 0
+      },
+      "latest_findings": [],
+      "all_rules": [
+        "ARL004"
+      ]
+    },
+    {
+      "package": "awslabs.aws-pricing-mcp-server",
+      "version": "1.1.3",
+      "tools": 9,
+      "parameters": 28,
+      "latest": {
+        "error": 0,
+        "warning": 1,
+        "info": 0
+      },
+      "all": {
+        "error": 0,
+        "warning": 8,
+        "info": 0
+      },
+      "latest_findings": [
+        "ARL001 (warning) get_pricing.output_options"
+      ],
+      "all_rules": [
+        "ARL001",
+        "ARL004"
+      ]
+    },
+    {
+      "package": "awslabs.eks-mcp-server",
+      "version": "0.2.6",
+      "tools": 16,
+      "parameters": 74,
+      "latest": {
+        "error": 0,
+        "warning": 0,
+        "info": 0
+      },
+      "all": {
+        "error": 1,
+        "warning": 1,
+        "info": 0
+      },
+      "latest_findings": [],
+      "all_rules": [
+        "ARL004"
+      ]
+    },
+    {
+      "package": "awslabs.dynamodb-mcp-server",
+      "version": "2.1.12",
+      "tools": 8,
+      "parameters": 26,
+      "latest": {
+        "error": 0,
+        "warning": 0,
+        "info": 0
+      },
+      "all": {
+        "error": 3,
+        "warning": 0,
+        "info": 0
+      },
+      "latest_findings": [],
+      "all_rules": [
+        "ARL004"
+      ]
+    }
+  ]
+}
