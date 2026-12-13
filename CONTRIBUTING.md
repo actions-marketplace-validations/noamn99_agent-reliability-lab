@@ -36,3 +36,15 @@ command-construction test in `tests/test_clients.py`. The client must be install
 
 - Use local fixtures only. Don't probe third-party systems, and don't add real credentials or production data.
 - Report suspected bugs to the client's maintainers through their normal channels, and link the issue here.
+
+## Adding a check-server rule
+
+A rule in `arl/rules.py` may only fire for schema shapes that a scenario case measures:
+
+1. Add the case to `scenarios/*.json`, with its expectation basis.
+2. Run the matrix and `python scripts/verify_results.py`.
+3. Run `python -m arl build-evidence` to refresh `arl/data/evidence.json`.
+4. Make the detector return the case ids that cover each shape it reports.
+
+`tests/test_check_server.py` fails if a rule has no non-passing measurement or points at a missing case. Run
+`python scripts/validate_corpus.py` to check that clean schemas stay clean.
