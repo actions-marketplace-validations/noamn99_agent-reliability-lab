@@ -20,3 +20,18 @@ def test_real_client_round_trip(client):
     result = run_case(client, scenario, case, timeout=90)
     assert result["status"] == "PASS", result
     assert result["wire"]["arguments"] == {"flag": True, "count": 3, "ratio": 0.5, "label": "hello"}
+
+
+def test_fastmcp_ts_paths_with_spaces(tmp_path, monkeypatch):
+    from arl import runner
+    client = ClientInstall("fastmcp-ts", CONFIG["fastmcp-ts"]["default"])
+    if not client.installed():
+        pytest.skip(f"{client.label} not installed")
+    fixture = tmp_path / "fixture server.py"
+    fixture.write_bytes(runner.FIXTURE.read_bytes())
+    monkeypatch.setattr(runner, "FIXTURE", fixture)
+    scenario, = load_scenarios(ROOT / "scenarios", ["json-string-unions"])
+    case = next(c for c in scenario.cases if c.id == "object-anyof")
+    result = run_case(client, scenario, case, timeout=90)
+    assert result["status"] == "PASS", result
+    assert result["wire"]["arguments"] == {"v": {"k": 1}}

@@ -49,3 +49,16 @@ def test_install_paths_are_isolated():
     b = ClientInstall("fastmcp", "4.1.8")
     assert a.prefix != b.prefix
     assert a.label == "fastmcp@4.2.9"
+
+
+def test_fastmcp_ts_is_separate_and_preserves_input():
+    client = ClientInstall("fastmcp-ts", "1.18.2")
+    assert client.executable == client.prefix / "node_modules/.bin/fastmcp"
+    assert client.executable != ClientInstall("fastmcp", "1.18.2").executable
+    kv = build_command(client, SERVER, Case("c", "c", "echo", "kv", ("v=hello world",)), CFG)
+    assert kv[1:] == ["--quiet", "call", "echo", "--command", " ".join(SERVER), "v=hello world"]
+    payload = {"label": None, "options": {"k": 1}, "code": "007"}
+    js = build_command(client, SERVER, Case("c", "c", "echo", "json", payload=payload), CFG)
+    assert js[1:-2] == kv[1:-1]
+    assert js[-2] == "--input-json"
+    assert json.loads(js[-1]) == payload

@@ -1,4 +1,4 @@
-"""Release-aware scheduling: detect new fastmcp (PyPI), mcporter and MCP Inspector (npm) releases."""
+"""Release-aware scheduling: detect stable client releases on PyPI and npm."""
 from __future__ import annotations
 
 import json
@@ -11,6 +11,7 @@ from .evidence import version_key
 
 SOURCES = {
     "fastmcp": "https://pypi.org/pypi/fastmcp/json",
+    "fastmcp-ts": "https://registry.npmjs.org/@prefecthq%2Ffastmcp-ts/latest",
     "mcporter": "https://registry.npmjs.org/mcporter/latest",
     "inspector": "https://registry.npmjs.org/@modelcontextprotocol%2Finspector/latest",
 }

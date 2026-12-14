@@ -15,3 +15,8 @@ docs = "https://github.com/openclaw/mcporter/blob/main/docs/call-syntax.md"
 default = "2.19.0"
 matrix = ["1.0.9", "2.19.0"]
 docs = "https://github.com/modelcontextprotocol/inspector/blob/main/README.md"
+
+[fastmcp-ts]
+default = "1.18.2"
+matrix = ["1.18.2"]
+docs = "https://github.com/PrefectHQ/fastmcp/tree/main/ts"

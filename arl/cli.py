@@ -160,7 +160,7 @@ def main(argv: list[str] | None = None) -> int:
     p_snap.add_argument("--dir", type=Path, default=ROOT / "results" / "history")
     p_hist = sub.add_parser("history", help="list historical snapshots with their totals")
     p_hist.add_argument("--dir", type=Path, default=ROOT / "results" / "history")
-    p_rel = sub.add_parser("check-releases", help="look for new fastmcp, mcporter and MCP Inspector releases on PyPI and npm")
+    p_rel = sub.add_parser("check-releases", help="check the configured clients for new releases on PyPI and npm")
     p_rel.add_argument("--update", action="store_true", help="add new releases to clients.toml (rolling window)")
     p_rel.add_argument("--github-output", action="store_true", help="write changed=true|false to $GITHUB_OUTPUT")
     p_ev = sub.add_parser("build-evidence", help="regenerate arl/data/evidence.json from results")

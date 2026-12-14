@@ -1,0 +1,796 @@
+{
+  "id": "json-string-unions",
+  "title": "Explicit JSON in string unions",
+  "description": "An explicit JSON value should keep its type and contents when the property accepts it alongside string. Compare both type orders, an equivalent anyOf and a single-type control.",
+  "related": [
+    "https://github.com/PrefectHQ/fastmcp/issues/7386"
+  ],
+  "tools": [
+    {
+      "name": "null_first",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "v": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "v"
+        ]
+      }
+    },
+    {
+      "name": "null_last",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "v": {
+            "type": [
+              "null",
+              "string"
+            ]
+          }
+        },
+        "required": [
+          "v"
+        ]
+      }
+    },
+    {
+      "name": "null_anyof",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "v": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "v"
+        ]
+      }
+    },
+    {
+      "name": "null_single",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "v": {
+            "type": "null"
+          }
+        },
+        "required": [
+          "v"
+        ]
+      }
+    },
+    {
+      "name": "object_first",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "v": {
+            "type": [
+              "string",
+              "object"
+            ]
+          }
+        },
+        "required": [
+          "v"
+        ]
+      }
+    },
+    {
+      "name": "object_last",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "v": {
+            "type": [
+              "object",
+              "string"
+            ]
+          }
+        },
+        "required": [
+          "v"
+        ]
+      }
+    },
+    {
+      "name": "object_anyof",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "v": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "object"
+              }
+            ]
+          }
+        },
+        "required": [
+          "v"
+        ]
+      }
+    },
+    {
+      "name": "object_single",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "v": {
+            "type": "object"
+          }
+        },
+        "required": [
+          "v"
+        ]
+      }
+    },
+    {
+      "name": "array_first",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "v": {
+            "type": [
+              "string",
+              "array"
+            ]
+          }
+        },
+        "required": [
+          "v"
+        ]
+      }
+    },
+    {
+      "name": "array_last",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "v": {
+            "type": [
+              "array",
+              "string"
+            ]
+          }
+        },
+        "required": [
+          "v"
+        ]
+      }
+    },
+    {
+      "name": "array_anyof",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "v": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "array"
+              }
+            ]
+          }
+        },
+        "required": [
+          "v"
+        ]
+      }
+    },
+    {
+      "name": "array_single",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "v": {
+            "type": "array"
+          }
+        },
+        "required": [
+          "v"
+        ]
+      }
+    },
+    {
+      "name": "integer_first",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "v": {
+            "type": [
+              "string",
+              "integer"
+            ]
+          }
+        },
+        "required": [
+          "v"
+        ]
+      }
+    },
+    {
+      "name": "integer_last",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "v": {
+            "type": [
+              "integer",
+              "string"
+            ]
+          }
+        },
+        "required": [
+          "v"
+        ]
+      }
+    },
+    {
+      "name": "integer_anyof",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "v": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "integer"
+              }
+            ]
+          }
+        },
+        "required": [
+          "v"
+        ]
+      }
+    },
+    {
+      "name": "integer_single",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "v": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "v"
+        ]
+      }
+    },
+    {
+      "name": "boolean_first",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "v": {
+            "type": [
+              "string",
+              "boolean"
+            ]
+          }
+        },
+        "required": [
+          "v"
+        ]
+      }
+    },
+    {
+      "name": "boolean_last",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "v": {
+            "type": [
+              "boolean",
+              "string"
+            ]
+          }
+        },
+        "required": [
+          "v"
+        ]
+      }
+    },
+    {
+      "name": "boolean_anyof",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "v": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "boolean"
+              }
+            ]
+          }
+        },
+        "required": [
+          "v"
+        ]
+      }
+    },
+    {
+      "name": "boolean_single",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "v": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "v"
+        ]
+      }
+    },
+    {
+      "name": "number_first",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "v": {
+            "type": [
+              "string",
+              "number"
+            ]
+          }
+        },
+        "required": [
+          "v"
+        ]
+      }
+    },
+    {
+      "name": "number_last",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "v": {
+            "type": [
+              "number",
+              "string"
+            ]
+          }
+        },
+        "required": [
+          "v"
+        ]
+      }
+    },
+    {
+      "name": "number_anyof",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "v": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "number"
+              }
+            ]
+          }
+        },
+        "required": [
+          "v"
+        ]
+      }
+    },
+    {
+      "name": "number_single",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "v": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "v"
+        ]
+      }
+    }
+  ],
+  "cases": [
+    {
+      "id": "null-first",
+      "title": "null with {\"type\":[\"string\",\"null\"]}",
+      "tool": "null_first",
+      "style": "json",
+      "payload": {
+        "v": null
+      },
+      "basis": "The explicit JSON value satisfies the property schema. Converting it to another allowed type changes the caller's data.",
+      "known_issues": {
+        "fastmcp-ts": [
+          "https://github.com/PrefectHQ/fastmcp/issues/7386"
+        ]
+      }
+    },
+    {
+      "id": "null-last",
+      "title": "null with {\"type\":[\"null\",\"string\"]}",
+      "tool": "null_last",
+      "style": "json",
+      "payload": {
+        "v": null
+      },
+      "basis": "The explicit JSON value satisfies the property schema. Converting it to another allowed type changes the caller's data.",
+      "known_issues": {
+        "fastmcp-ts": [
+          "https://github.com/PrefectHQ/fastmcp/issues/7386"
+        ]
+      }
+    },
+    {
+      "id": "null-anyof",
+      "title": "null with {\"anyOf\":[{\"type\":\"string\"},{\"type\":\"null\"}]}",
+      "tool": "null_anyof",
+      "style": "json",
+      "payload": {
+        "v": null
+      },
+      "basis": "The explicit JSON value satisfies the property schema. Converting it to another allowed type changes the caller's data."
+    },
+    {
+      "id": "null-single",
+      "title": "null with {\"type\":\"null\"}",
+      "tool": "null_single",
+      "style": "json",
+      "payload": {
+        "v": null
+      },
+      "basis": "The explicit JSON value satisfies the property schema. Converting it to another allowed type changes the caller's data."
+    },
+    {
+      "id": "object-first",
+      "title": "{\"k\":1} with {\"type\":[\"string\",\"object\"]}",
+      "tool": "object_first",
+      "style": "json",
+      "payload": {
+        "v": {
+          "k": 1
+        }
+      },
+      "basis": "The explicit JSON value satisfies the property schema. Converting it to another allowed type changes the caller's data.",
+      "known_issues": {
+        "fastmcp-ts": [
+          "https://github.com/PrefectHQ/fastmcp/issues/7386"
+        ]
+      }
+    },
+    {
+      "id": "object-last",
+      "title": "{\"k\":1} with {\"type\":[\"object\",\"string\"]}",
+      "tool": "object_last",
+      "style": "json",
+      "payload": {
+        "v": {
+          "k": 1
+        }
+      },
+      "basis": "The explicit JSON value satisfies the property schema. Converting it to another allowed type changes the caller's data.",
+      "known_issues": {
+        "fastmcp-ts": [
+          "https://github.com/PrefectHQ/fastmcp/issues/7386"
+        ]
+      }
+    },
+    {
+      "id": "object-anyof",
+      "title": "{\"k\":1} with {\"anyOf\":[{\"type\":\"string\"},{\"type\":\"object\"}]}",
+      "tool": "object_anyof",
+      "style": "json",
+      "payload": {
+        "v": {
+          "k": 1
+        }
+      },
+      "basis": "The explicit JSON value satisfies the property schema. Converting it to another allowed type changes the caller's data."
+    },
+    {
+      "id": "object-single",
+      "title": "{\"k\":1} with {\"type\":\"object\"}",
+      "tool": "object_single",
+      "style": "json",
+      "payload": {
+        "v": {
+          "k": 1
+        }
+      },
+      "basis": "The explicit JSON value satisfies the property schema. Converting it to another allowed type changes the caller's data."
+    },
+    {
+      "id": "array-first",
+      "title": "[1,2] with {\"type\":[\"string\",\"array\"]}",
+      "tool": "array_first",
+      "style": "json",
+      "payload": {
+        "v": [
+          1,
+          2
+        ]
+      },
+      "basis": "The explicit JSON value satisfies the property schema. Converting it to another allowed type changes the caller's data.",
+      "known_issues": {
+        "fastmcp-ts": [
+          "https://github.com/PrefectHQ/fastmcp/issues/7386"
+        ]
+      }
+    },
+    {
+      "id": "array-last",
+      "title": "[1,2] with {\"type\":[\"array\",\"string\"]}",
+      "tool": "array_last",
+      "style": "json",
+      "payload": {
+        "v": [
+          1,
+          2
+        ]
+      },
+      "basis": "The explicit JSON value satisfies the property schema. Converting it to another allowed type changes the caller's data.",
+      "known_issues": {
+        "fastmcp-ts": [
+          "https://github.com/PrefectHQ/fastmcp/issues/7386"
+        ]
+      }
+    },
+    {
+      "id": "array-anyof",
+      "title": "[1,2] with {\"anyOf\":[{\"type\":\"string\"},{\"type\":\"array\"}]}",
+      "tool": "array_anyof",
+      "style": "json",
+      "payload": {
+        "v": [
+          1,
+          2
+        ]
+      },
+      "basis": "The explicit JSON value satisfies the property schema. Converting it to another allowed type changes the caller's data."
+    },
+    {
+      "id": "array-single",
+      "title": "[1,2] with {\"type\":\"array\"}",
+      "tool": "array_single",
+      "style": "json",
+      "payload": {
+        "v": [
+          1,
+          2
+        ]
+      },
+      "basis": "The explicit JSON value satisfies the property schema. Converting it to another allowed type changes the caller's data."
+    },
+    {
+      "id": "integer-first",
+      "title": "42 with {\"type\":[\"string\",\"integer\"]}",
+      "tool": "integer_first",
+      "style": "json",
+      "payload": {
+        "v": 42
+      },
+      "basis": "The explicit JSON value satisfies the property schema. Converting it to another allowed type changes the caller's data.",
+      "known_issues": {
+        "fastmcp-ts": [
+          "https://github.com/PrefectHQ/fastmcp/issues/7386"
+        ]
+      }
+    },
+    {
+      "id": "integer-last",
+      "title": "42 with {\"type\":[\"integer\",\"string\"]}",
+      "tool": "integer_last",
+      "style": "json",
+      "payload": {
+        "v": 42
+      },
+      "basis": "The explicit JSON value satisfies the property schema. Converting it to another allowed type changes the caller's data.",
+      "known_issues": {
+        "fastmcp-ts": [
+          "https://github.com/PrefectHQ/fastmcp/issues/7386"
+        ]
+      }
+    },
+    {
+      "id": "integer-anyof",
+      "title": "42 with {\"anyOf\":[{\"type\":\"string\"},{\"type\":\"integer\"}]}",
+      "tool": "integer_anyof",
+      "style": "json",
+      "payload": {
+        "v": 42
+      },
+      "basis": "The explicit JSON value satisfies the property schema. Converting it to another allowed type changes the caller's data."
+    },
+    {
+      "id": "integer-single",
+      "title": "42 with {\"type\":\"integer\"}",
+      "tool": "integer_single",
+      "style": "json",
+      "payload": {
+        "v": 42
+      },
+      "basis": "The explicit JSON value satisfies the property schema. Converting it to another allowed type changes the caller's data."
+    },
+    {
+      "id": "boolean-first",
+      "title": "false with {\"type\":[\"string\",\"boolean\"]}",
+      "tool": "boolean_first",
+      "style": "json",
+      "payload": {
+        "v": false
+      },
+      "basis": "The explicit JSON value satisfies the property schema. Converting it to another allowed type changes the caller's data.",
+      "known_issues": {
+        "fastmcp-ts": [
+          "https://github.com/PrefectHQ/fastmcp/issues/7386"
+        ]
+      }
+    },
+    {
+      "id": "boolean-last",
+      "title": "false with {\"type\":[\"boolean\",\"string\"]}",
+      "tool": "boolean_last",
+      "style": "json",
+      "payload": {
+        "v": false
+      },
+      "basis": "The explicit JSON value satisfies the property schema. Converting it to another allowed type changes the caller's data.",
+      "known_issues": {
+        "fastmcp-ts": [
+          "https://github.com/PrefectHQ/fastmcp/issues/7386"
+        ]
+      }
+    },
+    {
+      "id": "boolean-anyof",
+      "title": "false with {\"anyOf\":[{\"type\":\"string\"},{\"type\":\"boolean\"}]}",
+      "tool": "boolean_anyof",
+      "style": "json",
+      "payload": {
+        "v": false
+      },
+      "basis": "The explicit JSON value satisfies the property schema. Converting it to another allowed type changes the caller's data."
+    },
+    {
+      "id": "boolean-single",
+      "title": "false with {\"type\":\"boolean\"}",
+      "tool": "boolean_single",
+      "style": "json",
+      "payload": {
+        "v": false
+      },
+      "basis": "The explicit JSON value satisfies the property schema. Converting it to another allowed type changes the caller's data."
+    },
+    {
+      "id": "number-first",
+      "title": "1.5 with {\"type\":[\"string\",\"number\"]}",
+      "tool": "number_first",
+      "style": "json",
+      "payload": {
+        "v": 1.5
+      },
+      "basis": "The explicit JSON value satisfies the property schema. Converting it to another allowed type changes the caller's data.",
+      "known_issues": {
+        "fastmcp-ts": [
+          "https://github.com/PrefectHQ/fastmcp/issues/7386"
+        ]
+      }
+    },
+    {
+      "id": "number-last",
+      "title": "1.5 with {\"type\":[\"number\",\"string\"]}",
+      "tool": "number_last",
+      "style": "json",
+      "payload": {
+        "v": 1.5
+      },
+      "basis": "The explicit JSON value satisfies the property schema. Converting it to another allowed type changes the caller's data.",
+      "known_issues": {
+        "fastmcp-ts": [
+          "https://github.com/PrefectHQ/fastmcp/issues/7386"
+        ]
+      }
+    },
+    {
+      "id": "number-anyof",
+      "title": "1.5 with {\"anyOf\":[{\"type\":\"string\"},{\"type\":\"number\"}]}",
+      "tool": "number_anyof",
+      "style": "json",
+      "payload": {
+        "v": 1.5
+      },
+      "basis": "The explicit JSON value satisfies the property schema. Converting it to another allowed type changes the caller's data."
+    },
+    {
+      "id": "number-single",
+      "title": "1.5 with {\"type\":\"number\"}",
+      "tool": "number_single",
+      "style": "json",
+      "payload": {
+        "v": 1.5
+      },
+      "basis": "The explicit JSON value satisfies the property schema. Converting it to another allowed type changes the caller's data."
+    },
+    {
+      "id": "integer-text-first",
+      "title": "\"007\" with {\"type\":[\"string\",\"integer\"]}",
+      "tool": "integer_first",
+      "style": "json",
+      "payload": {
+        "v": "007"
+      },
+      "basis": "The explicit JSON value satisfies the property schema. Converting it to another allowed type changes the caller's data.",
+      "known_issues": {
+        "fastmcp-ts": [
+          "https://github.com/PrefectHQ/fastmcp/issues/7386"
+        ]
+      }
+    },
+    {
+      "id": "integer-text-anyof",
+      "title": "\"007\" with {\"anyOf\":[{\"type\":\"string\"},{\"type\":\"integer\"}]}",
+      "tool": "integer_anyof",
+      "style": "json",
+      "payload": {
+        "v": "007"
+      },
+      "basis": "The explicit JSON value satisfies the property schema. Converting it to another allowed type changes the caller's data."
+    },
+    {
+      "id": "number-text-first",
+      "title": "\"1.50\" with {\"type\":[\"string\",\"number\"]}",
+      "tool": "number_first",
+      "style": "json",
+      "payload": {
+        "v": "1.50"
+      },
+      "basis": "The explicit JSON value satisfies the property schema. Converting it to another allowed type changes the caller's data.",
+      "known_issues": {
+        "fastmcp-ts": [
+          "https://github.com/PrefectHQ/fastmcp/issues/7386"
+        ]
+      }
+    },
+    {
+      "id": "number-text-anyof",
+      "title": "\"1.50\" with {\"anyOf\":[{\"type\":\"string\"},{\"type\":\"number\"}]}",
+      "tool": "number_anyof",
+      "style": "json",
+      "payload": {
+        "v": "1.50"
+      },
+      "basis": "The explicit JSON value satisfies the property schema. Converting it to another allowed type changes the caller's data."
+    }
+  ]
+}

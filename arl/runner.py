@@ -70,6 +70,12 @@ def execute(client: ClientInstall, scenario: Scenario, case: Case, timeout: floa
         server_cmd = [sys.executable, str(FIXTURE), str(tools_path), str(capture_path)]
         config_path = work / "mcp.json"
         config_path.write_text(json.dumps(server_config(server_cmd)), encoding="utf-8")
+        if client.name == "fastmcp-ts" and any(ch.isspace() for arg in server_cmd for ch in arg):
+            # The CLI does not understand quoting in --command. Keep the four
+            # paths relative to this invocation's private working directory.
+            (work / "python").symlink_to(sys.executable)
+            (work / "fixture.py").symlink_to(FIXTURE)
+            server_cmd = ["./python", "fixture.py", tools_path.name, capture_path.name]
         command = build_command(client, server_cmd, case, config_path)
         if command is None:
             return Execution(None, None, 0.0, "", "", False, [])

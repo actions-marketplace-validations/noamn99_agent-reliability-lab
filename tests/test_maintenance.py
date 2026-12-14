@@ -113,7 +113,7 @@ def test_release_apply_keeps_rolling_window_and_toml_roundtrip(tmp_path):
 
 def test_committed_clients_toml():
     cfg = tomllib.loads((ROOT / "clients.toml").read_text())
-    assert set(cfg) == {"fastmcp", "mcporter", "inspector"}
+    assert set(cfg) == set(releases.SOURCES) == {"fastmcp", "mcporter", "inspector", "fastmcp-ts"}
     for spec in cfg.values():
         assert spec["default"] == spec["matrix"][-1]
 

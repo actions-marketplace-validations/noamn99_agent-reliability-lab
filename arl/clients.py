@@ -12,7 +12,11 @@ from .scenarios import Case
 ROOT = Path(__file__).resolve().parent.parent
 CLIENTS_DIR = ROOT / ".clients"
 # npm package behind each Node-based client.
-NPM_PACKAGES = {"mcporter": "mcporter", "inspector": "@modelcontextprotocol/inspector"}
+NPM_PACKAGES = {
+    "mcporter": "mcporter",
+    "inspector": "@modelcontextprotocol/inspector",
+    "fastmcp-ts": "@prefecthq/fastmcp-ts",
+}
 
 
 @dataclass(frozen=True)
@@ -32,6 +36,8 @@ class ClientInstall:
     def executable(self) -> Path:
         if self.name == "fastmcp":
             return self.prefix / "bin" / "fastmcp"
+        if self.name == "fastmcp-ts":
+            return self.prefix / "node_modules" / ".bin" / "fastmcp"
         if self.name == "mcporter":
             return self.prefix / "node_modules" / ".bin" / "mcporter"
         if self.name == "inspector":
@@ -103,9 +109,10 @@ def detect_version(client: ClientInstall) -> dict[str, str]:
             info[f"package:{package}"] = data.get("version", "")
             if not info["reported_version"]:
                 info["reported_version"] = data.get("version", "")
-            sdk = client.prefix / "node_modules" / "@modelcontextprotocol" / "sdk" / "package.json"
-            if sdk.exists():
-                info["package:@modelcontextprotocol/sdk"] = json.loads(sdk.read_text()).get("version", "")
+            sdk = "@modelcontextprotocol/client" if client.name == "fastmcp-ts" else "@modelcontextprotocol/sdk"
+            metadata = client.prefix / "node_modules" / sdk / "package.json"
+            if metadata.exists():
+                info[f"package:{sdk}"] = json.loads(metadata.read_text()).get("version", "")
     return info
 
 
@@ -128,6 +135,14 @@ def build_command(client: ClientInstall, server_cmd: list[str], case: Case, conf
             return base + list(case.args) + ["--json"]
         if case.style == "json":
             return base + ["--input-json", json.dumps(case.payload, ensure_ascii=False), "--json"]
+    if client.name == "fastmcp-ts":
+        # The TypeScript CLI takes one --command value and splits it on whitespace.
+        # The runner supplies relative aliases when fixture paths contain spaces.
+        base = [exe, "--quiet", "call", case.tool, "--command", " ".join(server_cmd)]
+        if case.style == "kv":
+            return base + list(case.args)
+        if case.style == "json":
+            return base + ["--input-json", json.dumps(case.payload, ensure_ascii=False)]
     if client.name == "mcporter":
         base = [exe, "call", "--stdio", server_cmd[0]]
         for arg in server_cmd[1:]:

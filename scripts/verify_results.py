@@ -82,7 +82,8 @@ def main() -> int:
         config = tomllib.loads((ROOT / "clients.toml").read_text())
         pins = {(name, v) for name, spec in config.items()
                 for v in (spec["matrix"] if args.matrix else [spec["default"]])}
-        packages = {"fastmcp": "fastmcp", "mcporter": "mcporter", "inspector": "@modelcontextprotocol/inspector"}
+        packages = {"fastmcp": "fastmcp", "mcporter": "mcporter", "inspector": "@modelcontextprotocol/inspector",
+                    "fastmcp-ts": "@prefecthq/fastmcp-ts"}
         for client in data["clients"]:
             package = packages.get(client["name"])
             if package and client.get(f"package:{package}") != client["version"]:
