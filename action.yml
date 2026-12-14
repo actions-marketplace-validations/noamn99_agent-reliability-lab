@@ -1,7 +1,5 @@
 name: MCP client compatibility check
-description: >-
-  Check MCP tool schemas against measured behavior of real MCP clients (fastmcp, mcporter, MCP Inspector CLI)
-  and report parameters that those clients are known to mishandle.
+description: Check MCP tool schemas against recorded CLI behavior in FastMCP, mcporter and MCP Inspector.
 author: noamn99
 branding:
   icon: check-circle

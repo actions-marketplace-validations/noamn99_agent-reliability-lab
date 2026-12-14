@@ -6,7 +6,7 @@ Agent Reliability Lab runs pinned versions of FastMCP, mcporter and the MCP Insp
 stdio server. It records the JSON values in each `tools/call`. The `arl check-server` command uses those
 measurements to flag compatibility risks in your tool schemas.
 
-**[Explore the interactive report](https://noamn99.github.io/agent-reliability-lab/)** · [Try it offline](#try-it-offline) · [Matrix results](#matrix-results) · [Upgrade examples](#upgrade-examples) · [Methodology](METHODOLOGY.md)
+**[Explore the interactive report](https://noamn99.github.io/agent-reliability-lab/)** · [Try it offline](#try-it-offline) · [GitHub Action](#github-action) · [Matrix results](#matrix-results) · [Upgrade examples](#upgrade-examples) · [Methodology](METHODOLOGY.md)
 
 ## Try it offline
 
@@ -60,16 +60,66 @@ targeted client versions.” It covers only the top-level parameter patterns in 
 
 ### GitHub Action
 
+Save the workflow below as `.github/workflows/mcp-check.yml` in your project. Commit a
+`tools.json` snapshot at the repository root or generate one in an earlier step.
+The check uses the measurements bundled with the action. It reads the saved schemas
+without starting your server or installing MCP clients.
+
 ```yaml
-- uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-- uses: noamn99/agent-reliability-lab@40836f89eb6ef24b9383aff4d79982d1c2c5dfe0
-  with:
-    schema: tools.json
-    fail-on: warning
+name: Check MCP tool schemas
+on: [pull_request, workflow_dispatch]
+permissions:
+  contents: read
+
+jobs:
+  compatibility:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: noamn99/agent-reliability-lab@e0ec45a44b10f6067965791154ca404f22787b3d
+        with:
+          schema: tools.json
+          fail-on: warning
 ```
 
-The [action](action.yml) writes a job summary and annotations and exposes `errors` and `warnings` counts.
-Set `upload-artifact: "true"` to keep the JSON report.
+<details>
+<summary>Try a sample tools.json with one warning</summary>
+
+```json
+{
+  "tools": [{
+    "name": "lookup",
+    "inputSchema": {
+      "type": "object",
+      "$defs": {"Options": {"type": "object"}},
+      "properties": {"options": {"$ref": "#/$defs/Options"}}
+    }
+  }]
+}
+```
+
+The example flags `lookup.options` with `ARL001`. With `fail-on: warning` the step
+fails. Set `fail-on: none` for an advisory check. Adding `"type": "object"` next to
+the reference clears this finding in the pinned version.
+
+</details>
+
+| Input | Default | How to use it |
+| --- | --- | --- |
+| `schema` | Empty | Path to saved JSON. Takes precedence over `cmd`. |
+| `cmd` | Empty | A trusted local stdio server command. Supply either `schema` or `cmd`. |
+| `clients` | `latest` | Latest measured versions. Use `all` or a space-separated selection such as `fastmcp@4.2.9 mcporter@all`. |
+| `fail-on` | `error` | Fail on `error`, `warning` or `info` and higher. Use `none` to report findings without failing. Invalid input still fails. |
+| `publish-findings` | `"true"` | Write annotations and a job summary. Set to `"false"` to suppress both. |
+| `json-report` | `arl-check-server.json` | Write the JSON report to this file in an existing directory. |
+| `upload-artifact` | `"false"` | Set to `"true"` to retain the JSON as a workflow artifact. |
+| `python-version` | `"3.12"` | Python runtime for the checker. Use Python 3.11 or newer. |
+
+The [action](action.yml) exposes `errors` and `warnings` as counts and `report` as the JSON file path.
+For pull requests from forks, prefer a saved schema. The `cmd` option executes the supplied program
+on the runner and needs its dependencies installed.
 
 ## Matrix results
 
