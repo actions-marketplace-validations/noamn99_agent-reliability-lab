@@ -58,6 +58,16 @@
       },
       "sent_call": true,
       "status": "PASS"
+     },
+     "1.19.0": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "value": "hello"
+      },
+      "sent_call": true,
+      "status": "PASS"
      }
     },
     "inspector": {
@@ -175,6 +185,16 @@
     },
     "fastmcp-ts": {
      "1.18.2": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "anything": "hello"
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "1.19.0": {
       "documented_source": null,
       "known_issues": [],
       "reason": "received arguments match the expected wire values",
@@ -317,6 +337,19 @@
     },
     "fastmcp-ts": {
      "1.18.2": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "v": [
+        1,
+        2
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "1.19.0": {
       "documented_source": null,
       "known_issues": [],
       "reason": "received arguments match the expected wire values",
@@ -485,6 +518,18 @@
       },
       "sent_call": true,
       "status": "FAIL"
+     },
+     "1.19.0": {
+      "documented_source": null,
+      "known_issues": [
+       "https://github.com/PrefectHQ/fastmcp/issues/7386"
+      ],
+      "reason": "received arguments differ from the expected wire values",
+      "received": {
+       "v": "1,2"
+      },
+      "sent_call": true,
+      "status": "FAIL"
      }
     },
     "inspector": {
@@ -642,6 +687,18 @@
       },
       "sent_call": true,
       "status": "FAIL"
+     },
+     "1.19.0": {
+      "documented_source": null,
+      "known_issues": [
+       "https://github.com/PrefectHQ/fastmcp/issues/7386"
+      ],
+      "reason": "received arguments differ from the expected wire values",
+      "received": {
+       "v": "1,2"
+      },
+      "sent_call": true,
+      "status": "FAIL"
      }
     },
     "inspector": {
@@ -782,6 +839,16 @@
       },
       "sent_call": true,
       "status": "PASS"
+     },
+     "1.19.0": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "v": false
+      },
+      "sent_call": true,
+      "status": "PASS"
      }
     },
     "inspector": {
@@ -899,6 +966,18 @@
     },
     "fastmcp-ts": {
      "1.18.2": {
+      "documented_source": null,
+      "known_issues": [
+       "https://github.com/PrefectHQ/fastmcp/issues/7386"
+      ],
+      "reason": "received arguments differ from the expected wire values",
+      "received": {
+       "v": "false"
+      },
+      "sent_call": true,
+      "status": "FAIL"
+     },
+     "1.19.0": {
       "documented_source": null,
       "known_issues": [
        "https://github.com/PrefectHQ/fastmcp/issues/7386"
@@ -1036,6 +1115,18 @@
       },
       "sent_call": true,
       "status": "FAIL"
+     },
+     "1.19.0": {
+      "documented_source": null,
+      "known_issues": [
+       "https://github.com/PrefectHQ/fastmcp/issues/7386"
+      ],
+      "reason": "received arguments differ from the expected wire values",
+      "received": {
+       "v": "false"
+      },
+      "sent_call": true,
+      "status": "FAIL"
      }
     },
     "inspector": {
@@ -1161,6 +1252,16 @@
       },
       "sent_call": true,
       "status": "PASS"
+     },
+     "1.19.0": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "v": 42
+      },
+      "sent_call": true,
+      "status": "PASS"
      }
     },
     "inspector": {
@@ -1278,6 +1379,18 @@
     },
     "fastmcp-ts": {
      "1.18.2": {
+      "documented_source": null,
+      "known_issues": [
+       "https://github.com/PrefectHQ/fastmcp/issues/7386"
+      ],
+      "reason": "received arguments differ from the expected wire values",
+      "received": {
+       "v": "42"
+      },
+      "sent_call": true,
+      "status": "FAIL"
+     },
+     "1.19.0": {
       "documented_source": null,
       "known_issues": [
        "https://github.com/PrefectHQ/fastmcp/issues/7386"
@@ -1415,6 +1528,18 @@
       },
       "sent_call": true,
       "status": "FAIL"
+     },
+     "1.19.0": {
+      "documented_source": null,
+      "known_issues": [
+       "https://github.com/PrefectHQ/fastmcp/issues/7386"
+      ],
+      "reason": "received arguments differ from the expected wire values",
+      "received": {
+       "v": "42"
+      },
+      "sent_call": true,
+      "status": "FAIL"
      }
     },
     "inspector": {
@@ -1532,6 +1657,16 @@
     },
     "fastmcp-ts": {
      "1.18.2": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "v": "007"
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "1.19.0": {
       "documented_source": null,
       "known_issues": [],
       "reason": "received arguments match the expected wire values",
@@ -1667,6 +1802,18 @@
       },
       "sent_call": true,
       "status": "FAIL"
+     },
+     "1.19.0": {
+      "documented_source": null,
+      "known_issues": [
+       "https://github.com/PrefectHQ/fastmcp/issues/7386"
+      ],
+      "reason": "received arguments differ from the expected wire values",
+      "received": {
+       "v": 7
+      },
+      "sent_call": true,
+      "status": "FAIL"
      }
     },
     "inspector": {
@@ -1792,6 +1939,16 @@
       },
       "sent_call": true,
       "status": "PASS"
+     },
+     "1.19.0": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "v": null
+      },
+      "sent_call": true,
+      "status": "PASS"
      }
     },
     "inspector": {
@@ -1909,6 +2066,18 @@
     },
     "fastmcp-ts": {
      "1.18.2": {
+      "documented_source": null,
+      "known_issues": [
+       "https://github.com/PrefectHQ/fastmcp/issues/7386"
+      ],
+      "reason": "received arguments differ from the expected wire values",
+      "received": {
+       "v": "null"
+      },
+      "sent_call": true,
+      "status": "FAIL"
+     },
+     "1.19.0": {
       "documented_source": null,
       "known_issues": [
        "https://github.com/PrefectHQ/fastmcp/issues/7386"
@@ -2046,6 +2215,18 @@
       },
       "sent_call": true,
       "status": "FAIL"
+     },
+     "1.19.0": {
+      "documented_source": null,
+      "known_issues": [
+       "https://github.com/PrefectHQ/fastmcp/issues/7386"
+      ],
+      "reason": "received arguments differ from the expected wire values",
+      "received": {
+       "v": "null"
+      },
+      "sent_call": true,
+      "status": "FAIL"
      }
     },
     "inspector": {
@@ -2171,6 +2352,16 @@
       },
       "sent_call": true,
       "status": "PASS"
+     },
+     "1.19.0": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "v": 1.5
+      },
+      "sent_call": true,
+      "status": "PASS"
      }
     },
     "inspector": {
@@ -2288,6 +2479,18 @@
     },
     "fastmcp-ts": {
      "1.18.2": {
+      "documented_source": null,
+      "known_issues": [
+       "https://github.com/PrefectHQ/fastmcp/issues/7386"
+      ],
+      "reason": "received arguments differ from the expected wire values",
+      "received": {
+       "v": "1.5"
+      },
+      "sent_call": true,
+      "status": "FAIL"
+     },
+     "1.19.0": {
       "documented_source": null,
       "known_issues": [
        "https://github.com/PrefectHQ/fastmcp/issues/7386"
@@ -2425,6 +2628,18 @@
       },
       "sent_call": true,
       "status": "FAIL"
+     },
+     "1.19.0": {
+      "documented_source": null,
+      "known_issues": [
+       "https://github.com/PrefectHQ/fastmcp/issues/7386"
+      ],
+      "reason": "received arguments differ from the expected wire values",
+      "received": {
+       "v": "1.5"
+      },
+      "sent_call": true,
+      "status": "FAIL"
      }
     },
     "inspector": {
@@ -2550,6 +2765,16 @@
       },
       "sent_call": true,
       "status": "PASS"
+     },
+     "1.19.0": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "v": "1.50"
+      },
+      "sent_call": true,
+      "status": "PASS"
      }
     },
     "inspector": {
@@ -2667,6 +2892,18 @@
     },
     "fastmcp-ts": {
      "1.18.2": {
+      "documented_source": null,
+      "known_issues": [
+       "https://github.com/PrefectHQ/fastmcp/issues/7386"
+      ],
+      "reason": "received arguments differ from the expected wire values",
+      "received": {
+       "v": 1.5
+      },
+      "sent_call": true,
+      "status": "FAIL"
+     },
+     "1.19.0": {
       "documented_source": null,
       "known_issues": [
        "https://github.com/PrefectHQ/fastmcp/issues/7386"
@@ -2804,6 +3041,18 @@
     },
     "fastmcp-ts": {
      "1.18.2": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "v": {
+        "k": 1
+       }
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "1.19.0": {
       "documented_source": null,
       "known_issues": [],
       "reason": "received arguments match the expected wire values",
@@ -2961,6 +3210,18 @@
       },
       "sent_call": true,
       "status": "FAIL"
+     },
+     "1.19.0": {
+      "documented_source": null,
+      "known_issues": [
+       "https://github.com/PrefectHQ/fastmcp/issues/7386"
+      ],
+      "reason": "received arguments differ from the expected wire values",
+      "received": {
+       "v": "[object Object]"
+      },
+      "sent_call": true,
+      "status": "FAIL"
      }
     },
     "inspector": {
@@ -3108,6 +3369,18 @@
       },
       "sent_call": true,
       "status": "FAIL"
+     },
+     "1.19.0": {
+      "documented_source": null,
+      "known_issues": [
+       "https://github.com/PrefectHQ/fastmcp/issues/7386"
+      ],
+      "reason": "received arguments differ from the expected wire values",
+      "received": {
+       "v": "[object Object]"
+      },
+      "sent_call": true,
+      "status": "FAIL"
      }
     },
     "inspector": {
@@ -3243,6 +3516,16 @@
       },
       "sent_call": true,
       "status": "FAIL"
+     },
+     "1.19.0": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments differ from the expected wire values",
+      "received": {
+       "big": 9007199254740992
+      },
+      "sent_call": true,
+      "status": "FAIL"
      }
     },
     "inspector": {
@@ -3368,6 +3651,16 @@
     },
     "fastmcp-ts": {
      "1.18.2": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments differ from the expected wire values",
+      "received": {
+       "big": 9007199254740992
+      },
+      "sent_call": true,
+      "status": "FAIL"
+     },
+     "1.19.0": {
       "documented_source": null,
       "known_issues": [],
       "reason": "received arguments differ from the expected wire values",
@@ -3514,6 +3807,19 @@
     },
     "fastmcp-ts": {
      "1.18.2": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "tags": [
+        "a",
+        "b"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "1.19.0": {
       "documented_source": null,
       "known_issues": [],
       "reason": "received arguments match the expected wire values",
@@ -3678,6 +3984,16 @@
       },
       "sent_call": true,
       "status": "PASS"
+     },
+     "1.19.0": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "flag": true
+      },
+      "sent_call": true,
+      "status": "PASS"
      }
     },
     "inspector": {
@@ -3805,6 +4121,16 @@
     },
     "fastmcp-ts": {
      "1.18.2": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "count": 5
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "1.19.0": {
       "documented_source": null,
       "known_issues": [],
       "reason": "received arguments match the expected wire values",
@@ -3942,6 +4268,18 @@
     },
     "fastmcp-ts": {
      "1.18.2": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "maybe_tree": {
+        "name": "x"
+       }
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "1.19.0": {
       "documented_source": null,
       "known_issues": [],
       "reason": "received arguments match the expected wire values",
@@ -4099,6 +4437,16 @@
       },
       "sent_call": true,
       "status": "PASS"
+     },
+     "1.19.0": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "ratio": 2.5
+      },
+      "sent_call": true,
+      "status": "PASS"
      }
     },
     "inspector": {
@@ -4233,6 +4581,23 @@
     },
     "fastmcp-ts": {
      "1.18.2": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "tree": {
+        "children": [
+         {
+          "name": "b"
+         }
+        ],
+        "name": "a"
+       }
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "1.19.0": {
       "documented_source": null,
       "known_issues": [],
       "reason": "received arguments match the expected wire values",
@@ -4459,6 +4824,23 @@
       },
       "sent_call": true,
       "status": "PASS"
+     },
+     "1.19.0": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "typed_tree": {
+        "children": [
+         {
+          "name": "b"
+         }
+        ],
+        "name": "a"
+       }
+      },
+      "sent_call": true,
+      "status": "PASS"
      }
     },
     "inspector": {
@@ -4634,6 +5016,18 @@
       },
       "sent_call": true,
       "status": "PASS"
+     },
+     "1.19.0": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "arr_or_obj_any": [
+        1
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
      }
     },
     "inspector": {
@@ -4779,6 +5173,18 @@
       },
       "sent_call": true,
       "status": "PASS"
+     },
+     "1.19.0": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "arr_or_obj_any": {
+        "a": 1
+       }
+      },
+      "sent_call": true,
+      "status": "PASS"
      }
     },
     "inspector": {
@@ -4914,6 +5320,18 @@
     },
     "fastmcp-ts": {
      "1.18.2": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "int_or_arr_any": [
+        1
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "1.19.0": {
       "documented_source": null,
       "known_issues": [],
       "reason": "received arguments match the expected wire values",
@@ -5075,6 +5493,19 @@
       },
       "sent_call": true,
       "status": "PASS"
+     },
+     "1.19.0": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "arr_or_null": [
+        "a",
+        "b"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
      }
     },
     "inspector": {
@@ -5220,6 +5651,16 @@
       },
       "sent_call": true,
       "status": "PASS"
+     },
+     "1.19.0": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "arr_or_null": null
+      },
+      "sent_call": true,
+      "status": "PASS"
      }
     },
     "inspector": {
@@ -5347,6 +5788,16 @@
       },
       "sent_call": true,
       "status": "PASS"
+     },
+     "1.19.0": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "int_or_bool": 7
+      },
+      "sent_call": true,
+      "status": "PASS"
      }
     },
     "inspector": {
@@ -5466,6 +5917,16 @@
     },
     "fastmcp-ts": {
      "1.18.2": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "maybe_bool": true
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "1.19.0": {
       "documented_source": null,
       "known_issues": [],
       "reason": "received arguments match the expected wire values",
@@ -5603,6 +6064,16 @@
     },
     "fastmcp-ts": {
      "1.18.2": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "maybe_int": null
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "1.19.0": {
       "documented_source": null,
       "known_issues": [],
       "reason": "received arguments match the expected wire values",
@@ -5750,6 +6221,16 @@
       },
       "sent_call": true,
       "status": "PASS"
+     },
+     "1.19.0": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "maybe_int": 5
+      },
+      "sent_call": true,
+      "status": "PASS"
      }
     },
     "inspector": {
@@ -5869,6 +6350,16 @@
     },
     "fastmcp-ts": {
      "1.18.2": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "maybe_num": 2.5
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "1.19.0": {
       "documented_source": null,
       "known_issues": [],
       "reason": "received arguments match the expected wire values",
@@ -6004,6 +6495,16 @@
       },
       "sent_call": true,
       "status": "PASS"
+     },
+     "1.19.0": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "num_or_bool": 2.5
+      },
+      "sent_call": true,
+      "status": "PASS"
      }
     },
     "inspector": {
@@ -6123,6 +6624,16 @@
     },
     "fastmcp-ts": {
      "1.18.2": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "num_or_bool": true
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "1.19.0": {
       "documented_source": null,
       "known_issues": [],
       "reason": "received arguments match the expected wire values",
@@ -6262,6 +6773,16 @@
     },
     "fastmcp-ts": {
      "1.18.2": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "obj_or_null": null
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "1.19.0": {
       "documented_source": null,
       "known_issues": [],
       "reason": "received arguments match the expected wire values",
@@ -6417,6 +6938,18 @@
       },
       "sent_call": true,
       "status": "PASS"
+     },
+     "1.19.0": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "obj_or_null": {
+        "a": 1
+       }
+      },
+      "sent_call": true,
+      "status": "PASS"
      }
     },
     "inspector": {
@@ -6550,6 +7083,18 @@
     },
     "fastmcp-ts": {
      "1.18.2": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "arr_or_obj_list": [
+        1
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "1.19.0": {
       "documented_source": null,
       "known_issues": [],
       "reason": "received arguments match the expected wire values",
@@ -6703,6 +7248,18 @@
       },
       "sent_call": true,
       "status": "PASS"
+     },
+     "1.19.0": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "arr_or_obj_list": {
+        "a": 1
+       }
+      },
+      "sent_call": true,
+      "status": "PASS"
      }
     },
     "inspector": {
@@ -6836,6 +7393,18 @@
     },
     "fastmcp-ts": {
      "1.18.2": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "int_or_arr_list": [
+        1
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "1.19.0": {
       "documented_source": null,
       "known_issues": [],
       "reason": "received arguments match the expected wire values",
@@ -6985,6 +7554,16 @@
       },
       "sent_call": true,
       "status": "PASS"
+     },
+     "1.19.0": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "int_or_arr_list": 42
+      },
+      "sent_call": true,
+      "status": "PASS"
      }
     },
     "inspector": {
@@ -7104,6 +7683,16 @@
     },
     "fastmcp-ts": {
      "1.18.2": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "int_or_bool_list": 7
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "1.19.0": {
       "documented_source": null,
       "known_issues": [],
       "reason": "received arguments match the expected wire values",
@@ -7239,6 +7828,16 @@
       },
       "sent_call": true,
       "status": "PASS"
+     },
+     "1.19.0": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "num_or_bool_list": true
+      },
+      "sent_call": true,
+      "status": "PASS"
      }
     },
     "inspector": {
@@ -7317,7 +7916,8 @@
    "4.2.9"
   ],
   "fastmcp-ts": [
-   "1.18.2"
+   "1.18.2",
+   "1.19.0"
   ],
   "inspector": [
    "1.0.9",
@@ -7333,8 +7933,8 @@
  "evidence_version": "1",
  "missing_cases": [],
  "source": {
-  "git_commit": "63c59771d1b128d3abfdcdf2a9734aa52968bcf3",
+  "git_commit": "64bfcd8293ecd3d524874d2f8dcafeb63ae80b6e",
   "results_file": "results/latest.json",
-  "run_started_at": "2026-12-14T22:23:46+00:00"
+  "run_started_at": "2026-12-14T23:50:26+00:00"
  }
 }

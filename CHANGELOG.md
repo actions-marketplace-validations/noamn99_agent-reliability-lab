@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Compare FastMCP TypeScript 1.18.2 and 1.19.0 on the same 99 cases. All captured values and statuses matched between the two releases. The v0.3.1 tag predates this client.
 - Measure FastMCP TypeScript independently from FastMCP Python, including raw JSON and key/value calls.
 - Add 28 explicit JSON cases and ARL008 for type lists containing string. Compare the captured values against equivalent `anyOf` inputs.
 - Include a replay of three boolean fields from the Sequential Thinking input schema.
