@@ -2,7 +2,7 @@
 
 **What does your MCP server actually receive when someone types a tool argument?**
 
-Agent Reliability Lab runs pinned versions of FastMCP, mcporter and the MCP Inspector CLI against a local
+Agent Reliability Lab runs pinned versions of FastMCP for Python and TypeScript, mcporter and the MCP Inspector CLI against a local
 stdio server. It records the JSON values in each `tools/call`. The `arl check-server` command uses those
 measurements to flag compatibility risks in your tool schemas.
 
@@ -123,33 +123,50 @@ on the runner and needs its dependencies installed.
 
 ## Matrix results
 
-The [13 December 2026 snapshot](results/history/2026-12-13T135528Z.json) covers **10 client versions × 71 cases
-in 9 scenarios**. Each row represents one release. Cases include deliberately difficult inputs, so these
+The [14 December 2026 snapshot](results/history/2026-12-14T222346Z.json) covers **11 client versions × 99 cases
+in 10 scenarios**. Each row represents one release. Cases include deliberately difficult inputs, so these
 counts describe the suite and do not estimate how often a client fails in production.
 
 | Client version | Pass | Fail | Documented | Unsupported | Harness errors |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| FastMCP 4.2.9 | 54 | 10 | 7 | 0 | 0 |
-| FastMCP 4.1.8 | 50 | 14 | 7 | 0 | 0 |
-| FastMCP 4.0.11 | 43 | 21 | 7 | 0 | 0 |
-| FastMCP 3.4.15 | 43 | 21 | 7 | 0 | 0 |
-| mcporter 0.18.0 | 69 | 0 | 2 | 0 | 0 |
-| mcporter 0.17.2 | 69 | 2 | 0 | 0 | 0 |
-| mcporter 0.16.1 | 63 | 8 | 0 | 0 | 0 |
-| mcporter 0.14.3 | 63 | 8 | 0 | 0 | 0 |
-| MCP Inspector CLI 2.19.0 | 69 | 0 | 2 | 0 | 0 |
-| MCP Inspector CLI 1.0.9 | 54 | 12 | 0 | 5 | 0 |
-| **710 results** | **577** | **96** | **32** | **5** | **0** |
+| FastMCP Python 4.2.9 | 82 | 10 | 7 | 0 | 0 |
+| FastMCP Python 4.1.8 | 78 | 14 | 7 | 0 | 0 |
+| FastMCP Python 4.0.11 | 71 | 21 | 7 | 0 | 0 |
+| FastMCP Python 3.4.15 | 71 | 21 | 7 | 0 | 0 |
+| FastMCP TypeScript 1.18.2 | 79 | 20 | 0 | 0 | 0 |
+| mcporter 0.18.0 | 97 | 0 | 2 | 0 | 0 |
+| mcporter 0.17.2 | 97 | 2 | 0 | 0 | 0 |
+| mcporter 0.16.1 | 91 | 8 | 0 | 0 | 0 |
+| mcporter 0.14.3 | 91 | 8 | 0 | 0 | 0 |
+| MCP Inspector CLI 2.19.0 | 97 | 0 | 2 | 0 | 0 |
+| MCP Inspector CLI 1.0.9 | 54 | 12 | 0 | 33 | 0 |
+| **1,089 results** | **908** | **116** | **32** | **33** | **0** |
 
 A **fail** means the observed behavior differed from the case expectation. It does not imply upstream
 confirmation. **Documented** counts specific limitations pinned to client documentation or source.
-Inspector 1.0.9 lacks a raw JSON argument mode, accounting for all five **unsupported** cases.
+Inspector 1.0.9 lacks a raw JSON argument mode, accounting for all 33 **unsupported** cases.
 
 Open the [interactive report](https://noamn99.github.io/agent-reliability-lab/#cases) or view `report/index.html` offline.
 Choose a client and select **Different outcomes** to compare statuses across that client’s releases.
 Select a status badge to inspect the command, expected arguments and captured arguments.
 
 [Download the report data (JSON)](https://noamn99.github.io/agent-reliability-lab/results.json) · [Snapshot history](results/history/) · [Scoring rules](METHODOLOGY.md#classification)
+
+### When a valid JSON value changes
+
+FastMCP TypeScript 1.18.2 sent `"007"` as `7` for `["string","integer"]` and `{"k":1}` as
+`"[object Object]"` for `["object","string"]`. In each case the new value still satisfies the
+schema. The CLI changed 14 of the [28 explicit JSON inputs](scenarios/json-string-unions.json).
+FastMCP Python 4.2.9, mcporter 0.18.0 and MCP Inspector CLI 2.19.0 preserved all 28.
+
+With the [Sequential Thinking input schema](validation/CONFIRMATIONS.md#explicit-json-booleans-in-sequential-thinking),
+three boolean flags arrived as `"false"` through the TypeScript CLI. All four clients preserved
+the booleans after changing those type lists to equivalent `anyOf` branches. The recording server
+checked the inputs only. [FastMCP #7386](https://github.com/PrefectHQ/fastmcp/issues/7386) tracks the CLI behavior.
+
+```bash
+python -m arl check-server --schema validation/controls/json-string-union.json --clients fastmcp-ts@1.18.2
+```
 
 ### Upgrade examples
 
@@ -212,20 +229,22 @@ targeted clients may handle your schema. The matrix runs the actual clients agai
 | ARL005 | Integer with a potentially unsafe range or ID-like name | mcporter 0.17.2 rounded the raw JSON integer in the example above. |
 | ARL006 | `type` array combining a number or integer with a boolean | FastMCP sent the tested scalar values as text. |
 | ARL007 | `type` array combining array and object, or integer and array | FastMCP 4.2.9 sent container values as text. |
+| ARL008 | Raw JSON for a string and one other type | FastMCP TypeScript 1.18.2 sent `"007"` as `7` in a string/integer union. |
 
-For a **plain object reference**, adding `"type":"object"` alongside `$ref` passed on all ten versions
+For a **plain object reference**, adding `"type":"object"` alongside `$ref` passed on all eleven versions
 in [`ref-with-type-sibling`](scenarios/schema-refs.json). The nullable AWS Pricing example has a different
 schema. Its replay confirmed the mismatch only.
 
 ### Validation and scope
 
 The [schema corpus](validation/RESULTS.md) covers 16 server packages, 205 tools and 655 top-level parameters.
-With the newest measured version of each client on 13 December 2026, the checker flagged one parameter,
-`get_pricing.output_options`. Targeting older versions added nullable-parameter findings in five AWS Labs packages.
+With the newest measured version of each client, four parameters were flagged across two packages.
+One is `get_pricing.output_options` in AWS Pricing. The other three are boolean flags in Sequential
+Thinking. Targeting older versions added nullable-parameter findings in five AWS Labs packages.
 
-[Manual replays](validation/CONFIRMATIONS.md) checked two parameters across five client/version combinations
-using a local fixture. The remaining fields lack independent labels, so the corpus cannot establish precision,
-recall or prevalence. Coverage is limited to CLI tool arguments over stdio. HTTP, model behavior and
+[Manual replays](validation/CONFIRMATIONS.md) use the saved input schemas on a local fixture.
+The remaining fields lack independent labels, so the corpus cannot establish precision, recall or
+prevalence. Coverage is limited to CLI tool arguments over stdio. HTTP, model behavior and production
 server-side validation are outside this suite.
 
 ## Reproduce the matrix
@@ -243,7 +262,7 @@ installing clients, run the verifier or compare two saved snapshots.
 
 ```bash
 python scripts/verify_results.py --matrix
-python -m arl diff results/history/2026-12-13T132409Z.json results/history/2026-12-13T135528Z.json
+python -m arl diff results/history/2026-12-13T135528Z.json results/history/2026-12-14T222346Z.json
 ```
 
 Add `--fail-on-regression` to `arl diff` to exit 1 for regressions in matching cases or in a newly added

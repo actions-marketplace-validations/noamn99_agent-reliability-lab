@@ -198,6 +198,37 @@ def _large_integer(name: str, schema: Any, root: dict[str, Any]) -> str | None:
     return None
 
 
+_JSON_UNION = "json-string-unions/"
+_STRING_PEERS = ("null", "boolean", "integer", "number", "array", "object")
+_JSON_PAIRS = tuple(
+    (_JSON_UNION + kind + "-" + order, _JSON_UNION + kind + "-anyof")
+    for kind in _STRING_PEERS for order in ("first", "last")
+) + tuple(
+    (_JSON_UNION + kind + "-text-first", _JSON_UNION + kind + "-text-anyof")
+    for kind in ("integer", "number")
+)
+
+
+def _json_string_union(name: str, schema: Any, root: dict[str, Any]) -> tuple[str, tuple[str, ...]] | None:
+    if not isinstance(schema, dict):
+        return None
+    # Stay with the measured shapes. Sibling constraints can rule out a branch
+    # or the very values we tested (e.g. enum or const).
+    if schema.keys() - {"type", "title", "description", "default", "examples", "deprecated"}:
+        return None
+    types = schema.get("type")
+    if not isinstance(types, list) or len(types) != 2 or "string" not in types:
+        return None
+    first = types[0] == "string"
+    kind = types[1] if first else types[0]
+    if kind not in _STRING_PEERS:
+        return None
+    cases = (_JSON_UNION + kind + ("-first" if first else "-last"),)
+    if first and kind in ("integer", "number"):
+        cases += (_JSON_UNION + kind + "-text-first",)
+    return "type [" + ", ".join(types) + "]", cases
+
+
 RULES: tuple[Rule, ...] = (
     Rule(
         id="ARL001",
@@ -279,6 +310,18 @@ RULES = RULES + (
                    (_U + "type-array-integer-array-array", _U + "anyof-integer-array-array")),
         scope="key=value arguments. Verification of anyOf covers array and object inputs only.",
         detect=_container_type_array,
+    ),
+    Rule(
+        id="ARL008",
+        title="Explicit JSON values change when a type list includes string",
+        summary=("The CLI can turn a valid JSON value into text or parse a numeric-looking "
+                 "string as a number. The new value may still pass schema validation."),
+        cases=tuple(original for original, _ in _JSON_PAIRS),
+        recommendation=("Use anyOf with one string branch and one branch for the other type. "
+                        "Verify that the receiving tool gets the exact value, including any leading zeros."),
+        fix_pairs=_JSON_PAIRS,
+        scope="Raw JSON input for top-level two-type lists that include string.",
+        detect=_json_string_union,
     ),
 )
 

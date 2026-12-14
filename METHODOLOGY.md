@@ -24,12 +24,24 @@ and server-side validation.
 
 | Client | Key/value mode | Raw JSON mode |
 | --- | --- | --- |
-| FastMCP | `fastmcp call <mcp.json> <tool> key=value ... --json` | `--input-json` |
+| FastMCP Python | `fastmcp call <mcp.json> <tool> key=value ... --json` | `--input-json` |
+| FastMCP TypeScript | `fastmcp --quiet call <tool> --command "<cmd> <args>" key=value ...` | `--input-json` |
 | mcporter | `mcporter call --stdio <cmd> --stdio-arg ... <tool> key=value ... --output json` | `--args` |
 | MCP Inspector CLI | `mcp-inspector --cli <cmd> <args...> --method tools/call --tool-name <tool> --tool-arg key=value ...` | `--tool-args-json` on 2.x |
 
-The FastMCP tests use a config file because releases before 4.2 parse `--command` differently.
+The FastMCP Python tests use a config file because releases before 4.2 parse `--command` differently.
 Inspector 1.x lacks a raw JSON mode, so those cases are unsupported.
+
+The two FastMCP adapters use separate installation directories because both publish a
+`fastmcp` executable. The TypeScript package is `@prefecthq/fastmcp-ts`. Its command flag
+splits on whitespace, so fixture paths containing spaces use relative aliases inside the
+temporary working directory.
+
+[Explicit JSON in string unions](scenarios/json-string-unions.json) tests six non-string values
+against four shapes each. The two orders in a type list are compared with an equivalent
+`anyOf` and a single-type control. Two numeric-looking strings each add one type-list case
+and one `anyOf` control. All 28 payloads satisfy their input schemas. A changed value can
+still validate, which is why the fixture compares arguments to the supplied payload.
 
 ## Expectations
 
@@ -66,8 +78,8 @@ of how the CLI handles the server's response.
 ## Verification performed
 
 - [The verifier](scripts/verify_results.py) reads scenario expectations, recorded arguments and invocation
-  metadata independently of the runner's comparison code. It agreed with all 710 statuses in the
-  13 December 2026 release run and all 71 statuses in each of the two pull request runs.
+  metadata independently of the runner's comparison code. It agreed with all 1,089 statuses in the
+  14 December 2026 release run and all 71 statuses in each of the two earlier pull request runs.
   This checks the recorded classifications without rerunning the clients.
 - [The test suite](tests/) covers fixture behavior, strict comparison, classification, checker rules,
   evidence, report rendering, the CLI and the GitHub Action. Client integration tests require installed clients.
@@ -103,6 +115,7 @@ Reports and packaged evidence can be rebuilt later from the saved measurements.
 | [408 results](results/history/2026-12-13T123431Z.json) | `ec7192b` | Clean run before publication. The snapshot's `git_commit_note` records an author and path rewrite and the corresponding revised commit. |
 | [496 results](results/history/2026-12-13T132409Z.json) | `8080a7d` | Clean run, version 0.2.0. |
 | [710 results](results/history/2026-12-13T135528Z.json) | `5a76cd1` | Clean run, version 0.3.0. |
+| [1,089 results](results/history/2026-12-14T222346Z.json) | `63c5977` | Clean run with FastMCP TypeScript and 28 new explicit JSON cases. |
 
 Between the 496- and 710-result snapshots, the eight entries labeled fixes in `arl diff` reflect a scoring
 change. Two scalar `type` array cases on four FastMCP releases moved from FAIL to DOCUMENTED_LIMITATION

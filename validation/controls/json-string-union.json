@@ -1,0 +1,14 @@
+{
+  "tools": [{
+    "name": "lookup",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "options": {"type": ["object", "string"]},
+        "cursor": {"type": ["string", "null"]},
+        "code": {"type": ["string", "integer"]},
+        "control": {"anyOf": [{"type": "string"}, {"type": "integer"}]}
+      }
+    }
+  }]
+}

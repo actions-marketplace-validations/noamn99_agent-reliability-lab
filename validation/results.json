@@ -1,5 +1,5 @@
 {
-  "evidence_measured_at": "2026-12-13T13:55:28+00:00",
+  "evidence_measured_at": "2026-12-14T22:23:46+00:00",
   "controls": {
     "controls/clean.json@latest": {
       "expected": [],
@@ -9,6 +9,43 @@
     "controls/clean.json@all": {
       "expected": [],
       "got": [],
+      "match": true
+    },
+    "controls/json-string-union.json@latest": {
+      "expected": [
+        [
+          "ARL008",
+          "code",
+          "warning"
+        ],
+        [
+          "ARL008",
+          "cursor",
+          "warning"
+        ],
+        [
+          "ARL008",
+          "options",
+          "warning"
+        ]
+      ],
+      "got": [
+        [
+          "ARL008",
+          "code",
+          "warning"
+        ],
+        [
+          "ARL008",
+          "cursor",
+          "warning"
+        ],
+        [
+          "ARL008",
+          "options",
+          "warning"
+        ]
+      ],
       "match": true
     },
     "controls/risky.json@latest": {
@@ -31,7 +68,7 @@
         [
           "ARL005",
           "user_id",
-          "info"
+          "warning"
         ],
         [
           "ARL006",
@@ -68,7 +105,7 @@
         [
           "ARL005",
           "user_id",
-          "info"
+          "warning"
         ],
         [
           "ARL006",
@@ -238,16 +275,22 @@
       "parameters": 9,
       "latest": {
         "error": 0,
-        "warning": 0,
+        "warning": 3,
         "info": 0
       },
       "all": {
         "error": 0,
-        "warning": 0,
+        "warning": 3,
         "info": 0
       },
-      "latest_findings": [],
-      "all_rules": []
+      "latest_findings": [
+        "ARL008 (warning) sequentialthinking.isRevision",
+        "ARL008 (warning) sequentialthinking.needsMoreThoughts",
+        "ARL008 (warning) sequentialthinking.nextThoughtNeeded"
+      ],
+      "all_rules": [
+        "ARL008"
+      ]
     },
     {
       "package": "@notionhq/notion-mcp-server",

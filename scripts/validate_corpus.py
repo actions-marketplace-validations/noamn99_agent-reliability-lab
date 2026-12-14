@@ -22,9 +22,13 @@ VAL = ROOT / "validation"
 EXPECTED_CONTROLS = {
     # control file -> {target selection -> sorted [(rule, parameter, severity)]}
     "controls/clean.json": {"latest": [], "all": []},
+    "controls/json-string-union.json": {
+        "latest": [("ARL008", "code", "warning"), ("ARL008", "cursor", "warning"),
+                   ("ARL008", "options", "warning")],
+    },
     "controls/risky.json": {
         "latest": [("ARL001", "tree", "warning"), ("ARL002", "anything", "error"), ("ARL003", "nb", "info"),
-                   ("ARL005", "user_id", "info"), ("ARL006", "nb2", "info"), ("ARL007", "ao", "warning"),
+                   ("ARL005", "user_id", "warning"), ("ARL006", "nb2", "info"), ("ARL007", "ao", "warning"),
                    ("ARL007", "ia", "warning")],
         "all": [("ARL001", "tree", "warning"), ("ARL002", "anything", "error"), ("ARL003", "nb", "info"),
                 ("ARL004", "maybe", "error"), ("ARL005", "user_id", "warning"), ("ARL006", "nb2", "info"),

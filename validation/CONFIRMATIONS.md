@@ -27,3 +27,26 @@ echo '{"mcpServers":{"s":{"command":"python","args":["arl/fixture_server.py","/t
 .clients/fastmcp-4.2.9/bin/fastmcp call /tmp/mcp.json get_pricing service_code=AmazonEC2 'output_options={"pricing_terms":["OnDemand"]}' --json
 grep tools/call /tmp/cap.jsonl
 ```
+
+## Explicit JSON booleans in Sequential Thinking
+
+The [saved input schema](schemas/modelcontextprotocol__server-sequential-thinking.json) for
+`@modelcontextprotocol/server-sequential-thinking` 2.2.1 declares `isRevision`, `needsMoreThoughts`
+and `nextThoughtNeeded` as `["boolean","string"]`. Each was sent as the boolean `false`.
+A second pass replaced just those type lists with equivalent `anyOf` branches.
+
+| Client | Original schema, each flag | With anyOf, each flag |
+| --- | --- | --- |
+| FastMCP TypeScript 1.18.2 | `"false"` (string) | `false` (boolean) |
+| FastMCP Python 4.2.9 | `false` | `false` |
+| mcporter 0.18.0 | `false` | `false` |
+| MCP Inspector CLI 2.19.0 | `false` | `false` |
+
+All eight calls passed JSON Schema validation. Only the original TypeScript call changed
+the supplied arguments. This confirms ARL008 at the receiving end of the CLI transport.
+The fixture uses the saved input schema, echoes the arguments and omits the original output
+contract. It does not execute the real server or measure how it handles these strings.
+
+After installing the default clients and test dependencies, run
+`python -m validation.replay_string_unions` from the repository root.
+These eight calls are separate from the matrix totals.

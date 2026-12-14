@@ -23,6 +23,7 @@ EV = evidence.load()
 # Keep exact historical expectations independent of the latest client releases.
 SNAPSHOT = ROOT / "results" / "history" / "2026-12-13T135528Z.json"
 FROZEN = evidence.load(SNAPSHOT)
+UNIONS = evidence.load(ROOT / "results" / "history" / "2026-12-14T222346Z.json")
 
 
 def detect(rule_id, name, schema, root=None):
@@ -175,7 +176,7 @@ def test_every_rule_has_measured_failing_evidence():
         statuses = set()
         for cid in rule.cases:
             assert cid in EV["cases"], f"{rule.id}: evidence case {cid} missing"
-            for versions in FROZEN["cases"][cid]["outcomes"].values():
+            for versions in UNIONS["cases"][cid]["outcomes"].values():
                 statuses |= {o["status"] for o in versions.values()}
         assert statuses & {"FAIL", "DOCUMENTED_LIMITATION"}, f"{rule.id} has no measured deviation"
         for original, fix in rule.fix_pairs:
@@ -378,3 +379,52 @@ def test_validation_corpus_controls_and_counts():
                           capture_output=True, text=True, timeout=120)
     assert proc.returncode == 0, proc.stdout + proc.stderr
     assert "MISMATCH" not in proc.stdout
+
+
+@pytest.mark.parametrize("kind", ["object", "array", "boolean", "null", "number", "integer"])
+@pytest.mark.parametrize("order", ["first", "last"])
+def test_json_string_union_cites_only_the_measured_type_and_order(kind, order):
+    types = ["string", kind] if order == "first" else [kind, "string"]
+    schema = {"type": "object", "properties": {"v": {"type": types, "description": "test input"}}}
+    report = check.evaluate([{"name": "echo", "inputSchema": schema}], UNIONS, {"fastmcp-ts": ["1.18.2"]})
+    finding, = report["findings"]
+    assert finding["rule"] == "ARL008" and finding["severity"] == "warning"
+    expected = [f"json-string-unions/{kind}-{order}"]
+    if order == "first" and kind in {"integer", "number"}:
+        expected.append(f"json-string-unions/{kind}-text-first")
+    assert finding["evidence_cases"] == expected
+    assert "verified on 1/1" in finding["fix_verification"]
+    assert all(c["expected"] != c["received"] for c in finding["affected"][0]["cases"])
+
+
+@pytest.mark.parametrize("schema", [
+    {"type": "string"}, {"type": ["string", "string"]}, {"type": ["string", "null", "object"]},
+    {"type": ["string", "integer"], "enum": ["007"]}, {"type": ["integer", "number"]},
+    {"type": ["string", {}]}, {"anyOf": [{"type": "string"}, {"type": "object"}]},
+])
+def test_json_string_union_skips_unmeasured_shapes(schema):
+    assert detect("ARL008", "v", schema) is None
+
+
+def test_json_string_union_controls_distinguish_ts_from_python():
+    path = ROOT / "validation/controls/json-string-union.json"
+    assert evaluate(path, ["fastmcp@4.2.9"], UNIONS)["findings"] == []
+    report = evaluate(path, ["fastmcp-ts@1.18.2"], UNIONS)
+    fields = {f["parameter"] for f in report["findings"]}
+    assert fields == {"options", "cursor", "code"}
+    assert check.exit_code(report, "warning") == 1
+
+
+def test_saved_sequential_thinking_schema_and_control():
+    from validation.replay_string_unions import FLAGS, INPUT, scenario
+
+    original = scenario(False)
+    control = scenario(True)
+    assert original.cases[0].payload == control.cases[0].payload == INPUT
+    assert all(INPUT[key] is False for key in FLAGS)
+    assert all(original.tools[0]["inputSchema"]["properties"][key]["type"] == ["boolean", "string"]
+               for key in FLAGS)
+    targets = {"fastmcp-ts": ["1.18.2"]}
+    report = check.evaluate(original.tools, UNIONS, targets)
+    assert {(f["rule"], f["parameter"]) for f in report["findings"]} == {("ARL008", k) for k in FLAGS}
+    assert check.evaluate(control.tools, UNIONS, targets)["findings"] == []

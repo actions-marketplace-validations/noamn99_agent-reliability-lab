@@ -1,5 +1,11 @@
 # Release notes
 
+## Unreleased
+
+- Measure FastMCP TypeScript independently from FastMCP Python, including raw JSON and key/value calls.
+- Add 28 explicit JSON cases and ARL008 for type lists containing string. Compare the captured values against equivalent `anyOf` inputs.
+- Include a replay of three boolean fields from the Sequential Thinking input schema.
+
 ## 0.3.1 · 13 December 2026
 
 - Compare outcomes across versions of a single client in the offline report. The totals now include all five unsupported cases.
