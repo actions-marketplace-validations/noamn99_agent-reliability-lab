@@ -5,7 +5,7 @@ This does not import the runner's comparison or classification code. It canonica
 with explicit type tags, re-reads the expectations from scenarios/*.json, and recomputes each
 verdict. Any disagreement with the recorded status is printed and the script exits 1.
 
-Usage: python scripts/verify_results.py [results/latest.json]
+Usage: python scripts/verify_results.py [--matrix | --defaults] [--baseline FILE] [results/latest.json]
 """
 from __future__ import annotations
 
@@ -33,10 +33,39 @@ def tag(v):
     return ["obj", sorted((k, tag(x)) for k, x in v.items())]
 
 
+def check_baseline(rows, path: Path) -> bool:
+    """Compare only the measured keys, keeping failures already observed in the baseline."""
+    def key(row):
+        return row["client"], row["client_version"], row["scenario"], row["case"]
+
+    previous = json.loads(path.read_text(encoding="utf-8"))["results"]
+    by_key = {key(r): r["status"] for r in previous}
+    if len(by_key) != len(previous):
+        print("Duplicate observations in the baseline")
+        return False
+    problems = []
+    for row in rows:
+        k, current = key(row), row["status"]
+        old = by_key.get(k)
+        if old is None:
+            problems.append((*k, "missing from baseline"))
+        elif (old == "PASS" and current != "PASS") or (
+            old == "DOCUMENTED_LIMITATION" and current not in {"PASS", "DOCUMENTED_LIMITATION"}
+        ) or (old == "FAIL" and current == "UNSUPPORTED"):
+            problems.append((*k, f"{old} -> {current}"))
+    print(f"Checked {len(rows)} observations against {path.name}. Problems found: {len(problems)}")
+    for item in problems:
+        print("  ", *item)
+    return not problems
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="Recompute recorded verdicts and validate coverage.")
     parser.add_argument("path", nargs="?", type=Path, default=ROOT / "results" / "latest.json")
-    parser.add_argument("--matrix", action="store_true", help="require every pinned client and scenario")
+    coverage = parser.add_mutually_exclusive_group()
+    coverage.add_argument("--matrix", action="store_true", help="require every pinned client and scenario")
+    coverage.add_argument("--defaults", action="store_true", help="require every default client and scenario")
+    parser.add_argument("--baseline", type=Path, help="reject regressions or missing reference cases")
     args = parser.parse_args()
     path = args.path
     data = json.loads(path.read_text(encoding="utf-8"))
@@ -49,9 +78,16 @@ def main() -> int:
             cases[(d["id"], c["id"])] = (acc, c.get("documented", {}), c.get("known_issues", {}))
     declared = [(c["name"], c["version"]) for c in data["clients"]]
     selected = [(s["id"], case_id) for s in data["scenarios"] for case_id in s["cases"]]
-    if args.matrix:
+    if args.matrix or args.defaults:
         config = tomllib.loads((ROOT / "clients.toml").read_text())
-        pins = {(name, v) for name, spec in config.items() for v in spec["matrix"]}
+        pins = {(name, v) for name, spec in config.items()
+                for v in (spec["matrix"] if args.matrix else [spec["default"]])}
+        packages = {"fastmcp": "fastmcp", "mcporter": "mcporter", "inspector": "@modelcontextprotocol/inspector"}
+        for client in data["clients"]:
+            package = packages.get(client["name"])
+            if package and client.get(f"package:{package}") != client["version"]:
+                print("Installed version does not match the requested version", client["name"], client["version"])
+                return 1
         if set(declared) != pins or set(selected) != set(cases):
             print("Matrix does not cover the configured client versions and scenarios")
             return 1
@@ -106,7 +142,11 @@ def main() -> int:
     print(f"disagreements with recorded status: {len(disagreements)}; summary totals consistent: {summary_ok}")
     for d in disagreements:
         print("  ", d)
-    return 0 if not disagreements and summary_ok and not counts["ERROR"] else 1
+    if disagreements or not summary_ok or counts["ERROR"]:
+        return 1
+    if args.baseline and not check_baseline(data["results"], args.baseline):
+        return 1
+    return 0
 
 
 if __name__ == "__main__":
