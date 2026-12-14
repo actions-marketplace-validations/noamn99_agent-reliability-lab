@@ -6,7 +6,7 @@ Agent Reliability Lab runs pinned versions of FastMCP, mcporter and the MCP Insp
 stdio server. It records the JSON values in each `tools/call`. The `arl check-server` command uses those
 measurements to flag compatibility risks in your tool schemas.
 
-[Try it offline](#try-it-offline) · [Matrix results](#matrix-results) · [Upgrade examples](#upgrade-examples) · [Methodology](METHODOLOGY.md)
+**[Explore the interactive report](https://noamn99.github.io/agent-reliability-lab/)** · [Try it offline](#try-it-offline) · [Matrix results](#matrix-results) · [Upgrade examples](#upgrade-examples) · [Methodology](METHODOLOGY.md)
 
 ## Try it offline
 
@@ -61,8 +61,8 @@ targeted client versions.” It covers only the top-level parameter patterns in 
 ### GitHub Action
 
 ```yaml
-- uses: actions/checkout@v4
-- uses: noamn99/agent-reliability-lab@v0.3.1
+- uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+- uses: noamn99/agent-reliability-lab@40836f89eb6ef24b9383aff4d79982d1c2c5dfe0
   with:
     schema: tools.json
     fail-on: warning
@@ -95,11 +95,11 @@ A **fail** means the observed behavior differed from the case expectation. It do
 confirmation. **Documented** counts specific limitations pinned to client documentation or source.
 Inspector 1.0.9 lacks a raw JSON argument mode, accounting for all five **unsupported** cases.
 
-For the interactive report, open `report/index.html` from a local checkout in your browser.
+Open the [interactive report](https://noamn99.github.io/agent-reliability-lab/#cases) or view `report/index.html` offline.
 Choose a client and select **Different outcomes** to compare statuses across that client’s releases.
 Select a status badge to inspect the command, expected arguments and captured arguments.
 
-[Most recent results (JSON)](results/latest.json) · [Snapshot history](results/history/) · [Scoring rules](METHODOLOGY.md#classification)
+[Download the report data (JSON)](https://noamn99.github.io/agent-reliability-lab/results.json) · [Snapshot history](results/history/) · [Scoring rules](METHODOLOGY.md#classification)
 
 ### Upgrade examples
 
@@ -112,8 +112,12 @@ These comparisons use the same test inputs across the releases in the snapshot.
 | `9007199254740993` as an integer in a JSON payload | mcporter 0.17.2 rounded it to `9007199254740992` | mcporter 0.18.0 rejected the call |
 | `id=12345678901234567890` for a string | Inspector 1.0.9 sent the number `12345678901234567000` | Inspector 2.19.0 preserved the string `"12345678901234567890"` |
 
-**Schema choice matters.** FastMCP 4.2.9 still sent `"[1]"` for `{"type":["array","object"]}`.
-The equivalent `anyOf` form in the table delivered the array. See the [paired cases](scenarios/unions-and-nullables.json).
+**Schema choice matters.** Given the same `v=[1]` input, FastMCP 4.2.9 sent
+[a string](https://noamn99.github.io/agent-reliability-lab/#r-fastmcp-4_2_9-unions-and-nullables-type-array-array-object-array)
+for `{"type":["array","object"]}` and
+[an array](https://noamn99.github.io/agent-reliability-lab/#r-fastmcp-4_2_9-unions-and-nullables-anyof-array-object-array)
+for the equivalent `anyOf` schema. See the [paired cases](scenarios/unions-and-nullables.json)
+and [FastMCP issue #7378](https://github.com/PrefectHQ/fastmcp/issues/7378).
 
 **Large IDs need a round-trip check.** Above `2^53 - 1`, JavaScript numbers cannot represent every integer
 exactly. In the [large-number cases](scenarios/large-numbers.json), mcporter 0.14.3, 0.16.1 and 0.17.2
@@ -121,6 +125,14 @@ rounded `2^53 + 1` in raw JSON and sent it as a string with `key=value`. mcporte
 rejected both inputs. If the API allows it, carry IDs as decimal strings end to end and verify that the
 client preserves every digit. The [string ID case](scenarios/string-edge-cases.json) shows why even the
 declared string type needs testing on older clients.
+
+### What happens when the input conflicts with the schema?
+
+In a [separate experiment with 39 observations](validation/inspector-3328.md), MCP Inspector 2.19.0
+refused the JSON number `9007199254740993` for an integer field. Quoting it produced a string that
+conflicted with the schema. The CLI then sent the rounded number `9007199254740992` and exited successfully.
+A string field preserved all the digits. The experiment includes the replay script and captured calls.
+These cases are separate from the matrix totals.
 
 ### Pull request comparisons
 
@@ -187,9 +199,11 @@ release compared with its predecessor. Classification changes can affect this co
 
 Run the [compatibility workflow](.github/workflows/compatibility-matrix.yml) manually on `main`, or set
 the repository variable `ARL_AUTO_REFRESH=true` to enable scheduled refreshes for new releases.
-The workflow commits updated measurements and reports to the repository. To publish the report from
-a public repository, configure GitHub Pages to use GitHub Actions and set `ARL_PUBLISH_PAGES=true`.
-The local report works without either setting.
+The workflow commits updated measurements and reports to the repository.
+
+For a public repository, configure GitHub Pages to use GitHub Actions. The [report workflow](.github/workflows/pages.yml)
+verifies and publishes the committed snapshot when you push report or measurement changes to `main`.
+To publish directly from a matrix refresh, also set `ARL_PUBLISH_PAGES=true`. The local report works offline.
 
 ## Related projects and contributions
 
