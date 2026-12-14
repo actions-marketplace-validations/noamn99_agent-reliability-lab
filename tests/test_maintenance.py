@@ -133,10 +133,12 @@ def test_action_yml_structure():
     assert action["runs"]["using"] == "composite"
     assert {"schema", "cmd", "clients", "fail-on", "json-report", "upload-artifact"} <= set(action["inputs"])
     assert action["inputs"]["fail-on"]["default"] == "error"
+    assert action["inputs"]["publish-findings"]["default"] == "true"
     steps = action["runs"]["steps"]
     step = check_step()
     assert "python -m arl" in step["run"] and "--github-summary" in step["run"]
     assert step["env"]["PYTHONPATH"] == "${{ github.action_path }}"
+    assert step["env"]["ARL_PUBLISH_FINDINGS"] == "${{ inputs.publish-findings }}"
     upload = next(s for s in steps if s.get("uses", "").startswith("actions/upload-artifact@"))
     assert "steps.check.outputs.report != ''" in upload["if"]
     assert upload["with"]["path"] == action["outputs"]["report"]["value"] == "${{ steps.check.outputs.report }}"
@@ -182,13 +184,15 @@ def _action_script(tmp_path):
     return script
 
 
+@pytest.mark.parametrize("publish", ["true", "false"])
 @pytest.mark.parametrize("fail_on,schema,selection", [
     ("none", "risky", "all"), ("warning", "risky", "latest"), ("error", "risky", "latest"),
     ("warning", "clean", "latest"), ("error", "clean", "all"),
 ])
-def test_action_fail_on_policy(tmp_path, fail_on, schema, selection):
+def test_action_fail_on_policy(tmp_path, fail_on, schema, selection, publish):
     env = _action_env(tmp_path, ARL_SCHEMA=str(ROOT / f"validation/controls/{schema}.json"),
-                      ARL_CLIENTS=selection, ARL_FAIL_ON=fail_on, ARL_JSON=str(tmp_path / "test report.json"))
+                      ARL_CLIENTS=selection, ARL_FAIL_ON=fail_on, ARL_JSON=str(tmp_path / "test report.json"),
+                      ARL_PUBLISH_FINDINGS=publish)
     proc = subprocess.run(["bash", str(_action_script(tmp_path))], env=env, capture_output=True, text=True)
     outputs = dict(line.split("=", 1) for line in (tmp_path / "out").read_text().splitlines())
     assert outputs["report"] == env["ARL_JSON"]
@@ -198,7 +202,8 @@ def test_action_fail_on_policy(tmp_path, fail_on, schema, selection):
     should_fail = fail_on != "none" and (counts["error"] > 0 or (fail_on == "warning" and counts["warning"] > 0))
     assert proc.returncode == int(should_fail), proc.stderr
     annotations = [line for line in proc.stdout.splitlines() if line.startswith("::")]
-    assert len(annotations) == len(report["findings"])
+    assert len(annotations) == (len(report["findings"]) if publish == "true" else 0)
+    assert Path(env["GITHUB_STEP_SUMMARY"]).exists() == (publish == "true")
 
 
 def test_action_live_cmd(tmp_path):

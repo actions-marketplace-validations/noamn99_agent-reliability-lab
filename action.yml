@@ -24,6 +24,10 @@ inputs:
     description: "Fail the step on findings of this severity or higher: error, warning, info or none."
     required: false
     default: error
+  publish-findings:
+    description: "Write GitHub annotations and a job summary. The JSON report and failure policy always apply."
+    required: false
+    default: "true"
   json-report:
     description: Path to write the machine-readable JSON report.
     required: false
@@ -51,7 +55,7 @@ outputs:
 runs:
   using: composite
   steps:
-    - uses: actions/setup-python@v5
+    - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
       with:
         python-version: ${{ inputs.python-version }}
     - id: check
@@ -62,6 +66,7 @@ runs:
         ARL_CMD: ${{ inputs.cmd }}
         ARL_CLIENTS: ${{ inputs.clients }}
         ARL_FAIL_ON: ${{ inputs.fail-on }}
+        ARL_PUBLISH_FINDINGS: ${{ inputs.publish-findings }}
         ARL_JSON: ${{ inputs.json-report }}
       run: |
         set -euo pipefail
@@ -71,7 +76,10 @@ runs:
         fi
         report_tmp="$(mktemp -- "${ARL_JSON}.XXXXXX")"
         trap 'rm -f -- "$report_tmp"' EXIT
-        args=(check-server --json-output "$report_tmp" --fail-on "$ARL_FAIL_ON" --github-summary --github-annotations)
+        args=(check-server --json-output "$report_tmp" --fail-on "$ARL_FAIL_ON")
+        if [[ "${ARL_PUBLISH_FINDINGS:-true}" != "false" ]]; then
+          args+=(--github-summary --github-annotations)
+        fi
         if [ -n "$ARL_SCHEMA" ]; then
           args+=(--schema "$ARL_SCHEMA")
         elif [ -n "$ARL_CMD" ]; then
@@ -104,7 +112,7 @@ runs:
         PY
         exit "$status"
     - if: always() && inputs.upload-artifact == 'true' && steps.check.outputs.report != ''
-      uses: actions/upload-artifact@v4
+      uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
       with:
         name: arl-check-server
         path: ${{ steps.check.outputs.report }}
