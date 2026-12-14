@@ -1,0 +1,931 @@
+{
+  "base": "8d1534952e4ce93cc2e9a3cc87a59b4bff2cc685",
+  "patch": "21dc1f5612a5c32a3cb4be1bdd599ebf53f47a3d",
+  "lab": "837767834b33dfba02d57ff750b1a7621c9e6e5f",
+  "runtime": {
+    "node": "24.24.0",
+    "pnpm": "10.34.6",
+    "platform": "Linux"
+  },
+  "also_matched_before": {
+    "package": "mcporter@0.18.0",
+    "scope": "8 focused calls"
+  },
+  "tool": "echo_raw",
+  "schema": {
+    "type": "object",
+    "properties": {
+      "label": {
+        "type": "string"
+      },
+      "tags": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "title": {
+        "type": "string"
+      }
+    }
+  },
+  "calls": [
+    {
+      "argv": [
+        "--tags=blue",
+        "--no-coerce",
+        "--tags=red"
+      ],
+      "exit_before": 0,
+      "exit_after": 0,
+      "before": {
+        "tags": [
+          "blue"
+        ]
+      },
+      "after": {
+        "tags": "red"
+      }
+    },
+    {
+      "argv": [
+        "--tags=blue",
+        "--raw-strings",
+        "--tags=red"
+      ],
+      "exit_before": 0,
+      "exit_after": 0,
+      "before": {
+        "tags": [
+          "blue"
+        ]
+      },
+      "after": {
+        "tags": "red"
+      }
+    },
+    {
+      "argv": [
+        "--no-coerce",
+        "--tags=red"
+      ],
+      "exit_before": 0,
+      "exit_after": 0,
+      "before": {
+        "tags": "red"
+      },
+      "after": {
+        "tags": "red"
+      }
+    },
+    {
+      "argv": [
+        "--raw-strings",
+        "--tags=red"
+      ],
+      "exit_before": 0,
+      "exit_after": 0,
+      "before": {
+        "tags": "red"
+      },
+      "after": {
+        "tags": "red"
+      }
+    },
+    {
+      "argv": [
+        "--tags=blue",
+        "tags=red"
+      ],
+      "exit_before": 0,
+      "exit_after": 0,
+      "before": {
+        "tags": [
+          "blue"
+        ]
+      },
+      "after": {
+        "tags": "red"
+      }
+    },
+    {
+      "argv": [
+        "tags=red"
+      ],
+      "exit_before": 0,
+      "exit_after": 0,
+      "before": {
+        "tags": "red"
+      },
+      "after": {
+        "tags": "red"
+      }
+    },
+    {
+      "argv": [
+        "--tags=blue",
+        "--tags=red"
+      ],
+      "exit_before": 0,
+      "exit_after": 0,
+      "before": {
+        "tags": [
+          "red"
+        ]
+      },
+      "after": {
+        "tags": [
+          "red"
+        ]
+      }
+    },
+    {
+      "argv": [
+        "--tags=blue",
+        "--args",
+        "{\"tags\":\"red\"}"
+      ],
+      "exit_before": 0,
+      "exit_after": 0,
+      "before": {
+        "tags": "red"
+      },
+      "after": {
+        "tags": "red"
+      }
+    }
+  ],
+  "comparison": {
+    "fields": [
+      "scenario",
+      "case",
+      "status",
+      "exit_code",
+      "tools/call.arguments"
+    ],
+    "equal_before_after": true,
+    "total": 71,
+    "rows": [
+      [
+        "arrays",
+        "string-array",
+        "PASS",
+        0,
+        {
+          "tags": [
+            "a",
+            "b"
+          ]
+        }
+      ],
+      [
+        "arrays",
+        "number-array",
+        "PASS",
+        0,
+        {
+          "nums": [
+            1,
+            2.5,
+            -3
+          ]
+        }
+      ],
+      [
+        "arrays",
+        "object-array",
+        "PASS",
+        0,
+        {
+          "items": [
+            {
+              "id": 1
+            },
+            {
+              "id": 2
+            }
+          ]
+        }
+      ],
+      [
+        "arrays",
+        "empty-array",
+        "PASS",
+        0,
+        {
+          "tags": []
+        }
+      ],
+      [
+        "arrays",
+        "json-looking-members",
+        "PASS",
+        0,
+        {
+          "tags": [
+            "1",
+            "true",
+            "null"
+          ]
+        }
+      ],
+      [
+        "arrays",
+        "unconstrained-items",
+        "PASS",
+        0,
+        {
+          "anything": [
+            1,
+            "ok",
+            true,
+            null
+          ]
+        }
+      ],
+      [
+        "arrays",
+        "json-payload",
+        "PASS",
+        0,
+        {
+          "tags": [],
+          "nums": [
+            0,
+            -0.5
+          ],
+          "items": [
+            {
+              "id": 1
+            }
+          ],
+          "anything": [
+            {},
+            [],
+            "x"
+          ]
+        }
+      ],
+      [
+        "boolean-subschemas",
+        "true-schema-text",
+        "PASS",
+        0,
+        {
+          "value": "hello"
+        }
+      ],
+      [
+        "boolean-subschemas",
+        "empty-schema-text",
+        "PASS",
+        0,
+        {
+          "anything": "hello"
+        }
+      ],
+      [
+        "boolean-subschemas",
+        "true-schema-payload",
+        "PASS",
+        0,
+        {
+          "value": {
+            "nested": [
+              1,
+              2
+            ]
+          }
+        }
+      ],
+      [
+        "empty-subschemas",
+        "empty-schema-text",
+        "PASS",
+        0,
+        {
+          "anything": "hello"
+        }
+      ],
+      [
+        "large-numbers",
+        "unsafe-integer-kv",
+        "DOCUMENTED_LIMITATION",
+        1,
+        null
+      ],
+      [
+        "large-numbers",
+        "unsafe-integer-json",
+        "DOCUMENTED_LIMITATION",
+        1,
+        null
+      ],
+      [
+        "nested-objects",
+        "deep-object",
+        "PASS",
+        0,
+        {
+          "options": {
+            "a": {
+              "b": {
+                "c": 1
+              }
+            }
+          }
+        }
+      ],
+      [
+        "nested-objects",
+        "empty-object",
+        "PASS",
+        0,
+        {
+          "options": {}
+        }
+      ],
+      [
+        "nested-objects",
+        "special-keys",
+        "PASS",
+        0,
+        {
+          "options": {
+            "__proto__": {
+              "polluted": true
+            },
+            "constructor": "x",
+            "a.b": 1,
+            "": "empty",
+            "ünï": "ok"
+          }
+        }
+      ],
+      [
+        "nested-objects",
+        "typed-nested",
+        "PASS",
+        0,
+        {
+          "settings": {
+            "retry": {
+              "max": 3
+            }
+          }
+        }
+      ],
+      [
+        "nested-objects",
+        "json-payload",
+        "PASS",
+        0,
+        {
+          "options": {
+            "a": [
+              1,
+              {
+                "b": null
+              }
+            ],
+            "__proto__": {
+              "x": 1
+            }
+          },
+          "settings": {
+            "retry": {
+              "max": 0
+            }
+          }
+        }
+      ],
+      [
+        "schema-refs",
+        "ref-object",
+        "PASS",
+        0,
+        {
+          "tree": {
+            "name": "a",
+            "children": [
+              {
+                "name": "b"
+              }
+            ]
+          }
+        }
+      ],
+      [
+        "schema-refs",
+        "ref-nullable-object",
+        "PASS",
+        0,
+        {
+          "maybe_tree": {
+            "name": "x"
+          }
+        }
+      ],
+      [
+        "schema-refs",
+        "ref-integer",
+        "PASS",
+        0,
+        {
+          "count": 5
+        }
+      ],
+      [
+        "schema-refs",
+        "ref-array",
+        "PASS",
+        0,
+        {
+          "tags": [
+            "a",
+            "b"
+          ]
+        }
+      ],
+      [
+        "schema-refs",
+        "ref-number",
+        "PASS",
+        0,
+        {
+          "ratio": 2.5
+        }
+      ],
+      [
+        "schema-refs",
+        "ref-boolean",
+        "PASS",
+        0,
+        {
+          "flag": true
+        }
+      ],
+      [
+        "schema-refs",
+        "ref-enum",
+        "PASS",
+        0,
+        {
+          "mode": "fast"
+        }
+      ],
+      [
+        "schema-refs",
+        "ref-with-type-sibling",
+        "PASS",
+        0,
+        {
+          "typed_tree": {
+            "name": "a",
+            "children": [
+              {
+                "name": "b"
+              }
+            ]
+          }
+        }
+      ],
+      [
+        "schema-refs",
+        "json-payload",
+        "PASS",
+        0,
+        {
+          "tree": {
+            "name": "root",
+            "children": [
+              {
+                "name": "leaf",
+                "children": []
+              }
+            ]
+          },
+          "maybe_tree": null,
+          "count": 0,
+          "mode": "safe"
+        }
+      ],
+      [
+        "string-edge-cases",
+        "empty-object-text",
+        "PASS",
+        0,
+        {
+          "text": "{}"
+        }
+      ],
+      [
+        "string-edge-cases",
+        "array-text",
+        "PASS",
+        0,
+        {
+          "text": "[1,2]"
+        }
+      ],
+      [
+        "string-edge-cases",
+        "object-text",
+        "PASS",
+        0,
+        {
+          "text": "{\"a\":1}"
+        }
+      ],
+      [
+        "string-edge-cases",
+        "padded",
+        "PASS",
+        0,
+        {
+          "text": "  padded  "
+        }
+      ],
+      [
+        "string-edge-cases",
+        "empty",
+        "PASS",
+        0,
+        {
+          "text": ""
+        }
+      ],
+      [
+        "string-edge-cases",
+        "separators",
+        "PASS",
+        0,
+        {
+          "text": "a=b:c"
+        }
+      ],
+      [
+        "string-edge-cases",
+        "url",
+        "PASS",
+        0,
+        {
+          "text": "https://example.com/?a=b&c=d"
+        }
+      ],
+      [
+        "string-edge-cases",
+        "long-numeric-id",
+        "PASS",
+        0,
+        {
+          "id": "12345678901234567890"
+        }
+      ],
+      [
+        "string-edge-cases",
+        "nullable-text",
+        "PASS",
+        0,
+        {
+          "note": "hello"
+        }
+      ],
+      [
+        "string-edge-cases",
+        "nullable-null",
+        "PASS",
+        0,
+        {
+          "note": null
+        }
+      ],
+      [
+        "typed-primitives",
+        "boolean-true",
+        "PASS",
+        0,
+        {
+          "flag": true
+        }
+      ],
+      [
+        "typed-primitives",
+        "boolean-false",
+        "PASS",
+        0,
+        {
+          "flag": false
+        }
+      ],
+      [
+        "typed-primitives",
+        "integer",
+        "PASS",
+        0,
+        {
+          "count": 42
+        }
+      ],
+      [
+        "typed-primitives",
+        "integer-negative",
+        "PASS",
+        0,
+        {
+          "count": -7
+        }
+      ],
+      [
+        "typed-primitives",
+        "number-decimal",
+        "PASS",
+        0,
+        {
+          "ratio": 3.25
+        }
+      ],
+      [
+        "typed-primitives",
+        "number-integral",
+        "PASS",
+        0,
+        {
+          "ratio": 10
+        }
+      ],
+      [
+        "typed-primitives",
+        "string-numeric-text",
+        "PASS",
+        0,
+        {
+          "label": "123"
+        }
+      ],
+      [
+        "typed-primitives",
+        "string-boolean-text",
+        "PASS",
+        0,
+        {
+          "label": "true"
+        }
+      ],
+      [
+        "typed-primitives",
+        "string-null-text",
+        "PASS",
+        0,
+        {
+          "label": "null"
+        }
+      ],
+      [
+        "typed-primitives",
+        "string-leading-zero",
+        "PASS",
+        0,
+        {
+          "label": "007"
+        }
+      ],
+      [
+        "typed-primitives",
+        "string-decimal-id",
+        "PASS",
+        0,
+        {
+          "label": "1234567890.123456"
+        }
+      ],
+      [
+        "typed-primitives",
+        "mixed",
+        "PASS",
+        0,
+        {
+          "flag": true,
+          "count": 3,
+          "ratio": 0.5,
+          "label": "hello"
+        }
+      ],
+      [
+        "unions-and-nullables",
+        "nullable-int-value",
+        "PASS",
+        0,
+        {
+          "maybe_int": 5
+        }
+      ],
+      [
+        "unions-and-nullables",
+        "nullable-int-null",
+        "PASS",
+        0,
+        {
+          "maybe_int": null
+        }
+      ],
+      [
+        "unions-and-nullables",
+        "object-or-null-object",
+        "PASS",
+        0,
+        {
+          "obj_or_null": {
+            "a": 1
+          }
+        }
+      ],
+      [
+        "unions-and-nullables",
+        "object-or-null-null",
+        "PASS",
+        0,
+        {
+          "obj_or_null": null
+        }
+      ],
+      [
+        "unions-and-nullables",
+        "number-or-boolean-true",
+        "PASS",
+        0,
+        {
+          "num_or_bool": true
+        }
+      ],
+      [
+        "unions-and-nullables",
+        "number-or-boolean-number",
+        "PASS",
+        0,
+        {
+          "num_or_bool": 2.5
+        }
+      ],
+      [
+        "unions-and-nullables",
+        "int-or-string",
+        "PASS",
+        0,
+        {
+          "int_or_str": "42"
+        }
+      ],
+      [
+        "unions-and-nullables",
+        "type-array-number-boolean",
+        "PASS",
+        0,
+        {
+          "num_or_bool_list": true
+        }
+      ],
+      [
+        "unions-and-nullables",
+        "array-or-null-array",
+        "PASS",
+        0,
+        {
+          "arr_or_null": [
+            "a",
+            "b"
+          ]
+        }
+      ],
+      [
+        "unions-and-nullables",
+        "array-or-null-null",
+        "PASS",
+        0,
+        {
+          "arr_or_null": null
+        }
+      ],
+      [
+        "unions-and-nullables",
+        "nullable-number-value",
+        "PASS",
+        0,
+        {
+          "maybe_num": 2.5
+        }
+      ],
+      [
+        "unions-and-nullables",
+        "nullable-boolean-value",
+        "PASS",
+        0,
+        {
+          "maybe_bool": true
+        }
+      ],
+      [
+        "unions-and-nullables",
+        "integer-or-boolean-int",
+        "PASS",
+        0,
+        {
+          "int_or_bool": 7
+        }
+      ],
+      [
+        "unions-and-nullables",
+        "type-array-integer-boolean",
+        "PASS",
+        0,
+        {
+          "int_or_bool_list": 7
+        }
+      ],
+      [
+        "unions-and-nullables",
+        "type-array-array-object-array",
+        "PASS",
+        0,
+        {
+          "arr_or_obj_list": [
+            1
+          ]
+        }
+      ],
+      [
+        "unions-and-nullables",
+        "type-array-array-object-object",
+        "PASS",
+        0,
+        {
+          "arr_or_obj_list": {
+            "a": 1
+          }
+        }
+      ],
+      [
+        "unions-and-nullables",
+        "anyof-array-object-array",
+        "PASS",
+        0,
+        {
+          "arr_or_obj_any": [
+            1
+          ]
+        }
+      ],
+      [
+        "unions-and-nullables",
+        "anyof-array-object-object",
+        "PASS",
+        0,
+        {
+          "arr_or_obj_any": {
+            "a": 1
+          }
+        }
+      ],
+      [
+        "unions-and-nullables",
+        "type-array-integer-array-array",
+        "PASS",
+        0,
+        {
+          "int_or_arr_list": [
+            1
+          ]
+        }
+      ],
+      [
+        "unions-and-nullables",
+        "type-array-integer-array-integer",
+        "PASS",
+        0,
+        {
+          "int_or_arr_list": 42
+        }
+      ],
+      [
+        "unions-and-nullables",
+        "anyof-integer-array-array",
+        "PASS",
+        0,
+        {
+          "int_or_arr_any": [
+            1
+          ]
+        }
+      ],
+      [
+        "unions-and-nullables",
+        "anyof-integer-array-integer",
+        "PASS",
+        0,
+        {
+          "int_or_arr_any": 42
+        }
+      ]
+    ]
+  }
+}
