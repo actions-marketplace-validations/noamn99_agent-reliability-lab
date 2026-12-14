@@ -1,0 +1,1564 @@
+{
+  "arl": "0.3.1",
+  "platform": "Linux",
+  "python": "3.12.16",
+  "node": "v24.24.0",
+  "results": [
+    {
+      "client": "inspector@2.19.0",
+      "case": "number-control",
+      "schema": {
+        "type": "integer"
+      },
+      "input": {
+        "v": 7
+      },
+      "outcome": "preserved",
+      "exit": 0,
+      "call": {
+        "method": "tools/call",
+        "params": {
+          "name": "echo_raw",
+          "arguments": {
+            "v": 7
+          }
+        },
+        "jsonrpc": "2.0",
+        "id": 2
+      },
+      "command": [
+        "mcp-inspector",
+        "--cli",
+        "python",
+        "<repo>/arl/fixture_server.py",
+        "<tmp>/tools.json",
+        "<tmp>/capture.jsonl",
+        "--method",
+        "tools/call",
+        "--tool-name",
+        "echo_raw",
+        "--tool-args-json",
+        "{\"v\": 7}"
+      ],
+      "stderr_first_line": ""
+    },
+    {
+      "client": "inspector@2.19.0",
+      "case": "string-control",
+      "schema": {
+        "type": "string"
+      },
+      "input": {
+        "v": "01"
+      },
+      "outcome": "preserved",
+      "exit": 0,
+      "call": {
+        "method": "tools/call",
+        "params": {
+          "name": "echo_raw",
+          "arguments": {
+            "v": "01"
+          }
+        },
+        "jsonrpc": "2.0",
+        "id": 2
+      },
+      "command": [
+        "mcp-inspector",
+        "--cli",
+        "python",
+        "<repo>/arl/fixture_server.py",
+        "<tmp>/tools.json",
+        "<tmp>/capture.jsonl",
+        "--method",
+        "tools/call",
+        "--tool-name",
+        "echo_raw",
+        "--tool-args-json",
+        "{\"v\": \"01\"}"
+      ],
+      "stderr_first_line": ""
+    },
+    {
+      "client": "inspector@2.19.0",
+      "case": "unsafe-integer",
+      "schema": {
+        "type": "integer"
+      },
+      "input": {
+        "v": 9007199254740993
+      },
+      "outcome": "refused",
+      "exit": 1,
+      "call": null,
+      "command": [
+        "mcp-inspector",
+        "--cli",
+        "python",
+        "<repo>/arl/fixture_server.py",
+        "<tmp>/tools.json",
+        "<tmp>/capture.jsonl",
+        "--method",
+        "tools/call",
+        "--tool-name",
+        "echo_raw",
+        "--tool-args-json",
+        "{\"v\": 9007199254740993}"
+      ],
+      "stderr_first_line": "{\"error\":{\"code\":\"usage\",\"message\":\"Invalid --tool-args-json: the integer at \\\"v\\\" is too large to send exactly as a JSON number (beyond ±2^53 it would be silently rounded); quote it to send it as a string.\",\"cause\":\"the integer at \\\"v\\\" is too large to send exactly as a JSON number (beyond ±2^53 it would be silently rounded); quote it to send it as a string.\"}}"
+    },
+    {
+      "client": "inspector@2.19.0",
+      "case": "quoted-as-integer",
+      "schema": {
+        "type": "integer"
+      },
+      "input": {
+        "v": "9007199254740993"
+      },
+      "outcome": "changed",
+      "exit": 0,
+      "call": {
+        "method": "tools/call",
+        "params": {
+          "name": "echo_raw",
+          "arguments": {
+            "v": 9007199254740992
+          }
+        },
+        "jsonrpc": "2.0",
+        "id": 2
+      },
+      "command": [
+        "mcp-inspector",
+        "--cli",
+        "python",
+        "<repo>/arl/fixture_server.py",
+        "<tmp>/tools.json",
+        "<tmp>/capture.jsonl",
+        "--method",
+        "tools/call",
+        "--tool-name",
+        "echo_raw",
+        "--tool-args-json",
+        "{\"v\": \"9007199254740993\"}"
+      ],
+      "stderr_first_line": ""
+    },
+    {
+      "client": "inspector@2.19.0",
+      "case": "quoted-as-string",
+      "schema": {
+        "type": "string"
+      },
+      "input": {
+        "v": "9007199254740993"
+      },
+      "outcome": "preserved",
+      "exit": 0,
+      "call": {
+        "method": "tools/call",
+        "params": {
+          "name": "echo_raw",
+          "arguments": {
+            "v": "9007199254740993"
+          }
+        },
+        "jsonrpc": "2.0",
+        "id": 2
+      },
+      "command": [
+        "mcp-inspector",
+        "--cli",
+        "python",
+        "<repo>/arl/fixture_server.py",
+        "<tmp>/tools.json",
+        "<tmp>/capture.jsonl",
+        "--method",
+        "tools/call",
+        "--tool-name",
+        "echo_raw",
+        "--tool-args-json",
+        "{\"v\": \"9007199254740993\"}"
+      ],
+      "stderr_first_line": ""
+    },
+    {
+      "client": "inspector@2.19.0",
+      "case": "quoted-as-union",
+      "schema": {
+        "type": [
+          "integer",
+          "string"
+        ]
+      },
+      "input": {
+        "v": "9007199254740993"
+      },
+      "outcome": "preserved",
+      "exit": 0,
+      "call": {
+        "method": "tools/call",
+        "params": {
+          "name": "echo_raw",
+          "arguments": {
+            "v": "9007199254740993"
+          }
+        },
+        "jsonrpc": "2.0",
+        "id": 2
+      },
+      "command": [
+        "mcp-inspector",
+        "--cli",
+        "python",
+        "<repo>/arl/fixture_server.py",
+        "<tmp>/tools.json",
+        "<tmp>/capture.jsonl",
+        "--method",
+        "tools/call",
+        "--tool-name",
+        "echo_raw",
+        "--tool-args-json",
+        "{\"v\": \"9007199254740993\"}"
+      ],
+      "stderr_first_line": ""
+    },
+    {
+      "client": "inspector@2.19.0",
+      "case": "leading-zero",
+      "schema": {
+        "type": "integer"
+      },
+      "input": {
+        "v": "01"
+      },
+      "outcome": "changed",
+      "exit": 0,
+      "call": {
+        "method": "tools/call",
+        "params": {
+          "name": "echo_raw",
+          "arguments": {
+            "v": 1
+          }
+        },
+        "jsonrpc": "2.0",
+        "id": 2
+      },
+      "command": [
+        "mcp-inspector",
+        "--cli",
+        "python",
+        "<repo>/arl/fixture_server.py",
+        "<tmp>/tools.json",
+        "<tmp>/capture.jsonl",
+        "--method",
+        "tools/call",
+        "--tool-name",
+        "echo_raw",
+        "--tool-args-json",
+        "{\"v\": \"01\"}"
+      ],
+      "stderr_first_line": ""
+    },
+    {
+      "client": "inspector@2.19.0",
+      "case": "boolean",
+      "schema": {
+        "type": "boolean"
+      },
+      "input": {
+        "v": "yes"
+      },
+      "outcome": "changed",
+      "exit": 0,
+      "call": {
+        "method": "tools/call",
+        "params": {
+          "name": "echo_raw",
+          "arguments": {
+            "v": false
+          }
+        },
+        "jsonrpc": "2.0",
+        "id": 2
+      },
+      "command": [
+        "mcp-inspector",
+        "--cli",
+        "python",
+        "<repo>/arl/fixture_server.py",
+        "<tmp>/tools.json",
+        "<tmp>/capture.jsonl",
+        "--method",
+        "tools/call",
+        "--tool-name",
+        "echo_raw",
+        "--tool-args-json",
+        "{\"v\": \"yes\"}"
+      ],
+      "stderr_first_line": ""
+    },
+    {
+      "client": "inspector@2.19.0",
+      "case": "invalid-integer",
+      "schema": {
+        "type": "integer"
+      },
+      "input": {
+        "v": "abc"
+      },
+      "outcome": "changed",
+      "exit": 0,
+      "call": {
+        "method": "tools/call",
+        "params": {
+          "name": "echo_raw",
+          "arguments": {
+            "v": null
+          }
+        },
+        "jsonrpc": "2.0",
+        "id": 2
+      },
+      "command": [
+        "mcp-inspector",
+        "--cli",
+        "python",
+        "<repo>/arl/fixture_server.py",
+        "<tmp>/tools.json",
+        "<tmp>/capture.jsonl",
+        "--method",
+        "tools/call",
+        "--tool-name",
+        "echo_raw",
+        "--tool-args-json",
+        "{\"v\": \"abc\"}"
+      ],
+      "stderr_first_line": ""
+    },
+    {
+      "client": "inspector@2.19.0",
+      "case": "nullable-anyOf",
+      "schema": {
+        "anyOf": [
+          {
+            "type": "integer"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "input": {
+        "v": "abc"
+      },
+      "outcome": "changed",
+      "exit": 0,
+      "call": {
+        "method": "tools/call",
+        "params": {
+          "name": "echo_raw",
+          "arguments": {
+            "v": null
+          }
+        },
+        "jsonrpc": "2.0",
+        "id": 2
+      },
+      "command": [
+        "mcp-inspector",
+        "--cli",
+        "python",
+        "<repo>/arl/fixture_server.py",
+        "<tmp>/tools.json",
+        "<tmp>/capture.jsonl",
+        "--method",
+        "tools/call",
+        "--tool-name",
+        "echo_raw",
+        "--tool-args-json",
+        "{\"v\": \"abc\"}"
+      ],
+      "stderr_first_line": ""
+    },
+    {
+      "client": "inspector@2.19.0",
+      "case": "nullable-type-list",
+      "schema": {
+        "type": [
+          "integer",
+          "null"
+        ]
+      },
+      "input": {
+        "v": "abc"
+      },
+      "outcome": "changed",
+      "exit": 0,
+      "call": {
+        "method": "tools/call",
+        "params": {
+          "name": "echo_raw",
+          "arguments": {
+            "v": null
+          }
+        },
+        "jsonrpc": "2.0",
+        "id": 2
+      },
+      "command": [
+        "mcp-inspector",
+        "--cli",
+        "python",
+        "<repo>/arl/fixture_server.py",
+        "<tmp>/tools.json",
+        "<tmp>/capture.jsonl",
+        "--method",
+        "tools/call",
+        "--tool-name",
+        "echo_raw",
+        "--tool-args-json",
+        "{\"v\": \"abc\"}"
+      ],
+      "stderr_first_line": ""
+    },
+    {
+      "client": "inspector@2.19.0",
+      "case": "nullable-oneOf",
+      "schema": {
+        "oneOf": [
+          {
+            "type": "integer"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "input": {
+        "v": "abc"
+      },
+      "outcome": "preserved",
+      "exit": 0,
+      "call": {
+        "method": "tools/call",
+        "params": {
+          "name": "echo_raw",
+          "arguments": {
+            "v": "abc"
+          }
+        },
+        "jsonrpc": "2.0",
+        "id": 2
+      },
+      "command": [
+        "mcp-inspector",
+        "--cli",
+        "python",
+        "<repo>/arl/fixture_server.py",
+        "<tmp>/tools.json",
+        "<tmp>/capture.jsonl",
+        "--method",
+        "tools/call",
+        "--tool-name",
+        "echo_raw",
+        "--tool-args-json",
+        "{\"v\": \"abc\"}"
+      ],
+      "stderr_first_line": ""
+    },
+    {
+      "client": "inspector@2.19.0",
+      "case": "null-control",
+      "schema": {
+        "anyOf": [
+          {
+            "type": "integer"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "input": {
+        "v": null
+      },
+      "outcome": "preserved",
+      "exit": 0,
+      "call": {
+        "method": "tools/call",
+        "params": {
+          "name": "echo_raw",
+          "arguments": {
+            "v": null
+          }
+        },
+        "jsonrpc": "2.0",
+        "id": 2
+      },
+      "command": [
+        "mcp-inspector",
+        "--cli",
+        "python",
+        "<repo>/arl/fixture_server.py",
+        "<tmp>/tools.json",
+        "<tmp>/capture.jsonl",
+        "--method",
+        "tools/call",
+        "--tool-name",
+        "echo_raw",
+        "--tool-args-json",
+        "{\"v\": null}"
+      ],
+      "stderr_first_line": ""
+    },
+    {
+      "client": "mcporter@0.18.0",
+      "case": "number-control",
+      "schema": {
+        "type": "integer"
+      },
+      "input": {
+        "v": 7
+      },
+      "outcome": "preserved",
+      "exit": 0,
+      "call": {
+        "method": "tools/call",
+        "params": {
+          "name": "echo_raw",
+          "arguments": {
+            "v": 7
+          }
+        },
+        "jsonrpc": "2.0",
+        "id": 1
+      },
+      "command": [
+        "mcporter",
+        "call",
+        "--stdio",
+        "python",
+        "--stdio-arg",
+        "<repo>/arl/fixture_server.py",
+        "--stdio-arg",
+        "<tmp>/tools.json",
+        "--stdio-arg",
+        "<tmp>/capture.jsonl",
+        "echo_raw",
+        "--args",
+        "{\"v\": 7}",
+        "--output",
+        "json"
+      ],
+      "stderr_first_line": ""
+    },
+    {
+      "client": "mcporter@0.18.0",
+      "case": "string-control",
+      "schema": {
+        "type": "string"
+      },
+      "input": {
+        "v": "01"
+      },
+      "outcome": "preserved",
+      "exit": 0,
+      "call": {
+        "method": "tools/call",
+        "params": {
+          "name": "echo_raw",
+          "arguments": {
+            "v": "01"
+          }
+        },
+        "jsonrpc": "2.0",
+        "id": 1
+      },
+      "command": [
+        "mcporter",
+        "call",
+        "--stdio",
+        "python",
+        "--stdio-arg",
+        "<repo>/arl/fixture_server.py",
+        "--stdio-arg",
+        "<tmp>/tools.json",
+        "--stdio-arg",
+        "<tmp>/capture.jsonl",
+        "echo_raw",
+        "--args",
+        "{\"v\": \"01\"}",
+        "--output",
+        "json"
+      ],
+      "stderr_first_line": ""
+    },
+    {
+      "client": "mcporter@0.18.0",
+      "case": "unsafe-integer",
+      "schema": {
+        "type": "integer"
+      },
+      "input": {
+        "v": 9007199254740993
+      },
+      "outcome": "refused",
+      "exit": 1,
+      "call": null,
+      "command": [
+        "mcporter",
+        "call",
+        "--stdio",
+        "python",
+        "--stdio-arg",
+        "<repo>/arl/fixture_server.py",
+        "--stdio-arg",
+        "<tmp>/tools.json",
+        "--stdio-arg",
+        "<tmp>/capture.jsonl",
+        "echo_raw",
+        "--args",
+        "{\"v\": 9007199254740993}",
+        "--output",
+        "json"
+      ],
+      "stderr_first_line": "[mcporter] Unable to parse --args: Unsupported numeric precision. Use JSON strings for large integers or exact decimal values."
+    },
+    {
+      "client": "mcporter@0.18.0",
+      "case": "quoted-as-integer",
+      "schema": {
+        "type": "integer"
+      },
+      "input": {
+        "v": "9007199254740993"
+      },
+      "outcome": "preserved",
+      "exit": 0,
+      "call": {
+        "method": "tools/call",
+        "params": {
+          "name": "echo_raw",
+          "arguments": {
+            "v": "9007199254740993"
+          }
+        },
+        "jsonrpc": "2.0",
+        "id": 1
+      },
+      "command": [
+        "mcporter",
+        "call",
+        "--stdio",
+        "python",
+        "--stdio-arg",
+        "<repo>/arl/fixture_server.py",
+        "--stdio-arg",
+        "<tmp>/tools.json",
+        "--stdio-arg",
+        "<tmp>/capture.jsonl",
+        "echo_raw",
+        "--args",
+        "{\"v\": \"9007199254740993\"}",
+        "--output",
+        "json"
+      ],
+      "stderr_first_line": ""
+    },
+    {
+      "client": "mcporter@0.18.0",
+      "case": "quoted-as-string",
+      "schema": {
+        "type": "string"
+      },
+      "input": {
+        "v": "9007199254740993"
+      },
+      "outcome": "preserved",
+      "exit": 0,
+      "call": {
+        "method": "tools/call",
+        "params": {
+          "name": "echo_raw",
+          "arguments": {
+            "v": "9007199254740993"
+          }
+        },
+        "jsonrpc": "2.0",
+        "id": 1
+      },
+      "command": [
+        "mcporter",
+        "call",
+        "--stdio",
+        "python",
+        "--stdio-arg",
+        "<repo>/arl/fixture_server.py",
+        "--stdio-arg",
+        "<tmp>/tools.json",
+        "--stdio-arg",
+        "<tmp>/capture.jsonl",
+        "echo_raw",
+        "--args",
+        "{\"v\": \"9007199254740993\"}",
+        "--output",
+        "json"
+      ],
+      "stderr_first_line": ""
+    },
+    {
+      "client": "mcporter@0.18.0",
+      "case": "quoted-as-union",
+      "schema": {
+        "type": [
+          "integer",
+          "string"
+        ]
+      },
+      "input": {
+        "v": "9007199254740993"
+      },
+      "outcome": "preserved",
+      "exit": 0,
+      "call": {
+        "method": "tools/call",
+        "params": {
+          "name": "echo_raw",
+          "arguments": {
+            "v": "9007199254740993"
+          }
+        },
+        "jsonrpc": "2.0",
+        "id": 1
+      },
+      "command": [
+        "mcporter",
+        "call",
+        "--stdio",
+        "python",
+        "--stdio-arg",
+        "<repo>/arl/fixture_server.py",
+        "--stdio-arg",
+        "<tmp>/tools.json",
+        "--stdio-arg",
+        "<tmp>/capture.jsonl",
+        "echo_raw",
+        "--args",
+        "{\"v\": \"9007199254740993\"}",
+        "--output",
+        "json"
+      ],
+      "stderr_first_line": ""
+    },
+    {
+      "client": "mcporter@0.18.0",
+      "case": "leading-zero",
+      "schema": {
+        "type": "integer"
+      },
+      "input": {
+        "v": "01"
+      },
+      "outcome": "preserved",
+      "exit": 0,
+      "call": {
+        "method": "tools/call",
+        "params": {
+          "name": "echo_raw",
+          "arguments": {
+            "v": "01"
+          }
+        },
+        "jsonrpc": "2.0",
+        "id": 1
+      },
+      "command": [
+        "mcporter",
+        "call",
+        "--stdio",
+        "python",
+        "--stdio-arg",
+        "<repo>/arl/fixture_server.py",
+        "--stdio-arg",
+        "<tmp>/tools.json",
+        "--stdio-arg",
+        "<tmp>/capture.jsonl",
+        "echo_raw",
+        "--args",
+        "{\"v\": \"01\"}",
+        "--output",
+        "json"
+      ],
+      "stderr_first_line": ""
+    },
+    {
+      "client": "mcporter@0.18.0",
+      "case": "boolean",
+      "schema": {
+        "type": "boolean"
+      },
+      "input": {
+        "v": "yes"
+      },
+      "outcome": "preserved",
+      "exit": 0,
+      "call": {
+        "method": "tools/call",
+        "params": {
+          "name": "echo_raw",
+          "arguments": {
+            "v": "yes"
+          }
+        },
+        "jsonrpc": "2.0",
+        "id": 1
+      },
+      "command": [
+        "mcporter",
+        "call",
+        "--stdio",
+        "python",
+        "--stdio-arg",
+        "<repo>/arl/fixture_server.py",
+        "--stdio-arg",
+        "<tmp>/tools.json",
+        "--stdio-arg",
+        "<tmp>/capture.jsonl",
+        "echo_raw",
+        "--args",
+        "{\"v\": \"yes\"}",
+        "--output",
+        "json"
+      ],
+      "stderr_first_line": ""
+    },
+    {
+      "client": "mcporter@0.18.0",
+      "case": "invalid-integer",
+      "schema": {
+        "type": "integer"
+      },
+      "input": {
+        "v": "abc"
+      },
+      "outcome": "preserved",
+      "exit": 0,
+      "call": {
+        "method": "tools/call",
+        "params": {
+          "name": "echo_raw",
+          "arguments": {
+            "v": "abc"
+          }
+        },
+        "jsonrpc": "2.0",
+        "id": 1
+      },
+      "command": [
+        "mcporter",
+        "call",
+        "--stdio",
+        "python",
+        "--stdio-arg",
+        "<repo>/arl/fixture_server.py",
+        "--stdio-arg",
+        "<tmp>/tools.json",
+        "--stdio-arg",
+        "<tmp>/capture.jsonl",
+        "echo_raw",
+        "--args",
+        "{\"v\": \"abc\"}",
+        "--output",
+        "json"
+      ],
+      "stderr_first_line": ""
+    },
+    {
+      "client": "mcporter@0.18.0",
+      "case": "nullable-anyOf",
+      "schema": {
+        "anyOf": [
+          {
+            "type": "integer"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "input": {
+        "v": "abc"
+      },
+      "outcome": "preserved",
+      "exit": 0,
+      "call": {
+        "method": "tools/call",
+        "params": {
+          "name": "echo_raw",
+          "arguments": {
+            "v": "abc"
+          }
+        },
+        "jsonrpc": "2.0",
+        "id": 1
+      },
+      "command": [
+        "mcporter",
+        "call",
+        "--stdio",
+        "python",
+        "--stdio-arg",
+        "<repo>/arl/fixture_server.py",
+        "--stdio-arg",
+        "<tmp>/tools.json",
+        "--stdio-arg",
+        "<tmp>/capture.jsonl",
+        "echo_raw",
+        "--args",
+        "{\"v\": \"abc\"}",
+        "--output",
+        "json"
+      ],
+      "stderr_first_line": ""
+    },
+    {
+      "client": "mcporter@0.18.0",
+      "case": "nullable-type-list",
+      "schema": {
+        "type": [
+          "integer",
+          "null"
+        ]
+      },
+      "input": {
+        "v": "abc"
+      },
+      "outcome": "preserved",
+      "exit": 0,
+      "call": {
+        "method": "tools/call",
+        "params": {
+          "name": "echo_raw",
+          "arguments": {
+            "v": "abc"
+          }
+        },
+        "jsonrpc": "2.0",
+        "id": 1
+      },
+      "command": [
+        "mcporter",
+        "call",
+        "--stdio",
+        "python",
+        "--stdio-arg",
+        "<repo>/arl/fixture_server.py",
+        "--stdio-arg",
+        "<tmp>/tools.json",
+        "--stdio-arg",
+        "<tmp>/capture.jsonl",
+        "echo_raw",
+        "--args",
+        "{\"v\": \"abc\"}",
+        "--output",
+        "json"
+      ],
+      "stderr_first_line": ""
+    },
+    {
+      "client": "mcporter@0.18.0",
+      "case": "nullable-oneOf",
+      "schema": {
+        "oneOf": [
+          {
+            "type": "integer"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "input": {
+        "v": "abc"
+      },
+      "outcome": "preserved",
+      "exit": 0,
+      "call": {
+        "method": "tools/call",
+        "params": {
+          "name": "echo_raw",
+          "arguments": {
+            "v": "abc"
+          }
+        },
+        "jsonrpc": "2.0",
+        "id": 1
+      },
+      "command": [
+        "mcporter",
+        "call",
+        "--stdio",
+        "python",
+        "--stdio-arg",
+        "<repo>/arl/fixture_server.py",
+        "--stdio-arg",
+        "<tmp>/tools.json",
+        "--stdio-arg",
+        "<tmp>/capture.jsonl",
+        "echo_raw",
+        "--args",
+        "{\"v\": \"abc\"}",
+        "--output",
+        "json"
+      ],
+      "stderr_first_line": ""
+    },
+    {
+      "client": "mcporter@0.18.0",
+      "case": "null-control",
+      "schema": {
+        "anyOf": [
+          {
+            "type": "integer"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "input": {
+        "v": null
+      },
+      "outcome": "preserved",
+      "exit": 0,
+      "call": {
+        "method": "tools/call",
+        "params": {
+          "name": "echo_raw",
+          "arguments": {
+            "v": null
+          }
+        },
+        "jsonrpc": "2.0",
+        "id": 1
+      },
+      "command": [
+        "mcporter",
+        "call",
+        "--stdio",
+        "python",
+        "--stdio-arg",
+        "<repo>/arl/fixture_server.py",
+        "--stdio-arg",
+        "<tmp>/tools.json",
+        "--stdio-arg",
+        "<tmp>/capture.jsonl",
+        "echo_raw",
+        "--args",
+        "{\"v\": null}",
+        "--output",
+        "json"
+      ],
+      "stderr_first_line": ""
+    },
+    {
+      "client": "fastmcp@4.2.9",
+      "case": "number-control",
+      "schema": {
+        "type": "integer"
+      },
+      "input": {
+        "v": 7
+      },
+      "outcome": "preserved",
+      "exit": 0,
+      "call": {
+        "jsonrpc": "2.0",
+        "id": 4,
+        "method": "tools/call",
+        "params": {
+          "name": "echo_raw",
+          "arguments": {
+            "v": 7
+          },
+          "_meta": {
+            "progressToken": 4
+          }
+        }
+      },
+      "command": [
+        "fastmcp",
+        "call",
+        "<tmp>/mcp.json",
+        "echo_raw",
+        "--input-json",
+        "{\"v\": 7}",
+        "--json"
+      ],
+      "stderr_first_line": ""
+    },
+    {
+      "client": "fastmcp@4.2.9",
+      "case": "string-control",
+      "schema": {
+        "type": "string"
+      },
+      "input": {
+        "v": "01"
+      },
+      "outcome": "preserved",
+      "exit": 0,
+      "call": {
+        "jsonrpc": "2.0",
+        "id": 4,
+        "method": "tools/call",
+        "params": {
+          "name": "echo_raw",
+          "arguments": {
+            "v": "01"
+          },
+          "_meta": {
+            "progressToken": 4
+          }
+        }
+      },
+      "command": [
+        "fastmcp",
+        "call",
+        "<tmp>/mcp.json",
+        "echo_raw",
+        "--input-json",
+        "{\"v\": \"01\"}",
+        "--json"
+      ],
+      "stderr_first_line": ""
+    },
+    {
+      "client": "fastmcp@4.2.9",
+      "case": "unsafe-integer",
+      "schema": {
+        "type": "integer"
+      },
+      "input": {
+        "v": 9007199254740993
+      },
+      "outcome": "preserved",
+      "exit": 0,
+      "call": {
+        "jsonrpc": "2.0",
+        "id": 4,
+        "method": "tools/call",
+        "params": {
+          "name": "echo_raw",
+          "arguments": {
+            "v": 9007199254740993
+          },
+          "_meta": {
+            "progressToken": 4
+          }
+        }
+      },
+      "command": [
+        "fastmcp",
+        "call",
+        "<tmp>/mcp.json",
+        "echo_raw",
+        "--input-json",
+        "{\"v\": 9007199254740993}",
+        "--json"
+      ],
+      "stderr_first_line": ""
+    },
+    {
+      "client": "fastmcp@4.2.9",
+      "case": "quoted-as-integer",
+      "schema": {
+        "type": "integer"
+      },
+      "input": {
+        "v": "9007199254740993"
+      },
+      "outcome": "preserved",
+      "exit": 0,
+      "call": {
+        "jsonrpc": "2.0",
+        "id": 4,
+        "method": "tools/call",
+        "params": {
+          "name": "echo_raw",
+          "arguments": {
+            "v": "9007199254740993"
+          },
+          "_meta": {
+            "progressToken": 4
+          }
+        }
+      },
+      "command": [
+        "fastmcp",
+        "call",
+        "<tmp>/mcp.json",
+        "echo_raw",
+        "--input-json",
+        "{\"v\": \"9007199254740993\"}",
+        "--json"
+      ],
+      "stderr_first_line": ""
+    },
+    {
+      "client": "fastmcp@4.2.9",
+      "case": "quoted-as-string",
+      "schema": {
+        "type": "string"
+      },
+      "input": {
+        "v": "9007199254740993"
+      },
+      "outcome": "preserved",
+      "exit": 0,
+      "call": {
+        "jsonrpc": "2.0",
+        "id": 4,
+        "method": "tools/call",
+        "params": {
+          "name": "echo_raw",
+          "arguments": {
+            "v": "9007199254740993"
+          },
+          "_meta": {
+            "progressToken": 4
+          }
+        }
+      },
+      "command": [
+        "fastmcp",
+        "call",
+        "<tmp>/mcp.json",
+        "echo_raw",
+        "--input-json",
+        "{\"v\": \"9007199254740993\"}",
+        "--json"
+      ],
+      "stderr_first_line": ""
+    },
+    {
+      "client": "fastmcp@4.2.9",
+      "case": "quoted-as-union",
+      "schema": {
+        "type": [
+          "integer",
+          "string"
+        ]
+      },
+      "input": {
+        "v": "9007199254740993"
+      },
+      "outcome": "preserved",
+      "exit": 0,
+      "call": {
+        "jsonrpc": "2.0",
+        "id": 4,
+        "method": "tools/call",
+        "params": {
+          "name": "echo_raw",
+          "arguments": {
+            "v": "9007199254740993"
+          },
+          "_meta": {
+            "progressToken": 4
+          }
+        }
+      },
+      "command": [
+        "fastmcp",
+        "call",
+        "<tmp>/mcp.json",
+        "echo_raw",
+        "--input-json",
+        "{\"v\": \"9007199254740993\"}",
+        "--json"
+      ],
+      "stderr_first_line": ""
+    },
+    {
+      "client": "fastmcp@4.2.9",
+      "case": "leading-zero",
+      "schema": {
+        "type": "integer"
+      },
+      "input": {
+        "v": "01"
+      },
+      "outcome": "preserved",
+      "exit": 0,
+      "call": {
+        "jsonrpc": "2.0",
+        "id": 4,
+        "method": "tools/call",
+        "params": {
+          "name": "echo_raw",
+          "arguments": {
+            "v": "01"
+          },
+          "_meta": {
+            "progressToken": 4
+          }
+        }
+      },
+      "command": [
+        "fastmcp",
+        "call",
+        "<tmp>/mcp.json",
+        "echo_raw",
+        "--input-json",
+        "{\"v\": \"01\"}",
+        "--json"
+      ],
+      "stderr_first_line": ""
+    },
+    {
+      "client": "fastmcp@4.2.9",
+      "case": "boolean",
+      "schema": {
+        "type": "boolean"
+      },
+      "input": {
+        "v": "yes"
+      },
+      "outcome": "preserved",
+      "exit": 0,
+      "call": {
+        "jsonrpc": "2.0",
+        "id": 4,
+        "method": "tools/call",
+        "params": {
+          "name": "echo_raw",
+          "arguments": {
+            "v": "yes"
+          },
+          "_meta": {
+            "progressToken": 4
+          }
+        }
+      },
+      "command": [
+        "fastmcp",
+        "call",
+        "<tmp>/mcp.json",
+        "echo_raw",
+        "--input-json",
+        "{\"v\": \"yes\"}",
+        "--json"
+      ],
+      "stderr_first_line": ""
+    },
+    {
+      "client": "fastmcp@4.2.9",
+      "case": "invalid-integer",
+      "schema": {
+        "type": "integer"
+      },
+      "input": {
+        "v": "abc"
+      },
+      "outcome": "preserved",
+      "exit": 0,
+      "call": {
+        "jsonrpc": "2.0",
+        "id": 4,
+        "method": "tools/call",
+        "params": {
+          "name": "echo_raw",
+          "arguments": {
+            "v": "abc"
+          },
+          "_meta": {
+            "progressToken": 4
+          }
+        }
+      },
+      "command": [
+        "fastmcp",
+        "call",
+        "<tmp>/mcp.json",
+        "echo_raw",
+        "--input-json",
+        "{\"v\": \"abc\"}",
+        "--json"
+      ],
+      "stderr_first_line": ""
+    },
+    {
+      "client": "fastmcp@4.2.9",
+      "case": "nullable-anyOf",
+      "schema": {
+        "anyOf": [
+          {
+            "type": "integer"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "input": {
+        "v": "abc"
+      },
+      "outcome": "preserved",
+      "exit": 0,
+      "call": {
+        "jsonrpc": "2.0",
+        "id": 4,
+        "method": "tools/call",
+        "params": {
+          "name": "echo_raw",
+          "arguments": {
+            "v": "abc"
+          },
+          "_meta": {
+            "progressToken": 4
+          }
+        }
+      },
+      "command": [
+        "fastmcp",
+        "call",
+        "<tmp>/mcp.json",
+        "echo_raw",
+        "--input-json",
+        "{\"v\": \"abc\"}",
+        "--json"
+      ],
+      "stderr_first_line": ""
+    },
+    {
+      "client": "fastmcp@4.2.9",
+      "case": "nullable-type-list",
+      "schema": {
+        "type": [
+          "integer",
+          "null"
+        ]
+      },
+      "input": {
+        "v": "abc"
+      },
+      "outcome": "preserved",
+      "exit": 0,
+      "call": {
+        "jsonrpc": "2.0",
+        "id": 4,
+        "method": "tools/call",
+        "params": {
+          "name": "echo_raw",
+          "arguments": {
+            "v": "abc"
+          },
+          "_meta": {
+            "progressToken": 4
+          }
+        }
+      },
+      "command": [
+        "fastmcp",
+        "call",
+        "<tmp>/mcp.json",
+        "echo_raw",
+        "--input-json",
+        "{\"v\": \"abc\"}",
+        "--json"
+      ],
+      "stderr_first_line": ""
+    },
+    {
+      "client": "fastmcp@4.2.9",
+      "case": "nullable-oneOf",
+      "schema": {
+        "oneOf": [
+          {
+            "type": "integer"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "input": {
+        "v": "abc"
+      },
+      "outcome": "preserved",
+      "exit": 0,
+      "call": {
+        "jsonrpc": "2.0",
+        "id": 4,
+        "method": "tools/call",
+        "params": {
+          "name": "echo_raw",
+          "arguments": {
+            "v": "abc"
+          },
+          "_meta": {
+            "progressToken": 4
+          }
+        }
+      },
+      "command": [
+        "fastmcp",
+        "call",
+        "<tmp>/mcp.json",
+        "echo_raw",
+        "--input-json",
+        "{\"v\": \"abc\"}",
+        "--json"
+      ],
+      "stderr_first_line": ""
+    },
+    {
+      "client": "fastmcp@4.2.9",
+      "case": "null-control",
+      "schema": {
+        "anyOf": [
+          {
+            "type": "integer"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "input": {
+        "v": null
+      },
+      "outcome": "preserved",
+      "exit": 0,
+      "call": {
+        "jsonrpc": "2.0",
+        "id": 4,
+        "method": "tools/call",
+        "params": {
+          "name": "echo_raw",
+          "arguments": {
+            "v": null
+          },
+          "_meta": {
+            "progressToken": 4
+          }
+        }
+      },
+      "command": [
+        "fastmcp",
+        "call",
+        "<tmp>/mcp.json",
+        "echo_raw",
+        "--input-json",
+        "{\"v\": null}",
+        "--json"
+      ],
+      "stderr_first_line": ""
+    }
+  ]
+}
