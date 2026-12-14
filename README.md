@@ -186,6 +186,11 @@ These cases are separate from the matrix totals.
 
 ### Pull request comparisons
 
+**MCPorter sent the discarded value.** In 0.18.0, `--tags=blue --no-coerce --tags=red` sent
+`["blue"]` and exited successfully. With the [proposed fix](https://github.com/openclaw/mcporter/pull/554),
+the tool received `"red"`, just as it did with the replacement alone.
+[Replay the eight calls](validation/mcporter-554.md) and check the 71 other cases that stayed unchanged.
+
 Two separate FastMCP builds were compared with 4.2.9 on the same 71 cases. These builds are excluded from the release totals.
 
 - [#6932](https://github.com/PrefectHQ/fastmcp/pull/6932) at `4c31863` passed the six previously failing
