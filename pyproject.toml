@@ -31,7 +31,7 @@ build-backend = "setuptools.build_meta"
 packages = ["arl"]
 
 [tool.setuptools.package-data]
-arl = ["data/*.json"]
+arl = ["data/*.json", "web/*.js", "web/*.css", "web/*.html"]
 
 [project.urls]
 Homepage = "https://github.com/noamn99/agent-reliability-lab"

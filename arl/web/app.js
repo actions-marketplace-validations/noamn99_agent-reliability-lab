@@ -1,0 +1,240 @@
+(() => {
+  "use strict";
+  const byId = id => document.getElementById(id);
+  const bundle = JSON.parse(byId("data").textContent);
+  const { clients, source } = bundle.evidence;
+  const schema = byId("schema"), target = byId("target"), example = byId("example");
+  const findings = byId("findings"), status = byId("status"), counts = byId("counts");
+  const maxBytes = 2 * 1024 * 1024;
+  const limitMessage = "Use JSON up to 2 MiB or run the CLI for larger inputs.";
+  const names = { fastmcp: "FastMCP Python", "fastmcp-ts": "FastMCP TypeScript",
+    inspector: "MCP Inspector", mcporter: "mcporter" };
+  const display = (client, version) => (names[client] || client) + " " + version;
+  const examples = {
+    codes: { code: { type: ["string", "integer"] } },
+    fixed: { code: { anyOf: [{ type: "string" }, { type: "integer" }] } },
+    ref: { options: { $ref: "#/$defs/Options" } },
+    boolean: { value: true },
+    clean: { code: { type: "string" } }
+  };
+  const count = (n, noun) => n + " " + noun + (n === 1 ? "" : "s");
+  const capitalize = s => s[0].toUpperCase() + s.slice(1);
+  let revision = 0;
+  function element(tag, text, cls) {
+    const node = document.createElement(tag);
+    if (cls) node.className = cls;
+    if (text !== undefined) node.textContent = text;
+    return node;
+  }
+  function button(text, fn) {
+    const node = element("button", text, "tryfix");
+    node.type = "button";
+    node.addEventListener("click", fn);
+    return node;
+  }
+  function collapsible(label) {
+    const box = element("details", undefined, "more");
+    box.append(element("summary", label));
+    return box;
+  }
+  function badge(text = "", cls = "") {
+    status.textContent = text;
+    status.className = cls;
+  }
+  function message(title, text, cls) {
+    const box = element("div", undefined, "message " + cls);
+    box.append(element("strong", title), element("p", text));
+    findings.replaceChildren(box);
+    return box;
+  }
+  function parameters(data) {
+    if (data && typeof data === "object" && !Array.isArray(data)) {
+      if ("inputSchema" in data) return [data];
+      if (data.type === "object" && !("tools" in data) && !("result" in data))
+        return [{ name: "tool", inputSchema: data }];
+    }
+    return data;
+  }
+
+  // Only measured identifiers go into links. All pasted content remains text.
+  function record(client, version, item) {
+    const block = element("div", undefined, "record");
+    block.append(element("strong", display(client, version) + " · Recorded example"));
+    const values = element("div", undefined, "values");
+    function column(label, value) {
+      const col = element("div");
+      col.append(element("span", label, "label"), element("code", value, "value"));
+      return col;
+    }
+    const sent = bundle.evidence.cases[item.case].outcomes[client][version].sent_call;
+    values.append(column("Expected", item.expected_text), element("span", "→"),
+      column("Server received", sent ? item.received_text : "No call"));
+    const link = element("a", "Inspect recording →");
+    const id = ["r", client, version, ...item.case.split("/")].join("-").replaceAll(".", "_");
+    link.href = "index.html#" + encodeURIComponent(id);
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    block.append(values, link);
+    return block;
+  }
+  function renderFinding(f, index) {
+    const card = element("details", undefined, "card");
+    const summary = element("summary");
+    const tags = element("span", undefined, "tagline");
+    tags.append(element("span", capitalize(f.severity) + " · " + f.rule, f.severity),
+      element("code", f.tool + "." + f.parameter));
+    summary.append(tags, document.createTextNode(f.title));
+    card.append(summary);
+    const content = element("div", undefined, "content");
+    content.append(element("p", f.summary));
+    const records = f.affected.flatMap(a => a.cases.map(item => [a.client, a.version, item]));
+    // Prefer the leading-zero example when both directions of conversion were measured.
+    const demo = records.findIndex(r => r[2].case.endsWith("/integer-text-first"));
+    if (demo > 0) records.unshift(records.splice(demo, 1)[0]);
+    content.append(record(...records.shift()));
+    if (records.length) {
+      const rest = collapsible("Show " + count(records.length, "more recording"));
+      rest.addEventListener("toggle", () => {
+        if (rest.open && rest.childElementCount === 1)
+          for (const row of records) rest.append(record(...row));
+      });
+      content.append(rest);
+    }
+    content.append(element("p", "Suggested change", "advice"), element("p", f.recommendation));
+    if (f.fix_verification)
+      content.append(element("p", capitalize(f.fix_verification.split(" (")[0]) + ".", "note"));
+    if (example.value === "codes" && f.rule === "ARL008")
+      content.append(button("Try the anyOf fix →", () => load("fixed", true)));
+    const scope = collapsible("Scope and affected versions");
+    scope.append(element("p", f.scope), element("p", f.affected.map(a => display(a.client, a.version)).join(" · ")));
+    content.append(scope);
+    card.append(content);
+    card.open = index === 0;
+    findings.append(card);
+  }
+  function show(report) {
+    const { tools_checked, parameters_checked, summary, inconclusive } = report;
+    const versions = Object.values(report.targets).flat().length;
+    counts.textContent = [count(tools_checked, "tool"), count(parameters_checked, "parameter"),
+      count(versions, "client version")].join(" · ");
+    findings.replaceChildren();
+    if (report.findings.length) {
+      const labels = Object.entries(summary).filter(([, n]) => n)
+        .map(([k, n]) => k === "info" ? n + " info" : count(n, k));
+      badge(labels.join(" · "), report.findings[0].severity);
+      report.findings.forEach(renderFinding);
+    } else if (!parameters_checked) {
+      badge("Nothing to check", "info");
+      message("No top-level parameters", "Include a tool with properties in its inputSchema to check a parameter.", "info");
+    } else if (!inconclusive.length) {
+      badge("0 findings", "ok");
+      const box = message("No matching risks found",
+        "No measured warning, error or limitation matched these parameters for the selected versions.", "ok");
+      if (example.value === "fixed") box.append(button("Restore original example", () => load("codes", true)));
+    }
+    if (inconclusive.length) {
+      if (!report.findings.length) badge("Incomplete evidence", "info");
+      const unknown = collapsible(count(inconclusive.length, "inconclusive measurement"));
+      unknown.append(element("p", "These cases lack a usable result for the selected versions."));
+      for (const text of inconclusive) unknown.append(element("p", text));
+      findings.append(unknown);
+    }
+  }
+  function failed(text) {
+    badge("Check input", "error");
+    counts.textContent = "";
+    message("Could not check the schema", text.slice(0, 360), "error");
+  }
+  function focusResults() {
+    byId("results").focus({ preventScroll: true });
+    if (window.matchMedia("(max-width: 780px)").matches) byId("results").scrollIntoView();
+  }
+  function run(focus = false) {
+    const text = schema.value;
+    try {
+      if (!text.trim()) throw new Error("Paste JSON or choose an example to get started.");
+      if (text.length > maxBytes || new TextEncoder().encode(text).length > maxBytes) throw new Error(limitMessage);
+      show(ARL.check(parameters(ARL.parse(text)), bundle, [target.value]));
+    } catch (error) {
+      if (error instanceof SyntaxError) {
+        const pos = error.message.match(/line (\d+) column (\d+)/i);
+        failed("Invalid JSON" + (pos ? " at line " + pos[1] + ", column " + pos[2] : "") +
+          ". Check the quotes, commas and brackets.");
+      } else if (error instanceof RangeError) failed("This input is too deeply nested for the browser.");
+      else failed(error.message);
+    }
+    if (focus) focusResults();
+  }
+  function refreshLines() {
+    const lines = byId("lines");
+    const length = Math.min(10000, schema.value.split("\n", 10000).length);
+    lines.textContent = Array.from({ length }, (_, i) => i + 1).join("\n");
+    lines.scrollTop = schema.scrollTop;
+  }
+  function dirty() {
+    revision++;
+    example.value = "custom";
+    refreshLines();
+    badge("Ready", "info");
+    findings.replaceChildren();
+    counts.textContent = "Check your JSON to see results for the selected versions.";
+  }
+  function fill(text) {
+    schema.value = text;
+    schema.scrollTop = schema.scrollLeft = 0;
+    dirty();
+  }
+  function load(name, focus = false) {
+    const inputSchema = { type: "object", properties: examples[name] };
+    if (name === "ref") inputSchema.$defs = { Options: { type: "object" } };
+    const tool = { name: "lookup", inputSchema };
+    fill(JSON.stringify(tool, null, 2).replace(/\[\s*"string",\s*"integer"\s*\]/, '["string", "integer"]'));
+    example.value = name;
+    run(focus);
+  }
+  function describeVersions() {
+    const current = Object.entries(clients).map(([name, v]) => display(name, v.at(-1)));
+    byId("versions").textContent = target.value === "latest" ? current.join(" · ") :
+      target.value === "all" ? "Every version in the published matrix" : "One measured release";
+  }
+  schema.addEventListener("input", dirty);
+  schema.addEventListener("scroll", () => { byId("lines").scrollTop = schema.scrollTop; });
+  schema.addEventListener("keydown", event => {
+    if ((event.ctrlKey || event.metaKey) && event.key === "Enter") {
+      event.preventDefault();
+      run(true);
+    }
+  });
+  byId("run").addEventListener("click", () => run(true));
+  byId("clear").addEventListener("click", () => { fill(""); schema.focus(); });
+  byId("open").addEventListener("click", () => byId("file").click());
+  byId("file").addEventListener("change", async event => {
+    const file = event.target.files[0];
+    event.target.value = "";
+    if (!file) return;
+    const start = ++revision;
+    if (file.size > maxBytes) { failed(limitMessage); focusResults(); return; }
+    try {
+      const text = await file.text();
+      if (revision !== start) return;
+      fill(text);
+      run(true);
+    } catch {
+      if (revision === start) { failed("Could not read the file. Paste its JSON instead."); focusResults(); }
+    }
+  });
+  for (const [name, versions] of Object.entries(clients)) {
+    const group = element("optgroup");
+    group.label = names[name] || name;
+    for (const version of versions.slice().reverse())
+      group.append(new Option(display(name, version), name + "@" + version));
+    target.append(group);
+  }
+  byId("scope").textContent = count(bundle.rules.length, "rule") + " · " +
+    count(Object.values(clients).flat().length, "client version") + " · Measured " +
+    source.run_started_at.slice(0, 10) + " UTC";
+  target.addEventListener("change", () => { describeVersions(); run(); });
+  example.addEventListener("change", () => load(example.value));
+  describeVersions();
+  load("codes");
+})();

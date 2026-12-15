@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-{{SCRIPT_HASH}}'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Check MCP tool schemas for client compatibility risks in your browser. Inspect recorded JSON values and try a fix. No installation or upload.">
+  <title>MCP schema checker · Agent Reliability Lab</title>
+  <link rel="icon" href="data:,">
+  <style>{{CSS}}</style>
+</head>
+<body>
+  <header><nav class="width" aria-label="Lab">
+    <a class="brand" href="index.html">
+      <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true">
+        <rect width="32" height="32" rx="8" fill="#087567"/>
+        <path stroke="white" fill="none" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" d="M6 17h4l4-9 4 16 4-9h4"/>
+      </svg>Agent Reliability Lab
+    </a>
+    <a href="index.html">Report</a>
+    <a href="https://github.com/noamn99/agent-reliability-lab">GitHub</a>
+  </nav></header>
+  <main class="width">
+    <div class="intro">
+      <div>
+        <h1>MCP schema checker</h1>
+        <p>See where a client might change a tool argument before it reaches your server.</p>
+      </div>
+      <span class="local">
+        <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="7" width="10" height="8" rx="2"/><path d="M5 7V5a3 3 0 0 1 6 0v2M8 10v2"/></svg>
+        Runs locally in your browser
+      </span>
+    </div>
+    <noscript>Enable JavaScript to run the checker or use arl check-server from the repository.</noscript>
+    <div class="workspace">
+      <section class="input panel" aria-labelledby="input-title">
+        <div class="row heading">
+          <h2 id="input-title"><label for="schema">Tool schema</label></h2>
+          <button type="button" class="link" id="open">Open JSON file</button>
+          <input id="file" type="file" accept=".json,application/json" hidden>
+        </div>
+        <p id="formats">Paste a tool, its input schema or a tools/list response.</p>
+        <div class="editor">
+          <div class="bar">
+            <select id="example" aria-label="Load an example">
+              <option value="custom" disabled>Your JSON</option>
+              <option value="codes" selected>Example · Leading zeros</option>
+              <option value="fixed">Example · Preserved zeros</option>
+              <option value="ref">Example · Object reference</option>
+              <option value="boolean">Example · Boolean schema</option>
+              <option value="clean">Example · Plain string</option>
+            </select>
+            <button type="button" id="clear" class="link">Clear</button>
+          </div>
+          <div class="codearea">
+            <pre id="lines" aria-hidden="true"></pre>
+            <textarea id="schema" wrap="off" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"
+              aria-describedby="formats" placeholder="Paste JSON here…" dir="ltr"></textarea>
+          </div>
+        </div>
+        <div class="actions">
+          <div><label for="target">Client versions</label>
+          <select id="target"><option value="latest">Latest measured</option><option value="all">All measured</option></select></div>
+          <button type="button" id="run" title="Ctrl or Command + Enter">Check schema <span aria-hidden="true">→</span></button>
+        </div>
+        <div id="versions"></div>
+      </section>
+      <section class="result panel" id="results" aria-labelledby="result-title" tabindex="-1">
+        <div class="row heading">
+          <h2 id="result-title">Results</h2>
+          <span id="status" role="status" aria-live="polite"></span>
+        </div>
+        <p id="counts"></p>
+        <div id="findings"></div>
+      </section>
+    </div>
+    <footer>
+      <p id="scope"></p>
+      <details>
+        <summary>What does this check cover?</summary>
+        <p>The checker matches top-level tool parameters to patterns measured on a recording server.
+          Examples show the lab’s test values. It never starts a client, contacts your server or uploads your input.
+          A clean result only covers the tested patterns. External references are never fetched.</p>
+        <p>Files and pasted JSON are limited to 2 MiB, 500 tools, 5,000 top-level parameters and 500 findings.
+          For larger inputs or exact integer bounds on older browsers, use the Python CLI.</p>
+        <a href="https://github.com/noamn99/agent-reliability-lab#check-your-mcp-server">CLI instructions</a>
+      </details>
+    </footer>
+  </main>
+  <script id="data" type="application/json">{{BUNDLE}}</script><script>{{SCRIPT}}</script>
+</body>
+</html>

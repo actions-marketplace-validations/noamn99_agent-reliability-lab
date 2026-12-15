@@ -186,7 +186,24 @@ def main(argv: list[str] | None = None) -> int:
         from .report import render_html
         results = json.loads(args.input.read_text(encoding="utf-8"))
         args.output.parent.mkdir(parents=True, exist_ok=True)
-        args.output.write_text(render_html(results), encoding="utf-8")
+        link_checker = False
+        if (args.output.resolve() == ROOT / "report" / "index.html"
+                and args.input.resolve() == ROOT / "results" / "latest.json"):
+            from . import evidence
+            from .webcheck import render_checker
+            # A local run can cover a single scenario. Keep its report usable
+            # without linking to a checker built from different measurements.
+            try:
+                data = evidence.build(results)
+            except ValueError as exc:
+                print(f"Skipping schema checker ({exc})", file=sys.stderr)
+            else:
+                if not data["missing_cases"]:
+                    page = args.output.with_name("check.html")
+                    page.write_text(render_checker(data), encoding="utf-8")
+                    print(f"wrote {page}")
+                    link_checker = True
+        args.output.write_text(render_html(results, link_checker=link_checker), encoding="utf-8")
         print(f"wrote {args.output}")
         return 0
 

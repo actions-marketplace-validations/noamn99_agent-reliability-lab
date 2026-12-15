@@ -6,7 +6,20 @@ Agent Reliability Lab runs pinned versions of FastMCP for Python and TypeScript,
 stdio server. It records the JSON values in each `tools/call`. The `arl check-server` command uses those
 measurements to flag compatibility risks in your tool schemas.
 
-**[Explore the interactive report](https://noamn99.github.io/agent-reliability-lab/)** · [Try it offline](#try-it-offline) · [GitHub Action](#github-action) · [Matrix results](#matrix-results) · [Upgrade examples](#upgrade-examples) · [Methodology](METHODOLOGY.md)
+**[Check a schema in your browser](https://noamn99.github.io/agent-reliability-lab/check.html)** · [Explore the report](https://noamn99.github.io/agent-reliability-lab/) · [Try it offline](#try-it-offline) · [GitHub Action](#github-action) · [Matrix results](#matrix-results) · [Upgrade examples](#upgrade-examples) · [Methodology](METHODOLOGY.md)
+
+### See a value change
+
+Open the [schema checker](https://noamn99.github.io/agent-reliability-lab/check.html).
+The first example accepts a string or an integer. In the [recorded call](https://noamn99.github.io/agent-reliability-lab/#r-fastmcp-ts-1_19_0-json-string-unions-integer-text-first),
+FastMCP TypeScript 1.19.0 turned `"007"` into `7`. Both values satisfy the schema.
+Choose **Try the anyOf fix** to compare the equivalent schema.
+
+Paste a tool, a standalone object input schema, a list of tools, `{"tools": [...]}` or a JSON-RPC
+`tools/list` response. You can also open a local JSON file up to 2 MiB.
+The checker matches top-level parameter patterns against bundled measurements. It runs in your browser
+without uploading your input, fetching references or calling tools. Open [report/check.html](report/check.html)
+from a checkout to use it offline. A clean result covers only the measured patterns.
 
 ## Try it offline
 
@@ -17,7 +30,7 @@ This needs no third-party packages, network access or AWS credentials.
 python -m arl check-server --schema validation/schemas/awslabs.aws-pricing-mcp-server.json
 ```
 
-The 13 December 2026 measurements give one warning, `ARL001` on `get_pricing.output_options`.
+The 14 December 2026 measurements give one warning, `ARL001` on `get_pricing.output_options`.
 The parameter accepts an object or `null` and refers to the object definition through `$ref`.
 
 We [replayed that schema](validation/CONFIRMATIONS.md) from `awslabs.aws-pricing-mcp-server` 1.1.3
@@ -62,8 +75,9 @@ targeted client versions.” It covers only the top-level parameter patterns in 
 
 Save the workflow below as `.github/workflows/mcp-check.yml` in your project. Commit a
 `tools.json` snapshot at the repository root or generate one in an earlier step.
-The check uses the measurements bundled with the action. It reads the saved schemas
-without starting your server or installing MCP clients.
+The check reads the saved schemas without starting your server or installing MCP clients.
+The default `latest` uses each client's newest measurement **at the pinned commit**.
+This pin includes FastMCP TypeScript 1.19.0 and ARL008. Update the SHA to pick up newer evidence.
 
 ```yaml
 name: Check MCP tool schemas
@@ -78,7 +92,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
-      - uses: noamn99/agent-reliability-lab@e0ec45a44b10f6067965791154ca404f22787b3d
+      - uses: noamn99/agent-reliability-lab@278d790a4ab05abe015f857ac054810d4138b8f6
         with:
           schema: tools.json
           fail-on: warning
@@ -123,7 +137,7 @@ on the runner and needs its dependencies installed.
 
 ## Matrix results
 
-The [14 December 2026 snapshot](results/history/2026-12-14T222346Z.json) covers **11 client versions × 99 cases
+The [14 December 2026 snapshot](results/history/2026-12-14T235026Z.json) covers **12 client versions × 99 cases
 in 10 scenarios**. Each row represents one release. Cases include deliberately difficult inputs, so these
 counts describe the suite and do not estimate how often a client fails in production.
 
@@ -133,6 +147,7 @@ counts describe the suite and do not estimate how often a client fails in produc
 | FastMCP Python 4.1.8 | 78 | 14 | 7 | 0 | 0 |
 | FastMCP Python 4.0.11 | 71 | 21 | 7 | 0 | 0 |
 | FastMCP Python 3.4.15 | 71 | 21 | 7 | 0 | 0 |
+| FastMCP TypeScript 1.19.0 | 79 | 20 | 0 | 0 | 0 |
 | FastMCP TypeScript 1.18.2 | 79 | 20 | 0 | 0 | 0 |
 | mcporter 0.18.0 | 97 | 0 | 2 | 0 | 0 |
 | mcporter 0.17.2 | 97 | 2 | 0 | 0 | 0 |
@@ -140,7 +155,7 @@ counts describe the suite and do not estimate how often a client fails in produc
 | mcporter 0.14.3 | 91 | 8 | 0 | 0 | 0 |
 | MCP Inspector CLI 2.19.0 | 97 | 0 | 2 | 0 | 0 |
 | MCP Inspector CLI 1.0.9 | 54 | 12 | 0 | 33 | 0 |
-| **1,089 results** | **908** | **116** | **32** | **33** | **0** |
+| **1,188 results** | **987** | **136** | **32** | **33** | **0** |
 
 A **fail** means the observed behavior differed from the case expectation. It does not imply upstream
 confirmation. **Documented** counts specific limitations pinned to client documentation or source.
@@ -154,7 +169,7 @@ Select a status badge to inspect the command, expected arguments and captured ar
 
 ### When a valid JSON value changes
 
-FastMCP TypeScript 1.18.2 sent `"007"` as `7` for `["string","integer"]` and `{"k":1}` as
+FastMCP TypeScript 1.18.2 and 1.19.0 sent `"007"` as `7` for `["string","integer"]` and `{"k":1}` as
 `"[object Object]"` for `["object","string"]`. In each case the new value still satisfies the
 schema. The CLI changed 14 of the [28 explicit JSON inputs](scenarios/json-string-unions.json).
 FastMCP Python 4.2.9, mcporter 0.18.0 and MCP Inspector CLI 2.19.0 preserved all 28.
@@ -165,7 +180,7 @@ the booleans after changing those type lists to equivalent `anyOf` branches. The
 checked the inputs only. [FastMCP #7386](https://github.com/PrefectHQ/fastmcp/issues/7386) tracks the CLI behavior.
 
 ```bash
-python -m arl check-server --schema validation/controls/json-string-union.json --clients fastmcp-ts@1.18.2
+python -m arl check-server --schema validation/controls/json-string-union.json --clients fastmcp-ts@1.19.0
 ```
 
 ### Upgrade examples
@@ -229,9 +244,9 @@ targeted clients may handle your schema. The matrix runs the actual clients agai
 | ARL005 | Integer with a potentially unsafe range or ID-like name | mcporter 0.17.2 rounded the raw JSON integer in the example above. |
 | ARL006 | `type` array combining a number or integer with a boolean | FastMCP sent the tested scalar values as text. |
 | ARL007 | `type` array combining array and object, or integer and array | FastMCP 4.2.9 sent container values as text. |
-| ARL008 | Raw JSON for a string and one other type | FastMCP TypeScript 1.18.2 sent `"007"` as `7` in a string/integer union. |
+| ARL008 | Raw JSON for a string and one other type | FastMCP TypeScript 1.18.2 and 1.19.0 sent `"007"` as `7` in a string/integer union. |
 
-For a **plain object reference**, adding `"type":"object"` alongside `$ref` passed on all eleven versions
+For a **plain object reference**, adding `"type":"object"` alongside `$ref` passed on all twelve versions
 in [`ref-with-type-sibling`](scenarios/schema-refs.json). The nullable AWS Pricing example has a different
 schema. Its replay confirmed the mismatch only.
 
@@ -262,7 +277,7 @@ installing clients, run the verifier or compare two saved snapshots.
 
 ```bash
 python scripts/verify_results.py --matrix
-python -m arl diff results/history/2026-12-13T135528Z.json results/history/2026-12-14T222346Z.json
+python -m arl diff results/history/2026-12-14T222346Z.json results/history/2026-12-14T235026Z.json
 ```
 
 Add `--fail-on-regression` to `arl diff` to exit 1 for regressions in matching cases or in a newly added

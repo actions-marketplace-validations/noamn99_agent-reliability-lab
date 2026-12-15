@@ -78,7 +78,7 @@ of how the CLI handles the server's response.
 ## Verification performed
 
 - [The verifier](scripts/verify_results.py) reads scenario expectations, recorded arguments and invocation
-  metadata independently of the runner's comparison code. It agreed with all 1,089 statuses in the
+  metadata independently of the runner's comparison code. It agreed with all 1,188 statuses in the
   14 December 2026 release run and all 71 statuses in each of the two earlier pull request runs.
   This checks the recorded classifications without rerunning the clients.
 - [The test suite](tests/) covers fixture behavior, strict comparison, classification, checker rules,
@@ -89,6 +89,15 @@ of how the CLI handles the server's response.
   and [#6010](https://github.com/PrefectHQ/fastmcp/issues/6010), mcporter [#515](https://github.com/openclaw/mcporter/issues/515)
   and Inspector [#3075](https://github.com/modelcontextprotocol/inspector/issues/3075).
   Some observed failures have no matching upstream report.
+
+### Browser checker
+
+The browser checker embeds rule descriptions, measured cases and full-precision JSON text from the same
+matrix as the CLI. Its [parity tests](tests/test_web_engine.py) compare the JavaScript and Python reports
+across the saved corpus, controls, type combinations and individual version selections. The checker
+matches top-level patterns locally. Only the original matrix runs execute clients. External references
+are never fetched. Older browsers without JSON source context can round very large schema bounds.
+Use the Python CLI when exact numeric constraints matter on those browsers.
 
 ## Known limitations
 
@@ -116,6 +125,7 @@ Reports and packaged evidence can be rebuilt later from the saved measurements.
 | [496 results](results/history/2026-12-13T132409Z.json) | `8080a7d` | Clean run, version 0.2.0. |
 | [710 results](results/history/2026-12-13T135528Z.json) | `5a76cd1` | Clean run, version 0.3.0. |
 | [1,089 results](results/history/2026-12-14T222346Z.json) | `63c5977` | Clean run with FastMCP TypeScript and 28 new explicit JSON cases. |
+| [1,188 results](results/history/2026-12-14T235026Z.json) | `64bfcd8` | Clean runner checkout with the [12-version configuration](https://github.com/noamn99/agent-reliability-lab/blob/278d790a4ab05abe015f857ac054810d4138b8f6/clients.toml) passed via `--config`. Normalized the linked installation path in mcporter diagnostics to `<repo>`. |
 
 Between the 496- and 710-result snapshots, the eight entries labeled fixes in `arl diff` reflect a scoring
 change. Two scalar `type` array cases on four FastMCP releases moved from FAIL to DOCUMENTED_LIMITATION

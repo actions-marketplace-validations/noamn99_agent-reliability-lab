@@ -52,6 +52,7 @@ main{padding-top:22px}h1{font-size:clamp(25px,3vw,36px);letter-spacing:-.03em;li
 header,nav,.legend{display:flex;align-items:center;gap:15px;flex-wrap:wrap}
 nav{margin-left:auto}.brand{color:#7fdac6;font-weight:700;letter-spacing:.13em;font-size:12px}
 header{padding:0 0 16px;margin-bottom:26px;border-bottom:1px solid var(--line)}
+nav .try{background:#7fdac6;color:#0b121d;padding:7px 12px;border-radius:6px;font-weight:650}
 nav a{text-decoration:none;font-size:13px}a:hover{text-decoration:underline}
 .sub{margin:8px 0 16px}.cards{grid-template-columns:repeat(6,1fr)}
 .card{min-width:0}.card .n{font-size:31px;letter-spacing:-.03em}
@@ -184,7 +185,7 @@ def _shq(arg: str) -> str:
     return shlex.quote(arg)
 
 
-def render_html(data: dict[str, Any]) -> str:
+def render_html(data: dict[str, Any], *, link_checker: bool = False) -> str:
     results = data["results"]
     labels = list(OrderedDict.fromkeys(f"{r['client']}@{r['client_version']}" for r in results))
     index = {(f"{r['client']}@{r['client_version']}", r["scenario"], r["case"]): r for r in results}
@@ -195,8 +196,9 @@ def render_html(data: dict[str, Any]) -> str:
            "content=\"width=device-width,initial-scale=1\"><title>Agent Reliability Lab — MCP client interoperability report</title>"
            f"<meta name=\"description\" content=\"Version-pinned, reproducible interoperability tests for MCP CLI clients: "
            f"{_e(', '.join(labels))}.\"><style>{CSS}</style></head><body><main>"]
+    checker = '<a class="try" href="check.html">Check a schema →</a>' if link_checker else ""
     out.append('<header><span class="brand">AGENT RELIABILITY LAB</span><nav aria-label="Report sections">'
-               '<a href="#summary">Summary</a><a href="#cases">Explore cases</a>'
+               f'{checker}<a href="#summary">Summary</a><a href="#cases">Explore cases</a>'
                '<a href="#method">Methodology</a></nav></header>')
     out.append("<h1>MCP client interoperability report</h1>")
     out.append(f'<p class="sub">Agent Reliability Lab {_e(data["tool"]["version"])} · run {_e(data["started_at"])} '
