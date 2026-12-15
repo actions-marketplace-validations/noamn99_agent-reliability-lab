@@ -23,6 +23,15 @@ With just a local `$ref`, the server received `{"count":"5"}`. Choose **Try expl
 to add `"type":"integer"` alongside the reference. In a separate local run of the same version
 the server received `{"count":5}`. Both commands exited successfully.
 
+[Compare the agent-browser header recordings](https://noamn99.github.io/agent-reliability-lab/agent-browser-headers.html).
+Switch between an object and a JSON string for the same language header. Four clients made eight calls to a local
+recorder using the input schema from agent-browser 0.45.1. The page shows the exact arguments each client sent.
+
+To repeat these measurements from a checkout, install the four versions shown on the page and save the
+[pinned catalog](https://raw.githubusercontent.com/vercel-labs/agent-browser/d0f06133e8e30f699c6ac7d435e4dd04c899beea/packages/@agent-browser/sandbox/mcp-tools.json)
+as a local file. Run `python -m validation.replay_agent_browser_headers /path/to/mcp-tools.json`.
+The script verifies the input schema and compares all eight calls with the stored results. It starts no browser.
+
 Paste a tool, a standalone object input schema, a list of tools, `{"tools": [...]}` or a JSON-RPC
 `tools/list` response. You can also open a local JSON file up to 2 MiB.
 The checker matches top-level parameter patterns against bundled measurements. It runs in your browser

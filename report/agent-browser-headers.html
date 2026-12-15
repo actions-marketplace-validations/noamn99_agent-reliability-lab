@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-82Ix3x0G+oCsCWsrPkos6J87tXNJ7uy2ebAw4sRKXsM='; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Where did the header go? · Agent Reliability Lab</title>
+<meta name="description" content="Compare eight local MCP calls for agent_browser_connect. See how each client sent an object and a JSON string.">
+<link rel="icon" href="data:,">
+<style>
+:root{--ink:#172a38;--green:#066c5e;--muted:#4e6471;--line:#d6e1e3;--mono:ui-monospace,Menlo,Consolas,"Liberation Mono",monospace;font:16px/1.53 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;background:#f4f7f7;color:var(--ink)}
+*{box-sizing:border-box}
+body,h1,h2,h3,p,pre,fieldset{margin:0}
+a{color:var(--green);font-weight:600;text-underline-offset:3px}
+code,pre{font: .92em/1.52 var(--mono);overflow-wrap:anywhere;white-space:pre-wrap}
+button,select{font:inherit;cursor:pointer;color:inherit}
+button{border:none;background:none;padding:0;text-align:left}
+button,a,select,summary{-webkit-tap-highlight-color:transparent}
+:focus-visible,input:focus-visible+span{outline:3px solid #228a7f;outline-offset:3px}
+.wrap{width:min(950px,92%);margin:0 auto}
+header{background:white;border-bottom:1px solid var(--line)}
+nav,.brand,.row,.switch,.headline,.bar,.action,.foot{display:flex;align-items:center}
+nav{min-height:66px;gap:26px;font-size:14px}
+nav a,.foot a{text-decoration:none}
+nav a:hover,.foot a:hover,button:hover{text-decoration:underline}
+.brand{font-size:17px;font-weight:700;color:var(--ink);gap:10px;margin-right:auto;letter-spacing:-.4px}
+main{padding:42px 0}
+.intro{max-width:760px;margin-bottom:26px}
+.eyebrow,.mini{font-size:12px;line-height:1.55;font-weight:700;letter-spacing:.085em;text-transform:uppercase}
+.eyebrow{display:flex;align-items:center;gap:9px;color:var(--green)}
+.eyebrow:before{content:"";width:20px;height:2px;background:var(--green)}
+h1{text-wrap:balance;font-size:clamp(34px,5.4vw,51px);line-height:1.09;letter-spacing:-.046em;margin:10px 0 12px}
+.intro p{font-size:18px;color:#425969}
+.intro code{color:var(--ink);font-size:.89em}
+.panel{background:white;border:1px solid var(--line);border-radius:18px;box-shadow:0 6px 20px #13263505}
+#selectors{display:grid;grid-template-columns:1fr 1fr;gap:24px;padding:22px 26px;scroll-margin-top:12px;border-bottom:1px solid var(--line)}
+fieldset{padding:0;border:0;min-width:0}
+legend,.client-label{color:var(--muted);font-size:13px;font-weight:600;display:block;padding:0 0 6px}
+select{appearance:auto;width:100%;background:#fff;border:1px solid #afc1c8;padding:0 12px;height:46px;font-weight:600;border-radius:9px;font-size:15px}
+.switch{background:#edf2f2;border-radius:10px;padding:4px;gap:5px;height:46px}
+.switch label{flex:1;cursor:pointer;position:relative}
+.switch input{opacity:0;position:absolute;inset:0;cursor:pointer;width:100%;height:100%;margin:0}
+.switch span{display:block;text-align:center;padding:7px 3px;border-radius:7px;color:var(--muted);font-size:15px;font-weight:600}
+.switch input:checked+span{background:var(--ink);color:#fff}
+#result{padding:23px 26px 24px;--accent:#a24014;--bg:#fff3e8}
+#result[data-state=preserved]{--accent:#086751;--bg:#e8f7ef}
+.headline{gap:12px;justify-content:space-between;margin-bottom:18px}
+h2{font-size:23px;letter-spacing:-.6px;line-height:1.22}
+#verdict{color:var(--accent)}
+#exit{color:var(--muted);border:1px solid var(--line);padding:4px 10px;border-radius:8px;font:13px var(--mono);white-space:nowrap}
+.row{align-items:stretch;gap:12px}
+.readout{flex:1;min-width:0;padding:16px;background:#f1f5f6;border-radius:10px}
+.readout:last-child{background:var(--bg);color:var(--accent)}
+.readout .mini{display:block;color:var(--muted);letter-spacing:.06em;margin-bottom:10px}
+.readout code{font-size:clamp(14px,1.75vw,17px);font-weight:600}
+.arrow{align-self:center;color:#66828c;font-size:22px}
+.action{margin-top:19px;gap:18px;justify-content:space-between}
+#reason{max-width:595px;color:#415565;font-size:15px}
+.primary{padding:11px 16px;border-radius:9px;background:var(--green);color:white;display:inline-block;text-align:center;text-decoration:none;font-size:15px;font-weight:650;white-space:nowrap}
+.primary:hover{background:#03584b;text-decoration:none}
+details{border-top:1px solid var(--line);padding:14px 26px}
+summary{cursor:pointer;font-size:14px;font-weight:600;color:var(--green)}
+.bar{justify-content:space-between;gap:12px;font-size:13px;margin:12px 0 7px;color:var(--muted)}
+#copy{color:var(--green);font-weight:700;flex-shrink:0}
+#notice{font-size:13px;color:var(--green)}
+pre{background:#152e38;color:#e3faf2;border-radius:10px;font-size:14px;padding:15px 18px;margin-bottom:5px}
+.below{display:grid;grid-template-columns:1.1fr 1fr;padding-top:23px;gap:22px}
+.below section{min-width:0;padding:22px 24px}
+h3{font-size:19px;letter-spacing:-.4px;margin-bottom:5px}
+.below p,footer{font-size:14px;color:var(--muted)}
+.below p+p{margin-top:12px}
+table{width:100%;border-collapse:collapse;font-size:14px;margin-top:12px}
+th,td{text-align:left;padding:9px 5px 9px 0}
+td,thead th:not(:first-child){text-align:right;padding-left:4px}
+td:last-child,th:last-child{padding-right:0}
+tbody tr{border-top:1px solid #e6ecee}
+thead th{font-weight:500;color:var(--muted);font-size:13px}
+th button{font-weight:600;line-height:1.3}
+.current{color:var(--green);text-decoration:underline;text-underline-offset:4px}
+.ok{color:#0a6659}
+.loss{color:#a24014;font-weight:700}
+.foot{flex-wrap:wrap;justify-content:space-between;gap:12px;margin:22px 0 0}
+.foot div{display:flex;flex-wrap:wrap;gap:14px}
+.foot a{font-size:14px}
+@media(max-width:800px){.below{grid-template-columns:1fr;gap:15px}.action{align-items:flex-start;flex-direction:column;gap:14px}.readout{padding:14px}.wrap{width:93%}.row{gap:8px}.readout code{font-size:14px}}
+@media(max-width:650px){nav{min-height:57px;gap:10px;font-size:13px}.brand{font-size:15px;gap:7px}.brand svg{width:26px}.git{display:none}main{padding:24px 0}.eyebrow{font-size:11px}.intro{margin-bottom:18px}.intro p{font-size:16px}.intro code{font-size:14px}h1{font-size:clamp(27px,7.6vw,41px)}#selectors{padding:15px;grid-template-columns:minmax(0,1fr);gap:12px}#result{padding:17px 15px}.headline{margin-bottom:12px}h2{font-size:20px}.row{flex-direction:column;gap:7px}.arrow{display:none}.readout{padding:11px 12px}.readout .mini{margin-bottom:4px;font-size:11px}.action{margin-top:12px;gap:12px}#reason{font-size:14px}.primary{width:100%}details{padding:13px 15px}.below{padding-top:15px}.below section{padding:16px}table,th button,thead th{font-size:13px}.foot{margin:17px 4px 0}#selectors select{font-size:16px}.mini{font-size:11px}pre{padding:12px;font-size:13px}.bar{align-items:baseline}}
+</style>
+</head>
+<body>
+<header><nav class="wrap" aria-label="Lab">
+<a class="brand" href="https://noamn99.github.io/agent-reliability-lab/"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#087567"/><path stroke="white" fill="none" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" d="M6 17h4l4-9 4 16 4-9h4"/></svg>Agent Reliability Lab</a>
+<a class="git" href="https://github.com/noamn99/agent-reliability-lab">GitHub</a>
+<a href="https://noamn99.github.io/agent-reliability-lab/check.html">Check a schema</a>
+</nav></header>
+<main class="wrap">
+<div class="intro">
+<div class="eyebrow">agent-browser 0.45.1 &nbsp; / &nbsp; MCP replay</div>
+<h1>Where did the header go?</h1>
+<p>The <code>agent_browser_connect</code> tool accepts an object or a JSON string for <code>headers</code>. Switch between them to see what each CLI sent to a local recorder.</p>
+</div>
+<noscript><p>FastMCP TypeScript 1.19.0 changed the object to “[object Object]”. All four clients preserved the JSON string. Enable JavaScript to compare the saved calls.</p></noscript>
+<section class="panel" aria-label="Recorded comparison">
+<div id="selectors">
+<div><label for="client" class="client-label">MCP client</label><select id="client">
+<option value="fastmcp-ts@1.19.0">FastMCP TypeScript 1.19.0</option>
+<option value="fastmcp@4.2.9">FastMCP Python 4.2.9</option>
+<option value="mcporter@0.18.0">mcporter 0.18.0</option>
+<option value="inspector@2.19.0">MCP Inspector 2.19.0</option>
+</select></div>
+<fieldset><legend>Format of <code>headers</code></legend>
+<div class="switch"><label><input id="object" type="radio" name="form" value="object" checked><span>Object</span></label>
+<label><input id="string" type="radio" name="form" value="string"><span>JSON string</span></label></div></fieldset></div>
+<div id="result" data-state="changed">
+<div aria-live="polite" aria-atomic="true">
+<div class="headline"><h2 id="verdict">Header map lost</h2><span id="exit">Exit 0</span></div>
+<div class="row"><div class="readout"><span class="mini">Input · headers</span><code id="sent">{"Accept-Language":"en"}</code></div>
+<span class="arrow" aria-hidden="true">→</span>
+<div class="readout"><span class="mini">Recorder received</span><code id="received">"[object Object]"</code></div></div>
+</div>
+<div class="action"><p id="reason">The CLI sent a string that fits the schema. It contains no language setting and cannot be parsed as a JSON object.</p><button id="flip" class="primary" type="button">Try a JSON string →</button></div>
+</div>
+<details><summary>View the full input JSON</summary><div class="bar"><span>Example only. The target is a placeholder.</span><button type="button" id="copy">Copy JSON</button></div>
+<pre id="payload"></pre><div id="notice" role="status"></div></details>
+</section>
+<div class="below">
+<section class="panel"><h3>Eight recorded calls</h3><p>Choose a client to inspect its two calls.</p>
+<table><thead><tr><th scope="col">Client</th><th scope="col">Object</th><th scope="col">String</th></tr></thead><tbody id="matrix"></tbody></table>
+</section>
+<section class="panel"><h3>What the test proves</h3>
+<p>On 15 December 2026, each CLI made two calls to a local recorder using the <a href="https://github.com/vercel-labs/agent-browser/blob/d0f06133e8e30f699c6ac7d435e4dd04c899beea/packages/@agent-browser/sandbox/mcp-tools.json">published schema</a>. All eight calls exited successfully. This page replays saved data offline.</p>
+<p>In a separate check, the real MCP server rejected the changed string as invalid JSON. The server parsed the encoded string. A local socket restriction stopped the browser test before a connection could be verified.</p>
+<p><a href="https://github.com/vercel-labs/agent-browser/discussions/2990#discussioncomment-20426043">Community explanation</a> · <a href="https://github.com/PrefectHQ/fastmcp/issues/7386">FastMCP issue</a></p>
+</section>
+</div>
+<footer class="foot"><span>Local data · No tool calls or uploads from this page</span><div><a href="https://noamn99.github.io/agent-reliability-lab/check.html">Check your own schema →</a></div></footer>
+</main>
+<script type="application/json" id="captures">
+[
+  {
+    "client": "fastmcp-ts@1.19.0",
+    "form": "object",
+    "input": {
+      "target": "https://example.invalid",
+      "headers": {
+        "Accept-Language": "en"
+      }
+    },
+    "received": {
+      "target": "https://example.invalid",
+      "headers": "[object Object]"
+    },
+    "exit": 0
+  },
+  {
+    "client": "fastmcp-ts@1.19.0",
+    "form": "string",
+    "input": {
+      "target": "https://example.invalid",
+      "headers": "{\"Accept-Language\":\"en\"}"
+    },
+    "received": {
+      "target": "https://example.invalid",
+      "headers": "{\"Accept-Language\":\"en\"}"
+    },
+    "exit": 0
+  },
+  {
+    "client": "fastmcp@4.2.9",
+    "form": "object",
+    "input": {
+      "target": "https://example.invalid",
+      "headers": {
+        "Accept-Language": "en"
+      }
+    },
+    "received": {
+      "target": "https://example.invalid",
+      "headers": {
+        "Accept-Language": "en"
+      }
+    },
+    "exit": 0
+  },
+  {
+    "client": "fastmcp@4.2.9",
+    "form": "string",
+    "input": {
+      "target": "https://example.invalid",
+      "headers": "{\"Accept-Language\":\"en\"}"
+    },
+    "received": {
+      "target": "https://example.invalid",
+      "headers": "{\"Accept-Language\":\"en\"}"
+    },
+    "exit": 0
+  },
+  {
+    "client": "mcporter@0.18.0",
+    "form": "object",
+    "input": {
+      "target": "https://example.invalid",
+      "headers": {
+        "Accept-Language": "en"
+      }
+    },
+    "received": {
+      "target": "https://example.invalid",
+      "headers": {
+        "Accept-Language": "en"
+      }
+    },
+    "exit": 0
+  },
+  {
+    "client": "mcporter@0.18.0",
+    "form": "string",
+    "input": {
+      "target": "https://example.invalid",
+      "headers": "{\"Accept-Language\":\"en\"}"
+    },
+    "received": {
+      "target": "https://example.invalid",
+      "headers": "{\"Accept-Language\":\"en\"}"
+    },
+    "exit": 0
+  },
+  {
+    "client": "inspector@2.19.0",
+    "form": "object",
+    "input": {
+      "target": "https://example.invalid",
+      "headers": {
+        "Accept-Language": "en"
+      }
+    },
+    "received": {
+      "target": "https://example.invalid",
+      "headers": {
+        "Accept-Language": "en"
+      }
+    },
+    "exit": 0
+  },
+  {
+    "client": "inspector@2.19.0",
+    "form": "string",
+    "input": {
+      "target": "https://example.invalid",
+      "headers": "{\"Accept-Language\":\"en\"}"
+    },
+    "received": {
+      "target": "https://example.invalid",
+      "headers": "{\"Accept-Language\":\"en\"}"
+    },
+    "exit": 0
+  }
+]
+</script>
+<script>(() => {
+  "use strict";
+  const get = id => document.getElementById(id);
+  const calls = JSON.parse(get("captures").textContent);
+  const client = get("client");
+  const kind = () => document.querySelector("input[name=form]:checked").value;
+  let revision = 0;
+  let payload = "";
+  function render() {
+    revision++;
+    const call = calls.find(item => item.client === client.value && item.form === kind());
+    const from = call.input.headers, to = call.received.headers;
+    const kept = JSON.stringify(from) === JSON.stringify(to);
+    payload = JSON.stringify(call.input, null, 2);
+    get("sent").textContent = JSON.stringify(from);
+    get("received").textContent = JSON.stringify(to);
+    get("payload").textContent = payload;
+    get("exit").textContent = "Exit " + call.exit;
+    get("result").dataset.state = kept ? "preserved" : "changed";
+    get("verdict").textContent = kept ? "Value preserved" : "Header map lost";
+    get("reason").textContent = !kept
+      ? "The CLI sent a string that fits the schema. It contains no language setting and cannot be parsed as a JSON object."
+      : kind() === "string"
+        ? "The recorder received the exact string. Decoding it once yields the original language setting."
+        : "The recorder received an object with the original language setting.";
+    get("copy").textContent = "Copy JSON";
+    get("notice").textContent = "";
+    get("flip").textContent = kind() === "object" ? "Try a JSON string →" : "Compare the object →";
+    for (const cell of document.querySelectorAll("[data-client]")) {
+      cell.classList.toggle("current", cell.dataset.client === client.value);
+      cell.setAttribute("aria-pressed", String(cell.dataset.client === client.value));
+    }
+  }
+  for (const field of document.querySelectorAll("input[name=form], select")) field.addEventListener("change", render);
+  get("flip").addEventListener("click", () => {
+    get(kind() === "object" ? "string" : "object").checked = true;
+    render();
+  });
+  get("copy").addEventListener("click", async () => {
+    const start = revision;
+    try {
+      await navigator.clipboard.writeText(payload);
+      if (revision === start) get("copy").textContent = "Copied";
+    } catch {
+      if (revision !== start) return;
+      const selection = window.getSelection(), range = document.createRange();
+      range.selectNodeContents(get("payload"));
+      selection.removeAllRanges();
+      selection.addRange(range);
+      get("notice").textContent = "Input selected. Use your device’s Copy command.";
+    }
+  });
+  for (const option of client.options) {
+    const row = document.createElement("tr"), th = document.createElement("th");
+    th.scope = "row";
+    const button = document.createElement("button");
+    button.type = "button";
+    button.dataset.client = option.value;
+    button.textContent = option.textContent;
+    button.addEventListener("click", () => {
+      client.value = option.value;
+      render();
+      get("selectors").scrollIntoView({block:"start"});
+      client.focus({preventScroll:true});
+    });
+    th.append(button);
+    row.append(th);
+    for (const form of ["object", "string"]) {
+      const r = calls.find(x => x.client === option.value && x.form === form);
+      const same = JSON.stringify(r.input.headers) === JSON.stringify(r.received.headers);
+      const cell = document.createElement("td");
+      cell.textContent = same ? "Preserved" : "Changed";
+      cell.className = same ? "ok" : "loss";
+      row.append(cell);
+    }
+    get("matrix").append(row);
+  }
+  render();
+})();</script>
+</body></html>
