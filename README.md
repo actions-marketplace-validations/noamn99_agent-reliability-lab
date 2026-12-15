@@ -61,8 +61,12 @@ response handling and made no AWS calls.
 
 ## Check your MCP server
 
+Use Python 3.11+ and Git in a fresh virtual environment. Save `tools.json` from the
+[browser checker](https://noamn99.github.io/agent-reliability-lab/check.html) or use your own snapshot.
+
 ```bash
 python -m pip install git+https://github.com/noamn99/agent-reliability-lab
+arl --version
 arl check-server --schema tools.json
 ```
 
@@ -107,7 +111,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
-      - uses: noamn99/agent-reliability-lab@278d790a4ab05abe015f857ac054810d4138b8f6
+      - uses: noamn99/agent-reliability-lab@6692453a42be30d5acbd54fa08ff560145c23fbf
         with:
           schema: tools.json
           fail-on: warning
@@ -149,6 +153,18 @@ the reference clears this finding in the pinned version.
 The [action](action.yml) exposes `errors` and `warnings` as counts and `report` as the JSON file path.
 For pull requests from forks, prefer a saved schema. The `cmd` option executes the supplied program
 on the runner and needs its dependencies installed.
+
+### Data and support
+
+The checker reads saved schemas on the runner. It does not send them to the project maintainers.
+Tool names, parameter names and paths can appear in the runner logs and reports. The
+`publish-findings` switch controls annotations and the job summary only. Artifact upload is opt-in.
+Review snapshots for private information before committing them. Programs started with `cmd`
+can have their own network and logging behavior.
+
+For help, [open an issue](https://github.com/noamn99/agent-reliability-lab/issues) with a minimal
+synthetic schema, the Action revision and the client versions you selected. Omit credentials
+and private data. The checker is available under the [MIT license](LICENSE).
 
 ## Matrix results
 
