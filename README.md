@@ -286,9 +286,13 @@ release compared with its predecessor. Classification changes can affect this co
 
 ### Refresh and publication
 
-Run the [compatibility workflow](.github/workflows/compatibility-matrix.yml) manually on `main`, or set
-the repository variable `ARL_AUTO_REFRESH=true` to enable scheduled refreshes for new releases.
-The workflow commits updated measurements and reports to the repository.
+Set the Actions repository variable `ARL_AUTO_REFRESH=true` to check PyPI and npm daily at 06:17 UTC.
+The [compatibility workflow](.github/workflows/compatibility-matrix.yml) runs the full matrix only when
+it detects a new stable release. It commits measurements and reports after verification.
+
+To test the release check on `main` without changing the repository or site, choose **Run workflow**
+and enable **Check releases without running the matrix or publishing**. Leaving this unchecked forces
+a full run even if no versions have changed.
 
 For a public repository, configure GitHub Pages to use GitHub Actions. The [report workflow](.github/workflows/pages.yml)
 verifies and publishes the committed snapshot when you push report or measurement changes to `main`.

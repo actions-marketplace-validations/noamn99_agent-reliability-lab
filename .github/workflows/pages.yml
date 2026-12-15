@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - report/**
+      - scripts/stage_pages.py
       - results/latest.json
       - .github/workflows/pages.yml
   workflow_dispatch:
@@ -29,22 +30,9 @@ jobs:
         run: |
           python3 scripts/verify_results.py --matrix
           python3 -m arl report
-          git diff --exit-code --quiet -- report/index.html
-          mkdir site
-          cp report/*.html site/
-          cp results/latest.json site/results.json
-      - name: Link the hosted report to its source and measurements
-        run: |
-          python3 - <<'PYTHON'
-          from pathlib import Path
-          page = Path("site/index.html")
-          html = page.read_text(encoding="utf-8")
-          if html.count("</nav>") != 1:
-              raise SystemExit("Expected one report navigation bar")
-          links = ('<a href="results.json" download>Download JSON</a>'
-                   '<a href="https://github.com/noamn99/agent-reliability-lab">GitHub ↗</a>')
-          page.write_text(html.replace("</nav>", links + "</nav>"), encoding="utf-8")
-          PYTHON
+          git diff --exit-code --quiet -- report/index.html report/check.html
+      - name: Stage the public report
+        run: python3 scripts/stage_pages.py
       - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5
         with:
           path: site

@@ -1,11 +1,15 @@
 name: Compatibility matrix
 
-# Cheap daily release check; the full matrix only runs when fastmcp (PyPI), mcporter or MCP Inspector (npm)
-# publishes a new stable release, or when started by hand.
+# Check for stable client releases daily. Manual runs can also remeasure pinned versions.
 on:
   schedule:
     - cron: "17 6 * * *" # daily, 06:17 UTC
   workflow_dispatch:
+    inputs:
+      check_only:
+        description: Check releases without running the matrix or publishing
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -29,10 +33,16 @@ jobs:
           python-version: "3.13"
       - id: check
         run: python -m arl check-releases --github-output
+      - name: Summarize the release check
+        env:
+          NEW_RELEASES: ${{ steps.check.outputs.new }}
+        run: echo "New stable releases — ${NEW_RELEASES:-none}" >> "$GITHUB_STEP_SUMMARY"
 
   matrix:
     needs: releases
-    if: needs.releases.outputs.changed == 'true' || github.event_name == 'workflow_dispatch'
+    if: >-
+      (github.event_name == 'schedule' && needs.releases.outputs.changed == 'true') ||
+      (github.event_name == 'workflow_dispatch' && !inputs.check_only)
     runs-on: ubuntu-latest
     timeout-minutes: 40
     permissions:
@@ -106,6 +116,9 @@ jobs:
           python -m arl build-evidence
           python -m arl report
           python scripts/validate_corpus.py
+      - name: Stage the public report
+        if: vars.ARL_PUBLISH_PAGES == 'true' && !github.event.repository.private
+        run: python3 scripts/stage_pages.py
       - name: Commit results
         env:
           NEW_RELEASES: ${{ needs.releases.outputs.new }}
@@ -116,13 +129,10 @@ jobs:
           if git diff --cached --quiet; then echo "Nothing to commit"; exit 0; fi
           git commit -m "Compatibility matrix: ${NEW_RELEASES:-manual run}"
           git push
-      - name: Stage the public report
-        if: vars.ARL_PUBLISH_PAGES == 'true' && !github.event.repository.private
-        run: cp results/latest.json report/results.json
       - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5
         if: vars.ARL_PUBLISH_PAGES == 'true' && !github.event.repository.private
         with:
-          path: report
+          path: site
 
   deploy:
     needs: publish
