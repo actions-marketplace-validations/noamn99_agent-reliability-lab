@@ -116,9 +116,6 @@ jobs:
           python -m arl build-evidence
           python -m arl report
           python scripts/validate_corpus.py
-      - name: Stage the public report
-        if: vars.ARL_PUBLISH_PAGES == 'true' && !github.event.repository.private
-        run: python3 scripts/stage_pages.py
       - name: Commit results
         env:
           NEW_RELEASES: ${{ needs.releases.outputs.new }}
@@ -128,7 +125,11 @@ jobs:
           git add clients.toml results/ arl/data/evidence.json report/ validation/RESULTS.md validation/results.json
           if git diff --cached --quiet; then echo "Nothing to commit"; exit 0; fi
           git commit -m "Compatibility matrix: ${NEW_RELEASES:-manual run}"
-          git push
+      - name: Stage the public report
+        if: vars.ARL_PUBLISH_PAGES == 'true' && !github.event.repository.private
+        run: python3 scripts/stage_pages.py
+      - name: Push verified results
+        run: git push
       - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5
         if: vars.ARL_PUBLISH_PAGES == 'true' && !github.event.repository.private
         with:

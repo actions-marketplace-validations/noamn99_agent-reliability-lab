@@ -10,13 +10,10 @@
   const names = { fastmcp: "FastMCP Python", "fastmcp-ts": "FastMCP TypeScript",
     inspector: "MCP Inspector", mcporter: "mcporter" };
   const display = (client, version) => (names[client] || client) + " " + version;
-  const examples = {
-    codes: { code: { type: ["string", "integer"] } },
-    fixed: { code: { anyOf: [{ type: "string" }, { type: "integer" }] } },
-    ref: { options: { $ref: "#/$defs/Options" } },
-    boolean: { value: true },
-    clean: { code: { type: "string" } }
-  };
+  const { examples } = ARLExport;
+  const share = byId("share"), note = byId("link-note"), reuse = byId("reuse");
+  const pin = document.querySelector('meta[name="arl-revision"]').content;
+  let checkedFile = null, workflow = null;
   const count = (n, noun) => n + " " + noun + (n === 1 ? "" : "s");
   const capitalize = s => s[0].toUpperCase() + s.slice(1);
   let revision = 0;
@@ -47,14 +44,46 @@
     findings.replaceChildren(box);
     return box;
   }
-  function parameters(data) {
-    if (data && typeof data === "object" && !Array.isArray(data)) {
-      if ("inputSchema" in data) return [data];
-      if (data.type === "object" && !("tools" in data) && !("result" in data))
-        return [{ name: "tool", inputSchema: data }];
-    }
-    return data;
+  function download(name, text, mime) {
+    if (text == null) return;
+    const link = element("a");
+    const url = URL.createObjectURL(new Blob([text], { type: mime }));
+    link.href = url;
+    link.download = name;
+    document.body.append(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 30000);
   }
+  function resetExports() {
+    checkedFile = workflow = null;
+    reuse.hidden = true;
+    note.hidden = true;
+    note.replaceChildren();
+    share.hidden = true;
+  }
+  share.addEventListener("click", async () => {
+    const url = ARLExport.exampleLink(example.value, target.value, clients);
+    if (!url) return;
+    const start = revision;
+    try {
+      await navigator.clipboard.writeText(url);
+      if (revision !== start) return;
+      note.textContent = "Example link copied.";
+    } catch {
+      if (revision !== start) return;
+      const field = element("input");
+      field.readOnly = true;
+      field.value = url;
+      field.setAttribute("aria-label", "Example link");
+      note.replaceChildren("Copy the example link", field);
+      note.hidden = false;
+      field.select();
+    }
+    note.hidden = false;
+  });
+  byId("download").addEventListener("click", () => download("tools.json", checkedFile, "application/json"));
+  byId("workflow").addEventListener("click", () => download("mcp-check.yml", workflow, "text/yaml"));
 
   // Only measured identifiers go into links. All pasted content remains text.
   function record(client, version, item) {
@@ -141,6 +170,7 @@
     }
   }
   function failed(text) {
+    resetExports();
     badge("Check input", "error");
     counts.textContent = "";
     message("Could not check the schema", text.slice(0, 360), "error");
@@ -150,11 +180,22 @@
     if (window.matchMedia("(max-width: 780px)").matches) byId("results").scrollIntoView();
   }
   function run(focus = false) {
+    resetExports();
     const text = schema.value;
     try {
       if (!text.trim()) throw new Error("Paste JSON or choose an example to get started.");
       if (text.length > maxBytes || new TextEncoder().encode(text).length > maxBytes) throw new Error(limitMessage);
-      show(ARL.check(parameters(ARL.parse(text)), bundle, [target.value]));
+      const { tools, file } = ARLExport.prepare(text);
+      const report = ARL.check(tools, bundle, [target.value]);
+      show(report);
+      share.hidden = !ARLExport.exampleLink(example.value, target.value, clients);
+      if (report.tools_checked) {
+        checkedFile = file;
+        workflow = ARLExport.workflow(pin, target.value, clients);
+        byId("hosted").hidden = !workflow;
+        byId("command").textContent = "arl check-server --schema tools.json --clients " + target.value + " --fail-on none";
+        reuse.hidden = false;
+      }
     } catch (error) {
       if (error instanceof SyntaxError) {
         const pos = error.message.match(/line (\d+) column (\d+)/i);
@@ -173,6 +214,8 @@
   }
   function dirty() {
     revision++;
+    resetExports();
+    reuse.open = false;
     example.value = "custom";
     refreshLines();
     badge("Ready", "info");
@@ -233,8 +276,20 @@
   byId("scope").textContent = count(bundle.rules.length, "rule") + " · " +
     count(Object.values(clients).flat().length, "client version") + " · Measured " +
     source.run_started_at.slice(0, 10) + " UTC";
-  target.addEventListener("change", () => { describeVersions(); run(); });
+  target.addEventListener("change", () => { revision++; describeVersions(); run(); });
   example.addEventListener("change", () => load(example.value));
-  describeVersions();
-  load("codes");
+  function openExample(demo) {
+    target.value = demo.target;
+    describeVersions();
+    load(demo.name);
+    if (demo.expired) {
+      note.textContent = "That client version is unavailable. Showing the latest measured versions.";
+      note.hidden = false;
+    }
+  }
+  window.addEventListener("hashchange", () => {
+    const demo = ARLExport.decodeExample(location.hash, clients);
+    if (demo && example.value !== "custom") openExample(demo);
+  });
+  openExample(ARLExport.decodeExample(location.hash, clients) || { name: "codes", target: "latest" });
 })();

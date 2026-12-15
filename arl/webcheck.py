@@ -33,7 +33,7 @@ def render_checker(evidence: dict[str, Any]) -> str:
     """Embed all assets. The checker never needs to retrieve evidence at runtime."""
     web = resources.files("arl").joinpath("web")
     template = web.joinpath("index.html").read_text(encoding="utf-8")
-    code = "\n".join(web.joinpath(name).read_text(encoding="utf-8") for name in ("engine.js", "app.js"))
+    code = "\n".join(web.joinpath(name).read_text(encoding="utf-8") for name in ("engine.js", "export.js", "app.js"))
     digest = base64.b64encode(hashlib.sha256(code.encode()).digest()).decode("ascii")
     payload = json.dumps(bundle(evidence), ensure_ascii=False, separators=(",", ":"), sort_keys=True)
     return (template.replace("{{SCRIPT_HASH}}", digest)

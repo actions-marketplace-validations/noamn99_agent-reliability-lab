@@ -10,16 +10,31 @@ measurements to flag compatibility risks in your tool schemas.
 
 ### See a value change
 
-Open the [schema checker](https://noamn99.github.io/agent-reliability-lab/check.html).
+Open the [leading zeros example](https://noamn99.github.io/agent-reliability-lab/check.html#example=codes).
 The first example accepts a string or an integer. In the [recorded call](https://noamn99.github.io/agent-reliability-lab/#r-fastmcp-ts-1_19_0-json-string-unions-integer-text-first),
 FastMCP TypeScript 1.19.0 turned `"007"` into `7`. Both values satisfy the schema.
-Choose **Try the anyOf fix** to compare the equivalent schema.
+Choose **Try the anyOf fix** to compare the [equivalent schema](https://noamn99.github.io/agent-reliability-lab/check.html#example=fixed).
+You can also try an [object reference](https://noamn99.github.io/agent-reliability-lab/check.html#example=ref)
+or a [boolean schema](https://noamn99.github.io/agent-reliability-lab/check.html#example=boolean).
+**Copy example link** shares a built-in example and client selection. It disappears when you edit the input.
 
 Paste a tool, a standalone object input schema, a list of tools, `{"tools": [...]}` or a JSON-RPC
 `tools/list` response. You can also open a local JSON file up to 2 MiB.
 The checker matches top-level parameter patterns against bundled measurements. It runs in your browser
 without uploading your input, fetching references or calling tools. Open [report/check.html](report/check.html)
 from a checkout to use it offline. A clean result covers only the measured patterns.
+
+### Take the check into your project
+
+After a successful check, expand **Use this check in your project**. Download `tools.json`
+and review it for private content before committing. The export preserves your input, including
+metadata. It wraps a single tool or object schema in the list the CLI accepts.
+
+The [hosted checker](https://noamn99.github.io/agent-reliability-lab/check.html) also offers
+`mcp-check.yml`. Place it in `.github/workflows/` and put `tools.json` in the repository root.
+The workflow uses the selected clients and pins the Action to the commit behind the page.
+It reports findings on pull requests without blocking them. Refresh the saved schema when your
+tools change. See [GitHub Action](#github-action) to change the failure threshold.
 
 ## Try it offline
 

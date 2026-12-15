@@ -1,0 +1,65 @@
+// Only built-in examples and known client selections can travel in a link.
+// The schema itself is only used for the user's local tools.json download.
+const ARLExport = (() => {
+  "use strict";
+  const examples = {
+    codes: { code: { type: ["string", "integer"] } },
+    fixed: { code: { anyOf: [{ type: "string" }, { type: "integer" }] } },
+    ref: { options: { $ref: "#/$defs/Options" } },
+    boolean: { value: true },
+    clean: { code: { type: "string" } }
+  };
+  const hasExample = name => Object.prototype.hasOwnProperty.call(examples, name);
+  function knownTarget(value, clients) {
+    if (value === "all" || value === "latest") return true;
+    if (!/^[a-z][a-z0-9-]*@[0-9]+(?:\.[0-9]+)*$/.test(value)) return false;
+    const [name, version] = value.split("@");
+    return Object.prototype.hasOwnProperty.call(clients, name) && clients[name].includes(version);
+  }
+  function exampleLink(name, target, clients) {
+    if (!hasExample(name) || !knownTarget(target, clients)) return null;
+    const fragment = new URLSearchParams({ example: name });
+    if (target !== "latest") fragment.set("client", target);
+    return "https://noamn99.github.io/agent-reliability-lab/check.html#" + fragment;
+  }
+  function decodeExample(hash, clients) {
+    const params = new URLSearchParams(hash.slice(1));
+    const name = params.get("example"), target = params.get("client") || "latest";
+    if (!hasExample(name)) return null;
+    return { name, target: knownTarget(target, clients) ? target : "latest", expired: !knownTarget(target, clients) };
+  }
+
+  // Wrap the original text to preserve large integers and the spelling of 1.0.
+  function prepare(text) {
+    const data = ARL.parse(text);
+    if (data && typeof data === "object" && !Array.isArray(data)) {
+      if ("inputSchema" in data) return { tools: [data], file: "[" + text + "]" };
+      if (data.type === "object" && !("tools" in data) && !("result" in data))
+        return { tools: [{ name: "tool", inputSchema: data }], file: '[{"name":"tool","inputSchema":' + text + '}]' };
+    }
+    return { tools: data, file: text };
+  }
+
+  function workflow(sha, target, clients) {
+    if (!/^[0-9a-f]{40}$/.test(sha) || !knownTarget(target, clients)) return null;
+    return `name: Check MCP tool schemas
+on: [pull_request, workflow_dispatch]
+permissions:
+  contents: read
+
+jobs:
+  compatibility:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: noamn99/agent-reliability-lab@${sha}
+        with:
+          schema: tools.json
+          clients: "${target}"
+          fail-on: none
+`;
+  }
+  return Object.freeze({ examples, exampleLink, decodeExample, prepare, workflow });
+})();

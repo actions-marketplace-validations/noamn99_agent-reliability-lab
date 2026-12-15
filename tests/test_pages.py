@@ -57,3 +57,24 @@ def test_missing_checker_blocks_publication(tmp_path):
     with pytest.raises(FileNotFoundError, match="check.html"):
         stage(tmp_path, tmp_path / "site")
     assert not (tmp_path / "site").exists()
+
+
+def test_hosted_export_pins_the_published_revision(tmp_path):
+    from scripts.stage_pages import stage
+
+    sha = "ac" * 20
+    site = tmp_path / "site"
+    stage(ROOT, site, revision=sha)
+    hosted = (site / "check.html").read_text(encoding="utf-8")
+    offline = (ROOT / "report/check.html").read_text(encoding="utf-8")
+    assert hosted.count(sha) == 1
+    assert hosted.replace(sha, "") == offline
+    with pytest.raises(ValueError, match="pin"):
+        stage(ROOT, tmp_path / "invalid", revision="main")
+
+
+def test_refresh_pins_new_commit_before_pushing():
+    steps = workflow("compatibility-matrix.yml")["jobs"]["publish"]["steps"]
+    runs = [step.get("run", "") for step in steps]
+    commit, = [i for i, cmd in enumerate(runs) if "git commit" in cmd]
+    assert commit < runs.index("python3 scripts/stage_pages.py") < runs.index("git push")

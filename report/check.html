@@ -2,7 +2,8 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-E/iK7Q5OimWbnh6WjzoG58OLXsSr4+Rg6Yg5ZMCdMnk='; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-2UIqv92H+Ggiqcw+QUDgi9JfYfagGZKiCsu9LcX9Yk4='; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+  <meta name="arl-revision" content="">
   <meta name="referrer" content="no-referrer">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Check MCP tool schemas for client compatibility risks in your browser. Inspect recorded JSON values and try a fix. No installation or upload.">
@@ -45,8 +46,8 @@ button.link { font-size: 14px; padding: 4px 0; border: 0; background: none }
 .panel > p { font-size: 14px; color: var(--quiet); margin: 4px 0 18px }
 .editor { background: #112238; color: #e8fafa; border-radius: 10px; overflow: hidden }
 .bar { padding: 0 16px; height: 46px; background: #1c324a; color: #d5e9f8 }
-.bar select { max-width: 80%; font-size: 13px; color-scheme: dark; background: #1c324a; border: 0; color: inherit; margin-left: -4px; padding: 4px 0 }
-.bar button.link { color: #b6e9e1; font-size: 13px; font-weight: 500 }
+.bar select { min-width: 0; flex: 1; font-size: 13px; color-scheme: dark; background: #1c324a; border: 0; color: inherit; margin-left: -4px; padding: 4px 0 }
+.bar button.link { flex-shrink: 0; color: #b6e9e1; font-size: 13px; font-weight: 500 }
 .codearea { display: flex; height: 284px; position: relative; padding: 0; margin: 0 }
 .codearea:focus-within { box-shadow: inset 0 0 0 2px #38b9aa }
 #lines, textarea { font: 14px/22px var(--mono); tab-size: 2; border: 0; margin: 0; padding: 15px 0; height: 100% }
@@ -131,6 +132,19 @@ footer details p { margin: 9px 0 }
   .values { grid-template-columns: 1fr }
   .values > span { display: none }
 }
+
+#link-note { margin: 8px 0 0; color: var(--green); overflow-wrap: anywhere; font-size: 13px }
+#link-note input { display: block; width: 100%; padding: 6px; margin-top: 5px }
+#reuse { margin-top: 18px; border-top: 1px solid var(--line); padding-top: 16px; font-size: 14px }
+#reuse p { color: var(--quiet); margin: 12px 0 0 }
+#reuse .tryfix { margin-top: 8px }
+#command { display: block; margin-top: 7px; padding: 10px 12px; border-radius: 7px;
+  background: #112238; color: #e6f7f6; font-size: 13px; user-select: all }
+@media (max-width: 470px), (min-width: 781px) and (max-width: 1000px) {
+  .bar { flex-wrap: wrap; height: auto; gap: 0 12px; padding-block: 4px }
+  .bar select { flex-basis: 100%; width: 100%; max-width: 100% }
+  .bar button.link { min-height: 32px }
+}
 </style>
 </head>
 <body>
@@ -174,6 +188,7 @@ footer details p { margin: 9px 0 }
               <option value="boolean">Example · Boolean schema</option>
               <option value="clean">Example · Plain string</option>
             </select>
+            <button type="button" id="share" class="link">Copy example link</button>
             <button type="button" id="clear" class="link">Clear</button>
           </div>
           <div class="codearea">
@@ -182,6 +197,7 @@ footer details p { margin: 9px 0 }
               aria-describedby="formats" placeholder="Paste JSON here…" dir="ltr"></textarea>
           </div>
         </div>
+        <p id="link-note" role="status" hidden></p>
         <div class="actions">
           <div><label for="target">Client versions</label>
           <select id="target"><option value="latest">Latest measured</option><option value="all">All measured</option></select></div>
@@ -196,6 +212,18 @@ footer details p { margin: 9px 0 }
         </div>
         <p id="counts"></p>
         <div id="findings"></div>
+        <details id="reuse" hidden>
+          <summary>Use this check in your project</summary>
+          <p>Save the checked input as <code>tools.json</code> in your project root. Review the file for private data before committing it.</p>
+          <button type="button" id="download" class="tryfix">Download tools.json</button>
+          <p>With the <a href="https://github.com/noamn99/agent-reliability-lab#check-your-mcp-server">CLI installed</a>, run locally</p>
+          <code id="command"></code>
+          <div id="hosted" hidden>
+            <p>For pull requests, save the workflow under <code>.github/workflows/</code>. It checks the saved file at the same lab revision. Findings are advisory. Update the file when your tools change.</p>
+            <button type="button" id="workflow" class="tryfix">Download mcp-check.yml</button>
+          </div>
+          <p><a href="https://github.com/noamn99/agent-reliability-lab#github-action">GitHub Actions setup and options ↗</a></p>
+        </details>
       </section>
     </div>
     <footer>
@@ -592,6 +620,72 @@ const ARL = (() => {
   return Object.freeze({ check, parse });
 })();
 
+// Only built-in examples and known client selections can travel in a link.
+// The schema itself is only used for the user's local tools.json download.
+const ARLExport = (() => {
+  "use strict";
+  const examples = {
+    codes: { code: { type: ["string", "integer"] } },
+    fixed: { code: { anyOf: [{ type: "string" }, { type: "integer" }] } },
+    ref: { options: { $ref: "#/$defs/Options" } },
+    boolean: { value: true },
+    clean: { code: { type: "string" } }
+  };
+  const hasExample = name => Object.prototype.hasOwnProperty.call(examples, name);
+  function knownTarget(value, clients) {
+    if (value === "all" || value === "latest") return true;
+    if (!/^[a-z][a-z0-9-]*@[0-9]+(?:\.[0-9]+)*$/.test(value)) return false;
+    const [name, version] = value.split("@");
+    return Object.prototype.hasOwnProperty.call(clients, name) && clients[name].includes(version);
+  }
+  function exampleLink(name, target, clients) {
+    if (!hasExample(name) || !knownTarget(target, clients)) return null;
+    const fragment = new URLSearchParams({ example: name });
+    if (target !== "latest") fragment.set("client", target);
+    return "https://noamn99.github.io/agent-reliability-lab/check.html#" + fragment;
+  }
+  function decodeExample(hash, clients) {
+    const params = new URLSearchParams(hash.slice(1));
+    const name = params.get("example"), target = params.get("client") || "latest";
+    if (!hasExample(name)) return null;
+    return { name, target: knownTarget(target, clients) ? target : "latest", expired: !knownTarget(target, clients) };
+  }
+
+  // Wrap the original text to preserve large integers and the spelling of 1.0.
+  function prepare(text) {
+    const data = ARL.parse(text);
+    if (data && typeof data === "object" && !Array.isArray(data)) {
+      if ("inputSchema" in data) return { tools: [data], file: "[" + text + "]" };
+      if (data.type === "object" && !("tools" in data) && !("result" in data))
+        return { tools: [{ name: "tool", inputSchema: data }], file: '[{"name":"tool","inputSchema":' + text + '}]' };
+    }
+    return { tools: data, file: text };
+  }
+
+  function workflow(sha, target, clients) {
+    if (!/^[0-9a-f]{40}$/.test(sha) || !knownTarget(target, clients)) return null;
+    return `name: Check MCP tool schemas
+on: [pull_request, workflow_dispatch]
+permissions:
+  contents: read
+
+jobs:
+  compatibility:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: noamn99/agent-reliability-lab@${sha}
+        with:
+          schema: tools.json
+          clients: "${target}"
+          fail-on: none
+`;
+  }
+  return Object.freeze({ examples, exampleLink, decodeExample, prepare, workflow });
+})();
+
 (() => {
   "use strict";
   const byId = id => document.getElementById(id);
@@ -604,13 +698,10 @@ const ARL = (() => {
   const names = { fastmcp: "FastMCP Python", "fastmcp-ts": "FastMCP TypeScript",
     inspector: "MCP Inspector", mcporter: "mcporter" };
   const display = (client, version) => (names[client] || client) + " " + version;
-  const examples = {
-    codes: { code: { type: ["string", "integer"] } },
-    fixed: { code: { anyOf: [{ type: "string" }, { type: "integer" }] } },
-    ref: { options: { $ref: "#/$defs/Options" } },
-    boolean: { value: true },
-    clean: { code: { type: "string" } }
-  };
+  const { examples } = ARLExport;
+  const share = byId("share"), note = byId("link-note"), reuse = byId("reuse");
+  const pin = document.querySelector('meta[name="arl-revision"]').content;
+  let checkedFile = null, workflow = null;
   const count = (n, noun) => n + " " + noun + (n === 1 ? "" : "s");
   const capitalize = s => s[0].toUpperCase() + s.slice(1);
   let revision = 0;
@@ -641,14 +732,46 @@ const ARL = (() => {
     findings.replaceChildren(box);
     return box;
   }
-  function parameters(data) {
-    if (data && typeof data === "object" && !Array.isArray(data)) {
-      if ("inputSchema" in data) return [data];
-      if (data.type === "object" && !("tools" in data) && !("result" in data))
-        return [{ name: "tool", inputSchema: data }];
-    }
-    return data;
+  function download(name, text, mime) {
+    if (text == null) return;
+    const link = element("a");
+    const url = URL.createObjectURL(new Blob([text], { type: mime }));
+    link.href = url;
+    link.download = name;
+    document.body.append(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 30000);
   }
+  function resetExports() {
+    checkedFile = workflow = null;
+    reuse.hidden = true;
+    note.hidden = true;
+    note.replaceChildren();
+    share.hidden = true;
+  }
+  share.addEventListener("click", async () => {
+    const url = ARLExport.exampleLink(example.value, target.value, clients);
+    if (!url) return;
+    const start = revision;
+    try {
+      await navigator.clipboard.writeText(url);
+      if (revision !== start) return;
+      note.textContent = "Example link copied.";
+    } catch {
+      if (revision !== start) return;
+      const field = element("input");
+      field.readOnly = true;
+      field.value = url;
+      field.setAttribute("aria-label", "Example link");
+      note.replaceChildren("Copy the example link", field);
+      note.hidden = false;
+      field.select();
+    }
+    note.hidden = false;
+  });
+  byId("download").addEventListener("click", () => download("tools.json", checkedFile, "application/json"));
+  byId("workflow").addEventListener("click", () => download("mcp-check.yml", workflow, "text/yaml"));
 
   // Only measured identifiers go into links. All pasted content remains text.
   function record(client, version, item) {
@@ -735,6 +858,7 @@ const ARL = (() => {
     }
   }
   function failed(text) {
+    resetExports();
     badge("Check input", "error");
     counts.textContent = "";
     message("Could not check the schema", text.slice(0, 360), "error");
@@ -744,11 +868,22 @@ const ARL = (() => {
     if (window.matchMedia("(max-width: 780px)").matches) byId("results").scrollIntoView();
   }
   function run(focus = false) {
+    resetExports();
     const text = schema.value;
     try {
       if (!text.trim()) throw new Error("Paste JSON or choose an example to get started.");
       if (text.length > maxBytes || new TextEncoder().encode(text).length > maxBytes) throw new Error(limitMessage);
-      show(ARL.check(parameters(ARL.parse(text)), bundle, [target.value]));
+      const { tools, file } = ARLExport.prepare(text);
+      const report = ARL.check(tools, bundle, [target.value]);
+      show(report);
+      share.hidden = !ARLExport.exampleLink(example.value, target.value, clients);
+      if (report.tools_checked) {
+        checkedFile = file;
+        workflow = ARLExport.workflow(pin, target.value, clients);
+        byId("hosted").hidden = !workflow;
+        byId("command").textContent = "arl check-server --schema tools.json --clients " + target.value + " --fail-on none";
+        reuse.hidden = false;
+      }
     } catch (error) {
       if (error instanceof SyntaxError) {
         const pos = error.message.match(/line (\d+) column (\d+)/i);
@@ -767,6 +902,8 @@ const ARL = (() => {
   }
   function dirty() {
     revision++;
+    resetExports();
+    reuse.open = false;
     example.value = "custom";
     refreshLines();
     badge("Ready", "info");
@@ -827,10 +964,22 @@ const ARL = (() => {
   byId("scope").textContent = count(bundle.rules.length, "rule") + " · " +
     count(Object.values(clients).flat().length, "client version") + " · Measured " +
     source.run_started_at.slice(0, 10) + " UTC";
-  target.addEventListener("change", () => { describeVersions(); run(); });
+  target.addEventListener("change", () => { revision++; describeVersions(); run(); });
   example.addEventListener("change", () => load(example.value));
-  describeVersions();
-  load("codes");
+  function openExample(demo) {
+    target.value = demo.target;
+    describeVersions();
+    load(demo.name);
+    if (demo.expired) {
+      note.textContent = "That client version is unavailable. Showing the latest measured versions.";
+      note.hidden = false;
+    }
+  }
+  window.addEventListener("hashchange", () => {
+    const demo = ARLExport.decodeExample(location.hash, clients);
+    if (demo && example.value !== "custom") openExample(demo);
+  });
+  openExample(ARLExport.decodeExample(location.hash, clients) || { name: "codes", target: "latest" });
 })();
 </script>
 </body>
