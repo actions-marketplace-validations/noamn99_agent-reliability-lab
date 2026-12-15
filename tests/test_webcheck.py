@@ -31,6 +31,19 @@ def test_published_checker_and_report_reproduce_from_saved_results():
                 assert key in anchors
 
 
+def test_count_recording_links_to_the_same_client_version_only_with_a_checker():
+    data = json.loads((ROOT / "results/latest.json").read_text(encoding="utf-8"))
+    raw = render_html(data)
+    linked = render_html(data, link_checker=True)
+    assert "check.html#example=count" not in raw
+    versions = [r["client_version"] for r in data["results"]
+                if r["client"] == "fastmcp" and r["scenario"] == "schema-refs"
+                and r["case"] == "ref-integer" and r["status"] == "FAIL"]
+    assert linked.count("check.html#example=count") == len(versions)
+    for version in versions:
+        assert f'check.html#example=count&amp;client=fastmcp%40{version}"' in linked
+
+
 def test_checker_csp_allows_only_the_bundled_script_and_no_connections():
     page = webcheck.render_checker(evidence.load())
     scripts = re.findall(r"<script>(.*?)</script>", page, re.S)

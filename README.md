@@ -18,6 +18,11 @@ You can also try an [object reference](https://noamn99.github.io/agent-reliabili
 or a [boolean schema](https://noamn99.github.io/agent-reliability-lab/check.html#example=boolean).
 **Copy example link** shares a built-in example and client selection. It disappears when you edit the input.
 
+[Try `count=5` with FastMCP Python 4.2.9](https://noamn99.github.io/agent-reliability-lab/check.html#example=count&client=fastmcp%404.2.9).
+With just a local `$ref`, the server received `{"count":"5"}`. Choose **Try explicit integer type**
+to add `"type":"integer"` alongside the reference. In a separate local run of the same version
+the server received `{"count":5}`. Both commands exited successfully.
+
 Paste a tool, a standalone object input schema, a list of tools, `{"tools": [...]}` or a JSON-RPC
 `tools/list` response. You can also open a local JSON file up to 2 MiB.
 The checker matches top-level parameter patterns against bundled measurements. It runs in your browser

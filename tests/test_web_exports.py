@@ -33,7 +33,7 @@ def test_examples_round_trip_only_known_public_fields():
     client = next(iter(CLIENTS))
     target = client + "@" + CLIENTS[client][-1]
     links = js("Object.keys(x.examples).map(n => x.exampleLink(n, args[0], clients))", target)
-    assert len(links) == 5
+    assert len(links) == 7
     for url in links:
         parts = urlsplit(url)
         assert not parts.query and parts.hostname == "noamn99.github.io"
@@ -48,6 +48,17 @@ def test_examples_round_trip_only_known_public_fields():
     assert js("x.decodeExample('#example=ref&client=unknown', clients)") == {
         "name": "ref", "target": "latest", "expired": True,
     }
+
+
+def test_count_example_keeps_the_definition_and_adds_one_type():
+    original, typed, unknown = js("['count', 'typed', 'constructor'].map(x.exampleTool)")
+    assert unknown is None
+    assert original["name"] == "tree_ops"
+    schema = original["inputSchema"]
+    assert schema["$defs"] == {"Count": {"type": "integer", "minimum": 0}}
+    assert schema["properties"] == {"count": {"$ref": "#/$defs/Count"}}
+    schema["properties"]["count"]["type"] = "integer"
+    assert original == typed
 
 
 def test_download_preserves_exact_number_tokens_and_cli_shape():

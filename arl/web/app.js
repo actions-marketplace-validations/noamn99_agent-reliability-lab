@@ -10,7 +10,6 @@
   const names = { fastmcp: "FastMCP Python", "fastmcp-ts": "FastMCP TypeScript",
     inspector: "MCP Inspector", mcporter: "mcporter" };
   const display = (client, version) => (names[client] || client) + " " + version;
-  const { examples } = ARLExport;
   const share = byId("share"), note = byId("link-note"), reuse = byId("reuse");
   const pin = document.querySelector('meta[name="arl-revision"]').content;
   let checkedFile = null, workflow = null;
@@ -115,7 +114,10 @@
     summary.append(tags, document.createTextNode(f.title));
     card.append(summary);
     const content = element("div", undefined, "content");
-    content.append(element("p", f.summary));
+    const countDemo = example.value === "count" && f.rule === "ARL001";
+    content.append(element("p", countDemo && target.value === "fastmcp@4.2.9"
+      ? "The command succeeded with count=5. The server received a string where it expected an integer."
+      : f.summary));
     const records = f.affected.flatMap(a => a.cases.map(item => [a.client, a.version, item]));
     // Prefer the leading-zero example when both directions of conversion were measured.
     const demo = records.findIndex(r => r[2].case.endsWith("/integer-text-first"));
@@ -129,7 +131,11 @@
       });
       content.append(rest);
     }
-    content.append(element("p", "Suggested change", "advice"), element("p", f.recommendation));
+    content.append(element("p", "Suggested change", "advice"), element("p", countDemo
+      ? 'Keep the $ref and add "type": "integer" beside it. The CLI can then read the type directly.'
+      : f.recommendation));
+    if (countDemo)
+      content.append(button("Try explicit integer type →", () => load("typed", true)));
     if (f.fix_verification)
       content.append(element("p", capitalize(f.fix_verification.split(" (")[0]) + ".", "note"));
     if (example.value === "codes" && f.rule === "ARL008")
@@ -157,10 +163,25 @@
       message("No top-level parameters", "Include a tool with properties in its inputSchema to check a parameter.", "info");
     } else if (!inconclusive.length) {
       badge("0 findings", "ok");
-      const box = message("No matching risks found",
+      const countRecording = example.value === "typed" && target.value === "fastmcp@4.2.9";
+      const box = message(countRecording ? "The server received an integer" : "No matching risks found",
         "No measured warning, error or limitation matched these parameters for the selected versions.", "ok");
       if (example.value === "fixed") box.append(button("Restore original example", () => load("codes", true)));
+      if (example.value === "typed") {
+        if (countRecording) {
+          box.append(element("p", 'Local comparison · FastMCP 4.2.9', "advice"),
+            element("code", '{"count":"5"} → {"count":5}'),
+            element("p", "Both commands succeeded. Only the schema changed.", "note"));
+        }
+        box.append(button("Restore original example", () => load("count", true)));
+      }
     }
+    if (example.value === "count" || example.value === "typed")
+      findings.append(button("Check my own schema", () => {
+        fill("");
+        schema.focus();
+        schema.scrollIntoView({ block: "center" });
+      }));
     if (inconclusive.length) {
       if (!report.findings.length) badge("Incomplete evidence", "info");
       const unknown = collapsible(count(inconclusive.length, "inconclusive measurement"));
@@ -228,9 +249,8 @@
     dirty();
   }
   function load(name, focus = false) {
-    const inputSchema = { type: "object", properties: examples[name] };
-    if (name === "ref") inputSchema.$defs = { Options: { type: "object" } };
-    const tool = { name: "lookup", inputSchema };
+    const tool = ARLExport.exampleTool(name);
+    if (!tool) return;
     fill(JSON.stringify(tool, null, 2).replace(/\[\s*"string",\s*"integer"\s*\]/, '["string", "integer"]'));
     example.value = name;
     run(focus);
@@ -281,7 +301,7 @@
   function openExample(demo) {
     target.value = demo.target;
     describeVersions();
-    load(demo.name);
+    load(demo.name, demo.name === "count" || demo.name === "typed");
     if (demo.expired) {
       note.textContent = "That client version is unavailable. Showing the latest measured versions.";
       note.hidden = false;

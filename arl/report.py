@@ -5,6 +5,7 @@ import html
 import json
 from collections import OrderedDict
 from typing import Any
+from urllib.parse import quote
 
 STATUS_CLASS = {
     "PASS": "pass",
@@ -147,12 +148,17 @@ def _badge(r: dict[str, Any]) -> str:
     return f'<a class="b {cls}" href="#{_anchor(r)}" title="{_e(r["reason"])}">{STATUS_SHORT.get(r["status"], r["status"])}</a>'
 
 
-def _detail(r: dict[str, Any]) -> str:
+def _detail(r: dict[str, Any], *, link_checker: bool = False) -> str:
     cls = STATUS_CLASS.get(r["status"], "err")
     parts = [f'<details id="{_anchor(r)}"><summary><span class="b {cls}">{STATUS_SHORT.get(r["status"])}</span> '
              f'<b>{_e(r["client"])}@{_e(r["client_version"])}</b> · {_e(r["scenario"])} / {_e(r["case"])} '
              f'<span class="muted">— {_e(r["title"])}</span></summary>']
     parts.append(f'<p>{_e(r["reason"])}</p>')
+    if (link_checker and r["client"] == "fastmcp" and r["scenario"] == "schema-refs"
+            and r["case"] == "ref-integer" and r["status"] == "FAIL"):
+        version = quote(str(r["client_version"]), safe="")
+        parts.append(f'<p><a href="check.html#example=count&amp;client=fastmcp%40{version}">'
+                     'Try count=5 with an explicit integer type →</a></p>')
     if r.get("known_issues"):
         links = ", ".join(f'<a href="{_e(u)}">{_e(u.split("github.com/")[-1])}</a>' for u in r["known_issues"])
         parts.append(f'<p class="k">Known upstream report: {links}</p>')
@@ -260,7 +266,7 @@ def render_html(data: dict[str, Any], *, link_checker: bool = False) -> str:
     out.append(f"<h2>Findings ({len(notable)})</h2>")
     if not notable:
         out.append("<p>No failures, documented limitations or harness errors.</p>")
-    out.extend(_detail(r) for r in notable)
+    out.extend(_detail(r, link_checker=link_checker) for r in notable)
 
     out.append("<h2>Passing and unsupported cases</h2>")
     for l in labels:

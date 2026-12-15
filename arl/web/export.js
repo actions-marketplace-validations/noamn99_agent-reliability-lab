@@ -6,10 +6,22 @@ const ARLExport = (() => {
     codes: { code: { type: ["string", "integer"] } },
     fixed: { code: { anyOf: [{ type: "string" }, { type: "integer" }] } },
     ref: { options: { $ref: "#/$defs/Options" } },
+    count: { count: { $ref: "#/$defs/Count" } },
+    typed: { count: { $ref: "#/$defs/Count", type: "integer" } },
     boolean: { value: true },
     clean: { code: { type: "string" } }
   };
   const hasExample = name => Object.prototype.hasOwnProperty.call(examples, name);
+  function exampleTool(name) {
+    if (!hasExample(name)) return null;
+    const inputSchema = { type: "object", properties: examples[name] };
+    if (name === "ref") inputSchema.$defs = { Options: { type: "object" } };
+    if (name === "count" || name === "typed") {
+      inputSchema.$defs = { Count: { type: "integer", minimum: 0 } };
+      return { name: "tree_ops", inputSchema };
+    }
+    return { name: "lookup", inputSchema };
+  }
   function knownTarget(value, clients) {
     if (value === "all" || value === "latest") return true;
     if (!/^[a-z][a-z0-9-]*@[0-9]+(?:\.[0-9]+)*$/.test(value)) return false;
@@ -61,5 +73,5 @@ jobs:
           fail-on: none
 `;
   }
-  return Object.freeze({ examples, exampleLink, decodeExample, prepare, workflow });
+  return Object.freeze({ examples, exampleTool, exampleLink, decodeExample, prepare, workflow });
 })();
