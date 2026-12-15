@@ -1,8 +1,10 @@
 # Release notes
 
-## Unreleased
+## 0.4.0 · 15 December 2026
 
 - Check tool schemas in the browser using the same measurements as the CLI. Open a recorded call or try the leading-zero example with an equivalent schema.
+- Export a schema for the CLI and download a workflow pinned to the revision behind the hosted checker. The workflow reports findings without blocking a pull request.
+- Keep the Action working in repositories that contain their own `arl.py` or `json.py`. Relative input and report paths still resolve in the project directory.
 - Refresh the example Action pin to include ARL008 and FastMCP TypeScript 1.19.0.
 - Compare FastMCP TypeScript 1.18.2 and 1.19.0 on the same 99 cases. All captured values and statuses matched between the two releases. The v0.3.1 tag predates this client.
 - Measure FastMCP TypeScript independently from FastMCP Python, including raw JSON and key/value calls.

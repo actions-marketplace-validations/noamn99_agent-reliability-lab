@@ -136,7 +136,7 @@ def test_action_yml_structure():
     assert action["inputs"]["publish-findings"]["default"] == "true"
     steps = action["runs"]["steps"]
     step = check_step()
-    assert "python -m arl" in step["run"] and "--github-summary" in step["run"]
+    assert "python -P -m arl" in step["run"] and "--github-summary" in step["run"]
     assert step["env"]["PYTHONPATH"] == "${{ github.action_path }}"
     assert step["env"]["ARL_PUBLISH_FINDINGS"] == "${{ inputs.publish-findings }}"
     upload = next(s for s in steps if s.get("uses", "").startswith("actions/upload-artifact@"))
@@ -168,6 +168,19 @@ def test_action_run_script_end_to_end(tmp_path):
     assert subprocess.run(["bash", str(script)], env=env, capture_output=True).returncode == 0
     env["ARL_SCHEMA"] = ""
     assert subprocess.run(["bash", str(script)], env=env, capture_output=True).returncode == 2
+
+
+@pytest.mark.parametrize("module", ["arl", "json"])
+def test_action_uses_its_own_imports_in_consumer_project(tmp_path, module):
+    """Neither the checker nor its output step should import a same-named local module."""
+    (tmp_path / f"{module}.py").write_text("raise RuntimeError('consumer module loaded')\n")
+    (tmp_path / "tools.json").write_bytes((ROOT / "validation/controls/clean.json").read_bytes())
+    env = _action_env(tmp_path, ARL_SCHEMA="tools.json", ARL_JSON="result.json")
+    proc = subprocess.run(["bash", str(_action_script(tmp_path))], cwd=tmp_path, env=env,
+                          capture_output=True, text=True)
+    assert proc.returncode == 0, proc.stderr
+    assert json.loads((tmp_path / "result.json").read_text())["summary"]["error"] == 0
+    assert "report=result.json" in (tmp_path / "out").read_text().splitlines()
 
 
 def _action_env(tmp_path, **kw):

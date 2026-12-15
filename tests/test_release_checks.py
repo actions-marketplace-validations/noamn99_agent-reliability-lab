@@ -2,15 +2,21 @@
 import json
 import subprocess
 import sys
+import tomllib
 from pathlib import Path
 
 import pytest
 import yaml
 
-from arl import cli, evidence, history, mcp_stdio
+from arl import __version__, cli, evidence, history, mcp_stdio
 
 ROOT = Path(__file__).resolve().parents[1]
 LATEST = ROOT / "results/latest.json"
+
+
+def test_installed_package_and_cli_versions_match():
+    project = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))["project"]
+    assert project["version"] == __version__
 
 
 def record(version, status):

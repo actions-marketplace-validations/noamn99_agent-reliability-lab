@@ -1,5 +1,5 @@
 name: MCP client compatibility check
-description: Check MCP tool schemas against recorded CLI behavior in FastMCP, mcporter and MCP Inspector.
+description: Check MCP tool schemas against recorded CLI behavior in FastMCP for Python and TypeScript, mcporter and MCP Inspector.
 author: noamn99
 branding:
   icon: check-circle
@@ -15,7 +15,7 @@ inputs:
     required: false
     default: ""
   clients:
-    description: "Space-separated client targets, for example latest (default), all, fastmcp@all, inspector@all or mcporter@0.17.2."
+    description: "Space-separated client targets, for example latest (default), all, fastmcp-ts@all, fastmcp@all, inspector@all or mcporter@0.17.2."
     required: false
     default: latest
   fail-on:
@@ -35,7 +35,7 @@ inputs:
     required: false
     default: "false"
   python-version:
-    description: Python version used to run the checker.
+    description: Python version used to run the checker (3.11 or newer).
     required: false
     default: "3.12"
 
@@ -89,14 +89,14 @@ runs:
         read -r -a targets <<< "$ARL_CLIENTS"
         for t in "${targets[@]}"; do args+=(--clients "$t"); done
         status=0
-        python -m arl "${args[@]}" || status=$?
+        python -P -m arl "${args[@]}" || status=$?
         if (( status > 1 )); then exit "$status"; fi
         # A policy failure (exit 1) still has a report. A failed invocation may have none.
         if [[ ! -s "$report_tmp" ]]; then
           echo "::error title=arl check-server::The checker did not produce a report."
           exit 2
         fi
-        python - "$report_tmp" "$ARL_JSON" >> "$GITHUB_OUTPUT" <<'PY'
+        python -P - "$report_tmp" "$ARL_JSON" >> "$GITHUB_OUTPUT" <<'PY'
         import json
         import sys
         from pathlib import Path
