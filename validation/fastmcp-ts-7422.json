@@ -1,0 +1,1078 @@
+{
+  "before": "e8edbccad826440c4b25731bef9c9fd43b840a8f",
+  "after": "e898f27b52757d6d1adf7fb5f74609ea50864eb0",
+  "cases": {
+    "arrays/string-array": {
+      "before": {
+        "tags": [
+          "a",
+          "b"
+        ]
+      },
+      "after": {
+        "tags": [
+          "a",
+          "b"
+        ]
+      }
+    },
+    "arrays/number-array": {
+      "before": {
+        "nums": [
+          1,
+          2.5,
+          -3
+        ]
+      },
+      "after": {
+        "nums": [
+          1,
+          2.5,
+          -3
+        ]
+      }
+    },
+    "arrays/object-array": {
+      "before": {
+        "items": [
+          {
+            "id": 1
+          },
+          {
+            "id": 2
+          }
+        ]
+      },
+      "after": {
+        "items": [
+          {
+            "id": 1
+          },
+          {
+            "id": 2
+          }
+        ]
+      }
+    },
+    "arrays/empty-array": {
+      "before": {
+        "tags": []
+      },
+      "after": {
+        "tags": []
+      }
+    },
+    "arrays/json-looking-members": {
+      "before": {
+        "tags": [
+          "1",
+          "true",
+          "null"
+        ]
+      },
+      "after": {
+        "tags": [
+          "1",
+          "true",
+          "null"
+        ]
+      }
+    },
+    "arrays/unconstrained-items": {
+      "before": {
+        "anything": [
+          1,
+          "ok",
+          true,
+          null
+        ]
+      },
+      "after": {
+        "anything": [
+          1,
+          "ok",
+          true,
+          null
+        ]
+      }
+    },
+    "arrays/json-payload": {
+      "before": {
+        "tags": [],
+        "nums": [
+          0,
+          -0.5
+        ],
+        "items": [
+          {
+            "id": 1
+          }
+        ],
+        "anything": [
+          {},
+          [],
+          "x"
+        ]
+      },
+      "after": {
+        "tags": [],
+        "nums": [
+          0,
+          -0.5
+        ],
+        "items": [
+          {
+            "id": 1
+          }
+        ],
+        "anything": [
+          {},
+          [],
+          "x"
+        ]
+      }
+    },
+    "boolean-subschemas/true-schema-text": {
+      "before": {
+        "value": "hello"
+      },
+      "after": {
+        "value": "hello"
+      }
+    },
+    "boolean-subschemas/empty-schema-text": {
+      "before": {
+        "anything": "hello"
+      },
+      "after": {
+        "anything": "hello"
+      }
+    },
+    "boolean-subschemas/true-schema-payload": {
+      "before": {
+        "value": {
+          "nested": [
+            1,
+            2
+          ]
+        }
+      },
+      "after": {
+        "value": {
+          "nested": [
+            1,
+            2
+          ]
+        }
+      }
+    },
+    "empty-subschemas/empty-schema-text": {
+      "before": {
+        "anything": "hello"
+      },
+      "after": {
+        "anything": "hello"
+      }
+    },
+    "json-string-unions/null-first": {
+      "before": {
+        "v": "null"
+      },
+      "after": {
+        "v": null
+      }
+    },
+    "json-string-unions/null-last": {
+      "before": {
+        "v": "null"
+      },
+      "after": {
+        "v": null
+      }
+    },
+    "json-string-unions/null-anyof": {
+      "before": {
+        "v": null
+      },
+      "after": {
+        "v": null
+      }
+    },
+    "json-string-unions/null-single": {
+      "before": {
+        "v": null
+      },
+      "after": {
+        "v": null
+      }
+    },
+    "json-string-unions/object-first": {
+      "before": {
+        "v": "[object Object]"
+      },
+      "after": {
+        "v": {
+          "k": 1
+        }
+      }
+    },
+    "json-string-unions/object-last": {
+      "before": {
+        "v": "[object Object]"
+      },
+      "after": {
+        "v": {
+          "k": 1
+        }
+      }
+    },
+    "json-string-unions/object-anyof": {
+      "before": {
+        "v": {
+          "k": 1
+        }
+      },
+      "after": {
+        "v": {
+          "k": 1
+        }
+      }
+    },
+    "json-string-unions/object-single": {
+      "before": {
+        "v": {
+          "k": 1
+        }
+      },
+      "after": {
+        "v": {
+          "k": 1
+        }
+      }
+    },
+    "json-string-unions/array-first": {
+      "before": {
+        "v": "1,2"
+      },
+      "after": {
+        "v": [
+          1,
+          2
+        ]
+      }
+    },
+    "json-string-unions/array-last": {
+      "before": {
+        "v": "1,2"
+      },
+      "after": {
+        "v": [
+          1,
+          2
+        ]
+      }
+    },
+    "json-string-unions/array-anyof": {
+      "before": {
+        "v": [
+          1,
+          2
+        ]
+      },
+      "after": {
+        "v": [
+          1,
+          2
+        ]
+      }
+    },
+    "json-string-unions/array-single": {
+      "before": {
+        "v": [
+          1,
+          2
+        ]
+      },
+      "after": {
+        "v": [
+          1,
+          2
+        ]
+      }
+    },
+    "json-string-unions/integer-first": {
+      "before": {
+        "v": "42"
+      },
+      "after": {
+        "v": 42
+      }
+    },
+    "json-string-unions/integer-last": {
+      "before": {
+        "v": "42"
+      },
+      "after": {
+        "v": 42
+      }
+    },
+    "json-string-unions/integer-anyof": {
+      "before": {
+        "v": 42
+      },
+      "after": {
+        "v": 42
+      }
+    },
+    "json-string-unions/integer-single": {
+      "before": {
+        "v": 42
+      },
+      "after": {
+        "v": 42
+      }
+    },
+    "json-string-unions/boolean-first": {
+      "before": {
+        "v": "false"
+      },
+      "after": {
+        "v": false
+      }
+    },
+    "json-string-unions/boolean-last": {
+      "before": {
+        "v": "false"
+      },
+      "after": {
+        "v": false
+      }
+    },
+    "json-string-unions/boolean-anyof": {
+      "before": {
+        "v": false
+      },
+      "after": {
+        "v": false
+      }
+    },
+    "json-string-unions/boolean-single": {
+      "before": {
+        "v": false
+      },
+      "after": {
+        "v": false
+      }
+    },
+    "json-string-unions/number-first": {
+      "before": {
+        "v": "1.5"
+      },
+      "after": {
+        "v": 1.5
+      }
+    },
+    "json-string-unions/number-last": {
+      "before": {
+        "v": "1.5"
+      },
+      "after": {
+        "v": 1.5
+      }
+    },
+    "json-string-unions/number-anyof": {
+      "before": {
+        "v": 1.5
+      },
+      "after": {
+        "v": 1.5
+      }
+    },
+    "json-string-unions/number-single": {
+      "before": {
+        "v": 1.5
+      },
+      "after": {
+        "v": 1.5
+      }
+    },
+    "json-string-unions/integer-text-first": {
+      "before": {
+        "v": 7
+      },
+      "after": {
+        "v": "007"
+      }
+    },
+    "json-string-unions/integer-text-anyof": {
+      "before": {
+        "v": "007"
+      },
+      "after": {
+        "v": "007"
+      }
+    },
+    "json-string-unions/number-text-first": {
+      "before": {
+        "v": 1.5
+      },
+      "after": {
+        "v": "1.50"
+      }
+    },
+    "json-string-unions/number-text-anyof": {
+      "before": {
+        "v": "1.50"
+      },
+      "after": {
+        "v": "1.50"
+      }
+    },
+    "large-numbers/unsafe-integer-kv": {
+      "before": {
+        "big": 9007199254740992
+      },
+      "after": {
+        "big": 9007199254740992
+      }
+    },
+    "large-numbers/unsafe-integer-json": {
+      "before": {
+        "big": 9007199254740992
+      },
+      "after": {
+        "big": 9007199254740992
+      }
+    },
+    "nested-objects/deep-object": {
+      "before": {
+        "options": {
+          "a": {
+            "b": {
+              "c": 1
+            }
+          }
+        }
+      },
+      "after": {
+        "options": {
+          "a": {
+            "b": {
+              "c": 1
+            }
+          }
+        }
+      }
+    },
+    "nested-objects/empty-object": {
+      "before": {
+        "options": {}
+      },
+      "after": {
+        "options": {}
+      }
+    },
+    "nested-objects/special-keys": {
+      "before": {
+        "options": {
+          "__proto__": {
+            "polluted": true
+          },
+          "constructor": "x",
+          "a.b": 1,
+          "": "empty",
+          "ünï": "ok"
+        }
+      },
+      "after": {
+        "options": {
+          "__proto__": {
+            "polluted": true
+          },
+          "constructor": "x",
+          "a.b": 1,
+          "": "empty",
+          "ünï": "ok"
+        }
+      }
+    },
+    "nested-objects/typed-nested": {
+      "before": {
+        "settings": {
+          "retry": {
+            "max": 3
+          }
+        }
+      },
+      "after": {
+        "settings": {
+          "retry": {
+            "max": 3
+          }
+        }
+      }
+    },
+    "nested-objects/json-payload": {
+      "before": {
+        "options": {
+          "a": [
+            1,
+            {
+              "b": null
+            }
+          ],
+          "__proto__": {
+            "x": 1
+          }
+        },
+        "settings": {
+          "retry": {
+            "max": 0
+          }
+        }
+      },
+      "after": {
+        "options": {
+          "a": [
+            1,
+            {
+              "b": null
+            }
+          ],
+          "__proto__": {
+            "x": 1
+          }
+        },
+        "settings": {
+          "retry": {
+            "max": 0
+          }
+        }
+      }
+    },
+    "schema-refs/ref-object": {
+      "before": {
+        "tree": {
+          "name": "a",
+          "children": [
+            {
+              "name": "b"
+            }
+          ]
+        }
+      },
+      "after": {
+        "tree": {
+          "name": "a",
+          "children": [
+            {
+              "name": "b"
+            }
+          ]
+        }
+      }
+    },
+    "schema-refs/ref-nullable-object": {
+      "before": {
+        "maybe_tree": {
+          "name": "x"
+        }
+      },
+      "after": {
+        "maybe_tree": {
+          "name": "x"
+        }
+      }
+    },
+    "schema-refs/ref-integer": {
+      "before": {
+        "count": 5
+      },
+      "after": {
+        "count": 5
+      }
+    },
+    "schema-refs/ref-array": {
+      "before": {
+        "tags": [
+          "a",
+          "b"
+        ]
+      },
+      "after": {
+        "tags": [
+          "a",
+          "b"
+        ]
+      }
+    },
+    "schema-refs/ref-number": {
+      "before": {
+        "ratio": 2.5
+      },
+      "after": {
+        "ratio": 2.5
+      }
+    },
+    "schema-refs/ref-boolean": {
+      "before": {
+        "flag": true
+      },
+      "after": {
+        "flag": true
+      }
+    },
+    "schema-refs/ref-enum": {
+      "before": {
+        "mode": "fast"
+      },
+      "after": {
+        "mode": "fast"
+      }
+    },
+    "schema-refs/ref-with-type-sibling": {
+      "before": {
+        "typed_tree": {
+          "name": "a",
+          "children": [
+            {
+              "name": "b"
+            }
+          ]
+        }
+      },
+      "after": {
+        "typed_tree": {
+          "name": "a",
+          "children": [
+            {
+              "name": "b"
+            }
+          ]
+        }
+      }
+    },
+    "schema-refs/json-payload": {
+      "before": {
+        "tree": {
+          "name": "root",
+          "children": [
+            {
+              "name": "leaf",
+              "children": []
+            }
+          ]
+        },
+        "maybe_tree": null,
+        "count": 0,
+        "mode": "safe"
+      },
+      "after": {
+        "tree": {
+          "name": "root",
+          "children": [
+            {
+              "name": "leaf",
+              "children": []
+            }
+          ]
+        },
+        "maybe_tree": null,
+        "count": 0,
+        "mode": "safe"
+      }
+    },
+    "string-edge-cases/empty-object-text": {
+      "before": {
+        "text": "[object Object]"
+      },
+      "after": {
+        "text": "[object Object]"
+      }
+    },
+    "string-edge-cases/array-text": {
+      "before": {
+        "text": "1,2"
+      },
+      "after": {
+        "text": "1,2"
+      }
+    },
+    "string-edge-cases/object-text": {
+      "before": {
+        "text": "[object Object]"
+      },
+      "after": {
+        "text": "[object Object]"
+      }
+    },
+    "string-edge-cases/padded": {
+      "before": {
+        "text": "  padded  "
+      },
+      "after": {
+        "text": "  padded  "
+      }
+    },
+    "string-edge-cases/empty": {
+      "before": {
+        "text": ""
+      },
+      "after": {
+        "text": ""
+      }
+    },
+    "string-edge-cases/separators": {
+      "before": {
+        "text": "a=b:c"
+      },
+      "after": {
+        "text": "a=b:c"
+      }
+    },
+    "string-edge-cases/url": {
+      "before": {
+        "text": "https://example.com/?a=b&c=d"
+      },
+      "after": {
+        "text": "https://example.com/?a=b&c=d"
+      }
+    },
+    "string-edge-cases/long-numeric-id": {
+      "before": {
+        "id": "12345678901234567000"
+      },
+      "after": {
+        "id": "12345678901234567000"
+      }
+    },
+    "string-edge-cases/nullable-text": {
+      "before": {
+        "note": "hello"
+      },
+      "after": {
+        "note": "hello"
+      }
+    },
+    "string-edge-cases/nullable-null": {
+      "before": {
+        "note": null
+      },
+      "after": {
+        "note": null
+      }
+    },
+    "typed-primitives/boolean-true": {
+      "before": {
+        "flag": true
+      },
+      "after": {
+        "flag": true
+      }
+    },
+    "typed-primitives/boolean-false": {
+      "before": {
+        "flag": false
+      },
+      "after": {
+        "flag": false
+      }
+    },
+    "typed-primitives/integer": {
+      "before": {
+        "count": 42
+      },
+      "after": {
+        "count": 42
+      }
+    },
+    "typed-primitives/integer-negative": {
+      "before": {
+        "count": -7
+      },
+      "after": {
+        "count": -7
+      }
+    },
+    "typed-primitives/number-decimal": {
+      "before": {
+        "ratio": 3.25
+      },
+      "after": {
+        "ratio": 3.25
+      }
+    },
+    "typed-primitives/number-integral": {
+      "before": {
+        "ratio": 10
+      },
+      "after": {
+        "ratio": 10
+      }
+    },
+    "typed-primitives/string-numeric-text": {
+      "before": {
+        "label": "123"
+      },
+      "after": {
+        "label": "123"
+      }
+    },
+    "typed-primitives/string-boolean-text": {
+      "before": {
+        "label": "true"
+      },
+      "after": {
+        "label": "true"
+      }
+    },
+    "typed-primitives/string-null-text": {
+      "before": {
+        "label": "null"
+      },
+      "after": {
+        "label": "null"
+      }
+    },
+    "typed-primitives/string-leading-zero": {
+      "before": {
+        "label": "007"
+      },
+      "after": {
+        "label": "007"
+      }
+    },
+    "typed-primitives/string-decimal-id": {
+      "before": {
+        "label": "1234567890.123456"
+      },
+      "after": {
+        "label": "1234567890.123456"
+      }
+    },
+    "typed-primitives/mixed": {
+      "before": {
+        "flag": true,
+        "count": 3,
+        "ratio": 0.5,
+        "label": "hello"
+      },
+      "after": {
+        "flag": true,
+        "count": 3,
+        "ratio": 0.5,
+        "label": "hello"
+      }
+    },
+    "unions-and-nullables/nullable-int-value": {
+      "before": {
+        "maybe_int": 5
+      },
+      "after": {
+        "maybe_int": 5
+      }
+    },
+    "unions-and-nullables/nullable-int-null": {
+      "before": {
+        "maybe_int": null
+      },
+      "after": {
+        "maybe_int": null
+      }
+    },
+    "unions-and-nullables/object-or-null-object": {
+      "before": {
+        "obj_or_null": {
+          "a": 1
+        }
+      },
+      "after": {
+        "obj_or_null": {
+          "a": 1
+        }
+      }
+    },
+    "unions-and-nullables/object-or-null-null": {
+      "before": {
+        "obj_or_null": null
+      },
+      "after": {
+        "obj_or_null": null
+      }
+    },
+    "unions-and-nullables/number-or-boolean-true": {
+      "before": {
+        "num_or_bool": true
+      },
+      "after": {
+        "num_or_bool": true
+      }
+    },
+    "unions-and-nullables/number-or-boolean-number": {
+      "before": {
+        "num_or_bool": 2.5
+      },
+      "after": {
+        "num_or_bool": 2.5
+      }
+    },
+    "unions-and-nullables/int-or-string": {
+      "before": {
+        "int_or_str": 42
+      },
+      "after": {
+        "int_or_str": 42
+      }
+    },
+    "unions-and-nullables/type-array-number-boolean": {
+      "before": {
+        "num_or_bool_list": true
+      },
+      "after": {
+        "num_or_bool_list": true
+      }
+    },
+    "unions-and-nullables/array-or-null-array": {
+      "before": {
+        "arr_or_null": [
+          "a",
+          "b"
+        ]
+      },
+      "after": {
+        "arr_or_null": [
+          "a",
+          "b"
+        ]
+      }
+    },
+    "unions-and-nullables/array-or-null-null": {
+      "before": {
+        "arr_or_null": null
+      },
+      "after": {
+        "arr_or_null": null
+      }
+    },
+    "unions-and-nullables/nullable-number-value": {
+      "before": {
+        "maybe_num": 2.5
+      },
+      "after": {
+        "maybe_num": 2.5
+      }
+    },
+    "unions-and-nullables/nullable-boolean-value": {
+      "before": {
+        "maybe_bool": true
+      },
+      "after": {
+        "maybe_bool": true
+      }
+    },
+    "unions-and-nullables/integer-or-boolean-int": {
+      "before": {
+        "int_or_bool": 7
+      },
+      "after": {
+        "int_or_bool": 7
+      }
+    },
+    "unions-and-nullables/type-array-integer-boolean": {
+      "before": {
+        "int_or_bool_list": 7
+      },
+      "after": {
+        "int_or_bool_list": 7
+      }
+    },
+    "unions-and-nullables/type-array-array-object-array": {
+      "before": {
+        "arr_or_obj_list": [
+          1
+        ]
+      },
+      "after": {
+        "arr_or_obj_list": [
+          1
+        ]
+      }
+    },
+    "unions-and-nullables/type-array-array-object-object": {
+      "before": {
+        "arr_or_obj_list": {
+          "a": 1
+        }
+      },
+      "after": {
+        "arr_or_obj_list": {
+          "a": 1
+        }
+      }
+    },
+    "unions-and-nullables/anyof-array-object-array": {
+      "before": {
+        "arr_or_obj_any": [
+          1
+        ]
+      },
+      "after": {
+        "arr_or_obj_any": [
+          1
+        ]
+      }
+    },
+    "unions-and-nullables/anyof-array-object-object": {
+      "before": {
+        "arr_or_obj_any": {
+          "a": 1
+        }
+      },
+      "after": {
+        "arr_or_obj_any": {
+          "a": 1
+        }
+      }
+    },
+    "unions-and-nullables/type-array-integer-array-array": {
+      "before": {
+        "int_or_arr_list": [
+          1
+        ]
+      },
+      "after": {
+        "int_or_arr_list": [
+          1
+        ]
+      }
+    },
+    "unions-and-nullables/type-array-integer-array-integer": {
+      "before": {
+        "int_or_arr_list": 42
+      },
+      "after": {
+        "int_or_arr_list": 42
+      }
+    },
+    "unions-and-nullables/anyof-integer-array-array": {
+      "before": {
+        "int_or_arr_any": [
+          1
+        ]
+      },
+      "after": {
+        "int_or_arr_any": [
+          1
+        ]
+      }
+    },
+    "unions-and-nullables/anyof-integer-array-integer": {
+      "before": {
+        "int_or_arr_any": 42
+      },
+      "after": {
+        "int_or_arr_any": 42
+      }
+    }
+  }
+}

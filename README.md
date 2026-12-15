@@ -224,6 +224,10 @@ three boolean flags arrived as `"false"` through the TypeScript CLI. All four cl
 the booleans after changing those type lists to equivalent `anyOf` branches. The recording server
 checked the inputs only. [FastMCP #7386](https://github.com/PrefectHQ/fastmcp/issues/7386) tracks the CLI behavior.
 
+[Compare the proposed fix in FastMCP #7422](validation/fastmcp-ts-7422.md). On two local source builds,
+matching calls rose from 79 to 93 out of 99. All 14 changes preserved explicit JSON values that the
+original CLI converted. The published matrix still measures released versions.
+
 ```bash
 python -m arl check-server --schema validation/controls/json-string-union.json --clients fastmcp-ts@1.19.0
 ```
