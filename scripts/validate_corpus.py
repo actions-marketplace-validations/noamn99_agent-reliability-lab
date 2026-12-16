@@ -16,6 +16,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
 from arl import check, evidence  # noqa: E402
+from arl.compare import strict_equal  # noqa: E402
 from arl.schema_util import normalize_tools  # noqa: E402
 
 VAL = ROOT / "validation"
@@ -37,6 +38,47 @@ EXPECTED_CONTROLS = {
 }
 
 
+# These controls exercise upstream fixes. Keep the mapping independent of the
+# detector so a missing finding cannot validate itself. Only retire a finding
+# when every selected release sent the expected value for every relevant input.
+CONTROL_PROBES = {
+    ("ARL001", "tree"): ("schema-refs/ref-object",),
+    ("ARL004", "maybe"): ("unions-and-nullables/nullable-int-value", "unions-and-nullables/nullable-int-null"),
+    ("ARL007", "ao"): ("unions-and-nullables/type-array-array-object-array",
+                       "unions-and-nullables/type-array-array-object-object"),
+    ("ARL007", "ia"): ("unions-and-nullables/type-array-integer-array-array",
+                       "unions-and-nullables/type-array-integer-array-integer"),
+    ("ARL008", "code"): ("json-string-unions/integer-first", "json-string-unions/integer-text-first"),
+    ("ARL008", "cursor"): ("json-string-unions/null-first",),
+    ("ARL008", "options"): ("json-string-unions/object-last",),
+}
+
+
+def probe_passed(ev: dict, cid: str, name: str, version: str) -> bool:
+    case = ev["cases"][cid]
+    row = case["outcomes"].get(name, {}).get(version, {})
+    if row.get("status") not in {"PASS", "FAIL", "DOCUMENTED_LIMITATION"}:
+        raise ValueError(f"Inconclusive control probe {cid} on {name}@{version}")
+    if row["status"] != "PASS":
+        return False
+    if not row["sent_call"] or not strict_equal(row["received"], case["expected"]):
+        raise ValueError(f"Inconsistent passing probe {cid} on {name}@{version}")
+    return True
+
+
+def expected_triples(ev: dict, selection: str, baseline: list) -> list:
+    expected = []
+    targets = check.parse_targets([selection], ev)
+    for rule, parameter, severity in baseline:
+        probes = CONTROL_PROBES.get((rule, parameter), ())
+        # Inspect the full set even after a failure, so incomplete data still blocks publication.
+        passed = [probe_passed(ev, cid, name, version)
+                  for cid in probes for name, versions in targets.items() for version in versions]
+        if not passed or not all(passed):
+            expected.append([rule, parameter, severity])
+    return sorted(expected)
+
+
 def run(path: Path, ev: dict, selection: str) -> dict:
     tools = normalize_tools(json.loads(path.read_text(encoding="utf-8")))
     targets = check.parse_targets(None if selection == "latest" else ["all"], ev)
@@ -53,13 +95,15 @@ def main() -> int:
     ok = True
     rows, out = [], {"evidence_measured_at": ev["source"].get("run_started_at"), "controls": {}, "corpus": []}
     for rel, expected in EXPECTED_CONTROLS.items():
-        for selection, want in expected.items():
-            got = triples(run(VAL / rel, ev, selection))
-            want = sorted(list(w) for w in want)
+        for selection, baseline in expected.items():
+            want = expected_triples(ev, selection, baseline)
+            report = run(VAL / rel, ev, selection)
+            got = triples(report)
             match = got == want
             ok &= match
             out["controls"][f"{rel}@{selection}"] = {"expected": want, "got": got, "match": match}
-            print(f"control {rel} [{selection}]: {'OK' if match else 'MISMATCH ' + str(got)}")
+            details = f"MISMATCH expected {want}, got {got}, inconclusive {report['inconclusive']}"
+            print(f"control {rel} [{selection}]: {'OK' if match else details}")
     for entry in json.loads((VAL / "corpus.json").read_text(encoding="utf-8")):
         latest = run(VAL / entry["file"], ev, "latest")
         allv = run(VAL / entry["file"], ev, "all")
