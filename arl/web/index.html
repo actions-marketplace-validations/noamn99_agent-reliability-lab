@@ -26,7 +26,7 @@
     <div class="intro">
       <div>
         <h1>MCP schema checker</h1>
-        <p>See which arguments a client might change. Choose one release to compare it with another.</p>
+        <p id="intro-text">See which arguments a client might change. Choose one release to compare it with another.</p>
       </div>
       <span class="local">
         <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="7" width="10" height="8" rx="2"/><path d="M5 7V5a3 3 0 0 1 6 0v2M8 10v2"/></svg>
@@ -44,9 +44,11 @@
         <p id="formats">Paste a tool, its input schema or a tools/list response.</p>
         <details id="schema-help">
           <summary>Get your schema with FastMCP</summary>
-          <p>In your terminal, use a server configuration you already trust. Replace <code>./mcp.json</code> with its path.</p>
-          <code>fastmcp list ./mcp.json --json</code>
-          <p>The CLI may start or contact your server. Paste just the JSON output below. Keep the configuration file and credentials private.</p>
+          <p>Use a trusted configuration. The CLI may start or contact your server. Replace <code>./mcp.json</code> with its path.</p>
+          <code id="list-command">fastmcp list ./mcp.json --json</code>
+          <button type="button" class="link" id="copy-command">Copy command</button>
+          <span id="copy-status" role="status"></span>
+          <p>Paste only the JSON output below and choose <strong>Check schema</strong>. Keep your configuration file and credentials private.</p>
         </details>
         <div class="editor">
           <div class="bar">

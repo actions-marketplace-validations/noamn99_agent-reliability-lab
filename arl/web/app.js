@@ -11,6 +11,7 @@
     inspector: "MCP Inspector", mcporter: "mcporter" };
   const display = (client, version) => (names[client] || client) + " " + version;
   const share = byId("share"), note = byId("link-note"), reuse = byId("reuse");
+  const intro = byId("intro-text"), defaultIntro = intro.textContent;
   const pin = document.querySelector('meta[name="arl-revision"]').content;
   let checkedFile = null, workflow = null;
   const count = (n, noun) => n + " " + noun + (n === 1 ? "" : "s");
@@ -83,6 +84,15 @@
   });
   byId("download").addEventListener("click", () => download("tools.json", checkedFile, "application/json"));
   byId("workflow").addEventListener("click", () => download("mcp-check.yml", workflow, "text/yaml"));
+  byId("copy-command").addEventListener("click", async () => {
+    const command = byId("list-command");
+    try {
+      await navigator.clipboard.writeText(command.textContent);
+      byId("copy-status").textContent = "Copied.";
+    } catch {
+      byId("copy-status").textContent = "Select the command above and copy it.";
+    }
+  });
 
   // Only measured identifiers go into links. All pasted content remains text.
   function record(client, version, item, label = "Recorded example") {
@@ -241,11 +251,15 @@
       findings.append(unknown);
     }
   }
+  function startOwnCheck() {
+    fill("");
+    byId("schema-help").open = true;
+  }
   function nextStep(report) {
     const comparison = findings.querySelector(".upgrade");
     if (example.value !== "custom") {
       const own = button("Check my own schema", () => {
-        fill("");
+        startOwnCheck();
         schema.focus();
         schema.scrollIntoView({ block: "center" });
       });
@@ -310,7 +324,10 @@
     revision++;
     resetExports();
     reuse.open = false;
-    example.value = "custom";
+    if (example.value !== "custom") {
+      example.value = "custom";
+      describeVersions();
+    }
     refreshLines();
     badge("Ready", "info");
     findings.replaceChildren();
@@ -326,9 +343,14 @@
     if (!tool) return;
     fill(JSON.stringify(tool, null, 2).replace(/\[\s*"string",\s*"integer"\s*\]/, '["string", "integer"]'));
     example.value = name;
+    describeVersions();
     run(focus);
   }
   function describeVersions() {
+    const pair = ARL.releasePair(clients, ...target.value.split("@"));
+    intro.textContent = pair && example.value === "custom"
+      ? "Compare " + display(pair.client, pair.from) + " → " + pair.to + " on your own tool. Paste its schema or open a JSON file."
+      : defaultIntro;
     const current = Object.entries(clients).map(([name, v]) => display(name, v.at(-1)));
     byId("versions").textContent = target.value === "latest" ? current.join(" · ") :
       target.value === "all" ? "Every version in the published matrix" : "Results and exports use the selected release.";
@@ -369,12 +391,17 @@
   byId("scope").textContent = count(bundle.rules.length, "rule") + " · " +
     count(Object.values(clients).flat().length, "client version") + " · Measured " +
     source.run_started_at.slice(0, 10) + " UTC";
-  target.addEventListener("change", () => { revision++; describeVersions(); run(); });
+  target.addEventListener("change", () => {
+    revision++;
+    describeVersions();
+    if (schema.value.trim()) run();
+    else dirty();
+  });
   example.addEventListener("change", () => load(example.value));
   function openExample(demo) {
     target.value = demo.target;
-    describeVersions();
-    load(demo.name, ["count", "typed", "areas"].includes(demo.name));
+    if (demo.name === "custom") startOwnCheck();
+    else load(demo.name, ["count", "typed", "areas"].includes(demo.name));
     if (demo.expired) {
       note.textContent = "That client version is unavailable. Showing the latest measured versions.";
       note.hidden = false;

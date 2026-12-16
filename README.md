@@ -6,14 +6,15 @@ Agent Reliability Lab runs pinned versions of FastMCP for Python and TypeScript,
 stdio server. It records the JSON values in each `tools/call`. The `arl check-server` command uses those
 measurements to flag compatibility risks in your tool schemas.
 
-**[Check a schema in your browser](https://noamn99.github.io/agent-reliability-lab/check.html)** · [Explore the report](https://noamn99.github.io/agent-reliability-lab/) · [Try it offline](#try-it-offline) · [GitHub Action](#github-action) · [Matrix results](#matrix-results) · [Upgrade examples](#upgrade-examples) · [Methodology](METHODOLOGY.md)
+**[Check your own FastMCP schema](https://noamn99.github.io/agent-reliability-lab/check.html#own=1&client=fastmcp%404.2.9)** · [Explore the report](https://noamn99.github.io/agent-reliability-lab/) · [Try it offline](#try-it-offline) · [GitHub Action](#github-action) · [Matrix results](#matrix-results) · [Upgrade examples](#upgrade-examples) · [Methodology](METHODOLOGY.md)
 
 ### Check a client upgrade
 
 [Try the same tool on FastMCP 4.2.9 and 4.2.10](https://noamn99.github.io/agent-reliability-lab/check.html#example=count&client=fastmcp%404.2.9).
 Both commands succeeded. The server received `"5"` before the upgrade and `5` after it.
 I’m looking for three FastMCP CLI users to compare releases on a tool they maintain.
-Choose **Check my own schema** and open a local JSON file. Your input stays in your browser.
+**Check your own FastMCP schema** opens an empty editor to compare 4.2.9 with the newest measured release.
+Open a JSON file or paste a tool's input schema, then choose **Check schema**. Your input stays in your browser.
 [Share your decision in three choices](https://github.com/noamn99/agent-reliability-lab/issues/new?template=upgrade-check.yml) or [replay the AWS Pricing example](validation/upgrade-check.md).
 The feedback form is public. Please leave out schemas, tool names and logs.
 

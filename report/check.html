@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Ah+WH2Mcgwgg+laQ8KamDGI3p/Mipepm5ODH5Urkgzg='; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Qe6EHpzelKVFyQBC7z+xRxCjO8AP7xn7Vvf26x+qWjc='; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
   <meta name="arl-revision" content="">
   <meta name="referrer" content="no-referrer">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -176,7 +176,7 @@ footer details p { margin: 9px 0 }
     <div class="intro">
       <div>
         <h1>MCP schema checker</h1>
-        <p>See which arguments a client might change. Choose one release to compare it with another.</p>
+        <p id="intro-text">See which arguments a client might change. Choose one release to compare it with another.</p>
       </div>
       <span class="local">
         <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="7" width="10" height="8" rx="2"/><path d="M5 7V5a3 3 0 0 1 6 0v2M8 10v2"/></svg>
@@ -194,9 +194,11 @@ footer details p { margin: 9px 0 }
         <p id="formats">Paste a tool, its input schema or a tools/list response.</p>
         <details id="schema-help">
           <summary>Get your schema with FastMCP</summary>
-          <p>In your terminal, use a server configuration you already trust. Replace <code>./mcp.json</code> with its path.</p>
-          <code>fastmcp list ./mcp.json --json</code>
-          <p>The CLI may start or contact your server. Paste just the JSON output below. Keep the configuration file and credentials private.</p>
+          <p>Use a trusted configuration. The CLI may start or contact your server. Replace <code>./mcp.json</code> with its path.</p>
+          <code id="list-command">fastmcp list ./mcp.json --json</code>
+          <button type="button" class="link" id="copy-command">Copy command</button>
+          <span id="copy-status" role="status"></span>
+          <p>Paste only the JSON output below and choose <strong>Check schema</strong>. Keep your configuration file and credentials private.</p>
         </details>
         <div class="editor">
           <div class="bar">
@@ -669,19 +671,25 @@ const ARL = (() => {
       parameters_checked: parameters, summary, inconclusive: [...unknown].sort(compare), findings
     };
   }
+  // The empty editor and the results must describe the same release pair.
+  function releasePair(clients, client, version) {
+    if (!own(clients, client)) return null;
+    const versions = clients[client];
+    if (versions.length < 2 || !versions.includes(version)) return null;
+    const to = versions.at(-1), from = version === to ? versions.at(-2) : version;
+    const other = version === to ? from : to;
+    return { client, from, to, other };
+  }
   // Compare findings on the same input. A missing measurement must never
   // look like a fix. Keep the selected report separate for downloads and CI.
   function upgrade(data, bundle, selected) {
     const entries = pairs(selected.targets);
     if (entries.length !== 1 || !selected.parameters_checked) return null;
     const [[client, version]] = entries;
-    const versions = bundle.evidence.clients[client];
-    if (versions.length < 2) return null;
-    const to = versions.at(-1), from = version === to ? versions.at(-2) : version;
-    const other = version === to ? from : to;
-    const alternate = check(data, bundle, [client + "@" + other]);
-    const [before, after] = version === from ? [selected, alternate] : [alternate, selected];
-    const pair = { client, from, to, other };
+    const pair = releasePair(bundle.evidence.clients, client, version);
+    if (!pair) return null;
+    const alternate = check(data, bundle, [client + "@" + pair.other]);
+    const [before, after] = version === pair.from ? [selected, alternate] : [alternate, selected];
     if (before.inconclusive.length || after.inconclusive.length)
       return { ...pair, incomplete: true };
 
@@ -701,10 +709,11 @@ const ARL = (() => {
     return { ...pair, before: before.findings.length, after: after.findings.length,
       removed: minus(before.findings, after.findings), added: minus(after.findings, before.findings) };
   }
-  return Object.freeze({ check, parse, upgrade });
+  return Object.freeze({ check, parse, upgrade, releasePair });
 })();
 
 // Only built-in examples and known client selections can travel in a link.
+// An own-schema link starts with an empty editor and never supplies JSON.
 // The schema itself is only used for the user's local tools.json download.
 const ARLExport = (() => {
   "use strict";
@@ -747,8 +756,9 @@ const ARLExport = (() => {
   }
   function decodeExample(hash, clients) {
     const params = new URLSearchParams(hash.slice(1));
-    const name = params.get("example"), target = params.get("client") || "latest";
-    if (!hasExample(name)) return null;
+    const blank = params.get("own") === "1";
+    const name = blank ? "custom" : params.get("example"), target = params.get("client") || "latest";
+    if (!blank && !hasExample(name)) return null;
     return { name, target: knownTarget(target, clients) ? target : "latest", expired: !knownTarget(target, clients) };
   }
 
@@ -800,6 +810,7 @@ jobs:
     inspector: "MCP Inspector", mcporter: "mcporter" };
   const display = (client, version) => (names[client] || client) + " " + version;
   const share = byId("share"), note = byId("link-note"), reuse = byId("reuse");
+  const intro = byId("intro-text"), defaultIntro = intro.textContent;
   const pin = document.querySelector('meta[name="arl-revision"]').content;
   let checkedFile = null, workflow = null;
   const count = (n, noun) => n + " " + noun + (n === 1 ? "" : "s");
@@ -872,6 +883,15 @@ jobs:
   });
   byId("download").addEventListener("click", () => download("tools.json", checkedFile, "application/json"));
   byId("workflow").addEventListener("click", () => download("mcp-check.yml", workflow, "text/yaml"));
+  byId("copy-command").addEventListener("click", async () => {
+    const command = byId("list-command");
+    try {
+      await navigator.clipboard.writeText(command.textContent);
+      byId("copy-status").textContent = "Copied.";
+    } catch {
+      byId("copy-status").textContent = "Select the command above and copy it.";
+    }
+  });
 
   // Only measured identifiers go into links. All pasted content remains text.
   function record(client, version, item, label = "Recorded example") {
@@ -1030,11 +1050,15 @@ jobs:
       findings.append(unknown);
     }
   }
+  function startOwnCheck() {
+    fill("");
+    byId("schema-help").open = true;
+  }
   function nextStep(report) {
     const comparison = findings.querySelector(".upgrade");
     if (example.value !== "custom") {
       const own = button("Check my own schema", () => {
-        fill("");
+        startOwnCheck();
         schema.focus();
         schema.scrollIntoView({ block: "center" });
       });
@@ -1099,7 +1123,10 @@ jobs:
     revision++;
     resetExports();
     reuse.open = false;
-    example.value = "custom";
+    if (example.value !== "custom") {
+      example.value = "custom";
+      describeVersions();
+    }
     refreshLines();
     badge("Ready", "info");
     findings.replaceChildren();
@@ -1115,9 +1142,14 @@ jobs:
     if (!tool) return;
     fill(JSON.stringify(tool, null, 2).replace(/\[\s*"string",\s*"integer"\s*\]/, '["string", "integer"]'));
     example.value = name;
+    describeVersions();
     run(focus);
   }
   function describeVersions() {
+    const pair = ARL.releasePair(clients, ...target.value.split("@"));
+    intro.textContent = pair && example.value === "custom"
+      ? "Compare " + display(pair.client, pair.from) + " → " + pair.to + " on your own tool. Paste its schema or open a JSON file."
+      : defaultIntro;
     const current = Object.entries(clients).map(([name, v]) => display(name, v.at(-1)));
     byId("versions").textContent = target.value === "latest" ? current.join(" · ") :
       target.value === "all" ? "Every version in the published matrix" : "Results and exports use the selected release.";
@@ -1158,12 +1190,17 @@ jobs:
   byId("scope").textContent = count(bundle.rules.length, "rule") + " · " +
     count(Object.values(clients).flat().length, "client version") + " · Measured " +
     source.run_started_at.slice(0, 10) + " UTC";
-  target.addEventListener("change", () => { revision++; describeVersions(); run(); });
+  target.addEventListener("change", () => {
+    revision++;
+    describeVersions();
+    if (schema.value.trim()) run();
+    else dirty();
+  });
   example.addEventListener("change", () => load(example.value));
   function openExample(demo) {
     target.value = demo.target;
-    describeVersions();
-    load(demo.name, ["count", "typed", "areas"].includes(demo.name));
+    if (demo.name === "custom") startOwnCheck();
+    else load(demo.name, ["count", "typed", "areas"].includes(demo.name));
     if (demo.expired) {
       note.textContent = "That client version is unavailable. Showing the latest measured versions.";
       note.hidden = false;

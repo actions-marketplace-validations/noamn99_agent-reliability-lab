@@ -396,19 +396,25 @@ const ARL = (() => {
       parameters_checked: parameters, summary, inconclusive: [...unknown].sort(compare), findings
     };
   }
+  // The empty editor and the results must describe the same release pair.
+  function releasePair(clients, client, version) {
+    if (!own(clients, client)) return null;
+    const versions = clients[client];
+    if (versions.length < 2 || !versions.includes(version)) return null;
+    const to = versions.at(-1), from = version === to ? versions.at(-2) : version;
+    const other = version === to ? from : to;
+    return { client, from, to, other };
+  }
   // Compare findings on the same input. A missing measurement must never
   // look like a fix. Keep the selected report separate for downloads and CI.
   function upgrade(data, bundle, selected) {
     const entries = pairs(selected.targets);
     if (entries.length !== 1 || !selected.parameters_checked) return null;
     const [[client, version]] = entries;
-    const versions = bundle.evidence.clients[client];
-    if (versions.length < 2) return null;
-    const to = versions.at(-1), from = version === to ? versions.at(-2) : version;
-    const other = version === to ? from : to;
-    const alternate = check(data, bundle, [client + "@" + other]);
-    const [before, after] = version === from ? [selected, alternate] : [alternate, selected];
-    const pair = { client, from, to, other };
+    const pair = releasePair(bundle.evidence.clients, client, version);
+    if (!pair) return null;
+    const alternate = check(data, bundle, [client + "@" + pair.other]);
+    const [before, after] = version === pair.from ? [selected, alternate] : [alternate, selected];
     if (before.inconclusive.length || after.inconclusive.length)
       return { ...pair, incomplete: true };
 
@@ -428,5 +434,5 @@ const ARL = (() => {
     return { ...pair, before: before.findings.length, after: after.findings.length,
       removed: minus(before.findings, after.findings), added: minus(after.findings, before.findings) };
   }
-  return Object.freeze({ check, parse, upgrade });
+  return Object.freeze({ check, parse, upgrade, releasePair });
 })();

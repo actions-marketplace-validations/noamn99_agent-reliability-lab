@@ -1,4 +1,5 @@
 // Only built-in examples and known client selections can travel in a link.
+// An own-schema link starts with an empty editor and never supplies JSON.
 // The schema itself is only used for the user's local tools.json download.
 const ARLExport = (() => {
   "use strict";
@@ -41,8 +42,9 @@ const ARLExport = (() => {
   }
   function decodeExample(hash, clients) {
     const params = new URLSearchParams(hash.slice(1));
-    const name = params.get("example"), target = params.get("client") || "latest";
-    if (!hasExample(name)) return null;
+    const blank = params.get("own") === "1";
+    const name = blank ? "custom" : params.get("example"), target = params.get("client") || "latest";
+    if (!blank && !hasExample(name)) return null;
     return { name, target: knownTarget(target, clients) ? target : "latest", expired: !knownTarget(target, clients) };
   }
 
