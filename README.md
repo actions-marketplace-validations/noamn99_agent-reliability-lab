@@ -17,15 +17,20 @@ Choose **Check my own schema** and open a local JSON file. Your input stays in y
 [Share your decision in three choices](https://github.com/noamn99/agent-reliability-lab/issues/new?template=upgrade-check.yml) or [replay the AWS Pricing example](validation/upgrade-check.md).
 The feedback form is public. Please leave out schemas, tool names and logs.
 
-### Send two values in one call
+### Send two filters as a list
 
-[Compare the two recordings](https://noamn99.github.io/agent-reliability-lab/check.html#example=areas&client=fastmcp%404.2.10).
-The example accepts a single area or a list. FastMCP Python 4.2.10 sent one string for
-`'area=["finance","marketing"]'`. With `--input-json '{"area":["finance","marketing"]}'`
-the server received two entries. Both inputs passed schema validation.
+[Compare the two recorded calls](https://noamn99.github.io/agent-reliability-lab/check.html#example=areas&client=fastmcp%404.2.10).
+FastMCP Python 4.2.9 and 4.2.10 sent different values depending on how the caller supplied the two areas.
 
-ARL009 shows an **info** advisory when the recorded client chose the string. It leaves the
-default warning threshold unchanged. [Replay this with the AWS Pricing region parameter](validation/string-or-list.md).
+| Bash arguments | Value recorded for `area` |
+| --- | --- |
+| `'area=["finance","marketing"]'` | `"[\"finance\",\"marketing\"]"` (one string) |
+| `--input-json '{"area":["finance","marketing"]}'` | `["finance","marketing"]` (two strings in an array) |
+
+Both requests pass this schema. If you mean a list, use `--input-json`. For a single area, `area=finance`
+works as written. ARL009 marks the string interpretation as **info**. On its own, this finding passes
+both the default `error` threshold and `--fail-on warning`. [Replay the AWS Pricing and LitRadar examples](validation/string-or-list.md)
+to see why the difference matters for regions and journal IDs.
 
 ### See a value change
 
@@ -79,8 +84,9 @@ python -m arl check-server --schema validation/schemas/awslabs.aws-pricing-mcp-s
 python -m arl check-server --schema validation/schemas/awslabs.aws-pricing-mcp-server.json --clients fastmcp@4.2.10
 ```
 
-The first check flags `ARL001` on `get_pricing.output_options`. The second has no findings.
-The parameter accepts an object or `null` and refers to the object definition through `$ref`.
+The first check flags `ARL001` on `get_pricing.output_options`. That warning clears on 4.2.10.
+Both checks also show `ARL009` for `get_pricing.region`. For two regions, pass an explicit array
+in `--input-json`. This informational finding leaves the default exit status unchanged.
 
 We [replayed the input schema](validation/upgrade-check.md#replay-a-real-input-schema) from `awslabs.aws-pricing-mcp-server` 1.1.3
 on the recording server and passed `output_options={"pricing_terms":["OnDemand"]}` to both clients.
@@ -120,8 +126,9 @@ arl check-server --schema tools.json --clients fastmcp@4.2.9 --fail-on warning
 | `--fail-on error\|warning\|info\|none` | Exit 1 for findings at or above this severity. Defaults to `error`. |
 | `--github-summary`, `--github-annotations` | Write a GitHub Actions job summary and annotations. |
 
-An **error** indicates a measured crash or rejection, a **warning** indicates a different value, and
-**info** flags a documented limitation. A clean check means “No matching compatibility findings for the
+An **error** indicates a measured crash or rejection. A **warning** indicates an unexpected value.
+**Info** flags a documented limitation or a valid but ambiguous input. In the list example,
+`--fail-on warning` exits 0 and `--fail-on info` exits 1. A clean check means “No matching compatibility findings for the
 targeted client versions.” It covers only the top-level parameter patterns in the rules below.
 
 ### GitHub Action
@@ -130,7 +137,7 @@ Save the workflow below as `.github/workflows/mcp-check.yml` in your project. Co
 `tools.json` snapshot at the repository root or generate one in an earlier step.
 The check reads the saved schemas without starting your server or installing MCP clients.
 The default `latest` uses each client's newest measurement **at the pinned commit**.
-This pin includes FastMCP Python 4.2.10 and FastMCP TypeScript 1.19.1. Update the SHA to pick up newer evidence.
+This pin includes ARL009, FastMCP Python 4.2.10 and FastMCP TypeScript 1.19.1. Update the SHA to pick up newer evidence.
 
 ```yaml
 name: Check MCP tool schemas
@@ -145,7 +152,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
-      - uses: noamn99/agent-reliability-lab@3e06016d9502f817e63498a1de2c4fac8440a535
+      - uses: noamn99/agent-reliability-lab@fb1e4206aa6c04ce9df15f71c1e95bef2f1240fd
         with:
           schema: tools.json
           fail-on: warning
@@ -226,7 +233,9 @@ A **fail** means the observed behavior differed from the case expectation. It do
 confirmation. **Documented** counts specific limitations pinned to client documentation or source.
 Inspector 1.0.9 lacks a raw JSON argument mode, accounting for all 42 **unsupported** cases.
 The [earlier run](results/history/2026-12-16T092357Z.json) had 99 cases. All 1,287 shared
-results retained their status and wire arguments. The 18 new cases include nine pairs of list inputs.
+results retained their status and wire arguments. The 18 [new cases](scenarios/string-or-list.json) compare
+nine pairs of inputs. In 36 of the new measurements the client chose an allowed string interpretation
+for `key=value`. Those are passes in the matrix and informational findings in the checker.
 
 Open the [interactive report](https://noamn99.github.io/agent-reliability-lab/#cases) or view `report/index.html` offline.
 Choose a client and select **Different outcomes** to compare statuses across that client’s releases.
@@ -247,7 +256,7 @@ the booleans after changing those type lists to equivalent `anyOf` branches. The
 checked the inputs only. [FastMCP #7386](https://github.com/PrefectHQ/fastmcp/issues/7386) tracks the CLI behavior.
 
 [Compare the proposed fix in FastMCP #7422](validation/fastmcp-ts-7422.md). On two local source builds,
-matching calls rose from 79 to 93 out of 99. All 14 changes preserved explicit JSON values that the
+matching calls rose from 79 to 93 on the original 99 cases. All 14 changes preserved explicit JSON values that the
 original CLI converted. The published matrix still measures released versions.
 
 ```bash

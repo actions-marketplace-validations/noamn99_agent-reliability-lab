@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-P4fLQ723Yq+0pLzyShxTnYyfysqLZiHUJoNUz4PmlwI='; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Ah+WH2Mcgwgg+laQ8KamDGI3p/Mipepm5ODH5Urkgzg='; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
   <meta name="arl-revision" content="">
   <meta name="referrer" content="no-referrer">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -1008,7 +1008,7 @@ jobs:
       const observed = example.value === "count" && target.value.startsWith("fastmcp@") &&
         bundle.evidence.cases["schema-refs/ref-integer"]?.outcomes.fastmcp?.[countVersion];
       const box = message(countRecording ? "The server received an integer" : "No matching risks found",
-        "No measured warning, error or limitation matched these parameters for the selected versions.", "ok");
+        "No measured compatibility finding matched these parameters for the selected versions.", "ok");
       if (observed && observed.sent_call && observed.status === "PASS")
         box.append(element("p", "Recorded call · FastMCP " + countVersion, "advice"),
           element("code", observed.received_text));
@@ -1163,7 +1163,7 @@ jobs:
   function openExample(demo) {
     target.value = demo.target;
     describeVersions();
-    load(demo.name, demo.name === "count" || demo.name === "typed");
+    load(demo.name, ["count", "typed", "areas"].includes(demo.name));
     if (demo.expired) {
       note.textContent = "That client version is unavailable. Showing the latest measured versions.";
       note.hidden = false;

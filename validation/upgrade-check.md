@@ -30,6 +30,12 @@ If you check another upgrade or add the check to CI, a short comment on your ori
 Your GitHub username and answers will be public. Leave out schemas, tool names, logs and private project details.
 The checker never attaches your input or results to the form.
 
+## When changing the client leaves a finding in place
+
+[Try two areas in one search](https://noamn99.github.io/agent-reliability-lab/check.html#example=areas&client=fastmcp%404.2.10).
+Both versions sent one string for a list written as `key=value`. Both preserved the array with
+`--input-json`. ARL009 describes that choice. [See the two LitRadar fields](string-or-list.md).
+
 ## Replay a real input schema
 
 The [AWS Pricing 1.1.3 tool listing](schemas/awslabs.aws-pricing-mcp-server.json) defines the optional
@@ -47,6 +53,11 @@ output contract. A separate JSON Schema check validated each captured request.
 All four calls used `service_code=AmazonEC2`. The two filtered calls added
 `output_options={"pricing_terms":["OnDemand"]}`. These four observations are separate from the matrix.
 The upstream change is [FastMCP #6932](https://github.com/PrefectHQ/fastmcp/pull/6932).
+
+The full saved schema also includes `region`, which allows a string or an array of strings.
+Both versions show an informational ARL009 there. In a separate replay, both clients sent
+`region=["us-east-1","us-west-2"]` as a single string and preserved both regions with
+`--input-json '{"service_code":"AmazonEC2","region":["us-east-1","us-west-2"]}'`.
 
 From a checkout with Python 3.11+ and uv, the first two commands use the bundled data offline.
 The remaining commands install the pinned clients and repeat the local calls.

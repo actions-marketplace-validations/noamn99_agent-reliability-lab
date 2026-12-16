@@ -219,7 +219,7 @@
       const observed = example.value === "count" && target.value.startsWith("fastmcp@") &&
         bundle.evidence.cases["schema-refs/ref-integer"]?.outcomes.fastmcp?.[countVersion];
       const box = message(countRecording ? "The server received an integer" : "No matching risks found",
-        "No measured warning, error or limitation matched these parameters for the selected versions.", "ok");
+        "No measured compatibility finding matched these parameters for the selected versions.", "ok");
       if (observed && observed.sent_call && observed.status === "PASS")
         box.append(element("p", "Recorded call · FastMCP " + countVersion, "advice"),
           element("code", observed.received_text));
@@ -374,7 +374,7 @@
   function openExample(demo) {
     target.value = demo.target;
     describeVersions();
-    load(demo.name, demo.name === "count" || demo.name === "typed");
+    load(demo.name, ["count", "typed", "areas"].includes(demo.name));
     if (demo.expired) {
       note.textContent = "That client version is unavailable. Showing the latest measured versions.";
       note.hidden = false;

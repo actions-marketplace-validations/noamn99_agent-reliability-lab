@@ -23,7 +23,11 @@ example database name with local values. The `--json` flag controls output.
 ```bash
 fastmcp call mcp.json search_articles db=example limit=5 'area=["finance","marketing"]' --json
 fastmcp call mcp.json search_articles --input-json '{"db":"example","limit":5,"area":["finance","marketing"]}' --json
+fastmcp call mcp.json search_articles --input-json '{"db":"example","limit":5,"journal_id":["12","34"]}' --json
 ```
+
+For a single value, `area=finance` or `journal_id=12` works as written. The
+[documentation proposal](https://github.com/QianFuv/LitRadar/issues/1) includes the complete calls.
 
 [LitRadar's input helpers](https://github.com/QianFuv/LitRadar/blob/e17107762be863227baff019e0db4c1c1da5cedb/apps/server/internal/mcp/input.go#L264-L285)
 wrap a string as a single item. The [search parameter code](https://github.com/QianFuv/LitRadar/blob/e17107762be863227baff019e0db4c1c1da5cedb/apps/server/internal/mcp/input.go#L315-L333)

@@ -43,6 +43,23 @@ against four shapes each. The two orders in a type list are compared with an equ
 and one `anyOf` control. All 28 payloads satisfy their input schemas. A changed value can
 still validate, which is why the fixture compares arguments to the supplied payload.
 
+### String or list inputs
+
+The [18 cases](scenarios/string-or-list.json) pair two invocation styles for each of nine schema forms.
+Eight use `anyOf` with a string and an array of strings, varying the branch order, the presence of
+`null` and the placement of a local reference. One uses `oneOf` with string, number, boolean and an
+array of strings. The input is the same pair of areas in every case.
+
+For `key=value`, the intended array and the literal text containing that array are both accepted.
+For explicit JSON, the caller has chosen an array. The suite expects that exact array. The checker
+compares a measured alternative with the intended list and emits ARL009 at `info` severity when they
+differ. The matrix still counts the valid alternative as a pass. Four FastMCP Python releases chose
+the string in all nine ambiguous cases, for 36 such passes. The paired JSON cases preserved the array.
+
+The detector matches recorded branch order, shape and reference placement. It ignores descriptive
+annotations and skips additional constraints. The [AWS Pricing and LitRadar replays](validation/string-or-list.md)
+use the original input schemas separately from these reduced scenarios.
+
 ## Expectations
 
 Each case gives its input and the basis for the expected value. Expectations reflect the project's reading of
@@ -55,9 +72,6 @@ JSON Schema and the client documentation. They are separate from MCP protocol re
   so paired cases use the same expected arguments.
 - **Ambiguous unions.** For `null` with `string | null` or `42` with `integer | string`, multiple interpretations
   can be valid. Informational cases explicitly list the alternatives and record which one arrived.
-  In the [string or list cases](scenarios/string-or-list.json), the example intends two values.
-  A literal string is also valid for key=value. A measured choice of that alternative remains a pass
-  and can produce an informational advisory. The paired explicit JSON case requires the exact array.
 - **Scalar unions.** FastMCP's `test_non_string_union_parses_json` expects raw text for scalar inputs such as
   `42` in an `integer | array` union. The suite applies that documented behavior to equivalent `anyOf` and
   `type` array forms. This extension is a scoring decision.
@@ -81,9 +95,9 @@ of how the CLI handles the server's response.
 ## Verification performed
 
 - [The verifier](scripts/verify_results.py) reads scenario expectations, recorded arguments and invocation
-  metadata independently of the runner's comparison code. It agreed with all 1,188 statuses in the
-  14 December 2026 release run and all 71 statuses in each of the two earlier pull request runs.
-  This checks the recorded classifications without rerunning the clients.
+  metadata independently of the runner's comparison code. It agreed with all 1,521 statuses in the
+  16 December 2026 run using only the recorded data. A separate rerun of all 13 client versions
+  reproduced every status and captured value.
 - [The test suite](tests/) covers fixture behavior, strict comparison, classification, checker rules,
   evidence, report rendering, the CLI and the GitHub Action. Client integration tests require installed clients.
 - [The reproduction script](scripts/reproduce.sh) runs the clients and compares case identities, statuses
@@ -112,8 +126,8 @@ Use the Python CLI when exact numeric constraints matter on those browsers.
   boolean `true` property and also failed the adjacent empty-schema case. A separate [isolated control](scenarios/empty-subschemas.json)
   measures the empty schema on its own.
 - `check-server` matches top-level parameter patterns against packaged evidence. The [corpus check](validation/RESULTS.md)
-  counts predictions on saved schemas. [Manual replays](validation/CONFIRMATIONS.md) cover two parameters
-  and five client/version combinations. There is no independent label for every field, so the checks
+  counts predictions on saved schemas. Separate examples cover [AWS, EKS and Sequential Thinking](validation/CONFIRMATIONS.md)
+  and [LitRadar filters](validation/string-or-list.md). There is no independent label for every field, so the checks
   cannot establish precision, recall or population prevalence.
 
 ## Source revision of results
@@ -129,6 +143,8 @@ Reports and packaged evidence can be rebuilt later from the saved measurements.
 | [710 results](results/history/2026-12-13T135528Z.json) | `5a76cd1` | Clean run, version 0.3.0. |
 | [1,089 results](results/history/2026-12-14T222346Z.json) | `63c5977` | Clean run with FastMCP TypeScript and 28 new explicit JSON cases. |
 | [1,188 results](results/history/2026-12-14T235026Z.json) | `64bfcd8` | Clean runner checkout with the [12-version configuration](https://github.com/noamn99/agent-reliability-lab/blob/278d790a4ab05abe015f857ac054810d4138b8f6/clients.toml) passed via `--config`. Normalized the linked installation path in mcporter diagnostics to `<repo>`. |
+| [1,287 results](results/history/2026-12-16T092357Z.json) | `fe5204b` | Client refresh with FastMCP Python 4.2.10 and FastMCP TypeScript 1.19.1. The checkout included updated pins. |
+| [1,521 results](results/history/2026-12-16T160327Z.json) | `779a1e5` | Working tree with the new string-or-list scenario. Use the 0.5.0 files to reproduce the additional 234 measurements. |
 
 Between the 496- and 710-result snapshots, the eight entries labeled fixes in `arl diff` reflect a scoring
 change. Two scalar `type` array cases on four FastMCP releases moved from FAIL to DOCUMENTED_LIMITATION
