@@ -1,0 +1,21 @@
+{
+  "tools": [
+    {
+      "name": "search_articles",
+      "inputSchema": {
+        "type": "object",
+        "$defs": {
+          "Areas": {
+            "anyOf": [
+              {"type": "string"},
+              {"type": "array", "items": {"type": "string"}}
+            ]
+          }
+        },
+        "properties": {
+          "area": {"anyOf": [{"$ref": "#/$defs/Areas"}, {"type": "null"}]}
+        }
+      }
+    }
+  ]
+}

@@ -9,7 +9,7 @@ from importlib import resources
 from typing import Any
 
 from . import __version__, check
-from .rules import RULES
+from .rules import RULES, _LIST_CASES
 
 
 def bundle(evidence_dict: dict[str, Any]) -> dict[str, Any]:
@@ -22,10 +22,10 @@ def bundle(evidence_dict: dict[str, Any]) -> dict[str, Any]:
         for versions in case["outcomes"].values():
             for o in versions.values():
                 o["received_text"] = json.dumps(o["received"], ensure_ascii=False, sort_keys=True)
-                if o["status"] != "PASS":
-                    o["behavior"] = check._describe(case["expected"], o["received"], o["sent_call"], o["reason"])
+                if o["status"] != "PASS" or o.get("accepted_alternative"):
+                    o["behavior"] = check._behavior(case, o)
     fields = ("id", "title", "summary", "cases", "recommendation", "fix_pairs", "scope")
-    return {"version": __version__, "evidence": evidence,
+    return {"version": __version__, "evidence": evidence, "list_cases": _LIST_CASES,
             "rules": [{k: getattr(rule, k) for k in fields} for rule in RULES]}
 
 

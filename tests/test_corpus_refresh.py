@@ -51,7 +51,10 @@ def test_missing_finding_still_fails_the_control(monkeypatch, capsys):
         report["findings"] = [f for f in report["findings"] if f["rule"] != "ARL001"]
         return report
 
-    monkeypatch.setattr(corpus.evidence, "load", lambda: ORIGINAL)
+    # Exercise every current control with its measurements, retaining the pre-fix target.
+    complete = evidence.load(ROOT / "results/history/2026-12-16T160327Z.json")
+    complete["clients"]["fastmcp"] = ["4.0.11", "4.1.8", "4.2.9"]
+    monkeypatch.setattr(corpus.evidence, "load", lambda: complete)
     monkeypatch.setattr(corpus, "run", broken_run)
     monkeypatch.setattr(corpus.sys, "argv", ["validate_corpus.py", "--check"])
     assert corpus.main() == 1

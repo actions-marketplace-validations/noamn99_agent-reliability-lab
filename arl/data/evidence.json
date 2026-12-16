@@ -5346,6 +5346,3291 @@
    },
    "title": "$ref with sibling type: object → object"
   },
+  "string-or-list/inline-array-first": {
+   "basis": "The example requests two areas. The argument also admits a literal string, so either reading passes.",
+   "expected": {
+    "area": [
+     "finance",
+     "marketing"
+    ]
+   },
+   "outcomes": {
+    "fastmcp": {
+     "4.0.11": {
+      "accepted_alternative": true,
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": "[\"finance\",\"marketing\"]"
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "4.1.8": {
+      "accepted_alternative": true,
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": "[\"finance\",\"marketing\"]"
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "4.2.10": {
+      "accepted_alternative": true,
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": "[\"finance\",\"marketing\"]"
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "4.2.9": {
+      "accepted_alternative": true,
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": "[\"finance\",\"marketing\"]"
+      },
+      "sent_call": true,
+      "status": "PASS"
+     }
+    },
+    "fastmcp-ts": {
+     "1.18.2": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": [
+        "finance",
+        "marketing"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "1.19.0": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": [
+        "finance",
+        "marketing"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "1.19.1": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": [
+        "finance",
+        "marketing"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     }
+    },
+    "inspector": {
+     "1.0.9": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": [
+        "finance",
+        "marketing"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "2.19.0": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": [
+        "finance",
+        "marketing"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     }
+    },
+    "mcporter": {
+     "0.14.3": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": [
+        "finance",
+        "marketing"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "0.16.1": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": [
+        "finance",
+        "marketing"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "0.17.2": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": [
+        "finance",
+        "marketing"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "0.18.0": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": [
+        "finance",
+        "marketing"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     }
+    }
+   },
+   "title": "Inline anyOf, array first (key=value)"
+  },
+  "string-or-list/inline-array-first-json": {
+   "basis": "The JSON payload specifies an array of two strings. Preserve its type, contents and order.",
+   "expected": {
+    "area": [
+     "finance",
+     "marketing"
+    ]
+   },
+   "outcomes": {
+    "fastmcp": {
+     "4.0.11": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": [
+        "finance",
+        "marketing"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "4.1.8": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": [
+        "finance",
+        "marketing"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "4.2.10": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": [
+        "finance",
+        "marketing"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "4.2.9": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": [
+        "finance",
+        "marketing"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     }
+    },
+    "fastmcp-ts": {
+     "1.18.2": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": [
+        "finance",
+        "marketing"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "1.19.0": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": [
+        "finance",
+        "marketing"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "1.19.1": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": [
+        "finance",
+        "marketing"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     }
+    },
+    "inspector": {
+     "1.0.9": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "inspector has no invocation style 'json'",
+      "received": null,
+      "sent_call": false,
+      "status": "UNSUPPORTED"
+     },
+     "2.19.0": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": [
+        "finance",
+        "marketing"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     }
+    },
+    "mcporter": {
+     "0.14.3": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": [
+        "finance",
+        "marketing"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "0.16.1": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": [
+        "finance",
+        "marketing"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "0.17.2": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": [
+        "finance",
+        "marketing"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "0.18.0": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": [
+        "finance",
+        "marketing"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     }
+    }
+   },
+   "title": "Inline anyOf, array first (JSON)"
+  },
+  "string-or-list/inline-string-first": {
+   "basis": "The example requests two areas. The argument also admits a literal string, so either reading passes.",
+   "expected": {
+    "area": [
+     "finance",
+     "marketing"
+    ]
+   },
+   "outcomes": {
+    "fastmcp": {
+     "4.0.11": {
+      "accepted_alternative": true,
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": "[\"finance\",\"marketing\"]"
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "4.1.8": {
+      "accepted_alternative": true,
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": "[\"finance\",\"marketing\"]"
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "4.2.10": {
+      "accepted_alternative": true,
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": "[\"finance\",\"marketing\"]"
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "4.2.9": {
+      "accepted_alternative": true,
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": "[\"finance\",\"marketing\"]"
+      },
+      "sent_call": true,
+      "status": "PASS"
+     }
+    },
+    "fastmcp-ts": {
+     "1.18.2": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": [
+        "finance",
+        "marketing"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "1.19.0": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": [
+        "finance",
+        "marketing"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "1.19.1": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": [
+        "finance",
+        "marketing"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     }
+    },
+    "inspector": {
+     "1.0.9": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": [
+        "finance",
+        "marketing"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "2.19.0": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": [
+        "finance",
+        "marketing"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     }
+    },
+    "mcporter": {
+     "0.14.3": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": [
+        "finance",
+        "marketing"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "0.16.1": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": [
+        "finance",
+        "marketing"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "0.17.2": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": [
+        "finance",
+        "marketing"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "0.18.0": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": [
+        "finance",
+        "marketing"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     }
+    }
+   },
+   "title": "Inline anyOf, string first (key=value)"
+  },
+  "string-or-list/inline-string-first-json": {
+   "basis": "The JSON payload specifies an array of two strings. Preserve its type, contents and order.",
+   "expected": {
+    "area": [
+     "finance",
+     "marketing"
+    ]
+   },
+   "outcomes": {
+    "fastmcp": {
+     "4.0.11": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": [
+        "finance",
+        "marketing"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "4.1.8": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": [
+        "finance",
+        "marketing"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "4.2.10": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": [
+        "finance",
+        "marketing"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "4.2.9": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": [
+        "finance",
+        "marketing"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     }
+    },
+    "fastmcp-ts": {
+     "1.18.2": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": [
+        "finance",
+        "marketing"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "1.19.0": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": [
+        "finance",
+        "marketing"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "1.19.1": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": [
+        "finance",
+        "marketing"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     }
+    },
+    "inspector": {
+     "1.0.9": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "inspector has no invocation style 'json'",
+      "received": null,
+      "sent_call": false,
+      "status": "UNSUPPORTED"
+     },
+     "2.19.0": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": [
+        "finance",
+        "marketing"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     }
+    },
+    "mcporter": {
+     "0.14.3": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": [
+        "finance",
+        "marketing"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "0.16.1": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": [
+        "finance",
+        "marketing"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "0.17.2": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": [
+        "finance",
+        "marketing"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "0.18.0": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": [
+        "finance",
+        "marketing"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     }
+    }
+   },
+   "title": "Inline anyOf, string first (JSON)"
+  },
+  "string-or-list/nullable-array-first": {
+   "basis": "The example requests two areas. The argument also admits a literal string, so either reading passes.",
+   "expected": {
+    "area": [
+     "finance",
+     "marketing"
+    ]
+   },
+   "outcomes": {
+    "fastmcp": {
+     "4.0.11": {
+      "accepted_alternative": true,
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": "[\"finance\",\"marketing\"]"
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "4.1.8": {
+      "accepted_alternative": true,
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": "[\"finance\",\"marketing\"]"
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "4.2.10": {
+      "accepted_alternative": true,
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": "[\"finance\",\"marketing\"]"
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "4.2.9": {
+      "accepted_alternative": true,
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": "[\"finance\",\"marketing\"]"
+      },
+      "sent_call": true,
+      "status": "PASS"
+     }
+    },
+    "fastmcp-ts": {
+     "1.18.2": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": [
+        "finance",
+        "marketing"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "1.19.0": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": [
+        "finance",
+        "marketing"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "1.19.1": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": [
+        "finance",
+        "marketing"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     }
+    },
+    "inspector": {
+     "1.0.9": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": [
+        "finance",
+        "marketing"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "2.19.0": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": [
+        "finance",
+        "marketing"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     }
+    },
+    "mcporter": {
+     "0.14.3": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": [
+        "finance",
+        "marketing"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "0.16.1": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": [
+        "finance",
+        "marketing"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "0.17.2": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": [
+        "finance",
+        "marketing"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "0.18.0": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": [
+        "finance",
+        "marketing"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     }
+    }
+   },
+   "title": "Nullable anyOf, array first (key=value)"
+  },
+  "string-or-list/nullable-array-first-json": {
+   "basis": "The JSON payload specifies an array of two strings. Preserve its type, contents and order.",
+   "expected": {
+    "area": [
+     "finance",
+     "marketing"
+    ]
+   },
+   "outcomes": {
+    "fastmcp": {
+     "4.0.11": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": [
+        "finance",
+        "marketing"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "4.1.8": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": [
+        "finance",
+        "marketing"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "4.2.10": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": [
+        "finance",
+        "marketing"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "4.2.9": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": [
+        "finance",
+        "marketing"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     }
+    },
+    "fastmcp-ts": {
+     "1.18.2": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": [
+        "finance",
+        "marketing"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "1.19.0": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": [
+        "finance",
+        "marketing"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "1.19.1": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": [
+        "finance",
+        "marketing"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     }
+    },
+    "inspector": {
+     "1.0.9": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "inspector has no invocation style 'json'",
+      "received": null,
+      "sent_call": false,
+      "status": "UNSUPPORTED"
+     },
+     "2.19.0": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": [
+        "finance",
+        "marketing"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     }
+    },
+    "mcporter": {
+     "0.14.3": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": [
+        "finance",
+        "marketing"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "0.16.1": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": [
+        "finance",
+        "marketing"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "0.17.2": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": [
+        "finance",
+        "marketing"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "0.18.0": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": [
+        "finance",
+        "marketing"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     }
+    }
+   },
+   "title": "Nullable anyOf, array first (JSON)"
+  },
+  "string-or-list/nullable-ref-array-first": {
+   "basis": "The example requests two areas. The argument also admits a literal string, so either reading passes.",
+   "expected": {
+    "area": [
+     "finance",
+     "marketing"
+    ]
+   },
+   "outcomes": {
+    "fastmcp": {
+     "4.0.11": {
+      "accepted_alternative": true,
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": "[\"finance\",\"marketing\"]"
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "4.1.8": {
+      "accepted_alternative": true,
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": "[\"finance\",\"marketing\"]"
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "4.2.10": {
+      "accepted_alternative": true,
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": "[\"finance\",\"marketing\"]"
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "4.2.9": {
+      "accepted_alternative": true,
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": "[\"finance\",\"marketing\"]"
+      },
+      "sent_call": true,
+      "status": "PASS"
+     }
+    },
+    "fastmcp-ts": {
+     "1.18.2": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": [
+        "finance",
+        "marketing"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "1.19.0": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": [
+        "finance",
+        "marketing"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "1.19.1": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": [
+        "finance",
+        "marketing"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     }
+    },
+    "inspector": {
+     "1.0.9": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": [
+        "finance",
+        "marketing"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "2.19.0": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": [
+        "finance",
+        "marketing"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     }
+    },
+    "mcporter": {
+     "0.14.3": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": [
+        "finance",
+        "marketing"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "0.16.1": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": [
+        "finance",
+        "marketing"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "0.17.2": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": [
+        "finance",
+        "marketing"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "0.18.0": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": [
+        "finance",
+        "marketing"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     }
+    }
+   },
+   "title": "Nullable local reference, array first (key=value)"
+  },
+  "string-or-list/nullable-ref-array-first-json": {
+   "basis": "The JSON payload specifies an array of two strings. Preserve its type, contents and order.",
+   "expected": {
+    "area": [
+     "finance",
+     "marketing"
+    ]
+   },
+   "outcomes": {
+    "fastmcp": {
+     "4.0.11": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": [
+        "finance",
+        "marketing"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "4.1.8": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": [
+        "finance",
+        "marketing"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "4.2.10": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": [
+        "finance",
+        "marketing"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "4.2.9": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": [
+        "finance",
+        "marketing"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     }
+    },
+    "fastmcp-ts": {
+     "1.18.2": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": [
+        "finance",
+        "marketing"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "1.19.0": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": [
+        "finance",
+        "marketing"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "1.19.1": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": [
+        "finance",
+        "marketing"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     }
+    },
+    "inspector": {
+     "1.0.9": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "inspector has no invocation style 'json'",
+      "received": null,
+      "sent_call": false,
+      "status": "UNSUPPORTED"
+     },
+     "2.19.0": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": [
+        "finance",
+        "marketing"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     }
+    },
+    "mcporter": {
+     "0.14.3": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": [
+        "finance",
+        "marketing"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "0.16.1": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": [
+        "finance",
+        "marketing"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "0.17.2": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": [
+        "finance",
+        "marketing"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "0.18.0": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": [
+        "finance",
+        "marketing"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     }
+    }
+   },
+   "title": "Nullable local reference, array first (JSON)"
+  },
+  "string-or-list/nullable-ref-string-first": {
+   "basis": "The example requests two areas. The argument also admits a literal string, so either reading passes.",
+   "expected": {
+    "area": [
+     "finance",
+     "marketing"
+    ]
+   },
+   "outcomes": {
+    "fastmcp": {
+     "4.0.11": {
+      "accepted_alternative": true,
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": "[\"finance\",\"marketing\"]"
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "4.1.8": {
+      "accepted_alternative": true,
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": "[\"finance\",\"marketing\"]"
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "4.2.10": {
+      "accepted_alternative": true,
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": "[\"finance\",\"marketing\"]"
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "4.2.9": {
+      "accepted_alternative": true,
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": "[\"finance\",\"marketing\"]"
+      },
+      "sent_call": true,
+      "status": "PASS"
+     }
+    },
+    "fastmcp-ts": {
+     "1.18.2": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": [
+        "finance",
+        "marketing"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "1.19.0": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": [
+        "finance",
+        "marketing"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "1.19.1": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": [
+        "finance",
+        "marketing"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     }
+    },
+    "inspector": {
+     "1.0.9": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": [
+        "finance",
+        "marketing"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "2.19.0": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": [
+        "finance",
+        "marketing"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     }
+    },
+    "mcporter": {
+     "0.14.3": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": [
+        "finance",
+        "marketing"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "0.16.1": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": [
+        "finance",
+        "marketing"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "0.17.2": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": [
+        "finance",
+        "marketing"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "0.18.0": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": [
+        "finance",
+        "marketing"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     }
+    }
+   },
+   "title": "Nullable local reference, string first (key=value)"
+  },
+  "string-or-list/nullable-ref-string-first-json": {
+   "basis": "The JSON payload specifies an array of two strings. Preserve its type, contents and order.",
+   "expected": {
+    "area": [
+     "finance",
+     "marketing"
+    ]
+   },
+   "outcomes": {
+    "fastmcp": {
+     "4.0.11": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": [
+        "finance",
+        "marketing"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "4.1.8": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": [
+        "finance",
+        "marketing"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "4.2.10": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": [
+        "finance",
+        "marketing"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "4.2.9": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": [
+        "finance",
+        "marketing"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     }
+    },
+    "fastmcp-ts": {
+     "1.18.2": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": [
+        "finance",
+        "marketing"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "1.19.0": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": [
+        "finance",
+        "marketing"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "1.19.1": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": [
+        "finance",
+        "marketing"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     }
+    },
+    "inspector": {
+     "1.0.9": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "inspector has no invocation style 'json'",
+      "received": null,
+      "sent_call": false,
+      "status": "UNSUPPORTED"
+     },
+     "2.19.0": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": [
+        "finance",
+        "marketing"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     }
+    },
+    "mcporter": {
+     "0.14.3": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": [
+        "finance",
+        "marketing"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "0.16.1": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": [
+        "finance",
+        "marketing"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "0.17.2": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": [
+        "finance",
+        "marketing"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "0.18.0": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": [
+        "finance",
+        "marketing"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     }
+    }
+   },
+   "title": "Nullable local reference, string first (JSON)"
+  },
+  "string-or-list/nullable-string-first": {
+   "basis": "The example requests two areas. The argument also admits a literal string, so either reading passes.",
+   "expected": {
+    "area": [
+     "finance",
+     "marketing"
+    ]
+   },
+   "outcomes": {
+    "fastmcp": {
+     "4.0.11": {
+      "accepted_alternative": true,
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": "[\"finance\",\"marketing\"]"
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "4.1.8": {
+      "accepted_alternative": true,
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": "[\"finance\",\"marketing\"]"
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "4.2.10": {
+      "accepted_alternative": true,
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": "[\"finance\",\"marketing\"]"
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "4.2.9": {
+      "accepted_alternative": true,
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": "[\"finance\",\"marketing\"]"
+      },
+      "sent_call": true,
+      "status": "PASS"
+     }
+    },
+    "fastmcp-ts": {
+     "1.18.2": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": [
+        "finance",
+        "marketing"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "1.19.0": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": [
+        "finance",
+        "marketing"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "1.19.1": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": [
+        "finance",
+        "marketing"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     }
+    },
+    "inspector": {
+     "1.0.9": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": [
+        "finance",
+        "marketing"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "2.19.0": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": [
+        "finance",
+        "marketing"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     }
+    },
+    "mcporter": {
+     "0.14.3": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": [
+        "finance",
+        "marketing"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "0.16.1": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": [
+        "finance",
+        "marketing"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "0.17.2": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": [
+        "finance",
+        "marketing"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "0.18.0": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": [
+        "finance",
+        "marketing"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     }
+    }
+   },
+   "title": "Nullable anyOf, string first (key=value)"
+  },
+  "string-or-list/nullable-string-first-json": {
+   "basis": "The JSON payload specifies an array of two strings. Preserve its type, contents and order.",
+   "expected": {
+    "area": [
+     "finance",
+     "marketing"
+    ]
+   },
+   "outcomes": {
+    "fastmcp": {
+     "4.0.11": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": [
+        "finance",
+        "marketing"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "4.1.8": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": [
+        "finance",
+        "marketing"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "4.2.10": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": [
+        "finance",
+        "marketing"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "4.2.9": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": [
+        "finance",
+        "marketing"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     }
+    },
+    "fastmcp-ts": {
+     "1.18.2": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": [
+        "finance",
+        "marketing"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "1.19.0": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": [
+        "finance",
+        "marketing"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "1.19.1": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": [
+        "finance",
+        "marketing"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     }
+    },
+    "inspector": {
+     "1.0.9": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "inspector has no invocation style 'json'",
+      "received": null,
+      "sent_call": false,
+      "status": "UNSUPPORTED"
+     },
+     "2.19.0": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": [
+        "finance",
+        "marketing"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     }
+    },
+    "mcporter": {
+     "0.14.3": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": [
+        "finance",
+        "marketing"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "0.16.1": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": [
+        "finance",
+        "marketing"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "0.17.2": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": [
+        "finance",
+        "marketing"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "0.18.0": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": [
+        "finance",
+        "marketing"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     }
+    }
+   },
+   "title": "Nullable anyOf, string first (JSON)"
+  },
+  "string-or-list/oneof-mixed": {
+   "basis": "The example requests two areas. The argument also admits a literal string, so either reading passes.",
+   "expected": {
+    "area": [
+     "finance",
+     "marketing"
+    ]
+   },
+   "outcomes": {
+    "fastmcp": {
+     "4.0.11": {
+      "accepted_alternative": true,
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": "[\"finance\",\"marketing\"]"
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "4.1.8": {
+      "accepted_alternative": true,
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": "[\"finance\",\"marketing\"]"
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "4.2.10": {
+      "accepted_alternative": true,
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": "[\"finance\",\"marketing\"]"
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "4.2.9": {
+      "accepted_alternative": true,
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": "[\"finance\",\"marketing\"]"
+      },
+      "sent_call": true,
+      "status": "PASS"
+     }
+    },
+    "fastmcp-ts": {
+     "1.18.2": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": [
+        "finance",
+        "marketing"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "1.19.0": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": [
+        "finance",
+        "marketing"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "1.19.1": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": [
+        "finance",
+        "marketing"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     }
+    },
+    "inspector": {
+     "1.0.9": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": [
+        "finance",
+        "marketing"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "2.19.0": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": [
+        "finance",
+        "marketing"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     }
+    },
+    "mcporter": {
+     "0.14.3": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": [
+        "finance",
+        "marketing"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "0.16.1": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": [
+        "finance",
+        "marketing"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "0.17.2": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": [
+        "finance",
+        "marketing"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "0.18.0": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": [
+        "finance",
+        "marketing"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     }
+    }
+   },
+   "title": "String, number, boolean or list (key=value)"
+  },
+  "string-or-list/oneof-mixed-json": {
+   "basis": "The JSON payload specifies an array of two strings. Preserve its type, contents and order.",
+   "expected": {
+    "area": [
+     "finance",
+     "marketing"
+    ]
+   },
+   "outcomes": {
+    "fastmcp": {
+     "4.0.11": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": [
+        "finance",
+        "marketing"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "4.1.8": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": [
+        "finance",
+        "marketing"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "4.2.10": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": [
+        "finance",
+        "marketing"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "4.2.9": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": [
+        "finance",
+        "marketing"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     }
+    },
+    "fastmcp-ts": {
+     "1.18.2": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": [
+        "finance",
+        "marketing"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "1.19.0": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": [
+        "finance",
+        "marketing"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "1.19.1": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": [
+        "finance",
+        "marketing"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     }
+    },
+    "inspector": {
+     "1.0.9": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "inspector has no invocation style 'json'",
+      "received": null,
+      "sent_call": false,
+      "status": "UNSUPPORTED"
+     },
+     "2.19.0": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": [
+        "finance",
+        "marketing"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     }
+    },
+    "mcporter": {
+     "0.14.3": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": [
+        "finance",
+        "marketing"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "0.16.1": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": [
+        "finance",
+        "marketing"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "0.17.2": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": [
+        "finance",
+        "marketing"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "0.18.0": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": [
+        "finance",
+        "marketing"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     }
+    }
+   },
+   "title": "String, number, boolean or list (JSON)"
+  },
+  "string-or-list/ref-array-first": {
+   "basis": "The example requests two areas. The argument also admits a literal string, so either reading passes.",
+   "expected": {
+    "area": [
+     "finance",
+     "marketing"
+    ]
+   },
+   "outcomes": {
+    "fastmcp": {
+     "4.0.11": {
+      "accepted_alternative": true,
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": "[\"finance\",\"marketing\"]"
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "4.1.8": {
+      "accepted_alternative": true,
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": "[\"finance\",\"marketing\"]"
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "4.2.10": {
+      "accepted_alternative": true,
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": "[\"finance\",\"marketing\"]"
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "4.2.9": {
+      "accepted_alternative": true,
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": "[\"finance\",\"marketing\"]"
+      },
+      "sent_call": true,
+      "status": "PASS"
+     }
+    },
+    "fastmcp-ts": {
+     "1.18.2": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": [
+        "finance",
+        "marketing"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "1.19.0": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": [
+        "finance",
+        "marketing"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "1.19.1": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": [
+        "finance",
+        "marketing"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     }
+    },
+    "inspector": {
+     "1.0.9": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": [
+        "finance",
+        "marketing"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "2.19.0": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": [
+        "finance",
+        "marketing"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     }
+    },
+    "mcporter": {
+     "0.14.3": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": [
+        "finance",
+        "marketing"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "0.16.1": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": [
+        "finance",
+        "marketing"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "0.17.2": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": [
+        "finance",
+        "marketing"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "0.18.0": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": [
+        "finance",
+        "marketing"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     }
+    }
+   },
+   "title": "Local reference, array first (key=value)"
+  },
+  "string-or-list/ref-array-first-json": {
+   "basis": "The JSON payload specifies an array of two strings. Preserve its type, contents and order.",
+   "expected": {
+    "area": [
+     "finance",
+     "marketing"
+    ]
+   },
+   "outcomes": {
+    "fastmcp": {
+     "4.0.11": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": [
+        "finance",
+        "marketing"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "4.1.8": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": [
+        "finance",
+        "marketing"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "4.2.10": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": [
+        "finance",
+        "marketing"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "4.2.9": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": [
+        "finance",
+        "marketing"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     }
+    },
+    "fastmcp-ts": {
+     "1.18.2": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": [
+        "finance",
+        "marketing"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "1.19.0": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": [
+        "finance",
+        "marketing"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "1.19.1": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": [
+        "finance",
+        "marketing"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     }
+    },
+    "inspector": {
+     "1.0.9": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "inspector has no invocation style 'json'",
+      "received": null,
+      "sent_call": false,
+      "status": "UNSUPPORTED"
+     },
+     "2.19.0": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": [
+        "finance",
+        "marketing"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     }
+    },
+    "mcporter": {
+     "0.14.3": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": [
+        "finance",
+        "marketing"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "0.16.1": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": [
+        "finance",
+        "marketing"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "0.17.2": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": [
+        "finance",
+        "marketing"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "0.18.0": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": [
+        "finance",
+        "marketing"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     }
+    }
+   },
+   "title": "Local reference, array first (JSON)"
+  },
+  "string-or-list/ref-string-first": {
+   "basis": "The example requests two areas. The argument also admits a literal string, so either reading passes.",
+   "expected": {
+    "area": [
+     "finance",
+     "marketing"
+    ]
+   },
+   "outcomes": {
+    "fastmcp": {
+     "4.0.11": {
+      "accepted_alternative": true,
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": "[\"finance\",\"marketing\"]"
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "4.1.8": {
+      "accepted_alternative": true,
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": "[\"finance\",\"marketing\"]"
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "4.2.10": {
+      "accepted_alternative": true,
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": "[\"finance\",\"marketing\"]"
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "4.2.9": {
+      "accepted_alternative": true,
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": "[\"finance\",\"marketing\"]"
+      },
+      "sent_call": true,
+      "status": "PASS"
+     }
+    },
+    "fastmcp-ts": {
+     "1.18.2": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": [
+        "finance",
+        "marketing"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "1.19.0": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": [
+        "finance",
+        "marketing"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "1.19.1": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": [
+        "finance",
+        "marketing"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     }
+    },
+    "inspector": {
+     "1.0.9": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": [
+        "finance",
+        "marketing"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "2.19.0": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": [
+        "finance",
+        "marketing"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     }
+    },
+    "mcporter": {
+     "0.14.3": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": [
+        "finance",
+        "marketing"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "0.16.1": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": [
+        "finance",
+        "marketing"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "0.17.2": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": [
+        "finance",
+        "marketing"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "0.18.0": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": [
+        "finance",
+        "marketing"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     }
+    }
+   },
+   "title": "Local reference, string first (key=value)"
+  },
+  "string-or-list/ref-string-first-json": {
+   "basis": "The JSON payload specifies an array of two strings. Preserve its type, contents and order.",
+   "expected": {
+    "area": [
+     "finance",
+     "marketing"
+    ]
+   },
+   "outcomes": {
+    "fastmcp": {
+     "4.0.11": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": [
+        "finance",
+        "marketing"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "4.1.8": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": [
+        "finance",
+        "marketing"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "4.2.10": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": [
+        "finance",
+        "marketing"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "4.2.9": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": [
+        "finance",
+        "marketing"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     }
+    },
+    "fastmcp-ts": {
+     "1.18.2": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": [
+        "finance",
+        "marketing"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "1.19.0": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": [
+        "finance",
+        "marketing"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "1.19.1": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": [
+        "finance",
+        "marketing"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     }
+    },
+    "inspector": {
+     "1.0.9": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "inspector has no invocation style 'json'",
+      "received": null,
+      "sent_call": false,
+      "status": "UNSUPPORTED"
+     },
+     "2.19.0": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": [
+        "finance",
+        "marketing"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     }
+    },
+    "mcporter": {
+     "0.14.3": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": [
+        "finance",
+        "marketing"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "0.16.1": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": [
+        "finance",
+        "marketing"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "0.17.2": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": [
+        "finance",
+        "marketing"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "0.18.0": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": [
+        "finance",
+        "marketing"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     }
+    }
+   },
+   "title": "Local reference, string first (JSON)"
+  },
   "unions-and-nullables/anyof-array-object-array": {
    "basis": "anyOf form; equivalent to the type-array form measured in the paired case.",
    "expected": {
@@ -8556,8 +11841,8 @@
  "evidence_version": "1",
  "missing_cases": [],
  "source": {
-  "git_commit": "fe5204b8ce8828063fbc6f2e10ac16b5b84c3865",
+  "git_commit": "779a1e56ff41a7901ff12e70f9f4b9ab4ebbab6e",
   "results_file": "results/latest.json",
-  "run_started_at": "2026-12-16T09:23:57+00:00"
+  "run_started_at": "2026-12-16T16:03:27+00:00"
  }
 }

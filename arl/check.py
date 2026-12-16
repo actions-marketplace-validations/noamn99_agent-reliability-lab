@@ -13,7 +13,7 @@ from .schema_util import normalize_tools
 REPORT_SCHEMA_VERSION = "1.0"
 SEVERITY_ORDER = {"error": 3, "warning": 2, "info": 1}
 REPO_URL = "https://github.com/noamn99/agent-reliability-lab"
-SEVERITY_FOR = {"crash": "error", "wrong-value": "warning", "documented": "info"}
+SEVERITY_FOR = {"crash": "error", "wrong-value": "warning", "documented": "info", "ambiguous": "info"}
 NO_FINDINGS = "No matching compatibility findings for the targeted client versions."
 
 
@@ -77,9 +77,15 @@ def _article(word: str) -> str:
     return "an" if word[:1] in "aeiou" else "a"
 
 
+def _behavior(case: dict[str, Any], outcome: dict[str, Any]) -> str:
+    if outcome.get("accepted_alternative"):
+        return "sent one string containing the list. Both readings are allowed"
+    return _describe(case["expected"], outcome["received"], outcome["sent_call"], outcome["reason"])
+
+
 def _outcome_kind(o: dict[str, Any]) -> str:
     if o["status"] == "PASS":
-        return "pass"
+        return "ambiguous" if o.get("accepted_alternative") else "pass"
     if o["status"] == "DOCUMENTED_LIMITATION":
         return "documented"
     if o["status"] == "FAIL" and not o["sent_call"]:
@@ -104,10 +110,10 @@ def _impact(rule: Rule, evidence: dict[str, Any], client: str, version: str,
             inconclusive.append(f"{client}@{version} {cid} ({status})")
             continue
         if kind != "pass":
-            cases.append({"case": cid, "status": o["status"], "behavior": _describe(case["expected"], o["received"],
-                          o["sent_call"], o["reason"]), "expected": case["expected"], "received": o["received"],
+            cases.append({"case": cid, "status": o["status"], "behavior": _behavior(case, o),
+                          "expected": case["expected"], "received": o["received"],
                           "known_issues": o["known_issues"], "documented_source": o["documented_source"]})
-    worst = next((k for k in ("crash", "wrong-value", "documented", "unknown") if k in kinds), "pass")
+    worst = next((k for k in ("crash", "wrong-value", "documented", "ambiguous", "unknown") if k in kinds), "pass")
     return {"client": client, "version": version, "outcome": worst, "cases": cases,
             "inconclusive": inconclusive}
 
@@ -126,7 +132,7 @@ def _fix_note(rule: Rule, case_ids: tuple[str, ...], evidence: dict[str, Any],
                         for cid in fixes]
             if any(not o or _outcome_kind(o) == "unknown" for o in outcomes):
                 unknown += 1
-            elif all(o["status"] == "PASS" for o in outcomes):
+            elif all(_outcome_kind(o) == "pass" for o in outcomes):
                 ok += 1
     if total == unknown:
         return None

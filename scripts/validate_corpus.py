@@ -23,6 +23,10 @@ VAL = ROOT / "validation"
 EXPECTED_CONTROLS = {
     # control file -> {target selection -> sorted [(rule, parameter, severity)]}
     "controls/clean.json": {"latest": [], "all": []},
+    "controls/string-or-list.json": {
+        "latest": [("ARL009", "area", "info")],
+        "all": [("ARL009", "area", "info")],
+    },
     "controls/json-string-union.json": {
         "latest": [("ARL008", "code", "warning"), ("ARL008", "cursor", "warning"),
                    ("ARL008", "options", "warning")],
@@ -42,6 +46,7 @@ EXPECTED_CONTROLS = {
 # detector so a missing finding cannot validate itself. Only retire a finding
 # when every selected release sent the expected value for every relevant input.
 CONTROL_PROBES = {
+    ("ARL009", "area"): ("string-or-list/nullable-ref-string-first",),
     ("ARL001", "tree"): ("schema-refs/ref-object",),
     ("ARL004", "maybe"): ("unions-and-nullables/nullable-int-value", "unions-and-nullables/nullable-int-null"),
     ("ARL007", "ao"): ("unions-and-nullables/type-array-array-object-array",
@@ -60,6 +65,9 @@ def probe_passed(ev: dict, cid: str, name: str, version: str) -> bool:
     if row.get("status") not in {"PASS", "FAIL", "DOCUMENTED_LIMITATION"}:
         raise ValueError(f"Inconclusive control probe {cid} on {name}@{version}")
     if row["status"] != "PASS":
+        return False
+    if (row.get("accepted_alternative") and row["sent_call"]
+            and not strict_equal(row["received"], case["expected"])):
         return False
     if not row["sent_call"] or not strict_equal(row["received"], case["expected"]):
         raise ValueError(f"Inconsistent passing probe {cid} on {name}@{version}")

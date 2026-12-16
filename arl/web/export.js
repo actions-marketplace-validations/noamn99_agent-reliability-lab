@@ -3,6 +3,7 @@
 const ARLExport = (() => {
   "use strict";
   const examples = {
+    areas: { area: { anyOf: [{ $ref: "#/$defs/Areas" }, { type: "null" }] } },
     codes: { code: { type: ["string", "integer"] } },
     fixed: { code: { anyOf: [{ type: "string" }, { type: "integer" }] } },
     ref: { options: { $ref: "#/$defs/Options" } },
@@ -15,6 +16,10 @@ const ARLExport = (() => {
   function exampleTool(name) {
     if (!hasExample(name)) return null;
     const inputSchema = { type: "object", properties: examples[name] };
+    if (name === "areas") {
+      inputSchema.$defs = { Areas: { anyOf: [{ type: "string" }, { type: "array", items: { type: "string" } }] } };
+      return { name: "search_articles", inputSchema };
+    }
     if (name === "ref") inputSchema.$defs = { Options: { type: "object" } };
     if (name === "count" || name === "typed") {
       inputSchema.$defs = { Count: { type: "integer", minimum: 0 } };

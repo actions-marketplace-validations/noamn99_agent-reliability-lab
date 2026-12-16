@@ -171,14 +171,23 @@ def test_packaged_evidence_matches_committed_results():
         assert {k: set(v) for k, v in case["outcomes"].items()} == {k: set(v) for k, v in EV["clients"].items()}
 
 
-def test_every_rule_has_measured_failing_evidence():
+LISTS = evidence.load(ROOT / "results/history/2026-12-16T160327Z.json")
+
+
+def test_every_rule_has_a_measured_deviation():
     for rule in rules.RULES:
         statuses = set()
         for cid in rule.cases:
             assert cid in EV["cases"], f"{rule.id}: evidence case {cid} missing"
-            for versions in UNIONS["cases"][cid]["outcomes"].values():
+            case = (LISTS if rule.id == "ARL009" else UNIONS)["cases"][cid]
+            if rule.id == "ARL009":
+                assert any(o["status"] == "PASS" and o.get("accepted_alternative") and
+                           o["received"] != case["expected"]
+                           for versions in case["outcomes"].values() for o in versions.values())
+            for versions in case["outcomes"].values():
                 statuses |= {o["status"] for o in versions.values()}
-        assert statuses & {"FAIL", "DOCUMENTED_LIMITATION"}, f"{rule.id} has no measured deviation"
+        if rule.id != "ARL009":
+            assert statuses & {"FAIL", "DOCUMENTED_LIMITATION"}, f"{rule.id} has no measured deviation"
         for original, fix in rule.fix_pairs:
             assert original in rule.cases and fix in EV["cases"]
 
@@ -428,3 +437,36 @@ def test_saved_sequential_thinking_schema_and_control():
     report = check.evaluate(original.tools, UNIONS, targets)
     assert {(f["rule"], f["parameter"]) for f in report["findings"]} == {("ARL008", k) for k in FLAGS}
     assert check.evaluate(control.tools, UNIONS, targets)["findings"] == []
+
+
+def test_string_or_list_matches_each_recorded_shape_and_its_own_json_control():
+    tools = json.loads((ROOT / "scenarios/string-or-list.json").read_text())["tools"]
+    assert len(tools) == 9
+    for tool in tools:
+        cid = "string-or-list/" + tool["name"].replace("_", "-")
+        report = check.evaluate([tool], LISTS, {"fastmcp": ["4.2.9", "4.2.10"]})
+        finding, = report["findings"]
+        assert (finding["rule"], finding["severity"]) == ("ARL009", "info")
+        assert finding["evidence_cases"] == [cid]
+        assert "2/2" in finding["fix_verification"] and cid + "-json" in finding["fix_verification"]
+        assert check.exit_code(report, "warning") == 0
+        assert check.exit_code(report, "info") == 1
+        for row in finding["affected"]:
+            item, = row["cases"]
+            assert row["outcome"] == "ambiguous" and item["status"] == "PASS"
+            assert json.loads(item["received"]["area"]) == item["expected"]["area"]
+            assert "schema needs" not in item["behavior"]
+        assert not check.evaluate([tool], LISTS, {"mcporter": ["0.18.0"]})["findings"]
+
+
+def test_string_or_list_missing_measurement_or_control_does_not_invent_a_result():
+    tools = json.loads((ROOT / "validation/controls/string-or-list.json").read_text())["tools"]
+    cid = "string-or-list/nullable-ref-string-first"
+    ev = deepcopy(LISTS)
+    target = {"fastmcp": ["4.2.10"]}
+    del ev["cases"][cid + "-json"]
+    report = check.evaluate(tools, ev, target)
+    assert report["findings"][0]["fix_verification"] is None
+    del ev["cases"][cid]
+    report = check.evaluate(tools, ev, target)
+    assert not report["findings"] and report["inconclusive"]

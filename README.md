@@ -17,6 +17,16 @@ Choose **Check my own schema** and open a local JSON file. Your input stays in y
 [Share your decision in three choices](https://github.com/noamn99/agent-reliability-lab/issues/new?template=upgrade-check.yml) or [replay the AWS Pricing example](validation/upgrade-check.md).
 The feedback form is public. Please leave out schemas, tool names and logs.
 
+### Send two values in one call
+
+[Compare the two recordings](https://noamn99.github.io/agent-reliability-lab/check.html#example=areas&client=fastmcp%404.2.10).
+The example accepts a single area or a list. FastMCP Python 4.2.10 sent one string for
+`'area=["finance","marketing"]'`. With `--input-json '{"area":["finance","marketing"]}'`
+the server received two entries. Both inputs passed schema validation.
+
+ARL009 shows an **info** advisory when the recorded client chose the string. It leaves the
+default warning threshold unchanged. [Replay this with the AWS Pricing region parameter](validation/string-or-list.md).
+
 ### See a value change
 
 Open the [leading zeros example](https://noamn99.github.io/agent-reliability-lab/check.html#example=codes).
@@ -191,30 +201,32 @@ and private data. The checker is available under the [MIT license](LICENSE).
 
 ## Matrix results
 
-The [16 December 2026 snapshot](results/history/2026-12-16T092357Z.json) covers **13 client versions × 99 cases
-in 10 scenarios**. Each row represents one release. Cases include deliberately difficult inputs, so these
+The [16 December 2026 snapshot](results/history/2026-12-16T160327Z.json) covers **13 client versions × 117 cases
+in 11 scenarios**. Each row represents one release. Cases include deliberately difficult inputs, so these
 counts describe the suite and do not estimate how often a client fails in production.
 
 | Client version | Pass | Fail | Documented | Unsupported | Harness errors |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| FastMCP Python 4.2.10 | 88 | 4 | 7 | 0 | 0 |
-| FastMCP Python 4.2.9 | 82 | 10 | 7 | 0 | 0 |
-| FastMCP Python 4.1.8 | 78 | 14 | 7 | 0 | 0 |
-| FastMCP Python 4.0.11 | 71 | 21 | 7 | 0 | 0 |
-| FastMCP TypeScript 1.19.1 | 79 | 20 | 0 | 0 | 0 |
-| FastMCP TypeScript 1.19.0 | 79 | 20 | 0 | 0 | 0 |
-| FastMCP TypeScript 1.18.2 | 79 | 20 | 0 | 0 | 0 |
-| mcporter 0.18.0 | 97 | 0 | 2 | 0 | 0 |
-| mcporter 0.17.2 | 97 | 2 | 0 | 0 | 0 |
-| mcporter 0.16.1 | 91 | 8 | 0 | 0 | 0 |
-| mcporter 0.14.3 | 91 | 8 | 0 | 0 | 0 |
-| MCP Inspector CLI 2.19.0 | 97 | 0 | 2 | 0 | 0 |
-| MCP Inspector CLI 1.0.9 | 54 | 12 | 0 | 33 | 0 |
-| **1,287 results** | **1,083** | **139** | **32** | **33** | **0** |
+| FastMCP Python 4.2.10 | 106 | 4 | 7 | 0 | 0 |
+| FastMCP Python 4.2.9 | 100 | 10 | 7 | 0 | 0 |
+| FastMCP Python 4.1.8 | 96 | 14 | 7 | 0 | 0 |
+| FastMCP Python 4.0.11 | 89 | 21 | 7 | 0 | 0 |
+| FastMCP TypeScript 1.19.1 | 97 | 20 | 0 | 0 | 0 |
+| FastMCP TypeScript 1.19.0 | 97 | 20 | 0 | 0 | 0 |
+| FastMCP TypeScript 1.18.2 | 97 | 20 | 0 | 0 | 0 |
+| mcporter 0.18.0 | 115 | 0 | 2 | 0 | 0 |
+| mcporter 0.17.2 | 115 | 2 | 0 | 0 | 0 |
+| mcporter 0.16.1 | 109 | 8 | 0 | 0 | 0 |
+| mcporter 0.14.3 | 109 | 8 | 0 | 0 | 0 |
+| MCP Inspector CLI 2.19.0 | 115 | 0 | 2 | 0 | 0 |
+| MCP Inspector CLI 1.0.9 | 63 | 12 | 0 | 42 | 0 |
+| **1,521 results** | **1,308** | **139** | **32** | **42** | **0** |
 
 A **fail** means the observed behavior differed from the case expectation. It does not imply upstream
 confirmation. **Documented** counts specific limitations pinned to client documentation or source.
-Inspector 1.0.9 lacks a raw JSON argument mode, accounting for all 33 **unsupported** cases.
+Inspector 1.0.9 lacks a raw JSON argument mode, accounting for all 42 **unsupported** cases.
+The [earlier run](results/history/2026-12-16T092357Z.json) had 99 cases. All 1,287 shared
+results retained their status and wire arguments. The 18 new cases include nine pairs of list inputs.
 
 Open the [interactive report](https://noamn99.github.io/agent-reliability-lab/#cases) or view `report/index.html` offline.
 Choose a client and select **Different outcomes** to compare statuses across that client’s releases.
@@ -305,6 +317,7 @@ targeted clients may handle your schema. The matrix runs the actual clients agai
 | ARL006 | `type` array combining a number or integer with a boolean | FastMCP sent the tested scalar values as text. |
 | ARL007 | `type` array combining array and object, or integer and array | FastMCP 4.2.9 sent container values as text. |
 | ARL008 | Raw JSON for a string and one other type | FastMCP TypeScript 1.18.2 and 1.19.0 sent `"007"` as `7` in a string/integer union. |
+| ARL009 | String or list of strings, including a nullable local reference | FastMCP Python sent the list as a single string for key=value. Explicit JSON preserved both entries. |
 
 For a **plain object reference**, adding `"type":"object"` alongside `$ref` passed on all thirteen versions
 in [`ref-with-type-sibling`](scenarios/schema-refs.json). The nullable AWS Pricing example has a different
@@ -314,7 +327,8 @@ schema. The [input replay](validation/upgrade-check.md) covers both client versi
 
 The [schema corpus](validation/RESULTS.md) covers 16 server packages, 205 tools and 655 top-level parameters.
 On 16 December, the newest measured versions flagged three boolean parameters in Sequential Thinking.
-The AWS Pricing warning remained on FastMCP 4.2.9 and cleared on 4.2.10.
+The AWS Pricing warning on `output_options` cleared on FastMCP 4.2.10. Both 4.2.9 and 4.2.10
+also produced an informational finding on `get_pricing.region` when the example intended two regions.
 The [latest generated validation table](validation/RESULTS.md) tracks later refreshes.
 
 [Manual replays](validation/CONFIRMATIONS.md) use the saved input schemas on a local fixture.

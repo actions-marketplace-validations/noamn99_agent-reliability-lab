@@ -93,6 +93,7 @@ code, .value { font-family: var(--mono) }
 .values div { min-width: 0 }
 .value { font-size: 14px; font-weight: 600; color: var(--ink); white-space: pre-wrap }
 .values div:last-child .value { color: #9c3e13 }
+.values.preserved div:last-child .value { color: var(--green) }
 .advice { font-weight: 650; margin: 14px 0 4px; color: var(--ink) }
 .note { font-size: 13px; margin-top: 9px; color: var(--green); font-weight: 500 }
 .tryfix { margin-top: 13px; height: 38px; border: 1px solid #9ccdc4; background: #eefaf7; color: #096958; font-weight: 600 }

@@ -33,7 +33,8 @@ def test_examples_round_trip_only_known_public_fields():
     client = next(iter(CLIENTS))
     target = client + "@" + CLIENTS[client][-1]
     links = js("Object.keys(x.examples).map(n => x.exampleLink(n, args[0], clients))", target)
-    assert len(links) == 7
+    assert len(links) == 8
+    assert js('x.exampleTool("areas")') == json.loads((ROOT / "validation/controls/string-or-list.json").read_text())["tools"][0]
     for url in links:
         parts = urlsplit(url)
         assert not parts.query and parts.hostname == "noamn99.github.io"

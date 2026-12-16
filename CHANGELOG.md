@@ -1,5 +1,11 @@
 # Release notes
 
+## 0.5.0 · 16 December 2026
+
+- Show when a CLI turns a list of strings into one valid string. ARL009 gives information for a measured alternative and preserves the passing result.
+- Compare key=value with explicit JSON on nine schema shapes in the CLI and the offline browser checker.
+- Add 234 measurements across 13 client versions. The existing 1,287 results retain their statuses and received arguments.
+
 ## 0.4.0 · 15 December 2026
 
 - Check tool schemas in the browser using the same measurements as the CLI. Open a recorded call or try the leading-zero example with an equivalent schema.

@@ -10,7 +10,7 @@ import re
 from dataclasses import dataclass, field
 from typing import Any, Callable
 
-from .schema_util import SCALARS, deref, is_null_schema, json_types, may_be_string, union_branches
+from .schema_util import SCALARS, deref, is_null_schema, json_types, may_be_string, resolve_pointer, union_branches
 
 SAFE_INT = 2 ** 53 - 1
 ID_NAME = re.compile(r"(?i:^id$|_id$|^ids?_|snowflake|_ts$|timestamp_ns)|(?:Id|ID)$")
@@ -229,6 +229,48 @@ def _json_string_union(name: str, schema: Any, root: dict[str, Any]) -> tuple[st
     return "type [" + ", ".join(types) + "]", cases
 
 
+# Keep the raw union order and the reference boundary. The CLI can inspect both.
+# Shared with the browser so that each advisory selects exactly one recording.
+_LIST_CASES = {}
+for _order, _branches in (("string-first", "string,array(string)"), ("array-first", "array(string),string")):
+    _union = f"anyOf({_branches})"
+    for _shape, _signature in (
+        ("inline", _union), ("nullable", f"anyOf({_branches},null)"),
+        ("ref", f"ref({_union})"), ("nullable-ref", f"anyOf(ref({_union}),null)"),
+    ):
+        _LIST_CASES[_signature] = f"string-or-list/{_shape}-{_order}"
+_LIST_CASES["oneOf(string,number,boolean,array(string))"] = "string-or-list/oneof-mixed"
+_ANNOTATIONS = {"title", "description", "default", "examples", "deprecated"}
+
+
+def _list_signature(s: Any, root: dict[str, Any], depth: int = 0, allow_ref: bool = True) -> str:
+    """Describe only the measured forms. Reject constraints and never follow a second reference."""
+    if depth > 4 or not isinstance(s, dict):
+        return ""
+    keys = s.keys() - _ANNOTATIONS
+    if keys == {"type"} and s["type"] in ("string", "null", "number", "boolean"):
+        return s["type"]
+    if keys == {"type", "items"} and s["type"] == "array":
+        return f"array({_list_signature(s['items'], root, depth + 1, allow_ref)})"
+    if keys == {"$ref"} and allow_ref and isinstance(s["$ref"], str) and re.fullmatch(r"#/\$defs/[^/]+", s["$ref"]):
+        try:
+            target = resolve_pointer(root, s["$ref"])
+        except KeyError:
+            return ""
+        return f"ref({_list_signature(target, root, depth + 1, False)})"
+    for key in ("anyOf", "oneOf"):
+        if keys == {key} and isinstance(s[key], list) and 2 <= len(s[key]) <= 4:
+            parts = [_list_signature(b, root, depth + 1, allow_ref) for b in s[key]]
+            return f"{key}({','.join(parts)})"
+    return ""
+
+
+def _string_or_list(name: str, schema: Any, root: dict[str, Any]) -> tuple[str, tuple[str, ...]] | None:
+    signature = _list_signature(schema, root)
+    case = _LIST_CASES.get(signature)
+    return (signature, (case,)) if case else None
+
+
 RULES: tuple[Rule, ...] = (
     Rule(
         id="ARL001",
@@ -322,6 +364,19 @@ RULES = RULES + (
         fix_pairs=_JSON_PAIRS,
         scope="Raw JSON input for top-level two-type lists that include string.",
         detect=_json_string_union,
+    ),
+    Rule(
+        id="ARL009",
+        title="A list can arrive as one string",
+        summary=("The recorded key=value call sent one string containing the entire list. "
+                 "Both forms are valid, so the receiving tool may treat two choices as one."),
+        cases=tuple(_LIST_CASES.values()),
+        recommendation=("To send multiple values, pass an explicit JSON object with an array. "
+                        "Keep key=value for a literal string."),
+        fix_pairs=tuple((cid, cid + "-json") for cid in _LIST_CASES.values()),
+        scope="Top-level key=value inputs that allow both a string and a list of strings. "
+              "The recording illustrates one possible intent.",
+        detect=_string_or_list,
     ),
 )
 

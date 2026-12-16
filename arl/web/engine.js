@@ -140,7 +140,7 @@ const ARL = (() => {
       return [...new Set(x.enum.map((v, i) => v === null ? "null" : Array.isArray(v) ? "array"
         : Number.isInteger(v) && !x.enum[floats]?.has(i) ? "integer" : typeof v))];
     }
-    return { deref, declared, mayBeString };
+    return { deref, declared, mayBeString, resolve: ref => pointer(root, ref, spend) };
   }
 
   const prefix = "unions-and-nullables/";
@@ -178,7 +178,27 @@ const ARL = (() => {
 
   // Match only the shapes with measured cases. Cases are selected by name,
   // so changing the order of the evidence or rule metadata cannot change a hit.
-  function detect(name, s, ctx, spend, emit) {
+  const annotations = new Set(["title", "description", "default", "examples", "deprecated"]);
+  function listSignature(s, ctx, spend, depth = 0, allowRef = true) {
+    if (depth > 4 || !isObject(s)) return "";
+    const keys = Object.keys(s).filter(k => !annotations.has(k));
+    spend(keys.length + 1);
+    const child = b => listSignature(b, ctx, spend, depth + 1, allowRef);
+    if (keys.length === 2 && s.type === "array" && own(s, "items"))
+      return "array(" + child(s.items) + ")";
+    if (keys.length !== 1) return "";
+    const k = keys[0];
+    if (k === "type" && ["string", "null", "number", "boolean"].includes(s.type)) return s.type;
+    if (k === "$ref" && allowRef && typeof s.$ref === "string" && /^#\/\$defs\/[^/]+$/.test(s.$ref))
+      return "ref(" + listSignature(ctx.resolve(s.$ref), ctx, spend, depth + 1, false) + ")";
+    if ((k === "anyOf" || k === "oneOf") && Array.isArray(s[k]) && s[k].length >= 2 && s[k].length <= 4)
+      return k + "(" + s[k].map(child).join(",") + ")";
+    return "";
+  }
+
+  function detect(name, s, ctx, spend, listCases, emit) {
+    const signature = listSignature(s, ctx, spend);
+    if (own(listCases, signature)) emit("ARL009", signature, [listCases[signature]]);
     if (s === true) emit("ARL002", "property schema is the boolean 'true'");
     if (!isObject(s)) return;
     const { deref, declared, mayBeString } = ctx;
@@ -270,13 +290,13 @@ const ARL = (() => {
     return targets;
   }
 
-  const severity = new Map([["crash", "error"], ["wrong-value", "warning"], ["documented", "info"]]);
+  const severity = new Map([["crash", "error"], ["wrong-value", "warning"], ["documented", "info"], ["ambiguous", "info"]]);
   const order = ["error", "warning", "info"];
   const label = row => row.client + "@" + row.version;
   const pairs = clients => Object.entries(clients).flatMap(([c, versions]) => versions.map(v => [c, v]));
 
   function kind(o) {
-    if (o?.status === "PASS") return "pass";
+    if (o?.status === "PASS") return o.accepted_alternative ? "ambiguous" : "pass";
     if (o?.status === "DOCUMENTED_LIMITATION") return "documented";
     if (o?.status === "FAIL") return o.sent_call ? "wrong-value" : "crash";
     return "unknown";
@@ -297,7 +317,7 @@ const ARL = (() => {
         known_issues: o.known_issues, documented_source: o.documented_source
       });
     }
-    const outcome = ["crash", "wrong-value", "documented", "unknown"].find(k => kinds.has(k)) || "pass";
+    const outcome = ["crash", "wrong-value", "documented", "ambiguous", "unknown"].find(k => kinds.has(k)) || "pass";
     return { client, version, outcome, cases, inconclusive };
   }
 
@@ -345,7 +365,7 @@ const ARL = (() => {
       const ctx = inspector(tool.inputSchema, spend);
       for (const [parameter, s] of Object.entries(tool.inputSchema.properties ?? {})) {
         parameters++;
-        detect(parameter, s, ctx, spend, (id, detail, ids = rules.get(id).cases) => {
+        detect(parameter, s, ctx, spend, bundle.list_cases, (id, detail, ids = rules.get(id).cases) => {
           const rule = rules.get(id);
           const impacts = selected.map(([c, v]) => impact(evidence, ids, c, v));
           for (const row of impacts) row.inconclusive.forEach(msg => unknown.add(msg));

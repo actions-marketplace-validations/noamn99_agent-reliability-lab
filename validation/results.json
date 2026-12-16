@@ -1,5 +1,5 @@
 {
-  "evidence_measured_at": "2026-12-16T09:23:57+00:00",
+  "evidence_measured_at": "2026-12-16T16:03:27+00:00",
   "controls": {
     "controls/clean.json@latest": {
       "expected": [],
@@ -9,6 +9,40 @@
     "controls/clean.json@all": {
       "expected": [],
       "got": [],
+      "match": true
+    },
+    "controls/string-or-list.json@latest": {
+      "expected": [
+        [
+          "ARL009",
+          "area",
+          "info"
+        ]
+      ],
+      "got": [
+        [
+          "ARL009",
+          "area",
+          "info"
+        ]
+      ],
+      "match": true
+    },
+    "controls/string-or-list.json@all": {
+      "expected": [
+        [
+          "ARL009",
+          "area",
+          "info"
+        ]
+      ],
+      "got": [
+        [
+          "ARL009",
+          "area",
+          "info"
+        ]
+      ],
       "match": true
     },
     "controls/json-string-union.json@latest": {
@@ -456,17 +490,20 @@
       "latest": {
         "error": 0,
         "warning": 0,
-        "info": 0
+        "info": 1
       },
       "all": {
         "error": 0,
         "warning": 8,
-        "info": 0
+        "info": 1
       },
-      "latest_findings": [],
+      "latest_findings": [
+        "ARL009 (info) get_pricing.region"
+      ],
       "all_rules": [
         "ARL001",
-        "ARL004"
+        "ARL004",
+        "ARL009"
       ]
     },
     {

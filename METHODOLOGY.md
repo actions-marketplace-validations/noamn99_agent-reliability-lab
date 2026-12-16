@@ -55,6 +55,9 @@ JSON Schema and the client documentation. They are separate from MCP protocol re
   so paired cases use the same expected arguments.
 - **Ambiguous unions.** For `null` with `string | null` or `42` with `integer | string`, multiple interpretations
   can be valid. Informational cases explicitly list the alternatives and record which one arrived.
+  In the [string or list cases](scenarios/string-or-list.json), the example intends two values.
+  A literal string is also valid for key=value. A measured choice of that alternative remains a pass
+  and can produce an informational advisory. The paired explicit JSON case requires the exact array.
 - **Scalar unions.** FastMCP's `test_non_string_union_parses_json` expects raw text for scalar inputs such as
   `42` in an `integer | array` union. The suite applies that documented behavior to equivalent `anyOf` and
   `type` array forms. This extension is a scoring decision.

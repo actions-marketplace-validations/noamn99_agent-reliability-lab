@@ -85,17 +85,18 @@
   byId("workflow").addEventListener("click", () => download("mcp-check.yml", workflow, "text/yaml"));
 
   // Only measured identifiers go into links. All pasted content remains text.
-  function record(client, version, item) {
+  function record(client, version, item, label = "Recorded example") {
     const block = element("div", undefined, "record");
-    block.append(element("strong", display(client, version) + " · Recorded example"));
+    block.append(element("strong", display(client, version) + " · " + label));
     const values = element("div", undefined, "values");
     function column(label, value) {
       const col = element("div");
       col.append(element("span", label, "label"), element("code", value, "value"));
       return col;
     }
-    const sent = bundle.evidence.cases[item.case].outcomes[client][version].sent_call;
-    values.append(column("Expected", item.expected_text), element("span", "→"),
+    const { sent_call: sent, accepted_alternative } = bundle.evidence.cases[item.case].outcomes[client][version];
+    if (sent && item.expected_text === item.received_text) values.classList.add("preserved");
+    values.append(column(accepted_alternative ? "Intended list" : "Expected", item.expected_text), element("span", "→"),
       column("Server received", sent ? item.received_text : "No call"));
     const link = element("a", "Inspect recording →");
     const id = ["r", client, version, ...item.case.split("/")].join("-").replaceAll(".", "_");
@@ -122,7 +123,17 @@
     // Prefer the leading-zero example when both directions of conversion were measured.
     const demo = records.findIndex(r => r[2].case.endsWith("/integer-text-first"));
     if (demo > 0) records.unshift(records.splice(demo, 1)[0]);
-    content.append(record(...records.shift()));
+    const first = records.shift();
+    if (f.rule === "ARL009") {
+      const [client, version, item] = first;
+      content.append(record(...first, "key=value"));
+      const pair = bundle.rules.find(r => r.id === f.rule).fix_pairs.find(([id]) => id === item.case);
+      const control = pair && bundle.evidence.cases[pair[1]];
+      const result = control?.outcomes[client]?.[version];
+      if (result?.status === "PASS" && result.sent_call && !result.accepted_alternative)
+        content.append(record(client, version, { case: pair[1], expected_text: control.expected_text,
+          received_text: result.received_text }, "Explicit JSON"));
+    } else content.append(record(...first));
     if (records.length) {
       const rest = collapsible("Show " + count(records.length, "more recording"));
       rest.addEventListener("toggle", () => {
@@ -134,6 +145,8 @@
     content.append(element("p", "Suggested change", "advice"), element("p", countDemo
       ? 'Keep the $ref and add "type": "integer" beside it. The CLI can then read the type directly.'
       : f.recommendation));
+    if (example.value === "areas" && first[0] === "fastmcp" && f.rule === "ARL009")
+      content.append(element("code", `--input-json '{"area":["finance","marketing"]}'`, "value"));
     if (countDemo)
       content.append(button("Try explicit integer type →", () => load("typed", true)));
     if (f.fix_verification)
