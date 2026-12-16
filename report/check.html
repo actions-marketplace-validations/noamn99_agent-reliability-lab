@@ -44,6 +44,10 @@ h1 { font-size: clamp(30px, 4vw, 42px); line-height: 1.15; letter-spacing: -.046
 h2 { font-size: 20px; letter-spacing: -.03em }
 button.link { font-size: 14px; padding: 4px 0; border: 0; background: none }
 .panel > p { font-size: 14px; color: var(--quiet); margin: 4px 0 18px }
+#formats { margin-bottom: 5px }
+#schema-help { color: var(--quiet); font-size: 14px; margin-bottom: 15px }
+#schema-help p { margin: 8px 0 }
+#schema-help > code { display: block; color: var(--ink); background: #f1f7f6; padding: 10px; border-radius: 6px; overflow-wrap: anywhere; user-select: all }
 .editor { background: #112238; color: #e8fafa; border-radius: 10px; overflow: hidden }
 .bar { padding: 0 16px; height: 46px; background: #1c324a; color: #d5e9f8 }
 .bar select { min-width: 0; flex: 1; font-size: 13px; color-scheme: dark; background: #1c324a; border: 0; color: inherit; margin-left: -4px; padding: 4px 0 }
@@ -187,6 +191,12 @@ footer details p { margin: 9px 0 }
           <input id="file" type="file" accept=".json,application/json" hidden>
         </div>
         <p id="formats">Paste a tool, its input schema or a tools/list response.</p>
+        <details id="schema-help">
+          <summary>Get your schema with FastMCP</summary>
+          <p>In your terminal, use a server configuration you already trust. Replace <code>./mcp.json</code> with its path.</p>
+          <code>fastmcp list ./mcp.json --json</code>
+          <p>The CLI may start or contact your server. Paste just the JSON output below. Keep the configuration file and credentials private.</p>
+        </details>
         <div class="editor">
           <div class="bar">
             <select id="example" aria-label="Load an example">

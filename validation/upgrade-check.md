@@ -10,8 +10,10 @@ The tool expected an integer. The only change was the client version.
 ## Try it on your own tool
 
 1. Open the example and select **View 4.2.10 results**. The warning disappears with the same input.
-2. Select **Check my own schema** and paste a tool from your server's `tools/list` response.
-   You can also use **Open JSON file** for the whole response. The schema stays in your browser.
+2. Select **Check my own schema**. Paste a tool or a full `tools/list` response, or select **Open JSON file**.
+   To get the response with FastMCP Python 4.2.9 or 4.2.10, run `fastmcp list ./mcp.json --json` in your
+   terminal with the path to a trusted server configuration. The CLI may start or contact that server.
+   Paste only the JSON output. Keep the configuration and credentials private. The checker runs in your browser.
 3. Under **Client versions**, choose one measured release of the CLI you use. Select **Check schema**.
    An older release is compared with the newest measured one. The newest is compared with its predecessor.
 4. Look for an affected field. Switch between releases and inspect the recordings before deciding whether

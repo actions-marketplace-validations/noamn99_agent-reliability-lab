@@ -42,6 +42,12 @@
           <input id="file" type="file" accept=".json,application/json" hidden>
         </div>
         <p id="formats">Paste a tool, its input schema or a tools/list response.</p>
+        <details id="schema-help">
+          <summary>Get your schema with FastMCP</summary>
+          <p>In your terminal, use a server configuration you already trust. Replace <code>./mcp.json</code> with its path.</p>
+          <code>fastmcp list ./mcp.json --json</code>
+          <p>The CLI may start or contact your server. Paste just the JSON output below. Keep the configuration file and credentials private.</p>
+        </details>
         <div class="editor">
           <div class="bar">
             <select id="example" aria-label="Load an example">
