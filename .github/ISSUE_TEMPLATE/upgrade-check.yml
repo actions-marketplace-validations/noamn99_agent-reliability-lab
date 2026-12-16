@@ -5,13 +5,14 @@ body:
   - type: markdown
     attributes:
       value: |
-        **Your response will be public under your GitHub account.** These three choices are enough. Keep schemas, tool names, logs and credentials private.
+        **Your response will be public under your GitHub account.** Choose an answer for each question. We skip incomplete responses. Keep schemas, tool names, logs and credentials private.
         If you used the checker again, you can also comment on your original issue with what changed.
   - type: dropdown
     id: experience
     attributes:
       label: What did you try?
       options:
+        - "No answer selected"
         - "I checked a tool I maintain for the first time"
         - "I came back to check another change to a tool I maintain"
         - "I added the check to my project’s CI"
@@ -24,6 +25,7 @@ body:
     attributes:
       label: Which client did you check?
       options:
+        - "No answer selected"
         - "FastMCP Python 4.2.9 and 4.2.10"
         - "FastMCP Python, another version or comparison"
         - "FastMCP TypeScript"
@@ -38,6 +40,7 @@ body:
     attributes:
       label: How did the result affect your decision?
       options:
+        - "No answer selected"
         - "I decided to upgrade"
         - "I decided to delay an upgrade"
         - "I changed my schema or how I pass arguments"

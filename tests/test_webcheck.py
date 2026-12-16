@@ -100,6 +100,8 @@ def test_upgrade_feedback_uses_one_static_link_and_only_multiple_choice_fields()
         assert field["type"] == "dropdown"
         assert field["validations"]["required"] is True
         choices = field["attributes"]["options"]
+        # GitHub can select the first required option even without a default.
+        assert choices[0] == "No answer selected"
         assert len(choices) == len(set(choices)) > 1
         assert all(isinstance(choice, str) for choice in choices)
         assert "default" not in field["attributes"]
