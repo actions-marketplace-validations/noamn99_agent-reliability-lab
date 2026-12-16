@@ -21,10 +21,12 @@ The tool expected an integer. The only change was the client version.
    **Use this check in your project**. Review any downloaded file for private content before committing it.
    The exported check uses the selected target and pins the lab revision. Refresh that pin for new measurements.
 
-**Did the comparison change your decision?** [Share feedback on GitHub](https://github.com/noamn99/agent-reliability-lab/issues/new?title=Upgrade%20check%20feedback).
-A useful reply names the client versions, whether the result matched your own test, what you decided
-and whether this was your first or a repeat check. A report that nothing changed helps too.
-GitHub issues are public. Leave out schemas, tool names, logs, credentials and private project details.
+**Did the comparison change your decision?** [Share feedback on GitHub](https://github.com/noamn99/agent-reliability-lab/issues/new?template=upgrade-check.yml).
+
+The form asks what you tried, which client you used and what you decided. An unchanged plan helps too.
+If you check another upgrade or add the check to CI, a short comment on your original issue is enough.
+Your GitHub username and answers will be public. Leave out schemas, tool names, logs and private project details.
+The checker never attaches your input or results to the form.
 
 ## Replay a real input schema
 

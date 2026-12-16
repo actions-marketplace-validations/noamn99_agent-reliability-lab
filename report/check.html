@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-kk+5uSx+IpVimZmRFdL/sxEVCDuh5NGs476vo9F2i34='; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-wqd7E0nPiJnncN73W2+NzgvcPHmsOFtup6Wwf23BhwI='; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
   <meta name="arl-revision" content="">
   <meta name="referrer" content="no-referrer">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -68,7 +68,10 @@ textarea::placeholder { color: #b7c8da }
 .upgrade strong { color: var(--green); font-size: 15px }
 .upgrade p { margin-top: 3px }
 .upgrade code { display: block; margin-top: 7px; color: #355062; font-size: 12px }
-.upgrade .tryfix { margin-top: 10px }
+.upgrade .tryfix { margin-top: 10px; margin-right: 8px; max-width: 100%; height: auto; min-height: 38px }
+.feedback { font-size: 14px; margin: 14px 0; padding: 14px 16px; border: 1px solid var(--line); border-radius: 10px }
+.feedback p { margin: 4px 0 7px; color: var(--quiet) }
+.feedback a { display: inline-block; line-height: 1.8 }
 .result { overflow-wrap: anywhere; scroll-margin-top: 15px }
 .result:focus { outline: none }
 #status, .tagline, .label { font-size: 12px; font-weight: 650; letter-spacing: .02em }
@@ -220,6 +223,14 @@ footer details p { margin: 9px 0 }
         </div>
         <p id="counts"></p>
         <div id="findings"></div>
+        <template id="feedback">
+          <aside class="feedback">
+            <strong>Did this change your upgrade decision?</strong>
+            <p>An unchanged plan helps too. The form has three questions. Your answers will be public. Your schema and results stay here.</p>
+            <a href="https://github.com/noamn99/agent-reliability-lab/issues/new?template=upgrade-check.yml"
+              target="_blank" rel="noopener noreferrer">Share feedback on GitHub</a>
+          </aside>
+        </template>
         <details id="reuse" hidden>
           <summary>Use this check in your project</summary>
           <p>Save the checked input as <code>tools.json</code> in your project root. Review the file for private data before committing it.</p>
@@ -961,12 +972,6 @@ jobs:
         box.append(button("Restore original example", () => load("count", true)));
       }
     }
-    if (example.value === "count" || example.value === "typed")
-      findings.append(button("Check my own schema", () => {
-        fill("");
-        schema.focus();
-        schema.scrollIntoView({ block: "center" });
-      }));
     if (inconclusive.length) {
       if (!report.findings.length) badge("Incomplete evidence", "info");
       const unknown = collapsible(count(inconclusive.length, "inconclusive measurement"));
@@ -974,6 +979,26 @@ jobs:
       for (const text of inconclusive) unknown.append(element("p", text));
       findings.append(unknown);
     }
+  }
+  function nextStep(report) {
+    const comparison = findings.querySelector(".upgrade");
+    if (example.value !== "custom") {
+      const own = button("Check my own schema", () => {
+        fill("");
+        schema.focus();
+        schema.scrollIntoView({ block: "center" });
+      });
+      // Keep the action close to the release switch even on narrow screens.
+      if (comparison) comparison.append(own);
+      else findings.append(own);
+      return;
+    }
+    if (!report.parameters_checked) return;
+    // The form URL is static and never contains any input or result data.
+    const prompt = byId("feedback").content.cloneNode(true);
+    if (comparison) comparison.after(prompt);
+    else if (report.findings.length > 1) findings.firstElementChild.after(prompt);
+    else findings.append(prompt);
   }
   function failed(text) {
     resetExports();
@@ -995,6 +1020,7 @@ jobs:
       const report = ARL.check(tools, bundle, [target.value]);
       show(report);
       showUpgrade(tools, report);
+      nextStep(report);
       share.hidden = !ARLExport.exampleLink(example.value, target.value, clients);
       if (report.tools_checked) {
         checkedFile = file;

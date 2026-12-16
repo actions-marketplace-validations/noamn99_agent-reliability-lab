@@ -220,12 +220,6 @@
         box.append(button("Restore original example", () => load("count", true)));
       }
     }
-    if (example.value === "count" || example.value === "typed")
-      findings.append(button("Check my own schema", () => {
-        fill("");
-        schema.focus();
-        schema.scrollIntoView({ block: "center" });
-      }));
     if (inconclusive.length) {
       if (!report.findings.length) badge("Incomplete evidence", "info");
       const unknown = collapsible(count(inconclusive.length, "inconclusive measurement"));
@@ -233,6 +227,26 @@
       for (const text of inconclusive) unknown.append(element("p", text));
       findings.append(unknown);
     }
+  }
+  function nextStep(report) {
+    const comparison = findings.querySelector(".upgrade");
+    if (example.value !== "custom") {
+      const own = button("Check my own schema", () => {
+        fill("");
+        schema.focus();
+        schema.scrollIntoView({ block: "center" });
+      });
+      // Keep the action close to the release switch even on narrow screens.
+      if (comparison) comparison.append(own);
+      else findings.append(own);
+      return;
+    }
+    if (!report.parameters_checked) return;
+    // The form URL is static and never contains any input or result data.
+    const prompt = byId("feedback").content.cloneNode(true);
+    if (comparison) comparison.after(prompt);
+    else if (report.findings.length > 1) findings.firstElementChild.after(prompt);
+    else findings.append(prompt);
   }
   function failed(text) {
     resetExports();
@@ -254,6 +268,7 @@
       const report = ARL.check(tools, bundle, [target.value]);
       show(report);
       showUpgrade(tools, report);
+      nextStep(report);
       share.hidden = !ARLExport.exampleLink(example.value, target.value, clients);
       if (report.tools_checked) {
         checkedFile = file;

@@ -12,8 +12,10 @@ measurements to flag compatibility risks in your tool schemas.
 
 [Try the same tool on FastMCP 4.2.9 and 4.2.10](https://noamn99.github.io/agent-reliability-lab/check.html#example=count&client=fastmcp%404.2.9).
 Both commands succeeded. The server received `"5"` before the upgrade and `5` after it.
-Select a single release and open your own JSON file to compare findings on the same schema.
-The input stays in your browser. [Replay the AWS Pricing example or share feedback](validation/upgrade-check.md).
+I’m looking for three FastMCP CLI users to compare releases on a tool they maintain.
+Choose **Check my own schema** and open a local JSON file. Your input stays in your browser.
+[Share your decision in three choices](https://github.com/noamn99/agent-reliability-lab/issues/new?template=upgrade-check.yml) or [replay the AWS Pricing example](validation/upgrade-check.md).
+The feedback form is public. Please leave out schemas, tool names and logs.
 
 ### See a value change
 

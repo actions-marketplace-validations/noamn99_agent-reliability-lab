@@ -1,0 +1,49 @@
+name: Client upgrade feedback
+description: Share a decision after trying the MCP schema checker, including an unchanged plan.
+title: "Client upgrade feedback"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Your response will be public under your GitHub account.** These three choices are enough. Keep schemas, tool names, logs and credentials private.
+        If you used the checker again, you can also comment on your original issue with what changed.
+  - type: dropdown
+    id: experience
+    attributes:
+      label: What did you try?
+      options:
+        - "I checked a tool I maintain for the first time"
+        - "I came back to check another change to a tool I maintain"
+        - "I added the check to my project’s CI"
+        - "I only tried an example"
+        - "I could not complete a check"
+    validations:
+      required: true
+  - type: dropdown
+    id: client
+    attributes:
+      label: Which client did you check?
+      options:
+        - "FastMCP Python 4.2.9 and 4.2.10"
+        - "FastMCP Python, another version or comparison"
+        - "FastMCP TypeScript"
+        - "mcporter"
+        - "MCP Inspector"
+        - "Several clients"
+        - "Other or unsure"
+    validations:
+      required: true
+  - type: dropdown
+    id: decision
+    attributes:
+      label: How did the result affect your decision?
+      options:
+        - "I decided to upgrade"
+        - "I decided to delay an upgrade"
+        - "I changed my schema or how I pass arguments"
+        - "I added a test or chose to verify a case locally"
+        - "My plan stayed the same"
+        - "The result was unclear or I got stuck"
+        - "I had no decision to make"
+    validations:
+      required: true

@@ -87,3 +87,27 @@ def test_partial_local_report_does_not_link_stale_checker(tmp_path, monkeypatch)
     assert cli.main(["report"]) == 0
     assert 'href="check.html"' not in (tmp_path / "report/index.html").read_text()
     assert checker.read_text() == "existing full report"
+
+
+def test_upgrade_feedback_uses_one_static_link_and_only_multiple_choice_fields():
+    import yaml
+
+    form_name = "upgrade-check.yml"
+    form = yaml.safe_load((ROOT / ".github/ISSUE_TEMPLATE" / form_name).read_text(encoding="utf-8"))
+    fields = [item for item in form["body"] if item["type"] != "markdown"]
+    assert [item["id"] for item in fields] == ["experience", "client", "decision"]
+    for field in fields:
+        assert field["type"] == "dropdown"
+        assert field["validations"]["required"] is True
+        choices = field["attributes"]["options"]
+        assert len(choices) == len(set(choices)) > 1
+        assert all(isinstance(choice, str) for choice in choices)
+        assert "default" not in field["attributes"]
+    link = f"https://github.com/noamn99/agent-reliability-lab/issues/new?template={form_name}"
+    html = webcheck.render_checker(evidence.load())
+    template = html.split('<template id="feedback">')[1].split('</template>')[0]
+    assert re.findall('href="([^"]+)"', template) == [link]
+    assert 'rel="noopener noreferrer"' in template
+    assert "public" in template
+    for name in ("README.md", "validation/upgrade-check.md"):
+        assert f"]({link})" in (ROOT / name).read_text(encoding="utf-8")
