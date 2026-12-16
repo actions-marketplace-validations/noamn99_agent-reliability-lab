@@ -19,24 +19,27 @@ pytestmark = pytest.mark.skipif(not NODE, reason="Node.js is required to exercis
 EV = evidence.load(ROOT / "results" / "latest.json")
 ENGINE = (ROOT / "arl" / "web" / "engine.js").read_text(encoding="utf-8")
 HARNESS = """
-const { bundle, jobs, legacy } = JSON.parse(require("fs").readFileSync(0, "utf8"));
+const { bundle, jobs, legacy, compare } = JSON.parse(require("fs").readFileSync(0, "utf8"));
 if (legacy) {
   const parse = JSON.parse;
   JSON.parse = (text, fn) => parse(text, function (k, v) { return fn.call(this, k, v); });
 }
 const results = jobs.map(([text, specs]) => {
   const data = ARL.parse(text);
-  try { return ARL.check(data, bundle, specs); }
+  try {
+    const report = ARL.check(data, bundle, specs);
+    return compare ? ARL.upgrade(data, bundle, report) : report;
+  }
   catch (e) { return {error: e.message}; }
 });
 process.stdout.write(JSON.stringify(results));
 """
 
 
-def run_browser(jobs, ev=EV, *, legacy=False):
+def run_browser(jobs, ev=EV, *, legacy=False, compare=False):
     result = subprocess.run(
         [NODE, "-e", ENGINE + "\n" + HARNESS], encoding="utf-8", capture_output=True, check=True, timeout=15,
-        input=json.dumps({"bundle": bundle(ev), "legacy": legacy,
+        input=json.dumps({"bundle": bundle(ev), "legacy": legacy, "compare": compare,
                           "jobs": [(json.dumps(data), specs) for data, specs in jobs]}),
     )
     return json.loads(result.stdout)
@@ -68,6 +71,41 @@ def assert_parity(jobs, ev=EV):
 
 def tool(props, **extra):
     return {"name": "echo", "inputSchema": {"type": "object", "properties": props, **extra}}
+
+
+def test_upgrade_compares_the_same_schema_in_release_order():
+    ev = evidence.load(ROOT / "results/history/2026-12-14T235026Z.json")
+    data = [tool({"n": {"type": ["integer", "null"]}})]
+    older, newer, group, repeated = run_browser([
+        (data, ["fastmcp@4.1.8"]), (data, ["fastmcp@4.2.9"]),
+        (data, ["latest"]), (data * 2, ["fastmcp@4.1.8"]),
+    ], ev, compare=True)
+    assert group is None
+    for pair in (older, newer):
+        assert (pair["from"], pair["to"]) == ("4.1.8", "4.2.9")
+        assert (pair["before"], pair["after"]) == (1, 0)
+        assert not pair["added"] and pair["removed"][0]["rule"] == "ARL004"
+    assert older["other"] == "4.2.9" and newer["other"] == "4.1.8"
+    assert len(repeated["removed"]) == 2
+
+
+def test_upgrade_never_reports_an_unmeasured_input_as_fixed():
+    ev = evidence.load(ROOT / "results/history/2026-12-14T235026Z.json")
+    data = [tool({"user_id": {"type": "integer"}})]
+    pair, = run_browser([(data, ["inspector@1.0.9"])], ev, compare=True)
+    assert pair["incomplete"] and "removed" not in pair
+
+
+def test_upgrade_detects_a_new_failure_and_keeps_stable_findings():
+    ev = evidence.load(ROOT / "results/history/2026-12-14T235026Z.json")
+    data = [tool({"n": {"type": ["integer", "null"]}, "v": True})]
+    ev["clients"]["fastmcp"] = ["4.2.9", "4.2.10"]
+    for case in ev["cases"].values():
+        versions = case["outcomes"]["fastmcp"]
+        versions["4.2.10"] = versions["4.1.8"]
+    pair, = run_browser([(data, ["fastmcp@4.2.9"])], ev, compare=True)
+    assert (pair["before"], pair["after"]) == (1, 2)
+    assert not pair["removed"] and pair["added"][0]["parameter"] == "n"
 
 
 def test_browser_matches_python_for_full_validation_corpus():

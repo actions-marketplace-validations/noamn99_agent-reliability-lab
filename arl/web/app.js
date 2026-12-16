@@ -147,6 +147,44 @@
     card.open = index === 0;
     findings.append(card);
   }
+  function showUpgrade(tools, report) {
+    if (!target.value.includes("@")) return;
+    let pair;
+    try {
+      pair = ARL.upgrade(tools, bundle, report);
+    } catch (error) {
+      // The other release can exceed a browser limit on a large schema.
+      findings.append(element("p", "Comparison unavailable. " + error.message.slice(0, 160), "note"));
+      return;
+    }
+    if (!pair) return;
+    const panel = element("section", undefined, "upgrade");
+    panel.append(element("strong", display(pair.client, pair.from) + " → " + pair.to));
+    if (pair.incomplete) {
+      panel.append(element("p", "Comparison incomplete. At least one input lacks a measurement."));
+    } else {
+      const rows = [...pair.removed.map(f => ["Earlier only", f]), ...pair.added.map(f => ["Later only", f])];
+      panel.append(element("p", count(pair.before, "finding") + " → " + count(pair.after, "finding") +
+        (rows.length ? "" : " · Same findings")));
+      const line = ([label, f]) =>
+        element("code", label + " · " + f.rule + " " + f.severity + " · " + f.tool + "." + f.parameter);
+      panel.append(...rows.slice(0, 4).map(line));
+      if (rows.length > 4) {
+        const more = collapsible("Show " + count(rows.length - 4, "more difference"));
+        more.addEventListener("toggle", () => {
+          if (more.open && more.childElementCount === 1) more.append(...rows.slice(4).map(line));
+        });
+        panel.append(more);
+      }
+    }
+    panel.append(button("View " + pair.other + " results", () => {
+      target.value = pair.client + "@" + pair.other;
+      revision++;
+      describeVersions();
+      run(true);
+    }));
+    findings.prepend(panel);
+  }
   function show(report) {
     const { tools_checked, parameters_checked, summary, inconclusive } = report;
     const versions = Object.values(report.targets).flat().length;
@@ -164,8 +202,14 @@
     } else if (!inconclusive.length) {
       badge("0 findings", "ok");
       const countRecording = example.value === "typed" && target.value === "fastmcp@4.2.9";
+      const countVersion = target.value.split("@")[1];
+      const observed = example.value === "count" && target.value.startsWith("fastmcp@") &&
+        bundle.evidence.cases["schema-refs/ref-integer"]?.outcomes.fastmcp?.[countVersion];
       const box = message(countRecording ? "The server received an integer" : "No matching risks found",
         "No measured warning, error or limitation matched these parameters for the selected versions.", "ok");
+      if (observed && observed.sent_call && observed.status === "PASS")
+        box.append(element("p", "Recorded call · FastMCP " + countVersion, "advice"),
+          element("code", observed.received_text));
       if (example.value === "fixed") box.append(button("Restore original example", () => load("codes", true)));
       if (example.value === "typed") {
         if (countRecording) {
@@ -209,6 +253,7 @@
       const { tools, file } = ARLExport.prepare(text);
       const report = ARL.check(tools, bundle, [target.value]);
       show(report);
+      showUpgrade(tools, report);
       share.hidden = !ARLExport.exampleLink(example.value, target.value, clients);
       if (report.tools_checked) {
         checkedFile = file;
@@ -258,7 +303,7 @@
   function describeVersions() {
     const current = Object.entries(clients).map(([name, v]) => display(name, v.at(-1)));
     byId("versions").textContent = target.value === "latest" ? current.join(" · ") :
-      target.value === "all" ? "Every version in the published matrix" : "One measured release";
+      target.value === "all" ? "Every version in the published matrix" : "Results and exports use the selected release.";
   }
   schema.addEventListener("input", dirty);
   schema.addEventListener("scroll", () => { byId("lines").scrollTop = schema.scrollTop; });

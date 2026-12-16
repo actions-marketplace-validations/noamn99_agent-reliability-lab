@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-wo4LkIGbgUHtea1y5IzuILteHq0GecfcSRYb9K9Z96s='; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-kk+5uSx+IpVimZmRFdL/sxEVCDuh5NGs476vo9F2i34='; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
   <meta name="arl-revision" content="">
   <meta name="referrer" content="no-referrer">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -63,6 +63,12 @@ textarea::placeholder { color: #b7c8da }
 #run:hover { background: #085649 }
 #run span { font-size: 18px; margin-left: 8px }
 #versions { color: var(--quiet); font-size: 12px }
+.upgrade { border-left: 3px solid var(--green); background: #f2f8f7; border-radius: 0 9px 9px 0;
+  padding: 14px 16px; margin-bottom: 14px; font-size: 14px }
+.upgrade strong { color: var(--green); font-size: 15px }
+.upgrade p { margin-top: 3px }
+.upgrade code { display: block; margin-top: 7px; color: #355062; font-size: 12px }
+.upgrade .tryfix { margin-top: 10px }
 .result { overflow-wrap: anywhere; scroll-margin-top: 15px }
 .result:focus { outline: none }
 #status, .tagline, .label { font-size: 12px; font-weight: 650; letter-spacing: .02em }
@@ -162,7 +168,7 @@ footer details p { margin: 9px 0 }
     <div class="intro">
       <div>
         <h1>MCP schema checker</h1>
-        <p>See where a client might change a tool argument before it reaches your server.</p>
+        <p>See which arguments a client might change. Choose one release to compare it with another.</p>
       </div>
       <span class="local">
         <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="7" width="10" height="8" rx="2"/><path d="M5 7V5a3 3 0 0 1 6 0v2M8 10v2"/></svg>
@@ -230,6 +236,7 @@ footer details p { margin: 9px 0 }
     </div>
     <footer>
       <p id="scope"></p>
+      <a href="https://github.com/noamn99/agent-reliability-lab/blob/main/validation/upgrade-check.md" target="_blank" rel="noopener noreferrer">Upgrade guide and feedback ↗</a>
       <details>
         <summary>What does this check cover?</summary>
         <p>The checker matches top-level tool parameters to patterns measured on a recording server.
@@ -619,7 +626,39 @@ const ARL = (() => {
       parameters_checked: parameters, summary, inconclusive: [...unknown].sort(compare), findings
     };
   }
-  return Object.freeze({ check, parse });
+  // Compare findings on the same input. A missing measurement must never
+  // look like a fix. Keep the selected report separate for downloads and CI.
+  function upgrade(data, bundle, selected) {
+    const entries = pairs(selected.targets);
+    if (entries.length !== 1 || !selected.parameters_checked) return null;
+    const [[client, version]] = entries;
+    const versions = bundle.evidence.clients[client];
+    if (versions.length < 2) return null;
+    const to = versions.at(-1), from = version === to ? versions.at(-2) : version;
+    const other = version === to ? from : to;
+    const alternate = check(data, bundle, [client + "@" + other]);
+    const [before, after] = version === from ? [selected, alternate] : [alternate, selected];
+    const pair = { client, from, to, other };
+    if (before.inconclusive.length || after.inconclusive.length)
+      return { ...pair, incomplete: true };
+
+    // Schema lists can repeat a tool name. Match occurrences instead of
+    // collapsing repeated findings into a single entry.
+    function minus(left, right) {
+      const key = f => JSON.stringify([f.tool, f.parameter, f.rule, f.severity]);
+      const counts = new Map();
+      for (const f of right) counts.set(key(f), (counts.get(key(f)) || 0) + 1);
+      return left.filter(f => {
+        const k = key(f), n = counts.get(k);
+        if (!n) return true;
+        counts.set(k, n - 1);
+        return false;
+      });
+    }
+    return { ...pair, before: before.findings.length, after: after.findings.length,
+      removed: minus(before.findings, after.findings), added: minus(after.findings, before.findings) };
+  }
+  return Object.freeze({ check, parse, upgrade });
 })();
 
 // Only built-in examples and known client selections can travel in a link.
@@ -849,6 +888,44 @@ jobs:
     card.open = index === 0;
     findings.append(card);
   }
+  function showUpgrade(tools, report) {
+    if (!target.value.includes("@")) return;
+    let pair;
+    try {
+      pair = ARL.upgrade(tools, bundle, report);
+    } catch (error) {
+      // The other release can exceed a browser limit on a large schema.
+      findings.append(element("p", "Comparison unavailable. " + error.message.slice(0, 160), "note"));
+      return;
+    }
+    if (!pair) return;
+    const panel = element("section", undefined, "upgrade");
+    panel.append(element("strong", display(pair.client, pair.from) + " → " + pair.to));
+    if (pair.incomplete) {
+      panel.append(element("p", "Comparison incomplete. At least one input lacks a measurement."));
+    } else {
+      const rows = [...pair.removed.map(f => ["Earlier only", f]), ...pair.added.map(f => ["Later only", f])];
+      panel.append(element("p", count(pair.before, "finding") + " → " + count(pair.after, "finding") +
+        (rows.length ? "" : " · Same findings")));
+      const line = ([label, f]) =>
+        element("code", label + " · " + f.rule + " " + f.severity + " · " + f.tool + "." + f.parameter);
+      panel.append(...rows.slice(0, 4).map(line));
+      if (rows.length > 4) {
+        const more = collapsible("Show " + count(rows.length - 4, "more difference"));
+        more.addEventListener("toggle", () => {
+          if (more.open && more.childElementCount === 1) more.append(...rows.slice(4).map(line));
+        });
+        panel.append(more);
+      }
+    }
+    panel.append(button("View " + pair.other + " results", () => {
+      target.value = pair.client + "@" + pair.other;
+      revision++;
+      describeVersions();
+      run(true);
+    }));
+    findings.prepend(panel);
+  }
   function show(report) {
     const { tools_checked, parameters_checked, summary, inconclusive } = report;
     const versions = Object.values(report.targets).flat().length;
@@ -866,8 +943,14 @@ jobs:
     } else if (!inconclusive.length) {
       badge("0 findings", "ok");
       const countRecording = example.value === "typed" && target.value === "fastmcp@4.2.9";
+      const countVersion = target.value.split("@")[1];
+      const observed = example.value === "count" && target.value.startsWith("fastmcp@") &&
+        bundle.evidence.cases["schema-refs/ref-integer"]?.outcomes.fastmcp?.[countVersion];
       const box = message(countRecording ? "The server received an integer" : "No matching risks found",
         "No measured warning, error or limitation matched these parameters for the selected versions.", "ok");
+      if (observed && observed.sent_call && observed.status === "PASS")
+        box.append(element("p", "Recorded call · FastMCP " + countVersion, "advice"),
+          element("code", observed.received_text));
       if (example.value === "fixed") box.append(button("Restore original example", () => load("codes", true)));
       if (example.value === "typed") {
         if (countRecording) {
@@ -911,6 +994,7 @@ jobs:
       const { tools, file } = ARLExport.prepare(text);
       const report = ARL.check(tools, bundle, [target.value]);
       show(report);
+      showUpgrade(tools, report);
       share.hidden = !ARLExport.exampleLink(example.value, target.value, clients);
       if (report.tools_checked) {
         checkedFile = file;
@@ -960,7 +1044,7 @@ jobs:
   function describeVersions() {
     const current = Object.entries(clients).map(([name, v]) => display(name, v.at(-1)));
     byId("versions").textContent = target.value === "latest" ? current.join(" · ") :
-      target.value === "all" ? "Every version in the published matrix" : "One measured release";
+      target.value === "all" ? "Every version in the published matrix" : "Results and exports use the selected release.";
   }
   schema.addEventListener("input", dirty);
   schema.addEventListener("scroll", () => { byId("lines").scrollTop = schema.scrollTop; });

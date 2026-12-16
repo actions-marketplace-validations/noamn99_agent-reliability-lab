@@ -52,6 +52,12 @@ textarea::placeholder { color: #b7c8da }
 #run:hover { background: #085649 }
 #run span { font-size: 18px; margin-left: 8px }
 #versions { color: var(--quiet); font-size: 12px }
+.upgrade { border-left: 3px solid var(--green); background: #f2f8f7; border-radius: 0 9px 9px 0;
+  padding: 14px 16px; margin-bottom: 14px; font-size: 14px }
+.upgrade strong { color: var(--green); font-size: 15px }
+.upgrade p { margin-top: 3px }
+.upgrade code { display: block; margin-top: 7px; color: #355062; font-size: 12px }
+.upgrade .tryfix { margin-top: 10px }
 .result { overflow-wrap: anywhere; scroll-margin-top: 15px }
 .result:focus { outline: none }
 #status, .tagline, .label { font-size: 12px; font-weight: 650; letter-spacing: .02em }

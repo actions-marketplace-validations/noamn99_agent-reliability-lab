@@ -8,6 +8,13 @@ measurements to flag compatibility risks in your tool schemas.
 
 **[Check a schema in your browser](https://noamn99.github.io/agent-reliability-lab/check.html)** · [Explore the report](https://noamn99.github.io/agent-reliability-lab/) · [Try it offline](#try-it-offline) · [GitHub Action](#github-action) · [Matrix results](#matrix-results) · [Upgrade examples](#upgrade-examples) · [Methodology](METHODOLOGY.md)
 
+### Check a client upgrade
+
+[Try the same tool on FastMCP 4.2.9 and 4.2.10](https://noamn99.github.io/agent-reliability-lab/check.html#example=count&client=fastmcp%404.2.9).
+Both commands succeeded. The server received `"5"` before the upgrade and `5` after it.
+Select a single release and open your own JSON file to compare findings on the same schema.
+The input stays in your browser. [Replay the AWS Pricing example or share feedback](validation/upgrade-check.md).
+
 ### See a value change
 
 Open the [leading zeros example](https://noamn99.github.io/agent-reliability-lab/check.html#example=codes).
@@ -56,19 +63,20 @@ From a checkout with Python 3.11+, run the checker on a saved AWS Pricing tool s
 This needs no third-party packages, network access or AWS credentials.
 
 ```bash
-python -m arl check-server --schema validation/schemas/awslabs.aws-pricing-mcp-server.json
+python -m arl check-server --schema validation/schemas/awslabs.aws-pricing-mcp-server.json --clients fastmcp@4.2.9
+python -m arl check-server --schema validation/schemas/awslabs.aws-pricing-mcp-server.json --clients fastmcp@4.2.10
 ```
 
-The 14 December 2026 measurements give one warning, `ARL001` on `get_pricing.output_options`.
+The first check flags `ARL001` on `get_pricing.output_options`. The second has no findings.
 The parameter accepts an object or `null` and refers to the object definition through `$ref`.
 
-We [replayed that schema](validation/CONFIRMATIONS.md) from `awslabs.aws-pricing-mcp-server` 1.1.3
+We [replayed the input schema](validation/upgrade-check.md#replay-a-real-input-schema) from `awslabs.aws-pricing-mcp-server` 1.1.3
 on the recording server and passed `output_options={"pricing_terms":["OnDemand"]}` to both clients.
 
 | Client | JSON value received for `output_options` | Type |
 | --- | --- | --- |
 | FastMCP 4.2.9 | `"{\"pricing_terms\":[\"OnDemand\"]}"` | String |
-| mcporter 0.18.0 | `{"pricing_terms":["OnDemand"]}` | Object |
+| FastMCP 4.2.10 | `{"pricing_terms":["OnDemand"]}` | Object |
 
 A server expecting an object can reject the first call. The replay measured the arguments before
 response handling and made no AWS calls.
@@ -110,7 +118,7 @@ Save the workflow below as `.github/workflows/mcp-check.yml` in your project. Co
 `tools.json` snapshot at the repository root or generate one in an earlier step.
 The check reads the saved schemas without starting your server or installing MCP clients.
 The default `latest` uses each client's newest measurement **at the pinned commit**.
-This pin includes FastMCP TypeScript 1.19.0 and ARL008. Update the SHA to pick up newer evidence.
+This pin includes FastMCP Python 4.2.10 and FastMCP TypeScript 1.19.1. Update the SHA to pick up newer evidence.
 
 ```yaml
 name: Check MCP tool schemas
@@ -125,7 +133,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
-      - uses: noamn99/agent-reliability-lab@6692453a42be30d5acbd54fa08ff560145c23fbf
+      - uses: noamn99/agent-reliability-lab@3e06016d9502f817e63498a1de2c4fac8440a535
         with:
           schema: tools.json
           fail-on: warning
@@ -140,16 +148,15 @@ jobs:
     "name": "lookup",
     "inputSchema": {
       "type": "object",
-      "$defs": {"Options": {"type": "object"}},
-      "properties": {"options": {"$ref": "#/$defs/Options"}}
+      "properties": {"code": {"type": ["string", "integer"]}}
     }
   }]
 }
 ```
 
-The example flags `lookup.options` with `ARL001`. With `fail-on: warning` the step
-fails. Set `fail-on: none` for an advisory check. Adding `"type": "object"` next to
-the reference clears this finding in the pinned version.
+The example flags `lookup.code` with `ARL008`. With `fail-on: warning` the step
+fails. Set `fail-on: none` for an advisory check. The equivalent `anyOf` form
+clears this finding in the pinned version.
 
 </details>
 
@@ -182,16 +189,17 @@ and private data. The checker is available under the [MIT license](LICENSE).
 
 ## Matrix results
 
-The [14 December 2026 snapshot](results/history/2026-12-14T235026Z.json) covers **12 client versions × 99 cases
+The [16 December 2026 snapshot](results/history/2026-12-16T092357Z.json) covers **13 client versions × 99 cases
 in 10 scenarios**. Each row represents one release. Cases include deliberately difficult inputs, so these
 counts describe the suite and do not estimate how often a client fails in production.
 
 | Client version | Pass | Fail | Documented | Unsupported | Harness errors |
 | --- | ---: | ---: | ---: | ---: | ---: |
+| FastMCP Python 4.2.10 | 88 | 4 | 7 | 0 | 0 |
 | FastMCP Python 4.2.9 | 82 | 10 | 7 | 0 | 0 |
 | FastMCP Python 4.1.8 | 78 | 14 | 7 | 0 | 0 |
 | FastMCP Python 4.0.11 | 71 | 21 | 7 | 0 | 0 |
-| FastMCP Python 3.4.15 | 71 | 21 | 7 | 0 | 0 |
+| FastMCP TypeScript 1.19.1 | 79 | 20 | 0 | 0 | 0 |
 | FastMCP TypeScript 1.19.0 | 79 | 20 | 0 | 0 | 0 |
 | FastMCP TypeScript 1.18.2 | 79 | 20 | 0 | 0 | 0 |
 | mcporter 0.18.0 | 97 | 0 | 2 | 0 | 0 |
@@ -200,7 +208,7 @@ counts describe the suite and do not estimate how often a client fails in produc
 | mcporter 0.14.3 | 91 | 8 | 0 | 0 | 0 |
 | MCP Inspector CLI 2.19.0 | 97 | 0 | 2 | 0 | 0 |
 | MCP Inspector CLI 1.0.9 | 54 | 12 | 0 | 33 | 0 |
-| **1,188 results** | **987** | **136** | **32** | **33** | **0** |
+| **1,287 results** | **1,083** | **139** | **32** | **33** | **0** |
 
 A **fail** means the observed behavior differed from the case expectation. It does not imply upstream
 confirmation. **Documented** counts specific limitations pinned to client documentation or source.
@@ -214,7 +222,7 @@ Select a status badge to inspect the command, expected arguments and captured ar
 
 ### When a valid JSON value changes
 
-FastMCP TypeScript 1.18.2 and 1.19.0 sent `"007"` as `7` for `["string","integer"]` and `{"k":1}` as
+FastMCP TypeScript 1.18.2, 1.19.0 and 1.19.1 sent `"007"` as `7` for `["string","integer"]` and `{"k":1}` as
 `"[object Object]"` for `["object","string"]`. In each case the new value still satisfies the
 schema. The CLI changed 14 of the [28 explicit JSON inputs](scenarios/json-string-unions.json).
 FastMCP Python 4.2.9, mcporter 0.18.0 and MCP Inspector CLI 2.19.0 preserved all 28.
@@ -238,6 +246,7 @@ These comparisons use the same test inputs across the releases in the snapshot.
 
 | Input and schema | Earlier release | Later release |
 | --- | --- | --- |
+| `count=5` for an integer defined via `$ref` | FastMCP 4.2.9 sent `"5"` | FastMCP 4.2.10 sent `5` |
 | `maybe_int=null` for a nullable integer | FastMCP 4.1.8 exited without a call | FastMCP 4.2.9 sent JSON `null` |
 | `[1]` for an `anyOf` union of array and object | FastMCP 4.1.8 sent the string `"[1]"` | FastMCP 4.2.9 sent the array `[1]` |
 | `9007199254740993` as an integer in a JSON payload | mcporter 0.17.2 rounded it to `9007199254740992` | mcporter 0.18.0 rejected the call |
@@ -295,16 +304,16 @@ targeted clients may handle your schema. The matrix runs the actual clients agai
 | ARL007 | `type` array combining array and object, or integer and array | FastMCP 4.2.9 sent container values as text. |
 | ARL008 | Raw JSON for a string and one other type | FastMCP TypeScript 1.18.2 and 1.19.0 sent `"007"` as `7` in a string/integer union. |
 
-For a **plain object reference**, adding `"type":"object"` alongside `$ref` passed on all twelve versions
+For a **plain object reference**, adding `"type":"object"` alongside `$ref` passed on all thirteen versions
 in [`ref-with-type-sibling`](scenarios/schema-refs.json). The nullable AWS Pricing example has a different
-schema. Its replay confirmed the mismatch only.
+schema. The [input replay](validation/upgrade-check.md) covers both client versions.
 
 ### Validation and scope
 
 The [schema corpus](validation/RESULTS.md) covers 16 server packages, 205 tools and 655 top-level parameters.
-With the newest measured version of each client, four parameters were flagged across two packages.
-One is `get_pricing.output_options` in AWS Pricing. The other three are boolean flags in Sequential
-Thinking. Targeting older versions added nullable-parameter findings in five AWS Labs packages.
+On 16 December, the newest measured versions flagged three boolean parameters in Sequential Thinking.
+The AWS Pricing warning remained on FastMCP 4.2.9 and cleared on 4.2.10.
+The [latest generated validation table](validation/RESULTS.md) tracks later refreshes.
 
 [Manual replays](validation/CONFIRMATIONS.md) use the saved input schemas on a local fixture.
 The remaining fields lack independent labels, so the corpus cannot establish precision, recall or
