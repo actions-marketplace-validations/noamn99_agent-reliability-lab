@@ -33,7 +33,8 @@ def test_examples_round_trip_only_known_public_fields():
     client = next(iter(CLIENTS))
     target = client + "@" + CLIENTS[client][-1]
     links = js("Object.keys(x.examples).map(n => x.exampleLink(n, args[0], clients))", target)
-    assert len(links) == 7
+    assert len(links) == 8
+    assert js('x.exampleTool("areas")') == json.loads((ROOT / "validation/controls/string-or-list.json").read_text())["tools"][0]
     for url in links:
         parts = urlsplit(url)
         assert not parts.query and parts.hostname == "noamn99.github.io"
@@ -48,6 +49,33 @@ def test_examples_round_trip_only_known_public_fields():
     assert js("x.decodeExample('#example=ref&client=unknown', clients)") == {
         "name": "ref", "target": "latest", "expired": True,
     }
+
+
+def test_own_link_opens_a_blank_comparison_and_ignores_pasted_data_in_the_url():
+    url = "https://noamn99.github.io/agent-reliability-lab/check.html#own=1&client=fastmcp%404.2.9"
+    assert f"]({url})" in (ROOT / "README.md").read_text(encoding="utf-8")
+    fragment = "#" + urlsplit(url).fragment
+    expected = {"name": "custom", "target": "fastmcp@4.2.9", "expired": False}
+    for suffix in ("", "&example=codes&schema=private&tool=name"):
+        assert js("x.decodeExample(args[0], clients)", fragment + suffix) == expected
+    assert js("x.decodeExample('#example=custom', clients)") is None
+    assert js("x.decodeExample('#own=1&client=constructor', clients)") == {
+        "name": "custom", "target": "latest", "expired": True,
+    }
+    assert js("x.exampleLink('custom', 'fastmcp@4.2.9', clients)") is None
+    assert js("x.exampleTool('custom')") is None
+
+
+def test_own_link_previews_the_same_pair_that_the_checker_uses():
+    versions = CLIENTS["fastmcp"]
+    assert js("ARL.releasePair(clients, 'fastmcp', '4.2.9')") == {
+        "client": "fastmcp", "from": "4.2.9", "to": versions[-1], "other": versions[-1],
+    }
+    assert js("ARL.releasePair(clients, 'fastmcp', args[0])", versions[-1]) == {
+        "client": "fastmcp", "from": versions[-2], "to": versions[-1], "other": versions[-2],
+    }
+    for target in ("latest", "all", "constructor@1", "fastmcp@0.0.0"):
+        assert js("ARL.releasePair(clients, ...args[0].split('@'))", target) is None
 
 
 def test_count_example_keeps_the_definition_and_adds_one_type():

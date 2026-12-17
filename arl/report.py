@@ -170,8 +170,12 @@ def _detail(r: dict[str, Any], *, link_checker: bool = False) -> str:
     if r.get("diff"):
         parts.append("<h3>Difference</h3><pre>" + _e("\n".join(r["diff"])) + "</pre>")
     expected = r["expected"] if r.get("expected") is not None else r.get("accepted_alternatives")
+    label = "Expected arguments on the wire"
+    if r.get("informational") and r.get("expected") is not None and r.get("accepted_alternatives"):
+        label = "Accepted arguments (either form)"
+        expected = [r["expected"], *r["accepted_alternatives"]]
     received = (r.get("wire") or {}).get("arguments")
-    parts.append('<div class="grid2"><div><div class="k">Expected arguments on the wire</div><pre>' + _j(expected)
+    parts.append(f'<div class="grid2"><div><div class="k">{label}</div><pre>' + _j(expected)
                  + '</pre></div><div><div class="k">Received by the server (tools/call params.arguments)</div><pre>'
                  + (_j(received) if (r.get("wire") or {}).get("tools_call_count") else "no tools/call received")
                  + "</pre></div></div>")

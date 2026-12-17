@@ -1,5 +1,13 @@
 # Release notes
 
+## 0.5.0 · 16 December 2026
+
+- See when a list reaches a tool as one string. [Compare two recordings](https://noamn99.github.io/agent-reliability-lab/check.html#example=areas&client=fastmcp%404.2.10) or [replay the LitRadar filters](validation/string-or-list.md).
+- Add ARL009 to the CLI, browser and GitHub Action. It marks an allowed string interpretation as information. Default and warning thresholds continue to pass on that finding alone.
+- Measure nine schema forms with both `key=value` and explicit JSON. All 1,287 existing outcomes and captured values stayed the same. The 234 additional measurements bring the total to 1,521 across 13 client versions.
+- Include FastMCP Python 4.2.10 and FastMCP TypeScript 1.19.1 in the packaged evidence. Compare adjacent client releases in the browser or open a saved JSON file locally.
+- Show the AWS Pricing `region` advisory separately from the `output_options` warning that cleared in 4.2.10.
+
 ## 0.4.0 · 15 December 2026
 
 - Check tool schemas in the browser using the same measurements as the CLI. Open a recorded call or try the leading-zero example with an equivalent schema.

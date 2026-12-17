@@ -26,7 +26,10 @@ class LocalBuild(ClientInstall):
 
 
 def cases():
-    return {f"{s.id}/{c.id}": (s, c) for s in load_scenarios(ROOT / "scenarios") for c in s.cases}
+    # This historic comparison predates newer scenarios. Keep checking every
+    # case in every recorded scenario, including changes to those case lists.
+    recorded = sorted({key.split("/")[0] for key in DATA["cases"]})
+    return {f"{s.id}/{c.id}": (s, c) for s in load_scenarios(ROOT / "scenarios", recorded) for c in s.cases}
 
 
 def check(row, case, expected):

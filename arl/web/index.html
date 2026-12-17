@@ -26,7 +26,7 @@
     <div class="intro">
       <div>
         <h1>MCP schema checker</h1>
-        <p>See where a client might change a tool argument before it reaches your server.</p>
+        <p id="intro-text">See which arguments a client might change. Choose one release to compare it with another.</p>
       </div>
       <span class="local">
         <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="7" width="10" height="8" rx="2"/><path d="M5 7V5a3 3 0 0 1 6 0v2M8 10v2"/></svg>
@@ -42,12 +42,21 @@
           <input id="file" type="file" accept=".json,application/json" hidden>
         </div>
         <p id="formats">Paste a tool, its input schema or a tools/list response.</p>
+        <details id="schema-help">
+          <summary>Get your schema with FastMCP</summary>
+          <p>Use a trusted configuration. The CLI may start or contact your server. Replace <code>./mcp.json</code> with its path.</p>
+          <code id="list-command">fastmcp list ./mcp.json --json</code>
+          <button type="button" class="link" id="copy-command">Copy command</button>
+          <span id="copy-status" role="status"></span>
+          <p>Paste only the JSON output below and choose <strong>Check schema</strong>. Keep your configuration file and credentials private.</p>
+        </details>
         <div class="editor">
           <div class="bar">
             <select id="example" aria-label="Load an example">
               <option value="custom" disabled>Your JSON</option>
               <option value="codes" selected>Example · Leading zeros</option>
               <option value="fixed">Example · Preserved zeros</option>
+              <option value="areas">Example · One string or two areas</option>
               <option value="ref">Example · Object reference</option>
               <option value="count">Example · count=5 via $ref</option>
               <option value="typed">Example · count=5 with a type</option>
@@ -78,6 +87,14 @@
         </div>
         <p id="counts"></p>
         <div id="findings"></div>
+        <template id="feedback">
+          <aside class="feedback">
+            <strong>Did this change your upgrade decision?</strong>
+            <p>An unchanged plan helps too. The form has three questions. Your answers will be public. Your schema and results stay here.</p>
+            <a href="https://github.com/noamn99/agent-reliability-lab/issues/new?template=upgrade-check.yml"
+              target="_blank" rel="noopener noreferrer">Share feedback on GitHub</a>
+          </aside>
+        </template>
         <details id="reuse" hidden>
           <summary>Use this check in your project</summary>
           <p>Save the checked input as <code>tools.json</code> in your project root. Review the file for private data before committing it.</p>
@@ -94,6 +111,7 @@
     </div>
     <footer>
       <p id="scope"></p>
+      <a href="https://github.com/noamn99/agent-reliability-lab/blob/main/validation/upgrade-check.md" target="_blank" rel="noopener noreferrer">Upgrade guide and feedback ↗</a>
       <details>
         <summary>What does this check cover?</summary>
         <p>The checker matches top-level tool parameters to patterns measured on a recording server.

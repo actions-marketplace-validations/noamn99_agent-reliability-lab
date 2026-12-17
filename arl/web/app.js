@@ -11,6 +11,7 @@
     inspector: "MCP Inspector", mcporter: "mcporter" };
   const display = (client, version) => (names[client] || client) + " " + version;
   const share = byId("share"), note = byId("link-note"), reuse = byId("reuse");
+  const intro = byId("intro-text"), defaultIntro = intro.textContent;
   const pin = document.querySelector('meta[name="arl-revision"]').content;
   let checkedFile = null, workflow = null;
   const count = (n, noun) => n + " " + noun + (n === 1 ? "" : "s");
@@ -83,19 +84,29 @@
   });
   byId("download").addEventListener("click", () => download("tools.json", checkedFile, "application/json"));
   byId("workflow").addEventListener("click", () => download("mcp-check.yml", workflow, "text/yaml"));
+  byId("copy-command").addEventListener("click", async () => {
+    const command = byId("list-command");
+    try {
+      await navigator.clipboard.writeText(command.textContent);
+      byId("copy-status").textContent = "Copied.";
+    } catch {
+      byId("copy-status").textContent = "Select the command above and copy it.";
+    }
+  });
 
   // Only measured identifiers go into links. All pasted content remains text.
-  function record(client, version, item) {
+  function record(client, version, item, label = "Recorded example") {
     const block = element("div", undefined, "record");
-    block.append(element("strong", display(client, version) + " · Recorded example"));
+    block.append(element("strong", display(client, version) + " · " + label));
     const values = element("div", undefined, "values");
     function column(label, value) {
       const col = element("div");
       col.append(element("span", label, "label"), element("code", value, "value"));
       return col;
     }
-    const sent = bundle.evidence.cases[item.case].outcomes[client][version].sent_call;
-    values.append(column("Expected", item.expected_text), element("span", "→"),
+    const { sent_call: sent, accepted_alternative } = bundle.evidence.cases[item.case].outcomes[client][version];
+    if (sent && item.expected_text === item.received_text) values.classList.add("preserved");
+    values.append(column(accepted_alternative ? "Intended list" : "Expected", item.expected_text), element("span", "→"),
       column("Server received", sent ? item.received_text : "No call"));
     const link = element("a", "Inspect recording →");
     const id = ["r", client, version, ...item.case.split("/")].join("-").replaceAll(".", "_");
@@ -122,7 +133,17 @@
     // Prefer the leading-zero example when both directions of conversion were measured.
     const demo = records.findIndex(r => r[2].case.endsWith("/integer-text-first"));
     if (demo > 0) records.unshift(records.splice(demo, 1)[0]);
-    content.append(record(...records.shift()));
+    const first = records.shift();
+    if (f.rule === "ARL009") {
+      const [client, version, item] = first;
+      content.append(record(...first, "key=value"));
+      const pair = bundle.rules.find(r => r.id === f.rule).fix_pairs.find(([id]) => id === item.case);
+      const control = pair && bundle.evidence.cases[pair[1]];
+      const result = control?.outcomes[client]?.[version];
+      if (result?.status === "PASS" && result.sent_call && !result.accepted_alternative)
+        content.append(record(client, version, { case: pair[1], expected_text: control.expected_text,
+          received_text: result.received_text }, "Explicit JSON"));
+    } else content.append(record(...first));
     if (records.length) {
       const rest = collapsible("Show " + count(records.length, "more recording"));
       rest.addEventListener("toggle", () => {
@@ -134,6 +155,8 @@
     content.append(element("p", "Suggested change", "advice"), element("p", countDemo
       ? 'Keep the $ref and add "type": "integer" beside it. The CLI can then read the type directly.'
       : f.recommendation));
+    if (example.value === "areas" && first[0] === "fastmcp" && f.rule === "ARL009")
+      content.append(element("code", `--input-json '{"area":["finance","marketing"]}'`, "value"));
     if (countDemo)
       content.append(button("Try explicit integer type →", () => load("typed", true)));
     if (f.fix_verification)
@@ -146,6 +169,44 @@
     card.append(content);
     card.open = index === 0;
     findings.append(card);
+  }
+  function showUpgrade(tools, report) {
+    if (!target.value.includes("@")) return;
+    let pair;
+    try {
+      pair = ARL.upgrade(tools, bundle, report);
+    } catch (error) {
+      // The other release can exceed a browser limit on a large schema.
+      findings.append(element("p", "Comparison unavailable. " + error.message.slice(0, 160), "note"));
+      return;
+    }
+    if (!pair) return;
+    const panel = element("section", undefined, "upgrade");
+    panel.append(element("strong", display(pair.client, pair.from) + " → " + pair.to));
+    if (pair.incomplete) {
+      panel.append(element("p", "Comparison incomplete. At least one input lacks a measurement."));
+    } else {
+      const rows = [...pair.removed.map(f => ["Earlier only", f]), ...pair.added.map(f => ["Later only", f])];
+      panel.append(element("p", count(pair.before, "finding") + " → " + count(pair.after, "finding") +
+        (rows.length ? "" : " · Same findings")));
+      const line = ([label, f]) =>
+        element("code", label + " · " + f.rule + " " + f.severity + " · " + f.tool + "." + f.parameter);
+      panel.append(...rows.slice(0, 4).map(line));
+      if (rows.length > 4) {
+        const more = collapsible("Show " + count(rows.length - 4, "more difference"));
+        more.addEventListener("toggle", () => {
+          if (more.open && more.childElementCount === 1) more.append(...rows.slice(4).map(line));
+        });
+        panel.append(more);
+      }
+    }
+    panel.append(button("View " + pair.other + " results", () => {
+      target.value = pair.client + "@" + pair.other;
+      revision++;
+      describeVersions();
+      run(true);
+    }));
+    findings.prepend(panel);
   }
   function show(report) {
     const { tools_checked, parameters_checked, summary, inconclusive } = report;
@@ -164,8 +225,14 @@
     } else if (!inconclusive.length) {
       badge("0 findings", "ok");
       const countRecording = example.value === "typed" && target.value === "fastmcp@4.2.9";
+      const countVersion = target.value.split("@")[1];
+      const observed = example.value === "count" && target.value.startsWith("fastmcp@") &&
+        bundle.evidence.cases["schema-refs/ref-integer"]?.outcomes.fastmcp?.[countVersion];
       const box = message(countRecording ? "The server received an integer" : "No matching risks found",
-        "No measured warning, error or limitation matched these parameters for the selected versions.", "ok");
+        "No measured compatibility finding matched these parameters for the selected versions.", "ok");
+      if (observed && observed.sent_call && observed.status === "PASS")
+        box.append(element("p", "Recorded call · FastMCP " + countVersion, "advice"),
+          element("code", observed.received_text));
       if (example.value === "fixed") box.append(button("Restore original example", () => load("codes", true)));
       if (example.value === "typed") {
         if (countRecording) {
@@ -176,12 +243,6 @@
         box.append(button("Restore original example", () => load("count", true)));
       }
     }
-    if (example.value === "count" || example.value === "typed")
-      findings.append(button("Check my own schema", () => {
-        fill("");
-        schema.focus();
-        schema.scrollIntoView({ block: "center" });
-      }));
     if (inconclusive.length) {
       if (!report.findings.length) badge("Incomplete evidence", "info");
       const unknown = collapsible(count(inconclusive.length, "inconclusive measurement"));
@@ -189,6 +250,30 @@
       for (const text of inconclusive) unknown.append(element("p", text));
       findings.append(unknown);
     }
+  }
+  function startOwnCheck() {
+    fill("");
+    byId("schema-help").open = true;
+  }
+  function nextStep(report) {
+    const comparison = findings.querySelector(".upgrade");
+    if (example.value !== "custom") {
+      const own = button("Check my own schema", () => {
+        startOwnCheck();
+        schema.focus();
+        schema.scrollIntoView({ block: "center" });
+      });
+      // Keep the action close to the release switch even on narrow screens.
+      if (comparison) comparison.append(own);
+      else findings.append(own);
+      return;
+    }
+    if (!report.parameters_checked) return;
+    // The form URL is static and never contains any input or result data.
+    const prompt = byId("feedback").content.cloneNode(true);
+    if (comparison) comparison.after(prompt);
+    else if (report.findings.length > 1) findings.firstElementChild.after(prompt);
+    else findings.append(prompt);
   }
   function failed(text) {
     resetExports();
@@ -209,6 +294,8 @@
       const { tools, file } = ARLExport.prepare(text);
       const report = ARL.check(tools, bundle, [target.value]);
       show(report);
+      showUpgrade(tools, report);
+      nextStep(report);
       share.hidden = !ARLExport.exampleLink(example.value, target.value, clients);
       if (report.tools_checked) {
         checkedFile = file;
@@ -237,7 +324,10 @@
     revision++;
     resetExports();
     reuse.open = false;
-    example.value = "custom";
+    if (example.value !== "custom") {
+      example.value = "custom";
+      describeVersions();
+    }
     refreshLines();
     badge("Ready", "info");
     findings.replaceChildren();
@@ -253,12 +343,17 @@
     if (!tool) return;
     fill(JSON.stringify(tool, null, 2).replace(/\[\s*"string",\s*"integer"\s*\]/, '["string", "integer"]'));
     example.value = name;
+    describeVersions();
     run(focus);
   }
   function describeVersions() {
+    const pair = ARL.releasePair(clients, ...target.value.split("@"));
+    intro.textContent = pair && example.value === "custom"
+      ? "Compare " + display(pair.client, pair.from) + " → " + pair.to + " on your own tool. Paste its schema or open a JSON file."
+      : defaultIntro;
     const current = Object.entries(clients).map(([name, v]) => display(name, v.at(-1)));
     byId("versions").textContent = target.value === "latest" ? current.join(" · ") :
-      target.value === "all" ? "Every version in the published matrix" : "One measured release";
+      target.value === "all" ? "Every version in the published matrix" : "Results and exports use the selected release.";
   }
   schema.addEventListener("input", dirty);
   schema.addEventListener("scroll", () => { byId("lines").scrollTop = schema.scrollTop; });
@@ -296,12 +391,17 @@
   byId("scope").textContent = count(bundle.rules.length, "rule") + " · " +
     count(Object.values(clients).flat().length, "client version") + " · Measured " +
     source.run_started_at.slice(0, 10) + " UTC";
-  target.addEventListener("change", () => { revision++; describeVersions(); run(); });
+  target.addEventListener("change", () => {
+    revision++;
+    describeVersions();
+    if (schema.value.trim()) run();
+    else dirty();
+  });
   example.addEventListener("change", () => load(example.value));
   function openExample(demo) {
     target.value = demo.target;
-    describeVersions();
-    load(demo.name, demo.name === "count" || demo.name === "typed");
+    if (demo.name === "custom") startOwnCheck();
+    else load(demo.name, ["count", "typed", "areas"].includes(demo.name));
     if (demo.expired) {
       note.textContent = "That client version is unavailable. Showing the latest measured versions.";
       note.hidden = false;

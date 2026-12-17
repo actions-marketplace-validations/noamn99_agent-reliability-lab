@@ -1,9 +1,10 @@
 # Pinned MCP client versions under test.
-# "default" is what ./scripts/reproduce.sh runs; "matrix" is the version-by-version sweep.
+# "default" is what a plain run uses; "matrix" is the version-by-version sweep.
+# Updated automatically by "arl check-releases --update" (newest releases, rolling window).
 
 [fastmcp]
-default = "4.2.9"
-matrix = ["3.4.15", "4.0.11", "4.1.8", "4.2.9"]
+default = "4.2.10"
+matrix = ["4.0.11", "4.1.8", "4.2.9", "4.2.10"]
 docs = "https://github.com/PrefectHQ/fastmcp/blob/main/docs/cli/client.mdx"
 
 [mcporter]
@@ -17,6 +18,6 @@ matrix = ["1.0.9", "2.19.0"]
 docs = "https://github.com/modelcontextprotocol/inspector/blob/main/README.md"
 
 [fastmcp-ts]
-default = "1.19.0"
-matrix = ["1.18.2", "1.19.0"]
+default = "1.19.1"
+matrix = ["1.18.2", "1.19.0", "1.19.1"]
 docs = "https://github.com/PrefectHQ/fastmcp/tree/main/ts"

@@ -19,24 +19,27 @@ pytestmark = pytest.mark.skipif(not NODE, reason="Node.js is required to exercis
 EV = evidence.load(ROOT / "results" / "latest.json")
 ENGINE = (ROOT / "arl" / "web" / "engine.js").read_text(encoding="utf-8")
 HARNESS = """
-const { bundle, jobs, legacy } = JSON.parse(require("fs").readFileSync(0, "utf8"));
+const { bundle, jobs, legacy, compare } = JSON.parse(require("fs").readFileSync(0, "utf8"));
 if (legacy) {
   const parse = JSON.parse;
   JSON.parse = (text, fn) => parse(text, function (k, v) { return fn.call(this, k, v); });
 }
 const results = jobs.map(([text, specs]) => {
   const data = ARL.parse(text);
-  try { return ARL.check(data, bundle, specs); }
+  try {
+    const report = ARL.check(data, bundle, specs);
+    return compare ? ARL.upgrade(data, bundle, report) : report;
+  }
   catch (e) { return {error: e.message}; }
 });
 process.stdout.write(JSON.stringify(results));
 """
 
 
-def run_browser(jobs, ev=EV, *, legacy=False):
+def run_browser(jobs, ev=EV, *, legacy=False, compare=False):
     result = subprocess.run(
         [NODE, "-e", ENGINE + "\n" + HARNESS], encoding="utf-8", capture_output=True, check=True, timeout=15,
-        input=json.dumps({"bundle": bundle(ev), "legacy": legacy,
+        input=json.dumps({"bundle": bundle(ev), "legacy": legacy, "compare": compare,
                           "jobs": [(json.dumps(data), specs) for data, specs in jobs]}),
     )
     return json.loads(result.stdout)
@@ -68,6 +71,48 @@ def assert_parity(jobs, ev=EV):
 
 def tool(props, **extra):
     return {"name": "echo", "inputSchema": {"type": "object", "properties": props, **extra}}
+
+
+def upgrade_fixture():
+    # Keep the older release boundary for upgrade tests with a complete rule set.
+    ev = evidence.load(ROOT / "results/history/2026-12-16T160327Z.json")
+    ev["clients"]["fastmcp"] = ["4.1.8", "4.2.9"]
+    return ev
+
+
+def test_upgrade_compares_the_same_schema_in_release_order():
+    ev = upgrade_fixture()
+    data = [tool({"n": {"type": ["integer", "null"]}})]
+    older, newer, group, repeated = run_browser([
+        (data, ["fastmcp@4.1.8"]), (data, ["fastmcp@4.2.9"]),
+        (data, ["latest"]), (data * 2, ["fastmcp@4.1.8"]),
+    ], ev, compare=True)
+    assert group is None
+    for pair in (older, newer):
+        assert (pair["from"], pair["to"]) == ("4.1.8", "4.2.9")
+        assert (pair["before"], pair["after"]) == (1, 0)
+        assert not pair["added"] and pair["removed"][0]["rule"] == "ARL004"
+    assert older["other"] == "4.2.9" and newer["other"] == "4.1.8"
+    assert len(repeated["removed"]) == 2
+
+
+def test_upgrade_never_reports_an_unmeasured_input_as_fixed():
+    ev = upgrade_fixture()
+    data = [tool({"user_id": {"type": "integer"}})]
+    pair, = run_browser([(data, ["inspector@1.0.9"])], ev, compare=True)
+    assert pair["incomplete"] and "removed" not in pair
+
+
+def test_upgrade_detects_a_new_failure_and_keeps_stable_findings():
+    ev = upgrade_fixture()
+    data = [tool({"n": {"type": ["integer", "null"]}, "v": True})]
+    ev["clients"]["fastmcp"] = ["4.2.9", "4.2.10"]
+    for case in ev["cases"].values():
+        versions = case["outcomes"]["fastmcp"]
+        versions["4.2.10"] = versions["4.1.8"]
+    pair, = run_browser([(data, ["fastmcp@4.2.9"])], ev, compare=True)
+    assert (pair["before"], pair["after"]) == (1, 2)
+    assert not pair["removed"] and pair["added"][0]["parameter"] == "n"
 
 
 def test_browser_matches_python_for_full_validation_corpus():
@@ -181,3 +226,26 @@ def test_browser_matches_all_orderings_of_up_to_three_types():
         args = {f"x{i}": value for i, value in enumerate(shapes[offset:offset + 50])}
         jobs.extend([([tool(args)], ["all"]), ([tool(args)], ["latest"])])
     assert_parity(jobs)
+
+
+def test_string_or_list_parity_includes_controls_and_excludes_unmeasured_shapes():
+    tools = json.loads((ROOT / "scenarios/string-or-list.json").read_text())["tools"]
+    text = {"type": "string"}
+    array = {"type": "array", "items": text}
+    union = {"anyOf": [text, array]}
+    ref = {"$ref": "#/$defs/Values"}
+    extra = {"$defs": {"Values": union, "Alias": ref, "Loop": {"$ref": "#/$defs/Loop"}}}
+    excluded = [text, array, {"type": ["array", "string"]}, {"oneOf": [text, array]},
+                {**union, "const": "x"}, {**union, "enum": ["x"]}, {**ref, "type": "array"},
+                {"anyOf": [text, {**array, "maxItems": 1}]},
+                {"anyOf": [{**text, "pattern": "^x"}, array]},
+                {"anyOf": [text, {"type": "array", "items": {"type": "number"}}]},
+                {"anyOf": [text, {"type": "array", "items": {"anyOf": None}}]},
+                {"anyOf": [text, array, {"type": "boolean"}]},
+                {"$ref": "#/$defs/Alias"}, {"$ref": "#/$defs/Loop"}, {"$ref": "#/$defs/Missing"},
+                {"$ref": "https://example.invalid/values"}]
+    negative = [tool({"v": s}, **extra) for s in excluded]
+    positive = tools + [tool({"v": {**ref, "description": "Areas"}}, **extra)]
+    yes, no = assert_parity([(positive, ["all"]), (negative, ["all"])])
+    assert len([f for f in yes["findings"] if f["rule"] == "ARL009"]) == len(positive)
+    assert not any(f["rule"] == "ARL009" for f in no["findings"])

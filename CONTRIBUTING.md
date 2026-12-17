@@ -46,5 +46,7 @@ A rule in `arl/rules.py` may only fire for schema shapes that a scenario case me
 3. Run `python -m arl build-evidence` to refresh `arl/data/evidence.json`.
 4. Make the detector return the case ids that cover each shape it reports.
 
-`tests/test_check_server.py` fails if a rule has no non-passing measurement or points at a missing case. Run
+The tests require a measured deviation for each rule. A rule for ambiguous input may report an
+accepted alternative as information when a recording shows the difference from the example's intent.
+Include an explicit control for that intent and retain the original passing status. Run
 `python scripts/validate_corpus.py` to check that clean schemas stay clean.

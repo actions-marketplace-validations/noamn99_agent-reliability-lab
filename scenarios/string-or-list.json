@@ -1,0 +1,563 @@
+{
+  "id": "string-or-list",
+  "title": "One string or a list of strings",
+  "description": "When both a string and a list are allowed, which value does the CLI send? Compare key=value with a typed JSON array for the same parameter.",
+  "related": [
+    "https://github.com/QianFuv/LitRadar/blob/e17107762be863227baff019e0db4c1c1da5cedb/apps/server/internal/mcp/tools.json",
+    "https://github.com/ontola/atomic-server/blob/e18a14262e0e0cadb4a8a52f87b8044aa3f96a7b/server/src/mcp/tools.json"
+  ],
+  "tools": [
+    {
+      "name": "inline_string_first",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "area": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "name": "inline_array_first",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "area": {
+            "anyOf": [
+              {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              {
+                "type": "string"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "name": "nullable_string_first",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "area": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "name": "nullable_array_first",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "area": {
+            "anyOf": [
+              {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "name": "ref_string_first",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "area": {
+            "$ref": "#/$defs/Values"
+          }
+        },
+        "$defs": {
+          "Values": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "name": "ref_array_first",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "area": {
+            "$ref": "#/$defs/Values"
+          }
+        },
+        "$defs": {
+          "Values": {
+            "anyOf": [
+              {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              {
+                "type": "string"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "name": "nullable_ref_string_first",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "area": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/Values"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "$defs": {
+          "Values": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "name": "nullable_ref_array_first",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "area": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/Values"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "$defs": {
+          "Values": {
+            "anyOf": [
+              {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              {
+                "type": "string"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "name": "oneof_mixed",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "area": {
+            "oneOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "number"
+              },
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "cases": [
+    {
+      "id": "inline-string-first",
+      "title": "Inline anyOf, string first (key=value)",
+      "style": "kv",
+      "tool": "inline_string_first",
+      "args": [
+        "area=[\"finance\",\"marketing\"]"
+      ],
+      "expect": {
+        "area": [
+          "finance",
+          "marketing"
+        ]
+      },
+      "accept": [
+        {
+          "area": "[\"finance\",\"marketing\"]"
+        }
+      ],
+      "informational": true,
+      "basis": "The example requests two areas. The argument also admits a literal string, so either reading passes."
+    },
+    {
+      "id": "inline-string-first-json",
+      "title": "Inline anyOf, string first (JSON)",
+      "style": "json",
+      "tool": "inline_string_first",
+      "payload": {
+        "area": [
+          "finance",
+          "marketing"
+        ]
+      },
+      "basis": "The JSON payload specifies an array of two strings. Preserve its type, contents and order."
+    },
+    {
+      "id": "inline-array-first",
+      "title": "Inline anyOf, array first (key=value)",
+      "style": "kv",
+      "tool": "inline_array_first",
+      "args": [
+        "area=[\"finance\",\"marketing\"]"
+      ],
+      "expect": {
+        "area": [
+          "finance",
+          "marketing"
+        ]
+      },
+      "accept": [
+        {
+          "area": "[\"finance\",\"marketing\"]"
+        }
+      ],
+      "informational": true,
+      "basis": "The example requests two areas. The argument also admits a literal string, so either reading passes."
+    },
+    {
+      "id": "inline-array-first-json",
+      "title": "Inline anyOf, array first (JSON)",
+      "style": "json",
+      "tool": "inline_array_first",
+      "payload": {
+        "area": [
+          "finance",
+          "marketing"
+        ]
+      },
+      "basis": "The JSON payload specifies an array of two strings. Preserve its type, contents and order."
+    },
+    {
+      "id": "nullable-string-first",
+      "title": "Nullable anyOf, string first (key=value)",
+      "style": "kv",
+      "tool": "nullable_string_first",
+      "args": [
+        "area=[\"finance\",\"marketing\"]"
+      ],
+      "expect": {
+        "area": [
+          "finance",
+          "marketing"
+        ]
+      },
+      "accept": [
+        {
+          "area": "[\"finance\",\"marketing\"]"
+        }
+      ],
+      "informational": true,
+      "basis": "The example requests two areas. The argument also admits a literal string, so either reading passes."
+    },
+    {
+      "id": "nullable-string-first-json",
+      "title": "Nullable anyOf, string first (JSON)",
+      "style": "json",
+      "tool": "nullable_string_first",
+      "payload": {
+        "area": [
+          "finance",
+          "marketing"
+        ]
+      },
+      "basis": "The JSON payload specifies an array of two strings. Preserve its type, contents and order."
+    },
+    {
+      "id": "nullable-array-first",
+      "title": "Nullable anyOf, array first (key=value)",
+      "style": "kv",
+      "tool": "nullable_array_first",
+      "args": [
+        "area=[\"finance\",\"marketing\"]"
+      ],
+      "expect": {
+        "area": [
+          "finance",
+          "marketing"
+        ]
+      },
+      "accept": [
+        {
+          "area": "[\"finance\",\"marketing\"]"
+        }
+      ],
+      "informational": true,
+      "basis": "The example requests two areas. The argument also admits a literal string, so either reading passes."
+    },
+    {
+      "id": "nullable-array-first-json",
+      "title": "Nullable anyOf, array first (JSON)",
+      "style": "json",
+      "tool": "nullable_array_first",
+      "payload": {
+        "area": [
+          "finance",
+          "marketing"
+        ]
+      },
+      "basis": "The JSON payload specifies an array of two strings. Preserve its type, contents and order."
+    },
+    {
+      "id": "ref-string-first",
+      "title": "Local reference, string first (key=value)",
+      "style": "kv",
+      "tool": "ref_string_first",
+      "args": [
+        "area=[\"finance\",\"marketing\"]"
+      ],
+      "expect": {
+        "area": [
+          "finance",
+          "marketing"
+        ]
+      },
+      "accept": [
+        {
+          "area": "[\"finance\",\"marketing\"]"
+        }
+      ],
+      "informational": true,
+      "basis": "The example requests two areas. The argument also admits a literal string, so either reading passes."
+    },
+    {
+      "id": "ref-string-first-json",
+      "title": "Local reference, string first (JSON)",
+      "style": "json",
+      "tool": "ref_string_first",
+      "payload": {
+        "area": [
+          "finance",
+          "marketing"
+        ]
+      },
+      "basis": "The JSON payload specifies an array of two strings. Preserve its type, contents and order."
+    },
+    {
+      "id": "ref-array-first",
+      "title": "Local reference, array first (key=value)",
+      "style": "kv",
+      "tool": "ref_array_first",
+      "args": [
+        "area=[\"finance\",\"marketing\"]"
+      ],
+      "expect": {
+        "area": [
+          "finance",
+          "marketing"
+        ]
+      },
+      "accept": [
+        {
+          "area": "[\"finance\",\"marketing\"]"
+        }
+      ],
+      "informational": true,
+      "basis": "The example requests two areas. The argument also admits a literal string, so either reading passes."
+    },
+    {
+      "id": "ref-array-first-json",
+      "title": "Local reference, array first (JSON)",
+      "style": "json",
+      "tool": "ref_array_first",
+      "payload": {
+        "area": [
+          "finance",
+          "marketing"
+        ]
+      },
+      "basis": "The JSON payload specifies an array of two strings. Preserve its type, contents and order."
+    },
+    {
+      "id": "nullable-ref-string-first",
+      "title": "Nullable local reference, string first (key=value)",
+      "style": "kv",
+      "tool": "nullable_ref_string_first",
+      "args": [
+        "area=[\"finance\",\"marketing\"]"
+      ],
+      "expect": {
+        "area": [
+          "finance",
+          "marketing"
+        ]
+      },
+      "accept": [
+        {
+          "area": "[\"finance\",\"marketing\"]"
+        }
+      ],
+      "informational": true,
+      "basis": "The example requests two areas. The argument also admits a literal string, so either reading passes."
+    },
+    {
+      "id": "nullable-ref-string-first-json",
+      "title": "Nullable local reference, string first (JSON)",
+      "style": "json",
+      "tool": "nullable_ref_string_first",
+      "payload": {
+        "area": [
+          "finance",
+          "marketing"
+        ]
+      },
+      "basis": "The JSON payload specifies an array of two strings. Preserve its type, contents and order."
+    },
+    {
+      "id": "nullable-ref-array-first",
+      "title": "Nullable local reference, array first (key=value)",
+      "style": "kv",
+      "tool": "nullable_ref_array_first",
+      "args": [
+        "area=[\"finance\",\"marketing\"]"
+      ],
+      "expect": {
+        "area": [
+          "finance",
+          "marketing"
+        ]
+      },
+      "accept": [
+        {
+          "area": "[\"finance\",\"marketing\"]"
+        }
+      ],
+      "informational": true,
+      "basis": "The example requests two areas. The argument also admits a literal string, so either reading passes."
+    },
+    {
+      "id": "nullable-ref-array-first-json",
+      "title": "Nullable local reference, array first (JSON)",
+      "style": "json",
+      "tool": "nullable_ref_array_first",
+      "payload": {
+        "area": [
+          "finance",
+          "marketing"
+        ]
+      },
+      "basis": "The JSON payload specifies an array of two strings. Preserve its type, contents and order."
+    },
+    {
+      "id": "oneof-mixed",
+      "title": "String, number, boolean or list (key=value)",
+      "style": "kv",
+      "tool": "oneof_mixed",
+      "args": [
+        "area=[\"finance\",\"marketing\"]"
+      ],
+      "expect": {
+        "area": [
+          "finance",
+          "marketing"
+        ]
+      },
+      "accept": [
+        {
+          "area": "[\"finance\",\"marketing\"]"
+        }
+      ],
+      "informational": true,
+      "basis": "The example requests two areas. The argument also admits a literal string, so either reading passes."
+    },
+    {
+      "id": "oneof-mixed-json",
+      "title": "String, number, boolean or list (JSON)",
+      "style": "json",
+      "tool": "oneof_mixed",
+      "payload": {
+        "area": [
+          "finance",
+          "marketing"
+        ]
+      },
+      "basis": "The JSON payload specifies an array of two strings. Preserve its type, contents and order."
+    }
+  ]
+}

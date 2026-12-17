@@ -1,8 +1,10 @@
 // Only built-in examples and known client selections can travel in a link.
+// An own-schema link starts with an empty editor and never supplies JSON.
 // The schema itself is only used for the user's local tools.json download.
 const ARLExport = (() => {
   "use strict";
   const examples = {
+    areas: { area: { anyOf: [{ $ref: "#/$defs/Areas" }, { type: "null" }] } },
     codes: { code: { type: ["string", "integer"] } },
     fixed: { code: { anyOf: [{ type: "string" }, { type: "integer" }] } },
     ref: { options: { $ref: "#/$defs/Options" } },
@@ -15,6 +17,10 @@ const ARLExport = (() => {
   function exampleTool(name) {
     if (!hasExample(name)) return null;
     const inputSchema = { type: "object", properties: examples[name] };
+    if (name === "areas") {
+      inputSchema.$defs = { Areas: { anyOf: [{ type: "string" }, { type: "array", items: { type: "string" } }] } };
+      return { name: "search_articles", inputSchema };
+    }
     if (name === "ref") inputSchema.$defs = { Options: { type: "object" } };
     if (name === "count" || name === "typed") {
       inputSchema.$defs = { Count: { type: "integer", minimum: 0 } };
@@ -36,8 +42,9 @@ const ARLExport = (() => {
   }
   function decodeExample(hash, clients) {
     const params = new URLSearchParams(hash.slice(1));
-    const name = params.get("example"), target = params.get("client") || "latest";
-    if (!hasExample(name)) return null;
+    const blank = params.get("own") === "1";
+    const name = blank ? "custom" : params.get("example"), target = params.get("client") || "latest";
+    if (!blank && !hasExample(name)) return null;
     return { name, target: knownTarget(target, clients) ? target : "latest", expired: !knownTarget(target, clients) };
   }
 
