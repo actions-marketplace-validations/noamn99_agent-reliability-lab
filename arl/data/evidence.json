@@ -98,6 +98,16 @@
       },
       "sent_call": true,
       "status": "PASS"
+     },
+     "2.20.0": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "value": "hello"
+      },
+      "sent_call": true,
+      "status": "PASS"
      }
     },
     "mcporter": {
@@ -237,6 +247,16 @@
       "status": "PASS"
      },
      "2.19.0": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "anything": "hello"
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "2.20.0": {
       "documented_source": null,
       "known_issues": [],
       "reason": "received arguments match the expected wire values",
@@ -406,6 +426,19 @@
       "status": "UNSUPPORTED"
      },
      "2.19.0": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "v": [
+        1,
+        2
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "2.20.0": {
       "documented_source": null,
       "known_issues": [],
       "reason": "received arguments match the expected wire values",
@@ -598,6 +631,19 @@
       },
       "sent_call": true,
       "status": "PASS"
+     },
+     "2.20.0": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "v": [
+        1,
+        2
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
      }
     },
     "mcporter": {
@@ -779,6 +825,19 @@
       },
       "sent_call": true,
       "status": "PASS"
+     },
+     "2.20.0": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "v": [
+        1,
+        2
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
      }
     },
     "mcporter": {
@@ -928,6 +987,16 @@
       "status": "UNSUPPORTED"
      },
      "2.19.0": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "v": false
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "2.20.0": {
       "documented_source": null,
       "known_issues": [],
       "reason": "received arguments match the expected wire values",
@@ -1087,6 +1156,16 @@
       },
       "sent_call": true,
       "status": "PASS"
+     },
+     "2.20.0": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "v": false
+      },
+      "sent_call": true,
+      "status": "PASS"
      }
     },
     "mcporter": {
@@ -1238,6 +1317,16 @@
       },
       "sent_call": true,
       "status": "PASS"
+     },
+     "2.20.0": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "v": false
+      },
+      "sent_call": true,
+      "status": "PASS"
      }
     },
     "mcporter": {
@@ -1375,6 +1464,16 @@
       "status": "UNSUPPORTED"
      },
      "2.19.0": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "v": 42
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "2.20.0": {
       "documented_source": null,
       "known_issues": [],
       "reason": "received arguments match the expected wire values",
@@ -1534,6 +1633,16 @@
       },
       "sent_call": true,
       "status": "PASS"
+     },
+     "2.20.0": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "v": 42
+      },
+      "sent_call": true,
+      "status": "PASS"
      }
     },
     "mcporter": {
@@ -1685,6 +1794,16 @@
       },
       "sent_call": true,
       "status": "PASS"
+     },
+     "2.20.0": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "v": 42
+      },
+      "sent_call": true,
+      "status": "PASS"
      }
     },
     "mcporter": {
@@ -1822,6 +1941,16 @@
       "status": "UNSUPPORTED"
      },
      "2.19.0": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "v": "007"
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "2.20.0": {
       "documented_source": null,
       "known_issues": [],
       "reason": "received arguments match the expected wire values",
@@ -1981,6 +2110,16 @@
       },
       "sent_call": true,
       "status": "PASS"
+     },
+     "2.20.0": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "v": "007"
+      },
+      "sent_call": true,
+      "status": "PASS"
      }
     },
     "mcporter": {
@@ -2118,6 +2257,16 @@
       "status": "UNSUPPORTED"
      },
      "2.19.0": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "v": null
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "2.20.0": {
       "documented_source": null,
       "known_issues": [],
       "reason": "received arguments match the expected wire values",
@@ -2277,6 +2426,16 @@
       },
       "sent_call": true,
       "status": "PASS"
+     },
+     "2.20.0": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "v": null
+      },
+      "sent_call": true,
+      "status": "PASS"
      }
     },
     "mcporter": {
@@ -2428,6 +2587,16 @@
       },
       "sent_call": true,
       "status": "PASS"
+     },
+     "2.20.0": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "v": null
+      },
+      "sent_call": true,
+      "status": "PASS"
      }
     },
     "mcporter": {
@@ -2565,6 +2734,16 @@
       "status": "UNSUPPORTED"
      },
      "2.19.0": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "v": 1.5
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "2.20.0": {
       "documented_source": null,
       "known_issues": [],
       "reason": "received arguments match the expected wire values",
@@ -2724,6 +2903,16 @@
       },
       "sent_call": true,
       "status": "PASS"
+     },
+     "2.20.0": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "v": 1.5
+      },
+      "sent_call": true,
+      "status": "PASS"
      }
     },
     "mcporter": {
@@ -2867,6 +3056,16 @@
       "status": "UNSUPPORTED"
      },
      "2.19.0": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "v": 1.5
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "2.20.0": {
       "documented_source": null,
       "known_issues": [],
       "reason": "received arguments match the expected wire values",
@@ -3020,6 +3219,16 @@
       },
       "sent_call": true,
       "status": "PASS"
+     },
+     "2.20.0": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "v": "1.50"
+      },
+      "sent_call": true,
+      "status": "PASS"
      }
     },
     "mcporter": {
@@ -3163,6 +3372,16 @@
       "status": "UNSUPPORTED"
      },
      "2.19.0": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "v": "1.50"
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "2.20.0": {
       "documented_source": null,
       "known_issues": [],
       "reason": "received arguments match the expected wire values",
@@ -3324,6 +3543,18 @@
       "status": "UNSUPPORTED"
      },
      "2.19.0": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "v": {
+        "k": 1
+       }
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "2.20.0": {
       "documented_source": null,
       "known_issues": [],
       "reason": "received arguments match the expected wire values",
@@ -3505,6 +3736,18 @@
       },
       "sent_call": true,
       "status": "PASS"
+     },
+     "2.20.0": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "v": {
+        "k": 1
+       }
+      },
+      "sent_call": true,
+      "status": "PASS"
      }
     },
     "mcporter": {
@@ -3676,6 +3919,18 @@
       },
       "sent_call": true,
       "status": "PASS"
+     },
+     "2.20.0": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "v": {
+        "k": 1
+       }
+      },
+      "sent_call": true,
+      "status": "PASS"
      }
     },
     "mcporter": {
@@ -3831,6 +4086,16 @@
       "received": null,
       "sent_call": false,
       "status": "DOCUMENTED_LIMITATION"
+     },
+     "2.20.0": {
+      "documented_source": "https://github.com/modelcontextprotocol/inspector/pull/3088",
+      "known_issues": [
+       "https://github.com/modelcontextprotocol/inspector/issues/3068"
+      ],
+      "reason": "MCP Inspector 2.x rejects integers beyond +/-2^53 with a usage error that asks to quote them, instead of rounding them (fix for #3068, merged in #3088).",
+      "received": null,
+      "sent_call": false,
+      "status": "DOCUMENTED_LIMITATION"
      }
     },
     "mcporter": {
@@ -3978,6 +4243,16 @@
       "status": "FAIL"
      },
      "2.19.0": {
+      "documented_source": "https://github.com/modelcontextprotocol/inspector/pull/3088",
+      "known_issues": [
+       "https://github.com/modelcontextprotocol/inspector/issues/3068"
+      ],
+      "reason": "MCP Inspector 2.x rejects integers beyond +/-2^53 with a usage error that asks to quote them, instead of rounding them (fix for #3068, merged in #3088).",
+      "received": null,
+      "sent_call": false,
+      "status": "DOCUMENTED_LIMITATION"
+     },
+     "2.20.0": {
       "documented_source": "https://github.com/modelcontextprotocol/inspector/pull/3088",
       "known_issues": [
        "https://github.com/modelcontextprotocol/inspector/issues/3068"
@@ -4168,6 +4443,19 @@
       },
       "sent_call": true,
       "status": "PASS"
+     },
+     "2.20.0": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "tags": [
+        "a",
+        "b"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
      }
     },
     "mcporter": {
@@ -4335,6 +4623,16 @@
       },
       "sent_call": true,
       "status": "PASS"
+     },
+     "2.20.0": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "flag": true
+      },
+      "sent_call": true,
+      "status": "PASS"
      }
     },
     "mcporter": {
@@ -4482,6 +4780,16 @@
       "status": "PASS"
      },
      "2.19.0": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "count": 5
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "2.20.0": {
       "documented_source": null,
       "known_issues": [],
       "reason": "received arguments match the expected wire values",
@@ -4659,6 +4967,18 @@
       },
       "sent_call": true,
       "status": "PASS"
+     },
+     "2.20.0": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "maybe_tree": {
+        "name": "x"
+       }
+      },
+      "sent_call": true,
+      "status": "PASS"
      }
     },
     "mcporter": {
@@ -4814,6 +5134,16 @@
       "status": "PASS"
      },
      "2.19.0": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "ratio": 2.5
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "2.20.0": {
       "documented_source": null,
       "known_issues": [],
       "reason": "received arguments match the expected wire values",
@@ -5011,6 +5341,23 @@
       "status": "PASS"
      },
      "2.19.0": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "tree": {
+        "children": [
+         {
+          "name": "b"
+         }
+        ],
+        "name": "a"
+       }
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "2.20.0": {
       "documented_source": null,
       "known_issues": [],
       "reason": "received arguments match the expected wire values",
@@ -5271,6 +5618,23 @@
       },
       "sent_call": true,
       "status": "PASS"
+     },
+     "2.20.0": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "typed_tree": {
+        "children": [
+         {
+          "name": "b"
+         }
+        ],
+        "name": "a"
+       }
+      },
+      "sent_call": true,
+      "status": "PASS"
      }
     },
     "mcporter": {
@@ -5468,6 +5832,19 @@
       },
       "sent_call": true,
       "status": "PASS"
+     },
+     "2.20.0": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": [
+        "finance",
+        "marketing"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
      }
     },
     "mcporter": {
@@ -5652,6 +6029,19 @@
       },
       "sent_call": true,
       "status": "PASS"
+     },
+     "2.20.0": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": [
+        "finance",
+        "marketing"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
      }
     },
     "mcporter": {
@@ -5822,6 +6212,19 @@
       "status": "PASS"
      },
      "2.19.0": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": [
+        "finance",
+        "marketing"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "2.20.0": {
       "documented_source": null,
       "known_issues": [],
       "reason": "received arguments match the expected wire values",
@@ -6017,6 +6420,19 @@
       },
       "sent_call": true,
       "status": "PASS"
+     },
+     "2.20.0": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": [
+        "finance",
+        "marketing"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
      }
     },
     "mcporter": {
@@ -6187,6 +6603,19 @@
       "status": "PASS"
      },
      "2.19.0": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": [
+        "finance",
+        "marketing"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "2.20.0": {
       "documented_source": null,
       "known_issues": [],
       "reason": "received arguments match the expected wire values",
@@ -6382,6 +6811,19 @@
       },
       "sent_call": true,
       "status": "PASS"
+     },
+     "2.20.0": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": [
+        "finance",
+        "marketing"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
      }
     },
     "mcporter": {
@@ -6552,6 +6994,19 @@
       "status": "PASS"
      },
      "2.19.0": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": [
+        "finance",
+        "marketing"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "2.20.0": {
       "documented_source": null,
       "known_issues": [],
       "reason": "received arguments match the expected wire values",
@@ -6747,6 +7202,19 @@
       },
       "sent_call": true,
       "status": "PASS"
+     },
+     "2.20.0": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": [
+        "finance",
+        "marketing"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
      }
     },
     "mcporter": {
@@ -6917,6 +7385,19 @@
       "status": "PASS"
      },
      "2.19.0": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": [
+        "finance",
+        "marketing"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "2.20.0": {
       "documented_source": null,
       "known_issues": [],
       "reason": "received arguments match the expected wire values",
@@ -7112,6 +7593,19 @@
       },
       "sent_call": true,
       "status": "PASS"
+     },
+     "2.20.0": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": [
+        "finance",
+        "marketing"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
      }
     },
     "mcporter": {
@@ -7282,6 +7776,19 @@
       "status": "PASS"
      },
      "2.19.0": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": [
+        "finance",
+        "marketing"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "2.20.0": {
       "documented_source": null,
       "known_issues": [],
       "reason": "received arguments match the expected wire values",
@@ -7477,6 +7984,19 @@
       },
       "sent_call": true,
       "status": "PASS"
+     },
+     "2.20.0": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": [
+        "finance",
+        "marketing"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
      }
     },
     "mcporter": {
@@ -7647,6 +8167,19 @@
       "status": "PASS"
      },
      "2.19.0": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": [
+        "finance",
+        "marketing"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "2.20.0": {
       "documented_source": null,
       "known_issues": [],
       "reason": "received arguments match the expected wire values",
@@ -7842,6 +8375,19 @@
       },
       "sent_call": true,
       "status": "PASS"
+     },
+     "2.20.0": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": [
+        "finance",
+        "marketing"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
      }
     },
     "mcporter": {
@@ -8012,6 +8558,19 @@
       "status": "PASS"
      },
      "2.19.0": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": [
+        "finance",
+        "marketing"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "2.20.0": {
       "documented_source": null,
       "known_issues": [],
       "reason": "received arguments match the expected wire values",
@@ -8207,6 +8766,19 @@
       },
       "sent_call": true,
       "status": "PASS"
+     },
+     "2.20.0": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": [
+        "finance",
+        "marketing"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
      }
     },
     "mcporter": {
@@ -8377,6 +8949,19 @@
       "status": "PASS"
      },
      "2.19.0": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": [
+        "finance",
+        "marketing"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "2.20.0": {
       "documented_source": null,
       "known_issues": [],
       "reason": "received arguments match the expected wire values",
@@ -8572,6 +9157,19 @@
       },
       "sent_call": true,
       "status": "PASS"
+     },
+     "2.20.0": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": [
+        "finance",
+        "marketing"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
      }
     },
     "mcporter": {
@@ -8737,6 +9335,18 @@
       "status": "PASS"
      },
      "2.19.0": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "arr_or_obj_any": [
+        1
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "2.20.0": {
       "documented_source": null,
       "known_issues": [],
       "reason": "received arguments match the expected wire values",
@@ -8918,6 +9528,18 @@
       },
       "sent_call": true,
       "status": "PASS"
+     },
+     "2.20.0": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "arr_or_obj_any": {
+        "a": 1
+       }
+      },
+      "sent_call": true,
+      "status": "PASS"
      }
     },
     "mcporter": {
@@ -9079,6 +9701,18 @@
       "status": "PASS"
      },
      "2.19.0": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "int_or_arr_any": [
+        1
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "2.20.0": {
       "documented_source": null,
       "known_issues": [],
       "reason": "received arguments match the expected wire values",
@@ -9271,6 +9905,19 @@
       },
       "sent_call": true,
       "status": "PASS"
+     },
+     "2.20.0": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "arr_or_null": [
+        "a",
+        "b"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
      }
     },
     "mcporter": {
@@ -9430,6 +10077,16 @@
       },
       "sent_call": true,
       "status": "PASS"
+     },
+     "2.20.0": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "arr_or_null": null
+      },
+      "sent_call": true,
+      "status": "PASS"
      }
     },
     "mcporter": {
@@ -9577,6 +10234,16 @@
       },
       "sent_call": true,
       "status": "PASS"
+     },
+     "2.20.0": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "int_or_bool": 7
+      },
+      "sent_call": true,
+      "status": "PASS"
      }
     },
     "mcporter": {
@@ -9716,6 +10383,16 @@
       "status": "PASS"
      },
      "2.19.0": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "maybe_bool": true
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "2.20.0": {
       "documented_source": null,
       "known_issues": [],
       "reason": "received arguments match the expected wire values",
@@ -9873,6 +10550,16 @@
       "status": "PASS"
      },
      "2.19.0": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "maybe_int": null
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "2.20.0": {
       "documented_source": null,
       "known_issues": [],
       "reason": "received arguments match the expected wire values",
@@ -10040,6 +10727,16 @@
       },
       "sent_call": true,
       "status": "PASS"
+     },
+     "2.20.0": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "maybe_int": 5
+      },
+      "sent_call": true,
+      "status": "PASS"
      }
     },
     "mcporter": {
@@ -10179,6 +10876,16 @@
       "status": "PASS"
      },
      "2.19.0": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "maybe_num": 2.5
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "2.20.0": {
       "documented_source": null,
       "known_issues": [],
       "reason": "received arguments match the expected wire values",
@@ -10334,6 +11041,16 @@
       },
       "sent_call": true,
       "status": "PASS"
+     },
+     "2.20.0": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "num_or_bool": 2.5
+      },
+      "sent_call": true,
+      "status": "PASS"
      }
     },
     "mcporter": {
@@ -10473,6 +11190,16 @@
       "status": "PASS"
      },
      "2.19.0": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "num_or_bool": true
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "2.20.0": {
       "documented_source": null,
       "known_issues": [],
       "reason": "received arguments match the expected wire values",
@@ -10632,6 +11359,16 @@
       "status": "PASS"
      },
      "2.19.0": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "obj_or_null": null
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "2.20.0": {
       "documented_source": null,
       "known_issues": [],
       "reason": "received arguments match the expected wire values",
@@ -10817,6 +11554,18 @@
       },
       "sent_call": true,
       "status": "PASS"
+     },
+     "2.20.0": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "obj_or_null": {
+        "a": 1
+       }
+      },
+      "sent_call": true,
+      "status": "PASS"
      }
     },
     "mcporter": {
@@ -10974,6 +11723,18 @@
       "status": "PASS"
      },
      "2.19.0": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "arr_or_obj_list": [
+        1
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "2.20.0": {
       "documented_source": null,
       "known_issues": [],
       "reason": "received arguments match the expected wire values",
@@ -11151,6 +11912,18 @@
       },
       "sent_call": true,
       "status": "PASS"
+     },
+     "2.20.0": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "arr_or_obj_list": {
+        "a": 1
+       }
+      },
+      "sent_call": true,
+      "status": "PASS"
      }
     },
     "mcporter": {
@@ -11318,6 +12091,18 @@
       },
       "sent_call": true,
       "status": "PASS"
+     },
+     "2.20.0": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "int_or_arr_list": [
+        1
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
      }
     },
     "mcporter": {
@@ -11473,6 +12258,16 @@
       },
       "sent_call": true,
       "status": "PASS"
+     },
+     "2.20.0": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "int_or_arr_list": 42
+      },
+      "sent_call": true,
+      "status": "PASS"
      }
     },
     "mcporter": {
@@ -11612,6 +12407,16 @@
       "status": "PASS"
      },
      "2.19.0": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "int_or_bool_list": 7
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "2.20.0": {
       "documented_source": null,
       "known_issues": [],
       "reason": "received arguments match the expected wire values",
@@ -11767,6 +12572,16 @@
       },
       "sent_call": true,
       "status": "PASS"
+     },
+     "2.20.0": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "num_or_bool_list": true
+      },
+      "sent_call": true,
+      "status": "PASS"
      }
     },
     "mcporter": {
@@ -11829,7 +12644,8 @@
   ],
   "inspector": [
    "1.0.9",
-   "2.19.0"
+   "2.19.0",
+   "2.20.0"
   ],
   "mcporter": [
    "0.14.3",
@@ -11841,8 +12657,8 @@
  "evidence_version": "1",
  "missing_cases": [],
  "source": {
-  "git_commit": "779a1e56ff41a7901ff12e70f9f4b9ab4ebbab6e",
+  "git_commit": "93440316169322a8486704244eb6eeec9a2a762a",
   "results_file": "results/latest.json",
-  "run_started_at": "2026-12-16T16:03:27+00:00"
+  "run_started_at": "2026-12-18T12:57:57+00:00"
  }
 }
