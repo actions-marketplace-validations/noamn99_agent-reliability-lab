@@ -10,13 +10,13 @@ python -m arl check-server --schema validation/schemas/awslabs.aws-pricing-mcp-s
   --baseline fastmcp@4.2.9 --clients fastmcp@4.2.10 --fail-on info --coverage --json-output upgrade.json
 ```
 
-With the December 18, 2026 measurements, this check exits 0 despite the pre-existing ARL009 advisory.
+With the December 21, 2026 measurements, this check exits 0 despite the pre-existing ARL009 advisory.
 Use your own `tools.json` in place of the sample file. To test a rollback, exchange the two versions.
 You can also compare different measured releases of `inspector`, `fastmcp-ts` or `mcporter`.
 
 The CLI accepts one pinned baseline and one other measured version of the same client. Omit
 `--clients` or select `latest` for the latest version in the bundled evidence for that client.
-Pin both versions for a stable comparison. `--evidence results/history/2026-12-18T125757Z.json` replays the
+Pin both versions for a stable comparison. `--evidence results/history/2026-12-21T154203Z.json` replays the
 historical pair even after the rolling matrix changes. Invalid input or an unmeasured release exits 2.
 
 ## Read the result
@@ -31,7 +31,7 @@ historical pair even after the rolling matrix changes. Invalid input or an unmea
 
 ## Use the local Action
 
-In a checked-out copy of this project, use this step after checkout. For another repository, vendor the revised action directory and change `uses` to that relative path, or pin the commit containing the feature once available.
+Use this step after checking out the Lab. In a separate repository, use the [pinned Action](../README.md#github-action) and point `schema` at a saved tool list in that repository.
 
 ```yaml
 - name: Compare FastMCP releases
@@ -82,7 +82,7 @@ The export button saves all matches for the chosen pair. The Markdown report lis
 The existing compatibility matrix workflow creates a seven-day HTML artifact and appends the table to its job summary
 when the matrix runs. Its existing schedule and opt-in settings are unchanged.
 
-The December 18 corpus has 16 server packages, 205 tools and 655 top-level parameters. Of those parameters,
+The December 21 corpus has 16 server packages, 205 tools and 655 top-level parameters. Of those parameters,
 33 match 10 rule cases in 59 combinations. Another 519 match advisory examples. For the two most recent
 recorded FastMCP Python versions, 552 of 655 fields have comparable evidence. The 103 remaining fields have
 no matching example. The number can be lower for other pairs. For example, Inspector 1.0.9 lacks a JSON
@@ -99,14 +99,15 @@ python scripts/upgrade_report.py --replays field-replays.jsonl --html upgrades.h
 
 This optional validation selects one synthetic value per eligible field. It supplies other required arguments
 to validate the complete input, then presents the original tool name and input schema to a local recorder.
-It never imports the original server or calls the original tool. It compares argument values with type-aware
-equality and keeps whole-call results separate from the selected fields. Replays are independent of the version
+It never imports the original server or calls the original tool. The report verifies that each sent value
+matches its selected example before comparing it with the recorded value. It checks types and keeps
+whole-call results separate from the selected fields. Replays are independent of the version
 pair chosen in the report. The generated HTML contains the supplied values and recordings. Only include
 the synthetic replay output intended for the report.
 
 In the 21 December 2026 run, 519 selected fields on 176 tools reached the recorder as intended on each of
 four clients. Two of 704 complete calls differed on one additional required argument. FastMCP Python 4.2.10
-and TypeScript 1.19.1 passed text for the Sequential Thinking flag `nextThoughtNeeded=false`. The schema
+and TypeScript 1.20.0 passed text for the Sequential Thinking flag `nextThoughtNeeded=false`. The schema
 allows both boolean and text. In a separate explicit JSON test, the Python client preserved false and the
 TypeScript client sent text. Both preserved the boolean with an equivalent `anyOf` schema. Repeat that
 control with `python -m validation.replay_string_unions`. No original service received the test values.
