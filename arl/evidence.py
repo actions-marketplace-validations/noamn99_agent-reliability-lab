@@ -7,6 +7,7 @@ from pathlib import Path
 from typing import Any
 
 from .compare import strict_equal
+from .coverage import PROBE_IDS
 from .rules import RULES
 
 EVIDENCE_VERSION = "1"
@@ -22,6 +23,7 @@ def version_key(v: str) -> tuple:
 def build(results: dict[str, Any]) -> dict[str, Any]:
     """Keep only what check-server needs: per case, per client version, status and wire values."""
     needed = {c for r in RULES for c in r.cases + r.fix_evidence}
+    needed.update(PROBE_IDS)
     cases: dict[str, dict[str, Any]] = {}
     for r in results["results"]:
         cid = f"{r['scenario']}/{r['case']}"
@@ -48,6 +50,12 @@ def build(results: dict[str, Any]) -> dict[str, Any]:
             if not row or row["status"] == "ERROR":
                 raise ValueError(f"missing measurement for {cid} on {client['name']}@{client['version']}")
     missing = sorted(needed - set(cases))
+    probes = {}
+    for cid in PROBE_IDS & cases.keys():
+        case = cases.pop(cid)
+        probes[cid] = {"expected": case["expected"], "outcomes": {
+            name: {v: {k: row[k] for k in ("status", "sent_call", "received")} for v, row in versions.items()}
+            for name, versions in case["outcomes"].items()}}
     clients: dict[str, list[str]] = {}
     for c in results["clients"]:
         clients.setdefault(c["name"], []).append(c["version"])
@@ -59,6 +67,7 @@ def build(results: dict[str, Any]) -> dict[str, Any]:
                    "results_file": "results/latest.json"},
         "clients": clients,
         "missing_cases": missing,
+        "probes": probes,
         "cases": cases,
     }
 

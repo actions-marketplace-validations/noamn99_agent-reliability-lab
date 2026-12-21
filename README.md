@@ -18,6 +18,9 @@ Open a JSON file or paste a tool's input schema, then choose **Check schema**. Y
 [Share your decision in three choices](https://github.com/noamn99/agent-reliability-lab/issues/new?template=upgrade-check.yml) or [replay the AWS Pricing example](validation/upgrade-check.md).
 The feedback form is public. Please leave out schemas, tool names and logs.
 
+From this checkout, [gate only new or worsened results](#compare-two-measured-releases) in your own schema.
+[Generate an offline upgrade report](validation/client-comparisons.md) to compare the saved server corpus.
+
 ### Send two filters as a list
 
 [Compare the two recorded calls](https://noamn99.github.io/agent-reliability-lab/check.html#example=areas&client=fastmcp%404.2.10).
@@ -123,6 +126,8 @@ arl check-server --schema tools.json --clients fastmcp@4.2.9 --fail-on warning
 | Option | Meaning |
 | --- | --- |
 | `--clients latest` | Newest **measured** version of each client (default). Also accepts `all`, `fastmcp@all` or a measured version. |
+| `--coverage` | Count fields with comparable recordings and show advisory examples. Does not change the failure policy. |
+| `--baseline fastmcp@4.2.9` | Compare one candidate against an explicit measured release. Only regressions count toward the threshold. |
 | `--format text\|markdown\|json` | Output format. Add `--json-output FILE` to save a JSON copy. |
 | `--fail-on error\|warning\|info\|none` | Exit 1 for findings at or above this severity. Defaults to `error`. |
 | `--github-summary`, `--github-annotations` | Write a GitHub Actions job summary and annotations. |
@@ -131,6 +136,26 @@ An **error** indicates a measured crash or rejection. A **warning** indicates an
 **Info** flags a documented limitation or a valid but ambiguous input. In the list example,
 `--fail-on warning` exits 0 and `--fail-on info` exits 1. A clean check means “No matching compatibility findings for the
 targeted client versions.” It covers only the top-level parameter patterns in the rules below.
+
+### Compare two measured releases
+
+From a checkout containing the comparison feature, run the following command with Python 3.11 or newer.
+
+```bash
+python -m arl check-server --schema validation/schemas/awslabs.aws-pricing-mcp-server.json \
+  --baseline fastmcp@4.2.9 --clients fastmcp@4.2.10 --fail-on warning --coverage --json-output upgrade.json
+```
+
+With the 18 December evidence, `get_pricing.output_options` changes from a warning to a pass.
+The pre-existing advisory on `region` stays in the candidate report. Only regressions generate annotations.
+Reverse the versions to see the warning block the step. The JSON report remains available on policy failure.
+
+The baseline must be pinned. With no candidate specified, the checker selects the newest measured
+version of that same client. Each matched case is compared separately. Missing measurements are
+inconclusive. A successful exit cannot establish compatibility for unmatched or inconclusive inputs.
+With `--coverage`, this example has recordings for 27 of 28 fields. Nine match compatibility rules.
+The remaining 18 have advisory examples only. Each field counts once, even if several values are available.
+See [comparison semantics, examples and reports](validation/client-comparisons.md).
 
 ### GitHub Action
 
@@ -190,6 +215,11 @@ clears this finding in the pinned version.
 | `json-report` | `arl-check-server.json` | Write the JSON report to this file in an existing directory. |
 | `upload-artifact` | `"false"` | Set to `"true"` to retain the JSON as a workflow artifact. |
 | `python-version` | `"3.12"` | Python runtime for the checker. Use Python 3.11 or newer. |
+
+The comparison feature requires the updated checkout. The older remote SHA above demonstrates the standard check.
+The updated [local action](validation/client-comparisons.md#use-the-local-action) accepts `baseline` and exposes
+`regressions`, `resolved`, `inconclusive` and `matched` for comparisons.
+Set `coverage: "true"` to also receive `measured-fields` and `example-fields`.
 
 The [action](action.yml) exposes `errors` and `warnings` as counts and `report` as the JSON file path.
 For pull requests from forks, prefer a saved schema. The `cmd` option executes the supplied program

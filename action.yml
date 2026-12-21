@@ -18,6 +18,14 @@ inputs:
     description: "Space-separated client targets, for example latest (default), all, fastmcp-ts@all, fastmcp@all, inspector@all or mcporter@0.17.2."
     required: false
     default: latest
+  baseline:
+    description: "Compare with an explicit measured version, e.g. fastmcp@4.2.9. Only regressions can fail this check. Select one candidate of the same client."
+    required: false
+    default: ""
+  coverage:
+    description: "Include separate advisory coverage for common inputs. This leaves the failure policy unchanged."
+    required: false
+    default: "false"
   fail-on:
     description: "Fail the step on findings of this severity or higher: error, warning, info or none."
     required: false
@@ -46,6 +54,24 @@ outputs:
   warnings:
     description: Number of warning findings.
     value: ${{ steps.check.outputs.warnings }}
+  regressions:
+    description: Number of new or more severe case results at any severity.
+    value: ${{ steps.check.outputs.regressions }}
+  resolved:
+    description: Number of previously affected cases that now pass.
+    value: ${{ steps.check.outputs.resolved }}
+  inconclusive:
+    description: Number of matched cases without comparable measurements.
+    value: ${{ steps.check.outputs.inconclusive }}
+  matched:
+    description: Number of parameter and case matches in the comparison.
+    value: ${{ steps.check.outputs.matched }}
+  measured-fields:
+    description: Fields with at least one measured case on every selected release, when coverage is enabled.
+    value: ${{ steps.check.outputs.measured_fields }}
+  example-fields:
+    description: Fields covered only by advisory examples, when coverage is enabled.
+    value: ${{ steps.check.outputs.example_fields }}
   report:
     description: Path of the JSON report.
     value: ${{ steps.check.outputs.report }}
@@ -63,6 +89,8 @@ runs:
         ARL_SCHEMA: ${{ inputs.schema }}
         ARL_CMD: ${{ inputs.cmd }}
         ARL_CLIENTS: ${{ inputs.clients }}
+        ARL_BASELINE: ${{ inputs.baseline }}
+        ARL_COVERAGE: ${{ inputs.coverage }}
         ARL_FAIL_ON: ${{ inputs.fail-on }}
         ARL_PUBLISH_FINDINGS: ${{ inputs.publish-findings }}
         ARL_JSON: ${{ inputs.json-report }}
@@ -75,6 +103,12 @@ runs:
         report_tmp="$(mktemp -- "${ARL_JSON}.XXXXXX")"
         trap 'rm -f -- "$report_tmp"' EXIT
         args=(check-server --json-output "$report_tmp" --fail-on "$ARL_FAIL_ON")
+        if [[ -n "${ARL_BASELINE:-}" ]]; then
+          args+=(--baseline "$ARL_BASELINE")
+        fi
+        if [[ "${ARL_COVERAGE:-false}" == "true" ]]; then
+          args+=(--coverage)
+        fi
         if [[ "${ARL_PUBLISH_FINDINGS:-true}" != "false" ]]; then
           args+=(--github-summary --github-annotations)
         fi
@@ -102,10 +136,17 @@ runs:
         from pathlib import Path
 
         report = Path(sys.argv[1])
-        summary = json.loads(report.read_text(encoding="utf-8"))["summary"]
+        data = json.loads(report.read_text(encoding="utf-8"))
+        summary = data["summary"]
         counts = f"errors={summary['error']}\nwarnings={summary['warning']}"
         report.replace(sys.argv[2])
         print(counts)
+        if "upgrade" in data:
+            for key in ("regressions", "resolved", "inconclusive", "matched"):
+                print(f"{key}={data['upgrade']['summary'][key]}")
+        if "coverage" in data:
+            for key in ("measured_fields", "example_fields"):
+                print(f"{key}={data['coverage']['summary'][key]}")
         print(f"report={sys.argv[2]}")
         PY
         exit "$status"

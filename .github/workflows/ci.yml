@@ -92,8 +92,23 @@ jobs:
           publish-findings: "false"
           json-report: risky.json
           upload-artifact: "true"
+      - name: Select the previous measured Python client
+        id: previous
+        run: |
+          python -c "from arl import evidence; print('baseline=fastmcp@' + evidence.load()['clients']['fastmcp'][-2])" >> "$GITHUB_OUTPUT"
+      - name: Compare the two newest measured Python releases
+        id: upgrade
+        uses: ./
+        with:
+          schema: validation/schemas/awslabs.aws-pricing-mcp-server.json
+          baseline: ${{ steps.previous.outputs.baseline }}
+          coverage: "true"
+          fail-on: none
+          json-report: upgrade.json
       - name: Check action outputs
         env:
+          MATCHED: ${{ steps.upgrade.outputs.matched }}
+          EXAMPLES: ${{ steps.upgrade.outputs.example-fields }}
           CLEAN_REPORT: ${{ steps.clean.outputs.report }}
           CLEAN_ERRORS: ${{ steps.clean.outputs.errors }}
           CLEAN_WARNINGS: ${{ steps.clean.outputs.warnings }}
@@ -103,6 +118,8 @@ jobs:
         run: |
           python tests/test_ci.py clean latest "$CLEAN_REPORT" "$CLEAN_ERRORS" "$CLEAN_WARNINGS"
           python tests/test_ci.py risky all "$RISKY_REPORT" "$RISKY_ERRORS" "$RISKY_WARNINGS"
+          test "$MATCHED" -gt 0
+          test "$EXAMPLES" -gt 0
           {
             echo "### Both Action controls passed"
             echo

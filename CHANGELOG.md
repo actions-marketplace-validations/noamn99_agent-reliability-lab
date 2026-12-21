@@ -1,5 +1,12 @@
 # Release notes
 
+## Unreleased
+
+- Add optional field coverage to the CLI and Action. Show the difference between rule matches and 21 advisory examples. Include a local replay command that uses saved input schemas and an echo server.
+- Compare measured versions of one MCP client with `check-server --baseline` or the Action's `baseline` input. Existing findings remain in JSON. Only new or more severe cases count toward the failure policy.
+- Keep improvements, resolutions and missing measurements separate. Review each matched case, including two cases for a single parameter that change in opposite directions.
+- Generate an offline comparison report and a Markdown table from saved schemas. The existing matrix job produces both when it runs.
+
 ## 0.5.0 · 16 December 2026
 
 - See when a list reaches a tool as one string. [Compare two recordings](https://noamn99.github.io/agent-reliability-lab/check.html#example=areas&client=fastmcp%404.2.10) or [replay the LitRadar filters](validation/string-or-list.md).
