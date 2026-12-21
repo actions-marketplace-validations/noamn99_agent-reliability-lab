@@ -78,6 +78,16 @@
       },
       "sent_call": true,
       "status": "PASS"
+     },
+     "1.20.0": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "value": "hello"
+      },
+      "sent_call": true,
+      "status": "PASS"
      }
     },
     "inspector": {
@@ -225,6 +235,16 @@
       "status": "PASS"
      },
      "1.19.1": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "anything": "hello"
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "1.20.0": {
       "documented_source": null,
       "known_issues": [],
       "reason": "received arguments match the expected wire values",
@@ -403,6 +423,19 @@
       "status": "PASS"
      },
      "1.19.1": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "v": [
+        1,
+        2
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "1.20.0": {
       "documented_source": null,
       "known_issues": [],
       "reason": "received arguments match the expected wire values",
@@ -608,6 +641,18 @@
       },
       "sent_call": true,
       "status": "FAIL"
+     },
+     "1.20.0": {
+      "documented_source": null,
+      "known_issues": [
+       "https://github.com/PrefectHQ/fastmcp/issues/7386"
+      ],
+      "reason": "received arguments differ from the expected wire values",
+      "received": {
+       "v": "1,2"
+      },
+      "sent_call": true,
+      "status": "FAIL"
      }
     },
     "inspector": {
@@ -802,6 +847,18 @@
       },
       "sent_call": true,
       "status": "FAIL"
+     },
+     "1.20.0": {
+      "documented_source": null,
+      "known_issues": [
+       "https://github.com/PrefectHQ/fastmcp/issues/7386"
+      ],
+      "reason": "received arguments differ from the expected wire values",
+      "received": {
+       "v": "1,2"
+      },
+      "sent_call": true,
+      "status": "FAIL"
      }
     },
     "inspector": {
@@ -975,6 +1032,16 @@
       },
       "sent_call": true,
       "status": "PASS"
+     },
+     "1.20.0": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "v": false
+      },
+      "sent_call": true,
+      "status": "PASS"
      }
     },
     "inspector": {
@@ -1126,6 +1193,18 @@
       "status": "FAIL"
      },
      "1.19.1": {
+      "documented_source": null,
+      "known_issues": [
+       "https://github.com/PrefectHQ/fastmcp/issues/7386"
+      ],
+      "reason": "received arguments differ from the expected wire values",
+      "received": {
+       "v": "false"
+      },
+      "sent_call": true,
+      "status": "FAIL"
+     },
+     "1.20.0": {
       "documented_source": null,
       "known_issues": [
        "https://github.com/PrefectHQ/fastmcp/issues/7386"
@@ -1297,6 +1376,18 @@
       },
       "sent_call": true,
       "status": "FAIL"
+     },
+     "1.20.0": {
+      "documented_source": null,
+      "known_issues": [
+       "https://github.com/PrefectHQ/fastmcp/issues/7386"
+      ],
+      "reason": "received arguments differ from the expected wire values",
+      "received": {
+       "v": "false"
+      },
+      "sent_call": true,
+      "status": "FAIL"
      }
     },
     "inspector": {
@@ -1444,6 +1535,16 @@
       "status": "PASS"
      },
      "1.19.1": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "v": 42
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "1.20.0": {
       "documented_source": null,
       "known_issues": [],
       "reason": "received arguments match the expected wire values",
@@ -1603,6 +1704,18 @@
       "status": "FAIL"
      },
      "1.19.1": {
+      "documented_source": null,
+      "known_issues": [
+       "https://github.com/PrefectHQ/fastmcp/issues/7386"
+      ],
+      "reason": "received arguments differ from the expected wire values",
+      "received": {
+       "v": "42"
+      },
+      "sent_call": true,
+      "status": "FAIL"
+     },
+     "1.20.0": {
       "documented_source": null,
       "known_issues": [
        "https://github.com/PrefectHQ/fastmcp/issues/7386"
@@ -1774,6 +1887,18 @@
       },
       "sent_call": true,
       "status": "FAIL"
+     },
+     "1.20.0": {
+      "documented_source": null,
+      "known_issues": [
+       "https://github.com/PrefectHQ/fastmcp/issues/7386"
+      ],
+      "reason": "received arguments differ from the expected wire values",
+      "received": {
+       "v": "42"
+      },
+      "sent_call": true,
+      "status": "FAIL"
      }
     },
     "inspector": {
@@ -1921,6 +2046,16 @@
       "status": "PASS"
      },
      "1.19.1": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "v": "007"
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "1.20.0": {
       "documented_source": null,
       "known_issues": [],
       "reason": "received arguments match the expected wire values",
@@ -2090,6 +2225,18 @@
       },
       "sent_call": true,
       "status": "FAIL"
+     },
+     "1.20.0": {
+      "documented_source": null,
+      "known_issues": [
+       "https://github.com/PrefectHQ/fastmcp/issues/7386"
+      ],
+      "reason": "received arguments differ from the expected wire values",
+      "received": {
+       "v": 7
+      },
+      "sent_call": true,
+      "status": "FAIL"
      }
     },
     "inspector": {
@@ -2237,6 +2384,16 @@
       "status": "PASS"
      },
      "1.19.1": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "v": null
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "1.20.0": {
       "documented_source": null,
       "known_issues": [],
       "reason": "received arguments match the expected wire values",
@@ -2396,6 +2553,18 @@
       "status": "FAIL"
      },
      "1.19.1": {
+      "documented_source": null,
+      "known_issues": [
+       "https://github.com/PrefectHQ/fastmcp/issues/7386"
+      ],
+      "reason": "received arguments differ from the expected wire values",
+      "received": {
+       "v": "null"
+      },
+      "sent_call": true,
+      "status": "FAIL"
+     },
+     "1.20.0": {
       "documented_source": null,
       "known_issues": [
        "https://github.com/PrefectHQ/fastmcp/issues/7386"
@@ -2567,6 +2736,18 @@
       },
       "sent_call": true,
       "status": "FAIL"
+     },
+     "1.20.0": {
+      "documented_source": null,
+      "known_issues": [
+       "https://github.com/PrefectHQ/fastmcp/issues/7386"
+      ],
+      "reason": "received arguments differ from the expected wire values",
+      "received": {
+       "v": "null"
+      },
+      "sent_call": true,
+      "status": "FAIL"
      }
     },
     "inspector": {
@@ -2714,6 +2895,16 @@
       "status": "PASS"
      },
      "1.19.1": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "v": 1.5
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "1.20.0": {
       "documented_source": null,
       "known_issues": [],
       "reason": "received arguments match the expected wire values",
@@ -2873,6 +3064,18 @@
       "status": "FAIL"
      },
      "1.19.1": {
+      "documented_source": null,
+      "known_issues": [
+       "https://github.com/PrefectHQ/fastmcp/issues/7386"
+      ],
+      "reason": "received arguments differ from the expected wire values",
+      "received": {
+       "v": "1.5"
+      },
+      "sent_call": true,
+      "status": "FAIL"
+     },
+     "1.20.0": {
       "documented_source": null,
       "known_issues": [
        "https://github.com/PrefectHQ/fastmcp/issues/7386"
@@ -3044,6 +3247,18 @@
       },
       "sent_call": true,
       "status": "FAIL"
+     },
+     "1.20.0": {
+      "documented_source": null,
+      "known_issues": [
+       "https://github.com/PrefectHQ/fastmcp/issues/7386"
+      ],
+      "reason": "received arguments differ from the expected wire values",
+      "received": {
+       "v": "1.5"
+      },
+      "sent_call": true,
+      "status": "FAIL"
      }
     },
     "inspector": {
@@ -3191,6 +3406,16 @@
       "status": "PASS"
      },
      "1.19.1": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "v": "1.50"
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "1.20.0": {
       "documented_source": null,
       "known_issues": [],
       "reason": "received arguments match the expected wire values",
@@ -3350,6 +3575,18 @@
       "status": "FAIL"
      },
      "1.19.1": {
+      "documented_source": null,
+      "known_issues": [
+       "https://github.com/PrefectHQ/fastmcp/issues/7386"
+      ],
+      "reason": "received arguments differ from the expected wire values",
+      "received": {
+       "v": 1.5
+      },
+      "sent_call": true,
+      "status": "FAIL"
+     },
+     "1.20.0": {
       "documented_source": null,
       "known_issues": [
        "https://github.com/PrefectHQ/fastmcp/issues/7386"
@@ -3521,6 +3758,18 @@
       "status": "PASS"
      },
      "1.19.1": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "v": {
+        "k": 1
+       }
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "1.20.0": {
       "documented_source": null,
       "known_issues": [],
       "reason": "received arguments match the expected wire values",
@@ -3714,6 +3963,18 @@
       },
       "sent_call": true,
       "status": "FAIL"
+     },
+     "1.20.0": {
+      "documented_source": null,
+      "known_issues": [
+       "https://github.com/PrefectHQ/fastmcp/issues/7386"
+      ],
+      "reason": "received arguments differ from the expected wire values",
+      "received": {
+       "v": "[object Object]"
+      },
+      "sent_call": true,
+      "status": "FAIL"
      }
     },
     "inspector": {
@@ -3897,6 +4158,18 @@
       },
       "sent_call": true,
       "status": "FAIL"
+     },
+     "1.20.0": {
+      "documented_source": null,
+      "known_issues": [
+       "https://github.com/PrefectHQ/fastmcp/issues/7386"
+      ],
+      "reason": "received arguments differ from the expected wire values",
+      "received": {
+       "v": "[object Object]"
+      },
+      "sent_call": true,
+      "status": "FAIL"
      }
     },
     "inspector": {
@@ -4064,6 +4337,16 @@
       },
       "sent_call": true,
       "status": "FAIL"
+     },
+     "1.20.0": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments differ from the expected wire values",
+      "received": {
+       "big": 9007199254740992
+      },
+      "sent_call": true,
+      "status": "FAIL"
      }
     },
     "inspector": {
@@ -4219,6 +4502,16 @@
       "status": "FAIL"
      },
      "1.19.1": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments differ from the expected wire values",
+      "received": {
+       "big": 9007199254740992
+      },
+      "sent_call": true,
+      "status": "FAIL"
+     },
+     "1.20.0": {
       "documented_source": null,
       "known_issues": [],
       "reason": "received arguments differ from the expected wire values",
@@ -4404,6 +4697,19 @@
       "status": "PASS"
      },
      "1.19.1": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "tags": [
+        "a",
+        "b"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "1.20.0": {
       "documented_source": null,
       "known_issues": [],
       "reason": "received arguments match the expected wire values",
@@ -4601,6 +4907,16 @@
       },
       "sent_call": true,
       "status": "PASS"
+     },
+     "1.20.0": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "flag": true
+      },
+      "sent_call": true,
+      "status": "PASS"
      }
     },
     "inspector": {
@@ -4758,6 +5074,16 @@
       "status": "PASS"
      },
      "1.19.1": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "count": 5
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "1.20.0": {
       "documented_source": null,
       "known_issues": [],
       "reason": "received arguments match the expected wire values",
@@ -4941,6 +5267,18 @@
       },
       "sent_call": true,
       "status": "PASS"
+     },
+     "1.20.0": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "maybe_tree": {
+        "name": "x"
+       }
+      },
+      "sent_call": true,
+      "status": "PASS"
      }
     },
     "inspector": {
@@ -5112,6 +5450,16 @@
       "status": "PASS"
      },
      "1.19.1": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "ratio": 2.5
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "1.20.0": {
       "documented_source": null,
       "known_issues": [],
       "reason": "received arguments match the expected wire values",
@@ -5305,6 +5653,23 @@
       "status": "PASS"
      },
      "1.19.1": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "tree": {
+        "children": [
+         {
+          "name": "b"
+         }
+        ],
+        "name": "a"
+       }
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "1.20.0": {
       "documented_source": null,
       "known_issues": [],
       "reason": "received arguments match the expected wire values",
@@ -5582,6 +5947,23 @@
       },
       "sent_call": true,
       "status": "PASS"
+     },
+     "1.20.0": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "typed_tree": {
+        "children": [
+         {
+          "name": "b"
+         }
+        ],
+        "name": "a"
+       }
+      },
+      "sent_call": true,
+      "status": "PASS"
      }
     },
     "inspector": {
@@ -5804,6 +6186,19 @@
       },
       "sent_call": true,
       "status": "PASS"
+     },
+     "1.20.0": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": [
+        "finance",
+        "marketing"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
      }
     },
     "inspector": {
@@ -6006,6 +6401,19 @@
       },
       "sent_call": true,
       "status": "PASS"
+     },
+     "1.20.0": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": [
+        "finance",
+        "marketing"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
      }
     },
     "inspector": {
@@ -6184,6 +6592,19 @@
       "status": "PASS"
      },
      "1.19.1": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": [
+        "finance",
+        "marketing"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "1.20.0": {
       "documented_source": null,
       "known_issues": [],
       "reason": "received arguments match the expected wire values",
@@ -6397,6 +6818,19 @@
       },
       "sent_call": true,
       "status": "PASS"
+     },
+     "1.20.0": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": [
+        "finance",
+        "marketing"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
      }
     },
     "inspector": {
@@ -6575,6 +7009,19 @@
       "status": "PASS"
      },
      "1.19.1": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": [
+        "finance",
+        "marketing"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "1.20.0": {
       "documented_source": null,
       "known_issues": [],
       "reason": "received arguments match the expected wire values",
@@ -6788,6 +7235,19 @@
       },
       "sent_call": true,
       "status": "PASS"
+     },
+     "1.20.0": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": [
+        "finance",
+        "marketing"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
      }
     },
     "inspector": {
@@ -6966,6 +7426,19 @@
       "status": "PASS"
      },
      "1.19.1": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": [
+        "finance",
+        "marketing"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "1.20.0": {
       "documented_source": null,
       "known_issues": [],
       "reason": "received arguments match the expected wire values",
@@ -7179,6 +7652,19 @@
       },
       "sent_call": true,
       "status": "PASS"
+     },
+     "1.20.0": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": [
+        "finance",
+        "marketing"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
      }
     },
     "inspector": {
@@ -7357,6 +7843,19 @@
       "status": "PASS"
      },
      "1.19.1": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": [
+        "finance",
+        "marketing"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "1.20.0": {
       "documented_source": null,
       "known_issues": [],
       "reason": "received arguments match the expected wire values",
@@ -7570,6 +8069,19 @@
       },
       "sent_call": true,
       "status": "PASS"
+     },
+     "1.20.0": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": [
+        "finance",
+        "marketing"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
      }
     },
     "inspector": {
@@ -7748,6 +8260,19 @@
       "status": "PASS"
      },
      "1.19.1": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": [
+        "finance",
+        "marketing"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "1.20.0": {
       "documented_source": null,
       "known_issues": [],
       "reason": "received arguments match the expected wire values",
@@ -7961,6 +8486,19 @@
       },
       "sent_call": true,
       "status": "PASS"
+     },
+     "1.20.0": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": [
+        "finance",
+        "marketing"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
      }
     },
     "inspector": {
@@ -8139,6 +8677,19 @@
       "status": "PASS"
      },
      "1.19.1": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": [
+        "finance",
+        "marketing"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "1.20.0": {
       "documented_source": null,
       "known_issues": [],
       "reason": "received arguments match the expected wire values",
@@ -8352,6 +8903,19 @@
       },
       "sent_call": true,
       "status": "PASS"
+     },
+     "1.20.0": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": [
+        "finance",
+        "marketing"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
      }
     },
     "inspector": {
@@ -8530,6 +9094,19 @@
       "status": "PASS"
      },
      "1.19.1": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": [
+        "finance",
+        "marketing"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "1.20.0": {
       "documented_source": null,
       "known_issues": [],
       "reason": "received arguments match the expected wire values",
@@ -8743,6 +9320,19 @@
       },
       "sent_call": true,
       "status": "PASS"
+     },
+     "1.20.0": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": [
+        "finance",
+        "marketing"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
      }
     },
     "inspector": {
@@ -8921,6 +9511,19 @@
       "status": "PASS"
      },
      "1.19.1": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": [
+        "finance",
+        "marketing"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "1.20.0": {
       "documented_source": null,
       "known_issues": [],
       "reason": "received arguments match the expected wire values",
@@ -9134,6 +9737,19 @@
       },
       "sent_call": true,
       "status": "PASS"
+     },
+     "1.20.0": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "area": [
+        "finance",
+        "marketing"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
      }
     },
     "inspector": {
@@ -9309,6 +9925,18 @@
       "status": "PASS"
      },
      "1.19.1": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "arr_or_obj_any": [
+        1
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "1.20.0": {
       "documented_source": null,
       "known_issues": [],
       "reason": "received arguments match the expected wire values",
@@ -9502,6 +10130,18 @@
       },
       "sent_call": true,
       "status": "PASS"
+     },
+     "1.20.0": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "arr_or_obj_any": {
+        "a": 1
+       }
+      },
+      "sent_call": true,
+      "status": "PASS"
      }
     },
     "inspector": {
@@ -9675,6 +10315,18 @@
       "status": "PASS"
      },
      "1.19.1": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "int_or_arr_any": [
+        1
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "1.20.0": {
       "documented_source": null,
       "known_issues": [],
       "reason": "received arguments match the expected wire values",
@@ -9877,6 +10529,19 @@
       },
       "sent_call": true,
       "status": "PASS"
+     },
+     "1.20.0": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "arr_or_null": [
+        "a",
+        "b"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
      }
     },
     "inspector": {
@@ -10055,6 +10720,16 @@
       },
       "sent_call": true,
       "status": "PASS"
+     },
+     "1.20.0": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "arr_or_null": null
+      },
+      "sent_call": true,
+      "status": "PASS"
      }
     },
     "inspector": {
@@ -10212,6 +10887,16 @@
       },
       "sent_call": true,
       "status": "PASS"
+     },
+     "1.20.0": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "int_or_bool": 7
+      },
+      "sent_call": true,
+      "status": "PASS"
      }
     },
     "inspector": {
@@ -10361,6 +11046,16 @@
       "status": "PASS"
      },
      "1.19.1": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "maybe_bool": true
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "1.20.0": {
       "documented_source": null,
       "known_issues": [],
       "reason": "received arguments match the expected wire values",
@@ -10528,6 +11223,16 @@
       "status": "PASS"
      },
      "1.19.1": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "maybe_int": null
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "1.20.0": {
       "documented_source": null,
       "known_issues": [],
       "reason": "received arguments match the expected wire values",
@@ -10705,6 +11410,16 @@
       },
       "sent_call": true,
       "status": "PASS"
+     },
+     "1.20.0": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "maybe_int": 5
+      },
+      "sent_call": true,
+      "status": "PASS"
      }
     },
     "inspector": {
@@ -10854,6 +11569,16 @@
       "status": "PASS"
      },
      "1.19.1": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "maybe_num": 2.5
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "1.20.0": {
       "documented_source": null,
       "known_issues": [],
       "reason": "received arguments match the expected wire values",
@@ -11019,6 +11744,16 @@
       },
       "sent_call": true,
       "status": "PASS"
+     },
+     "1.20.0": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "num_or_bool": 2.5
+      },
+      "sent_call": true,
+      "status": "PASS"
      }
     },
     "inspector": {
@@ -11168,6 +11903,16 @@
       "status": "PASS"
      },
      "1.19.1": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "num_or_bool": true
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "1.20.0": {
       "documented_source": null,
       "known_issues": [],
       "reason": "received arguments match the expected wire values",
@@ -11337,6 +12082,16 @@
       "status": "PASS"
      },
      "1.19.1": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "obj_or_null": null
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "1.20.0": {
       "documented_source": null,
       "known_issues": [],
       "reason": "received arguments match the expected wire values",
@@ -11528,6 +12283,18 @@
       },
       "sent_call": true,
       "status": "PASS"
+     },
+     "1.20.0": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "obj_or_null": {
+        "a": 1
+       }
+      },
+      "sent_call": true,
+      "status": "PASS"
      }
     },
     "inspector": {
@@ -11697,6 +12464,18 @@
       "status": "PASS"
      },
      "1.19.1": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "arr_or_obj_list": [
+        1
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "1.20.0": {
       "documented_source": null,
       "known_issues": [],
       "reason": "received arguments match the expected wire values",
@@ -11886,6 +12665,18 @@
       },
       "sent_call": true,
       "status": "PASS"
+     },
+     "1.20.0": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "arr_or_obj_list": {
+        "a": 1
+       }
+      },
+      "sent_call": true,
+      "status": "PASS"
      }
     },
     "inspector": {
@@ -12055,6 +12846,18 @@
       "status": "PASS"
      },
      "1.19.1": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "int_or_arr_list": [
+        1
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "1.20.0": {
       "documented_source": null,
       "known_issues": [],
       "reason": "received arguments match the expected wire values",
@@ -12236,6 +13039,16 @@
       },
       "sent_call": true,
       "status": "PASS"
+     },
+     "1.20.0": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "int_or_arr_list": 42
+      },
+      "sent_call": true,
+      "status": "PASS"
      }
     },
     "inspector": {
@@ -12385,6 +13198,16 @@
       "status": "PASS"
      },
      "1.19.1": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "int_or_bool_list": 7
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "1.20.0": {
       "documented_source": null,
       "known_issues": [],
       "reason": "received arguments match the expected wire values",
@@ -12550,6 +13373,16 @@
       },
       "sent_call": true,
       "status": "PASS"
+     },
+     "1.20.0": {
+      "documented_source": null,
+      "known_issues": [],
+      "reason": "received arguments match the expected wire values",
+      "received": {
+       "num_or_bool_list": true
+      },
+      "sent_call": true,
+      "status": "PASS"
      }
     },
     "inspector": {
@@ -12640,7 +13473,8 @@
   "fastmcp-ts": [
    "1.18.2",
    "1.19.0",
-   "1.19.1"
+   "1.19.1",
+   "1.20.0"
   ],
   "inspector": [
    "1.0.9",
@@ -12657,8 +13491,8 @@
  "evidence_version": "1",
  "missing_cases": [],
  "source": {
-  "git_commit": "93440316169322a8486704244eb6eeec9a2a762a",
+  "git_commit": "744985cac6f7d1eba9a946ca7f5d366f89d9d66d",
   "results_file": "results/latest.json",
-  "run_started_at": "2026-12-18T12:57:57+00:00"
+  "run_started_at": "2026-12-21T15:42:03+00:00"
  }
 }
