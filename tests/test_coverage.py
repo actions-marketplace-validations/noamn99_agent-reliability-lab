@@ -137,6 +137,7 @@ def test_generated_input_requests_validate_in_full():
 
 def test_replay_report_rejects_duplicate_partial_and_inconsistent_rows(tmp_path):
     data = {"packages": [{"name": "demo"}], "clients": {"demo": ["1.0", "1.1"]},
+            "examples": {"typed": {"expected": {"flag": True}}},
             "example_fields": [{"package": 0, "tool": "read", "parameter": "key", "cases": ["typed"]}]}
     row = {"client": "demo@1.1", "package": "demo", "tool": "read", "calls": 1, "status": "PASS",
            "sent": {"key": True}, "received": {"key": True}, "fields": {"key": {"case": "typed", "outcome": "match"}}}
@@ -148,3 +149,19 @@ def test_replay_report_rejects_duplicate_partial_and_inconsistent_rows(tmp_path)
         source.write_text(text)
         with pytest.raises(ValueError):
             add_replays(data, source)
+
+
+@pytest.mark.parametrize("value", [1, "true", False])
+def test_replay_must_send_the_value_of_the_selected_example(tmp_path, value):
+    # A perfect round trip of the wrong input cannot verify the selected example.
+    cid = "typed-primitives/boolean-true"
+    data = {"packages": [{"name": "sample"}], "clients": {"demo": ["1.0", "1.1"]},
+            "examples": {cid: {"expected": {"flag": True}}},
+            "example_fields": [{"package": 0, "tool": "read", "parameter": "enabled", "cases": [cid]}]}
+    row = {"client": "demo@1.1", "package": "sample", "tool": "read", "calls": 1, "status": "PASS",
+           "sent": {"enabled": value}, "received": {"enabled": value},
+           "fields": {"enabled": {"case": cid, "outcome": "match"}}}
+    source = tmp_path / "replay.jsonl"
+    source.write_text(json.dumps(row), encoding="utf-8")
+    with pytest.raises(ValueError, match="example value"):
+        add_replays(data, source)

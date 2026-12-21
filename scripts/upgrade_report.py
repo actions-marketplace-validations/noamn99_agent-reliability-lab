@@ -89,6 +89,13 @@ def add_replays(data: dict, source: Path) -> None:
         for field, info in row["fields"].items():
             if info["case"] not in expected.get((pkg, tool, field), ()) or field not in row["sent"]:
                 raise ValueError(f"Unexpected field {pkg} {tool} {field}")
+            example = data["examples"][info["case"]]
+            choices = example.get("accepted") or [example["expected"]]
+            # Lab parameter names can differ from those in the saved tool schema.
+            if not any(isinstance(choice, dict) and len(choice) == 1
+                       and strict_equal(next(iter(choice.values())), row["sent"][field])
+                       for choice in choices):
+                raise ValueError(f"Unexpected example value for {pkg} {tool} {field} ({info['case']})")
             state = "unobserved"
             if row["calls"] == 1 and isinstance(observed, dict) and row["status"] in ("PASS", "FAIL"):
                 state = "matched" if field in observed and strict_equal(row["sent"][field], observed[field]) else "different"

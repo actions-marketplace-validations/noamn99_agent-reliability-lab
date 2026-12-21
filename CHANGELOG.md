@@ -1,11 +1,13 @@
 # Release notes
 
-## Unreleased
+## 0.6.0
 
 - Add optional field coverage to the CLI and Action. Show the difference between rule matches and 21 advisory examples. Include a local replay command that uses saved input schemas and an echo server.
 - Compare measured versions of one MCP client with `check-server --baseline` or the Action's `baseline` input. Existing findings remain in JSON. Only new or more severe cases count toward the failure policy.
 - Keep improvements, resolutions and missing measurements separate. Review each matched case, including two cases for a single parameter that change in opposite directions.
 - Generate an offline comparison report and a Markdown table from saved schemas. The existing matrix job produces both when it runs.
+- Check that each local replay sent the selected example value, even if the recorder echoed a different input perfectly.
+- Bundle 1,755 measurements across 15 versions. MCP Inspector 2.20.0 and FastMCP TypeScript 1.20.0 add 234 observations. All 1,521 shared results retain their status and recorded arguments.
 
 ## 0.5.0 · 16 December 2026
 
