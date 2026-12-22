@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MCP upgrade report · Agent Reliability Lab</title>
+<style>
+:root{color-scheme:light;--ink:#172e31;--sub:#4c6366;--line:#d5e0dc;--green:#00694f;--red:#a93528;--gold:#805300;--paper:#f6f7f3;--mono:ui-monospace,Consolas,"Liberation Mono",monospace}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper);font:15px/1.48 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+main,header>div{max-width:1180px;margin:auto;padding:0 34px}
+header{background:#123b3b;color:white}header>div,.row,.mast,.brand,.split{display:flex;align-items:center;justify-content:space-between;gap:14px}
+header>div{height:60px}.brand{font-size:15px;font-weight:650;gap:10px}.brand svg{color:#98ecc6}
+.stamp,.label,.tag,.status,.chip{font:600 11px/1.4 var(--mono);letter-spacing:.065em;text-transform:uppercase}
+.stamp{color:#c4e7d8}.mast{padding:30px 0 22px;gap:16px;flex-wrap:wrap}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(28px,4vw,40px);font-weight:680;line-height:1.13;letter-spacing:-.043em}
+h2{font-size:19px;letter-spacing:-.025em}h3{font-size:17px;line-height:1.3;letter-spacing:-.02em;overflow-wrap:anywhere}
+.lead{margin-top:7px;color:var(--sub);font-size:15px}
+button,select{font:inherit;color:inherit;cursor:pointer;background:white;border:1px solid #bdceca;border-radius:8px;min-height:40px;padding:8px 12px}
+button{font-size:13px;font-weight:600;transition:background .15s}
+button:hover{background:#eff7f3}button:focus-visible,select:focus-visible{outline:3px solid #258c87;outline-offset:3px}
+#download{background:#164847;border:1px solid #164847;color:white;display:flex;align-items:center;gap:10px}
+#download:hover{background:#236561}
+.panel,.box{border:1px solid var(--line);border-radius:14px;background:white;overflow:hidden}
+.controls{display:grid;grid-template-columns:1.4fr 1fr auto 1fr 1.15fr;align-items:end;gap:12px;padding:19px 22px}
+label{font-size:12px;font-weight:650;color:var(--sub);min-width:0}select{display:block;width:100%;margin-top:5px;font-weight:530;font-size:15px;color:var(--ink)}
+#swap{padding:6px;min-width:39px;font-size:20px;line-height:1}
+.policy{padding:12px 22px;display:flex;gap:14px;align-items:center;background:#e8f4ec;border-top:1px solid var(--line);font-size:14px;color:#17543f}
+.policy.block{color:#82281f;background:#fbece7}.policy.warn{color:#664700;background:#fff3dc}
+.status{background:white;border:1px solid currentColor;border-radius:5px;padding:4px 8px;white-space:nowrap;letter-spacing:.05em}
+.scores{margin:19px 0 12px;display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.score{background:white;border:1px solid var(--line);border-radius:11px;padding:14px 18px;font-size:13px;font-weight:600;color:var(--sub)}
+.score strong{font:600 31px/1.2 var(--mono);letter-spacing:-.05em;display:block;margin-bottom:3px;color:var(--ink)}
+.score:first-child strong{color:var(--red)}.score:nth-child(2) strong{color:var(--green)}
+.track{display:flex;gap:2px;height:7px;border-radius:4px;overflow:hidden}.track span{background:#b8c8c8}.track .regression{background:#cb6453}.track .resolved{background:#098360}.track .improved{background:#4baf90}.track .inconclusive{background:#d59a3e}
+#coverage{margin:9px 0 20px;font-size:13px;color:var(--sub)}
+.cover{margin-top:18px}.cover label{display:block;flex:1;min-width:0}.cover select{font-size:14px;max-width:100%}
+.cover h3{margin:10px 0 4px}.deck{margin-top:14px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.cover .deck>div{min-width:0}.cover .wire pre{max-height:191px;overflow:auto}
+.rail{display:flex;height:12px;border-radius:4px;overflow:hidden;gap:2px;margin:12px 0}
+.rail span{background:#dfe8e7}.rail span:first-child{background:#007556}.rail span:nth-child(2){background:#4f8eab}
+.rail span:nth-child(3){background:#d69b3a}
+#scopeNumber,.stat{font:600 16px var(--mono);letter-spacing:-.03em}.stat{display:block;margin:10px 0}
+#replayGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:15px 0}
+#replayGrid button{min-width:0;overflow-wrap:anywhere;text-align:left;padding:13px}
+#replayGrid small{display:block;font-weight:450;font-size:12px;line-height:1.55}
+#replayGrid button[aria-pressed=true]{background:#edf6f1;border-color:#76aa98}
+#fieldNames{max-height:132px;overflow:auto;margin-top:8px;white-space:pre-wrap;overflow-wrap:anywhere}
+#recordNote{margin-top:10px}#recordNote.flag{color:#8f3317;background:#fef0e8;padding:8px 12px;border-radius:7px}
+@media(max-width:720px){.deck{grid-template-columns:1fr;gap:8px}#replayGrid{grid-template-columns:repeat(2,1fr)}}
+
+.split{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.1fr);align-items:start;gap:18px}
+.box{padding:20px;min-width:0}.row{align-items:center;flex-wrap:wrap}.muted{color:var(--sub);font-size:13px}
+#filter{margin:0;font-size:13px;height:36px;min-height:0;width:auto;padding:6px 9px}
+#list{margin:14px -5px 0;max-height:405px;overflow:auto;padding:3px 5px}
+.case{width:100%;text-align:left;padding:13px 10px 12px;display:block;border:1px solid transparent;border-bottom-color:#e0e8e4;border-radius:0;font-size:13px}
+.case[aria-pressed=true]{background:#edf6f1;border-radius:8px;border-color:#76aa98}
+.case b,.case small{display:block;overflow-wrap:anywhere}.case b{font:600 14px/1.5 var(--mono);margin:7px 0 2px}
+.case small{font-size:12px;font-weight:400;color:var(--sub)}.case .row{gap:6px}
+#examples{border-top:1px solid var(--line);margin-top:19px;padding-top:16px}
+#examples:empty{display:none}.choice{width:100%;margin-top:8px;display:flex;flex-direction:column;align-items:flex-start;text-align:left;border-color:var(--line)}
+.choice small{color:var(--sub);font-weight:500;line-height:1.55}.choice span{color:var(--green)}
+.tag{color:#4b6067;background:#f0f3f5;border-radius:4px;padding:3px 7px;letter-spacing:.035em}
+.tag.resolved,.tag.improved,.tag.pass{color:var(--green);background:#d6f1e4}
+.tag.regression,.tag.crash,.tag.wrong-value{background:#fae3db;color:var(--red)}.tag.inconclusive,.tag.unknown{background:#fff1cf;color:var(--gold)}
+.detail h3{margin:12px 0 3px;font-family:var(--mono);font-size:16px}
+.label{color:var(--sub)}.detail .label{margin-top:17px}
+#package,#probe{overflow-wrap:anywhere}.hint{font-size:13px;color:var(--sub);margin-top:8px}
+.wires{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:15px 0 12px}
+.wire{min-width:0;border:1px solid var(--line);border-radius:9px;padding:11px 12px;background:#fafbf9}
+.wire .row{gap:6px;font-size:13px;font-weight:600}
+pre,code{font:13px/1.55 var(--mono);overflow-wrap:anywhere;white-space:pre-wrap;word-break:break-word}
+pre{margin:11px 0 0}.expected{font-size:13px;color:var(--sub);margin-bottom:16px}.expected code{color:var(--ink)}
+details{border-top:1px solid var(--line);padding-top:13px}summary{cursor:pointer;font-size:13px;font-weight:620}details pre{background:#133837;color:#e5fff4;border-radius:7px;padding:13px;font-size:12px}
+#empty{padding:15px 2px}footer{margin:23px 0 38px;border-top:1px solid var(--line);padding-top:15px;color:var(--sub);font-size:13px}
+footer p{max-width:900px;margin-top:6px}footer a{color:var(--green)}
+@media(max-width:850px){.split{grid-template-columns:1fr}.controls{grid-template-columns:1fr auto 1fr;gap:10px}.controls label:first-child,.controls label:last-child{grid-column:1/-1}
+main,header>div{padding:0 18px}.mast{padding:22px 0 17px}.score{padding:10px 12px;font-size:12px}#list{max-height:218px}.case{padding:10px 8px}.box{padding:16px}}
+@media(max-width:575px){header>div{height:53px}.brand{font-size:13px}.stamp{font-size:10px;letter-spacing:0}#dateLabel{display:none}.scores{grid-template-columns:1fr 1fr;gap:8px}.score strong{font-size:24px}.controls{padding:13px}.policy{align-items:start;flex-direction:column;gap:7px;padding:12px 14px}#download{padding:8px 12px;min-height:35px}.wires{grid-template-columns:1fr}#filter{max-width:155px}.row{gap:8px}main{padding:0 13px}.box{padding:13px}h2{font-size:17px}.lead{font-size:14px}}
+</style>
+</head>
+<body>
+<header><div><div class="brand"><svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true"><path d="M2 14h5l4-9 5 16 4-9h4"/><circle cx="23" cy="12" r="1.5" fill="currentColor"/></svg>Agent Reliability Lab</div>
+<div class="stamp"><span id="dateLabel">Offline report · </span><span id="date"></span></div></div></header>
+<main>
+<div class="mast"><div><h1>What changes on upgrade?</h1><p class="lead" id="lead"></p></div>
+<button id="download"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M10 1v12m-5-5 5 5 5-5M2 13v5h16v-5"/></svg>Export comparison</button></div>
+<section class="panel" aria-label="Comparison settings">
+<div class="controls">
+<label>Client<select id="client"></select></label>
+<label>Baseline<select id="baseline"></select></label>
+<button id="swap" title="Swap the releases" aria-label="Swap the releases">⇄</button>
+<label>Candidate<select id="candidate"></select></label>
+<label>Fail on<select id="threshold"><option value="warning">Warning or higher</option><option value="error">Error only</option><option value="info">Info or higher</option><option value="none">Advisory only</option></select></label>
+</div>
+<div class="policy" id="policy" role="status"><span class="status" id="verdict"></span><span id="reason"></span></div>
+</section>
+<div class="scores">
+<div class="score"><strong id="worse"></strong>New or worse</div>
+<div class="score"><strong id="better"></strong>Resolved or improved</div>
+<div class="score"><strong id="same"></strong>Same severity</div>
+<div class="score"><strong id="unknown"></strong>Inconclusive</div>
+</div>
+<div id="track" class="track" aria-hidden="true"></div>
+<p id="coverage"></p>
+<div class="split">
+<section class="box">
+<div class="row"><h2>Matched cases</h2><select aria-label="Filter matched cases" id="filter"><option value="changes">Changes</option><option value="regression">New or worse</option><option value="better">Resolved or improved</option><option value="inconclusive">Inconclusive</option><option value="all">All matches</option></select></div>
+<div id="list"></div><div id="examples"></div></section>
+<section class="box detail" aria-label="Recording details" id="detail">
+<div class="row"><h2>Recorded behavior</h2><span class="tag" id="change"></span></div>
+<h3 id="field"></h3><div class="muted" id="package"></div>
+<div class="label" id="rule"></div><code id="probe"></code>
+<div class="wires">
+<div class="wire"><div class="row"><span id="v0"></span><span id="b0"></span></div><pre id="wire0"></pre></div>
+<div class="wire"><div class="row"><span id="v1"></span><span id="b1"></span></div><pre id="wire1"></pre></div>
+</div>
+<div class="expected">Expected lab input &nbsp;<code id="expected"></code><p class="hint">These values came from a lab fixture with a matching schema pattern. The selected package did not receive these calls.</p></div>
+<details id="replay"><summary>Reproduce the check from the source folder</summary>
+<pre id="command"></pre><p class="hint">This command checks the whole package against the bundled measurements. It runs offline with Python 3.11 or later.</p></details>
+</section>
+</div>
+<section class="box cover" aria-label="Evidence coverage">
+<div class="row"><h2>How much of the schema has evidence?</h2><strong id="scopeNumber"></strong></div>
+<div class="rail" id="rail" aria-hidden="true"></div><p id="scopeCaption" class="muted"></p>
+<div class="deck"><div>
+<h3>Advisory examples</h3>
+<p class="hint">These inputs illustrate how a client handled a value for the same parameter shape. They do not affect the upgrade decision.</p>
+<label>Recorded input<select id="sample"></select></label><p class="hint" id="sampleInfo"></p>
+</div><div><div class="wires">
+<div class="wire"><div class="row"><span id="s0"></span><span id="t0"></span></div><pre id="arg0"></pre></div>
+<div class="wire"><div class="row"><span id="s1"></span><span id="t1"></span></div><pre id="arg1"></pre></div>
+</div><p class="expected">Expected &nbsp;<code id="sampleExpected"></code></p></div></div>
+<details><summary id="relatedCount">Matching fields</summary><pre id="fieldNames"></pre></details>
+</section>
+<section class="box cover" id="live" aria-label="Separate local replay" hidden>
+<div class="row"><h2>Local replay on saved tool schemas</h2><span class="tag">Independent run</span></div>
+<p class="hint" id="liveNote"></p>
+<div id="replayGrid"></div>
+<label>Inspect a local call<select id="actualTool"></select></label><p id="recordNote" class="hint"></p>
+<div class="wires"><div class="wire"><b>Intended arguments</b><pre id="req"></pre></div>
+<div class="wire"><b>Received by the local recorder</b><pre id="res"></pre></div></div>
+<p class="muted">Each call includes one synthetic value per selected field and any other required arguments. A difference in a required argument can affect the complete call even if every selected field matched. The original services were never invoked.</p>
+</section>
+<footer><div class="row"><strong>How to read this report</strong><a href="https://github.com/noamn99/agent-reliability-lab" target="_blank" rel="noopener noreferrer">Public project on GitHub</a></div>
+<p id="foot"></p><p>Only new findings or increases in severity can fail this check. A resolved case now passes. A lower severity counts as improved. Equal severity can include different values. Inconclusive cases are excluded from the failure decision.</p>
+<p>The comparison uses saved schemas and recorded client behavior. Unmatched parameters are outside its scope. It runs entirely in this page.</p>
+</footer></main>
+<script type="application/json" id="payload">__ARL_PAYLOAD__</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const data=JSON.parse($("payload").textContent);
+const names={"fastmcp":"FastMCP · Python","fastmcp-ts":"FastMCP · TypeScript",inspector:"MCP Inspector",mcporter:"mcporter"};
+const titles={resolved:"Resolved",regression:"New or worse",improved:"Improved",unchanged:"Same severity",inconclusive:"Inconclusive",
+  "wrong-value":"Wrong value",pass:"Pass",crash:"No call",documented:"Documented",ambiguous:"Ambiguous",unknown:"Unknown"};
+const show=(id,text)=>{$(id).textContent=text};
+const sum=key=>data.packages.reduce((n,r)=>n+r[key],0);
+const fieldCount=sum("parameters");
+let pair,selected;
+function options(id,values,labels={}){
+  $(id).replaceChildren(...values.map(v=>new Option(labels[v]||v,v)));
+}
+function setClient(){
+  const versions=data.clients[$("client").value];
+  options("baseline",versions);options("candidate",versions);
+  $("baseline").value=versions.at(-2);$("candidate").value=versions.at(-1);
+  changePair();
+}
+function chooseVersion(which){
+  const other=which==="baseline"?"candidate":"baseline";
+  if($(which).value===$(other).value)$(other).value=pair[which];
+  changePair();
+}
+function changePair(){
+  pair=data.pairs.find(p=>p.client===$("client").value&&p.baseline===$("baseline").value&&p.candidate===$("candidate").value);
+  const c=pair.summary;
+  show("worse",c.regressions);show("better",c.resolved+c.improved);show("same",c.unchanged);show("unknown",c.inconclusive);
+  $("track").replaceChildren();
+  for(const key of ["regression","resolved","improved","unchanged","inconclusive"]){
+    const value=c[key==="regression"?"regressions":key];
+    if(value){const bar=document.createElement("span");bar.className=key;bar.style.flexGrow=value;$("track").append(bar)}
+  }
+  show("coverage",c.matched+" rule matches across "+data.matched_fields+" fields. See advisory examples for "+pair.coverage.example_fields+" additional fields below.");
+  scope();
+  $("filter").value=c.regressions+c.resolved+c.improved?"changes":c.inconclusive?"inconclusive":"all";
+  selected=null;
+  decision();drawList();suggestions();
+}
+function scope(){
+  const m=pair.coverage;
+  const percent=m.parameters?(100*m.measured_fields/m.parameters).toFixed(1):"0.0";
+  show("scopeNumber",m.measured_fields+" / "+m.parameters+" · "+percent+"%");
+  $("rail").replaceChildren();
+  for(const n of [m.rule_fields,m.example_fields,m.inconclusive_fields,m.unmatched_fields]){
+    const span=element("span","");span.style.flexGrow=n;span.hidden=!n;$("rail").append(span);
+  }
+  show("scopeCaption",m.rule_fields+" measured by rules · "+m.example_fields+" advisory only · "+m.inconclusive_fields+" inconclusive · "+m.unmatched_fields+" unmatched. Each field counts once.");
+  const keys=Object.keys(data.examples).sort((a,b)=>Number(pair.example_changes[a]==="unchanged")-Number(pair.example_changes[b]==="unchanged")||a.localeCompare(b));
+  const labels=Object.fromEntries(keys.map(k=>[k,k.split("/").at(-1)+" · "+data.examples[k].shape]));
+  options("sample",keys,labels);$("sample").onchange=sample;
+  if(keys.length)sample();
+}
+function sample(){
+  const key=$("sample").value,ex=data.examples[key];
+  const fields=data.example_fields.filter(f=>f.cases.includes(key));
+  show("sampleInfo",ex.fields+" matching parameters. Observed change · "+(titles[pair.example_changes[key]]||pair.example_changes[key]));
+  show("relatedCount","Inspect "+fields.length+" matching fields");
+  show("fieldNames",fields.map(f=>data.packages[f.package].name+" / "+f.tool+"."+f.parameter).join("\n"));
+  show("sampleExpected",ex.accepted?ex.accepted.map(o=>JSON.stringify(o)).join(" or "):JSON.stringify(ex.expected));
+  [pair.baseline,pair.candidate].forEach((v,i)=>{
+    const obs=ex.observations[pair.client+"@"+v];
+    show("s"+i,v);show("t"+i,titles[obs.outcome]);$("t"+i).className="tag "+obs.outcome;
+    show("arg"+i,obs.outcome==="unknown"?"Incomplete evidence":obs.sent_call?JSON.stringify(obs.received,null,2):"No tools/call sent");
+  })
+}
+function replays(){
+  if(!data.replays)return;
+  $("live").hidden=false;
+  const keys=Object.keys(data.replays),total=keys.reduce((sum,k)=>sum+data.replays[k].tools.length,0);
+  show("liveNote",total+" calls on a local recorder. These runs use the four versions below, independently of the comparison at the top.");
+  for(const key of keys){
+    const g=data.replays[key],btn=element("button",key);
+    btn.append(element("span",g.matched+" / "+g.fields+" fields","stat"),element("small",g.exact_calls+" of "+g.tools.length+" exact calls"));
+    btn.onclick=()=>{
+      for(const b of $("replayGrid").children)b.setAttribute("aria-pressed",String(b===btn));
+      const rows=g.tools.slice().sort((x,y)=>Number(x.exact)-Number(y.exact)||x.package.localeCompare(y.package)||x.tool.localeCompare(y.tool));
+      const labels=Object.fromEntries(rows.map((r,i)=>[i,(r.exact?"":"Δ ")+r.tool+" · "+r.package]));
+      options("actualTool",Object.keys(labels),labels);
+      $("actualTool").onchange=()=>{
+        const r=rows[Number($("actualTool").value)];
+        show("req",JSON.stringify(r.sent,null,2));show("res",JSON.stringify(r.received,null,2));
+        const changed=Object.keys(r.sent).filter(k=>JSON.stringify(r.sent[k])!==JSON.stringify(r.received?.[k]));
+        let note=r.exact?"All arguments matched.":changed.length?"Different values in "+changed.join(", ")+".":"Inspect the complete call below.";
+        if(changed.length===1 && changed[0]==="nextThoughtNeeded" && r.tool==="sequentialthinking")note+=" This schema allows either a boolean or text.";
+        show("recordNote",key+" · "+r.fields+" selected fields · "+note);
+        $("recordNote").className=r.exact?"hint":"hint flag";
+      };
+      $("actualTool").onchange();
+    };
+    $("replayGrid").append(btn);
+  }
+  $("replayGrid").firstElementChild.click();
+}
+function suggestions(){
+  const root=$("examples");root.replaceChildren();
+  const adjacent=data.pairs.filter(p=>p!==pair && data.clients[p.client].indexOf(p.candidate)===data.clients[p.client].indexOf(p.baseline)+1);
+  const picks=[
+    ["A fix and a regression in one release",p=>p.summary.regressions&&p.summary.resolved],
+    ["A resolved case",p=>p.summary.resolved&&!p.summary.regressions],
+    ["Incomplete measurements",p=>p.summary.inconclusive]
+  ];
+  for(const [text,match] of picks){
+    const p=adjacent.find(match);
+    if(!p)continue;
+    if(!root.childElementCount)root.append(element("p","Other measured upgrades","label"));
+    const btn=element("button","","choice");btn.append(element("span",text),element("small",(names[p.client]||p.client)+" · "+p.baseline+" → "+p.candidate));
+    btn.onclick=()=>{
+      $("client").value=p.client;
+      options("baseline",data.clients[p.client]);options("candidate",data.clients[p.client]);
+      $("baseline").value=p.baseline;$("candidate").value=p.candidate;
+      changePair();$("policy").scrollIntoView({block:"center"});
+    };
+    root.append(btn);
+    if(root.childElementCount===3)break;
+  }
+}
+function observed(match,v){return data.cases[match.case].observations[pair.client+"@"+v]}
+function decision(){
+  const t=$("threshold").value,c=pair.summary,blocked=pair.decisions[t];
+  const count=pair.rows.filter(([id,kind])=>kind==="regression"&&data.levels[observed(data.matches[id],pair.candidate).severity]>=data.levels[t]).length;
+  const empty=!c.matched||c.matched===c.inconclusive;
+  $("policy").className="policy"+(blocked?" block":empty||c.inconclusive||c.regressions?" warn":"");
+  show("verdict",blocked?"Would block":empty?"No comparison":t==="none"?"Advisory":c.inconclusive?"Partial coverage":"Would pass");
+  let text=blocked?count+" "+(count===1?"case meets":"cases meet")+" the failure threshold.":
+    empty?"No matching case has evidence from both releases.":
+    t==="none"?"The check reports changes without blocking the upgrade.":
+    c.regressions?"All regressions fall below the selected threshold.":"No measured case worsened at this step.";
+  if(c.inconclusive&&!empty)text+=" Evidence is incomplete for "+c.inconclusive+" matches.";
+  show("reason",text);
+  if(selected!==null)detail(selected);
+}
+function element(tag,text,cls){
+  const n=document.createElement(tag);n.textContent=text;if(cls)n.className=cls;return n;
+}
+function drawList(){
+  const f=$("filter").value;
+  const rows=pair.rows.filter(([,status])=>f==="all"||status===f||
+    (f==="changes"&&["regression","improved","resolved"].includes(status))||(f==="better"&&["resolved","improved"].includes(status)));
+  const list=$("list");list.replaceChildren();list.scrollTop=0;
+  if(!rows.length){
+    const msg=element("p","No matches in this view. Select All matches to inspect the recorded cases.","muted");
+    msg.id="empty";list.append(msg);$("detail").hidden=true;selected=null;return;
+  }
+  for(const [id,status] of rows){
+    const r=data.matches[id],pkg=data.packages[r.package];
+    const b=element("button","","case");b.dataset.id=id;b.type="button";
+    const line=element("span","","row");line.append(element("span",titles[status],"tag "+status),element("span",r.case.split("/").at(-1),"muted"));
+    b.append(line,element("b",r.tool+"."+r.parameter),element("small",pkg.name));
+    b.onclick=()=>detail(id);list.append(b);
+  }
+  detail(rows[0][0]);
+}
+function detail(id){
+  selected=id;$("detail").hidden=false;
+  for(const b of $("list").querySelectorAll("button"))b.setAttribute("aria-pressed",String(Number(b.dataset.id)===id));
+  const r=data.matches[id],pkg=data.packages[r.package],c=data.cases[r.case],kind=pair.rows.find(row=>row[0]===id)[1];
+  show("change",titles[kind]);$("change").className="tag "+kind;
+  show("field",r.tool+"."+r.parameter);show("package",pkg.name+" · "+pkg.version);
+  show("rule",r.rule+" · Lab case");show("probe",r.case);
+  for(const [i,v] of [pair.baseline,pair.candidate].entries()){
+    const o=observed(r,v);show("v"+i,v);show("b"+i,titles[o.outcome]);$("b"+i).className="tag "+o.outcome;
+    show("wire"+i,o.outcome==="unknown"?"No comparable evidence ("+o.status+")":o.sent_call?JSON.stringify(o.received,null,2):"No tools/call sent");
+  }
+  show("expected",JSON.stringify(c.expected));
+  show("command","python -m arl check-server --schema "+pkg.file+" --baseline "+pair.client+"@"+pair.baseline+
+    " --clients "+pair.client+"@"+pair.candidate+" --fail-on "+$("threshold").value+" --coverage");
+}
+$("download").onclick=()=>{
+  const output={evidence:data.evidence,client:pair.client,baseline:pair.baseline,candidate:pair.candidate,
+    fail_on:$("threshold").value,would_block:pair.decisions[$("threshold").value],summary:pair.summary,
+    parameters:fieldCount,matched_fields:data.matched_fields,packages:data.packages,coverage:pair.coverage,
+    advisory_examples:Object.entries(data.examples).map(([k,ex])=>({case:k,fields:ex.fields,expected:ex.expected,accepted:ex.accepted,
+      change:pair.example_changes[k],before:ex.observations[pair.client+"@"+pair.baseline],after:ex.observations[pair.client+"@"+pair.candidate]})),
+    comparisons:pair.rows.map(([id,change])=>{
+      const r=data.matches[id];return {...r,change,package:data.packages[r.package].name,
+        expected:data.cases[r.case].expected,before:observed(r,pair.baseline),after:observed(r,pair.candidate)};
+    })};
+  const link=document.createElement("a");link.href=URL.createObjectURL(new Blob([JSON.stringify(output,null,2)],{type:"application/json"}));
+  link.download="arl-"+pair.client+"-"+pair.baseline+"-to-"+pair.candidate+".json";link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1000);
+};
+show("date",data.evidence.run_started_at.slice(0,10));
+show("lead","Compare recorded client releases across "+data.packages.length+" MCP packages and "+sum("tools")+" tools.");
+show("foot","The counts describe parameter and case matches. A single measured behavior can apply to several fields. This corpus covers "+Object.keys(data.cases).length+" distinct rule cases and "+Object.keys(data.examples).length+" advisory examples.");
+options("client",Object.keys(data.clients),names);$("client").onchange=setClient;
+$("baseline").onchange=()=>chooseVersion("baseline");$("candidate").onchange=()=>chooseVersion("candidate");
+$("swap").onclick=()=>{const v=$("baseline").value;$("baseline").value=$("candidate").value;$("candidate").value=v;changePair()};
+$("threshold").onchange=decision;$("filter").onchange=drawList;setClient();replays();
+</script>
+</body></html>

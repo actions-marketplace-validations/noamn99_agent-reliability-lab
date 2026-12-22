@@ -15,6 +15,7 @@ from .rules import RULES, _LIST_CASES
 def bundle(evidence_dict: dict[str, Any]) -> dict[str, Any]:
     """Supply rule wording and exact JSON strings, including integers unsafe in JS."""
     evidence = deepcopy(evidence_dict)
+    evidence.pop("probes", None)  # Only the CLI and the offline upgrade report use advisory examples.
     if evidence.get("missing_cases"):
         raise ValueError("The schema checker requires a complete evidence matrix.")
     for case in evidence["cases"].values():

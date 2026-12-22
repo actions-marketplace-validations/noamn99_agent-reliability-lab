@@ -13490,6 +13490,2651 @@
  },
  "evidence_version": "1",
  "missing_cases": [],
+ "probes": {
+  "arrays/empty-array": {
+   "expected": {
+    "tags": []
+   },
+   "outcomes": {
+    "fastmcp": {
+     "4.0.11": {
+      "received": {
+       "tags": []
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "4.1.8": {
+      "received": {
+       "tags": []
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "4.2.10": {
+      "received": {
+       "tags": []
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "4.2.9": {
+      "received": {
+       "tags": []
+      },
+      "sent_call": true,
+      "status": "PASS"
+     }
+    },
+    "fastmcp-ts": {
+     "1.18.2": {
+      "received": {
+       "tags": []
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "1.19.0": {
+      "received": {
+       "tags": []
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "1.19.1": {
+      "received": {
+       "tags": []
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "1.20.0": {
+      "received": {
+       "tags": []
+      },
+      "sent_call": true,
+      "status": "PASS"
+     }
+    },
+    "inspector": {
+     "1.0.9": {
+      "received": {
+       "tags": []
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "2.19.0": {
+      "received": {
+       "tags": []
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "2.20.0": {
+      "received": {
+       "tags": []
+      },
+      "sent_call": true,
+      "status": "PASS"
+     }
+    },
+    "mcporter": {
+     "0.14.3": {
+      "received": {
+       "tags": []
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "0.16.1": {
+      "received": {
+       "tags": []
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "0.17.2": {
+      "received": {
+       "tags": []
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "0.18.0": {
+      "received": {
+       "tags": []
+      },
+      "sent_call": true,
+      "status": "PASS"
+     }
+    }
+   }
+  },
+  "arrays/json-looking-members": {
+   "expected": {
+    "tags": [
+     "1",
+     "true",
+     "null"
+    ]
+   },
+   "outcomes": {
+    "fastmcp": {
+     "4.0.11": {
+      "received": {
+       "tags": [
+        "1",
+        "true",
+        "null"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "4.1.8": {
+      "received": {
+       "tags": [
+        "1",
+        "true",
+        "null"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "4.2.10": {
+      "received": {
+       "tags": [
+        "1",
+        "true",
+        "null"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "4.2.9": {
+      "received": {
+       "tags": [
+        "1",
+        "true",
+        "null"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     }
+    },
+    "fastmcp-ts": {
+     "1.18.2": {
+      "received": {
+       "tags": [
+        "1",
+        "true",
+        "null"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "1.19.0": {
+      "received": {
+       "tags": [
+        "1",
+        "true",
+        "null"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "1.19.1": {
+      "received": {
+       "tags": [
+        "1",
+        "true",
+        "null"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "1.20.0": {
+      "received": {
+       "tags": [
+        "1",
+        "true",
+        "null"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     }
+    },
+    "inspector": {
+     "1.0.9": {
+      "received": {
+       "tags": [
+        "1",
+        "true",
+        "null"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "2.19.0": {
+      "received": {
+       "tags": [
+        "1",
+        "true",
+        "null"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "2.20.0": {
+      "received": {
+       "tags": [
+        "1",
+        "true",
+        "null"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     }
+    },
+    "mcporter": {
+     "0.14.3": {
+      "received": {
+       "tags": [
+        "1",
+        "true",
+        "null"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "0.16.1": {
+      "received": {
+       "tags": [
+        "1",
+        "true",
+        "null"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "0.17.2": {
+      "received": {
+       "tags": [
+        "1",
+        "true",
+        "null"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "0.18.0": {
+      "received": {
+       "tags": [
+        "1",
+        "true",
+        "null"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     }
+    }
+   }
+  },
+  "arrays/string-array": {
+   "expected": {
+    "tags": [
+     "a",
+     "b"
+    ]
+   },
+   "outcomes": {
+    "fastmcp": {
+     "4.0.11": {
+      "received": {
+       "tags": [
+        "a",
+        "b"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "4.1.8": {
+      "received": {
+       "tags": [
+        "a",
+        "b"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "4.2.10": {
+      "received": {
+       "tags": [
+        "a",
+        "b"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "4.2.9": {
+      "received": {
+       "tags": [
+        "a",
+        "b"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     }
+    },
+    "fastmcp-ts": {
+     "1.18.2": {
+      "received": {
+       "tags": [
+        "a",
+        "b"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "1.19.0": {
+      "received": {
+       "tags": [
+        "a",
+        "b"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "1.19.1": {
+      "received": {
+       "tags": [
+        "a",
+        "b"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "1.20.0": {
+      "received": {
+       "tags": [
+        "a",
+        "b"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     }
+    },
+    "inspector": {
+     "1.0.9": {
+      "received": {
+       "tags": [
+        "a",
+        "b"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "2.19.0": {
+      "received": {
+       "tags": [
+        "a",
+        "b"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "2.20.0": {
+      "received": {
+       "tags": [
+        "a",
+        "b"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     }
+    },
+    "mcporter": {
+     "0.14.3": {
+      "received": {
+       "tags": [
+        "a",
+        "b"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "0.16.1": {
+      "received": {
+       "tags": [
+        "a",
+        "b"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "0.17.2": {
+      "received": {
+       "tags": [
+        "a",
+        "b"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "0.18.0": {
+      "received": {
+       "tags": [
+        "a",
+        "b"
+       ]
+      },
+      "sent_call": true,
+      "status": "PASS"
+     }
+    }
+   }
+  },
+  "string-edge-cases/array-text": {
+   "expected": {
+    "text": "[1,2]"
+   },
+   "outcomes": {
+    "fastmcp": {
+     "4.0.11": {
+      "received": {
+       "text": "[1,2]"
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "4.1.8": {
+      "received": {
+       "text": "[1,2]"
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "4.2.10": {
+      "received": {
+       "text": "[1,2]"
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "4.2.9": {
+      "received": {
+       "text": "[1,2]"
+      },
+      "sent_call": true,
+      "status": "PASS"
+     }
+    },
+    "fastmcp-ts": {
+     "1.18.2": {
+      "received": {
+       "text": "1,2"
+      },
+      "sent_call": true,
+      "status": "FAIL"
+     },
+     "1.19.0": {
+      "received": {
+       "text": "1,2"
+      },
+      "sent_call": true,
+      "status": "FAIL"
+     },
+     "1.19.1": {
+      "received": {
+       "text": "1,2"
+      },
+      "sent_call": true,
+      "status": "FAIL"
+     },
+     "1.20.0": {
+      "received": {
+       "text": "1,2"
+      },
+      "sent_call": true,
+      "status": "FAIL"
+     }
+    },
+    "inspector": {
+     "1.0.9": {
+      "received": {
+       "text": [
+        1,
+        2
+       ]
+      },
+      "sent_call": true,
+      "status": "FAIL"
+     },
+     "2.19.0": {
+      "received": {
+       "text": "[1,2]"
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "2.20.0": {
+      "received": {
+       "text": "[1,2]"
+      },
+      "sent_call": true,
+      "status": "PASS"
+     }
+    },
+    "mcporter": {
+     "0.14.3": {
+      "received": {
+       "text": [
+        1,
+        2
+       ]
+      },
+      "sent_call": true,
+      "status": "FAIL"
+     },
+     "0.16.1": {
+      "received": {
+       "text": [
+        1,
+        2
+       ]
+      },
+      "sent_call": true,
+      "status": "FAIL"
+     },
+     "0.17.2": {
+      "received": {
+       "text": "[1,2]"
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "0.18.0": {
+      "received": {
+       "text": "[1,2]"
+      },
+      "sent_call": true,
+      "status": "PASS"
+     }
+    }
+   }
+  },
+  "string-edge-cases/empty": {
+   "expected": {
+    "text": ""
+   },
+   "outcomes": {
+    "fastmcp": {
+     "4.0.11": {
+      "received": {
+       "text": ""
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "4.1.8": {
+      "received": {
+       "text": ""
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "4.2.10": {
+      "received": {
+       "text": ""
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "4.2.9": {
+      "received": {
+       "text": ""
+      },
+      "sent_call": true,
+      "status": "PASS"
+     }
+    },
+    "fastmcp-ts": {
+     "1.18.2": {
+      "received": {
+       "text": ""
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "1.19.0": {
+      "received": {
+       "text": ""
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "1.19.1": {
+      "received": {
+       "text": ""
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "1.20.0": {
+      "received": {
+       "text": ""
+      },
+      "sent_call": true,
+      "status": "PASS"
+     }
+    },
+    "inspector": {
+     "1.0.9": {
+      "received": null,
+      "sent_call": false,
+      "status": "FAIL"
+     },
+     "2.19.0": {
+      "received": {
+       "text": ""
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "2.20.0": {
+      "received": {
+       "text": ""
+      },
+      "sent_call": true,
+      "status": "PASS"
+     }
+    },
+    "mcporter": {
+     "0.14.3": {
+      "received": {
+       "text": ""
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "0.16.1": {
+      "received": {
+       "text": ""
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "0.17.2": {
+      "received": {
+       "text": ""
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "0.18.0": {
+      "received": {
+       "text": ""
+      },
+      "sent_call": true,
+      "status": "PASS"
+     }
+    }
+   }
+  },
+  "string-edge-cases/long-numeric-id": {
+   "expected": {
+    "id": "12345678901234567890"
+   },
+   "outcomes": {
+    "fastmcp": {
+     "4.0.11": {
+      "received": {
+       "id": "12345678901234567890"
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "4.1.8": {
+      "received": {
+       "id": "12345678901234567890"
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "4.2.10": {
+      "received": {
+       "id": "12345678901234567890"
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "4.2.9": {
+      "received": {
+       "id": "12345678901234567890"
+      },
+      "sent_call": true,
+      "status": "PASS"
+     }
+    },
+    "fastmcp-ts": {
+     "1.18.2": {
+      "received": {
+       "id": "12345678901234567000"
+      },
+      "sent_call": true,
+      "status": "FAIL"
+     },
+     "1.19.0": {
+      "received": {
+       "id": "12345678901234567000"
+      },
+      "sent_call": true,
+      "status": "FAIL"
+     },
+     "1.19.1": {
+      "received": {
+       "id": "12345678901234567000"
+      },
+      "sent_call": true,
+      "status": "FAIL"
+     },
+     "1.20.0": {
+      "received": {
+       "id": "12345678901234567000"
+      },
+      "sent_call": true,
+      "status": "FAIL"
+     }
+    },
+    "inspector": {
+     "1.0.9": {
+      "received": {
+       "id": 12345678901234567000
+      },
+      "sent_call": true,
+      "status": "FAIL"
+     },
+     "2.19.0": {
+      "received": {
+       "id": "12345678901234567890"
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "2.20.0": {
+      "received": {
+       "id": "12345678901234567890"
+      },
+      "sent_call": true,
+      "status": "PASS"
+     }
+    },
+    "mcporter": {
+     "0.14.3": {
+      "received": {
+       "id": "12345678901234567890"
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "0.16.1": {
+      "received": {
+       "id": "12345678901234567890"
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "0.17.2": {
+      "received": {
+       "id": "12345678901234567890"
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "0.18.0": {
+      "received": {
+       "id": "12345678901234567890"
+      },
+      "sent_call": true,
+      "status": "PASS"
+     }
+    }
+   }
+  },
+  "string-edge-cases/nullable-null": {
+   "expected": null,
+   "outcomes": {
+    "fastmcp": {
+     "4.0.11": {
+      "received": {
+       "note": "null"
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "4.1.8": {
+      "received": {
+       "note": "null"
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "4.2.10": {
+      "received": {
+       "note": "null"
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "4.2.9": {
+      "received": {
+       "note": "null"
+      },
+      "sent_call": true,
+      "status": "PASS"
+     }
+    },
+    "fastmcp-ts": {
+     "1.18.2": {
+      "received": {
+       "note": null
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "1.19.0": {
+      "received": {
+       "note": null
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "1.19.1": {
+      "received": {
+       "note": null
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "1.20.0": {
+      "received": {
+       "note": null
+      },
+      "sent_call": true,
+      "status": "PASS"
+     }
+    },
+    "inspector": {
+     "1.0.9": {
+      "received": {
+       "note": null
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "2.19.0": {
+      "received": {
+       "note": null
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "2.20.0": {
+      "received": {
+       "note": null
+      },
+      "sent_call": true,
+      "status": "PASS"
+     }
+    },
+    "mcporter": {
+     "0.14.3": {
+      "received": {
+       "note": null
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "0.16.1": {
+      "received": {
+       "note": null
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "0.17.2": {
+      "received": {
+       "note": null
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "0.18.0": {
+      "received": {
+       "note": null
+      },
+      "sent_call": true,
+      "status": "PASS"
+     }
+    }
+   }
+  },
+  "string-edge-cases/nullable-text": {
+   "expected": {
+    "note": "hello"
+   },
+   "outcomes": {
+    "fastmcp": {
+     "4.0.11": {
+      "received": {
+       "note": "hello"
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "4.1.8": {
+      "received": {
+       "note": "hello"
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "4.2.10": {
+      "received": {
+       "note": "hello"
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "4.2.9": {
+      "received": {
+       "note": "hello"
+      },
+      "sent_call": true,
+      "status": "PASS"
+     }
+    },
+    "fastmcp-ts": {
+     "1.18.2": {
+      "received": {
+       "note": "hello"
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "1.19.0": {
+      "received": {
+       "note": "hello"
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "1.19.1": {
+      "received": {
+       "note": "hello"
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "1.20.0": {
+      "received": {
+       "note": "hello"
+      },
+      "sent_call": true,
+      "status": "PASS"
+     }
+    },
+    "inspector": {
+     "1.0.9": {
+      "received": {
+       "note": "hello"
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "2.19.0": {
+      "received": {
+       "note": "hello"
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "2.20.0": {
+      "received": {
+       "note": "hello"
+      },
+      "sent_call": true,
+      "status": "PASS"
+     }
+    },
+    "mcporter": {
+     "0.14.3": {
+      "received": {
+       "note": "hello"
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "0.16.1": {
+      "received": {
+       "note": "hello"
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "0.17.2": {
+      "received": {
+       "note": "hello"
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "0.18.0": {
+      "received": {
+       "note": "hello"
+      },
+      "sent_call": true,
+      "status": "PASS"
+     }
+    }
+   }
+  },
+  "string-edge-cases/object-text": {
+   "expected": {
+    "text": "{\"a\":1}"
+   },
+   "outcomes": {
+    "fastmcp": {
+     "4.0.11": {
+      "received": {
+       "text": "{\"a\":1}"
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "4.1.8": {
+      "received": {
+       "text": "{\"a\":1}"
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "4.2.10": {
+      "received": {
+       "text": "{\"a\":1}"
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "4.2.9": {
+      "received": {
+       "text": "{\"a\":1}"
+      },
+      "sent_call": true,
+      "status": "PASS"
+     }
+    },
+    "fastmcp-ts": {
+     "1.18.2": {
+      "received": {
+       "text": "[object Object]"
+      },
+      "sent_call": true,
+      "status": "FAIL"
+     },
+     "1.19.0": {
+      "received": {
+       "text": "[object Object]"
+      },
+      "sent_call": true,
+      "status": "FAIL"
+     },
+     "1.19.1": {
+      "received": {
+       "text": "[object Object]"
+      },
+      "sent_call": true,
+      "status": "FAIL"
+     },
+     "1.20.0": {
+      "received": {
+       "text": "[object Object]"
+      },
+      "sent_call": true,
+      "status": "FAIL"
+     }
+    },
+    "inspector": {
+     "1.0.9": {
+      "received": {
+       "text": {
+        "a": 1
+       }
+      },
+      "sent_call": true,
+      "status": "FAIL"
+     },
+     "2.19.0": {
+      "received": {
+       "text": "{\"a\":1}"
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "2.20.0": {
+      "received": {
+       "text": "{\"a\":1}"
+      },
+      "sent_call": true,
+      "status": "PASS"
+     }
+    },
+    "mcporter": {
+     "0.14.3": {
+      "received": {
+       "text": {
+        "a": 1
+       }
+      },
+      "sent_call": true,
+      "status": "FAIL"
+     },
+     "0.16.1": {
+      "received": {
+       "text": {
+        "a": 1
+       }
+      },
+      "sent_call": true,
+      "status": "FAIL"
+     },
+     "0.17.2": {
+      "received": {
+       "text": "{\"a\":1}"
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "0.18.0": {
+      "received": {
+       "text": "{\"a\":1}"
+      },
+      "sent_call": true,
+      "status": "PASS"
+     }
+    }
+   }
+  },
+  "string-edge-cases/padded": {
+   "expected": {
+    "text": "  padded  "
+   },
+   "outcomes": {
+    "fastmcp": {
+     "4.0.11": {
+      "received": {
+       "text": "  padded  "
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "4.1.8": {
+      "received": {
+       "text": "  padded  "
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "4.2.10": {
+      "received": {
+       "text": "  padded  "
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "4.2.9": {
+      "received": {
+       "text": "  padded  "
+      },
+      "sent_call": true,
+      "status": "PASS"
+     }
+    },
+    "fastmcp-ts": {
+     "1.18.2": {
+      "received": {
+       "text": "  padded  "
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "1.19.0": {
+      "received": {
+       "text": "  padded  "
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "1.19.1": {
+      "received": {
+       "text": "  padded  "
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "1.20.0": {
+      "received": {
+       "text": "  padded  "
+      },
+      "sent_call": true,
+      "status": "PASS"
+     }
+    },
+    "inspector": {
+     "1.0.9": {
+      "received": {
+       "text": "  padded  "
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "2.19.0": {
+      "received": {
+       "text": "  padded  "
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "2.20.0": {
+      "received": {
+       "text": "  padded  "
+      },
+      "sent_call": true,
+      "status": "PASS"
+     }
+    },
+    "mcporter": {
+     "0.14.3": {
+      "received": {
+       "text": "padded"
+      },
+      "sent_call": true,
+      "status": "FAIL"
+     },
+     "0.16.1": {
+      "received": {
+       "text": "padded"
+      },
+      "sent_call": true,
+      "status": "FAIL"
+     },
+     "0.17.2": {
+      "received": {
+       "text": "  padded  "
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "0.18.0": {
+      "received": {
+       "text": "  padded  "
+      },
+      "sent_call": true,
+      "status": "PASS"
+     }
+    }
+   }
+  },
+  "typed-primitives/boolean-false": {
+   "expected": {
+    "flag": false
+   },
+   "outcomes": {
+    "fastmcp": {
+     "4.0.11": {
+      "received": {
+       "flag": false
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "4.1.8": {
+      "received": {
+       "flag": false
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "4.2.10": {
+      "received": {
+       "flag": false
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "4.2.9": {
+      "received": {
+       "flag": false
+      },
+      "sent_call": true,
+      "status": "PASS"
+     }
+    },
+    "fastmcp-ts": {
+     "1.18.2": {
+      "received": {
+       "flag": false
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "1.19.0": {
+      "received": {
+       "flag": false
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "1.19.1": {
+      "received": {
+       "flag": false
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "1.20.0": {
+      "received": {
+       "flag": false
+      },
+      "sent_call": true,
+      "status": "PASS"
+     }
+    },
+    "inspector": {
+     "1.0.9": {
+      "received": {
+       "flag": false
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "2.19.0": {
+      "received": {
+       "flag": false
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "2.20.0": {
+      "received": {
+       "flag": false
+      },
+      "sent_call": true,
+      "status": "PASS"
+     }
+    },
+    "mcporter": {
+     "0.14.3": {
+      "received": {
+       "flag": false
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "0.16.1": {
+      "received": {
+       "flag": false
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "0.17.2": {
+      "received": {
+       "flag": false
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "0.18.0": {
+      "received": {
+       "flag": false
+      },
+      "sent_call": true,
+      "status": "PASS"
+     }
+    }
+   }
+  },
+  "typed-primitives/boolean-true": {
+   "expected": {
+    "flag": true
+   },
+   "outcomes": {
+    "fastmcp": {
+     "4.0.11": {
+      "received": {
+       "flag": true
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "4.1.8": {
+      "received": {
+       "flag": true
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "4.2.10": {
+      "received": {
+       "flag": true
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "4.2.9": {
+      "received": {
+       "flag": true
+      },
+      "sent_call": true,
+      "status": "PASS"
+     }
+    },
+    "fastmcp-ts": {
+     "1.18.2": {
+      "received": {
+       "flag": true
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "1.19.0": {
+      "received": {
+       "flag": true
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "1.19.1": {
+      "received": {
+       "flag": true
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "1.20.0": {
+      "received": {
+       "flag": true
+      },
+      "sent_call": true,
+      "status": "PASS"
+     }
+    },
+    "inspector": {
+     "1.0.9": {
+      "received": {
+       "flag": true
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "2.19.0": {
+      "received": {
+       "flag": true
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "2.20.0": {
+      "received": {
+       "flag": true
+      },
+      "sent_call": true,
+      "status": "PASS"
+     }
+    },
+    "mcporter": {
+     "0.14.3": {
+      "received": {
+       "flag": true
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "0.16.1": {
+      "received": {
+       "flag": true
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "0.17.2": {
+      "received": {
+       "flag": true
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "0.18.0": {
+      "received": {
+       "flag": true
+      },
+      "sent_call": true,
+      "status": "PASS"
+     }
+    }
+   }
+  },
+  "typed-primitives/integer": {
+   "expected": {
+    "count": 42
+   },
+   "outcomes": {
+    "fastmcp": {
+     "4.0.11": {
+      "received": {
+       "count": 42
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "4.1.8": {
+      "received": {
+       "count": 42
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "4.2.10": {
+      "received": {
+       "count": 42
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "4.2.9": {
+      "received": {
+       "count": 42
+      },
+      "sent_call": true,
+      "status": "PASS"
+     }
+    },
+    "fastmcp-ts": {
+     "1.18.2": {
+      "received": {
+       "count": 42
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "1.19.0": {
+      "received": {
+       "count": 42
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "1.19.1": {
+      "received": {
+       "count": 42
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "1.20.0": {
+      "received": {
+       "count": 42
+      },
+      "sent_call": true,
+      "status": "PASS"
+     }
+    },
+    "inspector": {
+     "1.0.9": {
+      "received": {
+       "count": 42
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "2.19.0": {
+      "received": {
+       "count": 42
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "2.20.0": {
+      "received": {
+       "count": 42
+      },
+      "sent_call": true,
+      "status": "PASS"
+     }
+    },
+    "mcporter": {
+     "0.14.3": {
+      "received": {
+       "count": 42
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "0.16.1": {
+      "received": {
+       "count": 42
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "0.17.2": {
+      "received": {
+       "count": 42
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "0.18.0": {
+      "received": {
+       "count": 42
+      },
+      "sent_call": true,
+      "status": "PASS"
+     }
+    }
+   }
+  },
+  "typed-primitives/integer-negative": {
+   "expected": {
+    "count": -7
+   },
+   "outcomes": {
+    "fastmcp": {
+     "4.0.11": {
+      "received": {
+       "count": -7
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "4.1.8": {
+      "received": {
+       "count": -7
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "4.2.10": {
+      "received": {
+       "count": -7
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "4.2.9": {
+      "received": {
+       "count": -7
+      },
+      "sent_call": true,
+      "status": "PASS"
+     }
+    },
+    "fastmcp-ts": {
+     "1.18.2": {
+      "received": {
+       "count": -7
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "1.19.0": {
+      "received": {
+       "count": -7
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "1.19.1": {
+      "received": {
+       "count": -7
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "1.20.0": {
+      "received": {
+       "count": -7
+      },
+      "sent_call": true,
+      "status": "PASS"
+     }
+    },
+    "inspector": {
+     "1.0.9": {
+      "received": {
+       "count": -7
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "2.19.0": {
+      "received": {
+       "count": -7
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "2.20.0": {
+      "received": {
+       "count": -7
+      },
+      "sent_call": true,
+      "status": "PASS"
+     }
+    },
+    "mcporter": {
+     "0.14.3": {
+      "received": {
+       "count": -7
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "0.16.1": {
+      "received": {
+       "count": -7
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "0.17.2": {
+      "received": {
+       "count": -7
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "0.18.0": {
+      "received": {
+       "count": -7
+      },
+      "sent_call": true,
+      "status": "PASS"
+     }
+    }
+   }
+  },
+  "typed-primitives/number-decimal": {
+   "expected": {
+    "ratio": 3.25
+   },
+   "outcomes": {
+    "fastmcp": {
+     "4.0.11": {
+      "received": {
+       "ratio": 3.25
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "4.1.8": {
+      "received": {
+       "ratio": 3.25
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "4.2.10": {
+      "received": {
+       "ratio": 3.25
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "4.2.9": {
+      "received": {
+       "ratio": 3.25
+      },
+      "sent_call": true,
+      "status": "PASS"
+     }
+    },
+    "fastmcp-ts": {
+     "1.18.2": {
+      "received": {
+       "ratio": 3.25
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "1.19.0": {
+      "received": {
+       "ratio": 3.25
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "1.19.1": {
+      "received": {
+       "ratio": 3.25
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "1.20.0": {
+      "received": {
+       "ratio": 3.25
+      },
+      "sent_call": true,
+      "status": "PASS"
+     }
+    },
+    "inspector": {
+     "1.0.9": {
+      "received": {
+       "ratio": 3.25
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "2.19.0": {
+      "received": {
+       "ratio": 3.25
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "2.20.0": {
+      "received": {
+       "ratio": 3.25
+      },
+      "sent_call": true,
+      "status": "PASS"
+     }
+    },
+    "mcporter": {
+     "0.14.3": {
+      "received": {
+       "ratio": 3.25
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "0.16.1": {
+      "received": {
+       "ratio": 3.25
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "0.17.2": {
+      "received": {
+       "ratio": 3.25
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "0.18.0": {
+      "received": {
+       "ratio": 3.25
+      },
+      "sent_call": true,
+      "status": "PASS"
+     }
+    }
+   }
+  },
+  "typed-primitives/number-integral": {
+   "expected": {
+    "ratio": 10
+   },
+   "outcomes": {
+    "fastmcp": {
+     "4.0.11": {
+      "received": {
+       "ratio": 10.0
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "4.1.8": {
+      "received": {
+       "ratio": 10.0
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "4.2.10": {
+      "received": {
+       "ratio": 10.0
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "4.2.9": {
+      "received": {
+       "ratio": 10.0
+      },
+      "sent_call": true,
+      "status": "PASS"
+     }
+    },
+    "fastmcp-ts": {
+     "1.18.2": {
+      "received": {
+       "ratio": 10
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "1.19.0": {
+      "received": {
+       "ratio": 10
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "1.19.1": {
+      "received": {
+       "ratio": 10
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "1.20.0": {
+      "received": {
+       "ratio": 10
+      },
+      "sent_call": true,
+      "status": "PASS"
+     }
+    },
+    "inspector": {
+     "1.0.9": {
+      "received": {
+       "ratio": 10
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "2.19.0": {
+      "received": {
+       "ratio": 10
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "2.20.0": {
+      "received": {
+       "ratio": 10
+      },
+      "sent_call": true,
+      "status": "PASS"
+     }
+    },
+    "mcporter": {
+     "0.14.3": {
+      "received": {
+       "ratio": 10
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "0.16.1": {
+      "received": {
+       "ratio": 10
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "0.17.2": {
+      "received": {
+       "ratio": 10
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "0.18.0": {
+      "received": {
+       "ratio": 10
+      },
+      "sent_call": true,
+      "status": "PASS"
+     }
+    }
+   }
+  },
+  "typed-primitives/string-boolean-text": {
+   "expected": {
+    "label": "true"
+   },
+   "outcomes": {
+    "fastmcp": {
+     "4.0.11": {
+      "received": {
+       "label": "true"
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "4.1.8": {
+      "received": {
+       "label": "true"
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "4.2.10": {
+      "received": {
+       "label": "true"
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "4.2.9": {
+      "received": {
+       "label": "true"
+      },
+      "sent_call": true,
+      "status": "PASS"
+     }
+    },
+    "fastmcp-ts": {
+     "1.18.2": {
+      "received": {
+       "label": "true"
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "1.19.0": {
+      "received": {
+       "label": "true"
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "1.19.1": {
+      "received": {
+       "label": "true"
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "1.20.0": {
+      "received": {
+       "label": "true"
+      },
+      "sent_call": true,
+      "status": "PASS"
+     }
+    },
+    "inspector": {
+     "1.0.9": {
+      "received": {
+       "label": true
+      },
+      "sent_call": true,
+      "status": "FAIL"
+     },
+     "2.19.0": {
+      "received": {
+       "label": "true"
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "2.20.0": {
+      "received": {
+       "label": "true"
+      },
+      "sent_call": true,
+      "status": "PASS"
+     }
+    },
+    "mcporter": {
+     "0.14.3": {
+      "received": {
+       "label": true
+      },
+      "sent_call": true,
+      "status": "FAIL"
+     },
+     "0.16.1": {
+      "received": {
+       "label": true
+      },
+      "sent_call": true,
+      "status": "FAIL"
+     },
+     "0.17.2": {
+      "received": {
+       "label": "true"
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "0.18.0": {
+      "received": {
+       "label": "true"
+      },
+      "sent_call": true,
+      "status": "PASS"
+     }
+    }
+   }
+  },
+  "typed-primitives/string-decimal-id": {
+   "expected": {
+    "label": "1234567890.123456"
+   },
+   "outcomes": {
+    "fastmcp": {
+     "4.0.11": {
+      "received": {
+       "label": "1234567890.123456"
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "4.1.8": {
+      "received": {
+       "label": "1234567890.123456"
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "4.2.10": {
+      "received": {
+       "label": "1234567890.123456"
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "4.2.9": {
+      "received": {
+       "label": "1234567890.123456"
+      },
+      "sent_call": true,
+      "status": "PASS"
+     }
+    },
+    "fastmcp-ts": {
+     "1.18.2": {
+      "received": {
+       "label": "1234567890.123456"
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "1.19.0": {
+      "received": {
+       "label": "1234567890.123456"
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "1.19.1": {
+      "received": {
+       "label": "1234567890.123456"
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "1.20.0": {
+      "received": {
+       "label": "1234567890.123456"
+      },
+      "sent_call": true,
+      "status": "PASS"
+     }
+    },
+    "inspector": {
+     "1.0.9": {
+      "received": {
+       "label": 1234567890.123456
+      },
+      "sent_call": true,
+      "status": "FAIL"
+     },
+     "2.19.0": {
+      "received": {
+       "label": "1234567890.123456"
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "2.20.0": {
+      "received": {
+       "label": "1234567890.123456"
+      },
+      "sent_call": true,
+      "status": "PASS"
+     }
+    },
+    "mcporter": {
+     "0.14.3": {
+      "received": {
+       "label": "1234567890.123456"
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "0.16.1": {
+      "received": {
+       "label": "1234567890.123456"
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "0.17.2": {
+      "received": {
+       "label": "1234567890.123456"
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "0.18.0": {
+      "received": {
+       "label": "1234567890.123456"
+      },
+      "sent_call": true,
+      "status": "PASS"
+     }
+    }
+   }
+  },
+  "typed-primitives/string-leading-zero": {
+   "expected": {
+    "label": "007"
+   },
+   "outcomes": {
+    "fastmcp": {
+     "4.0.11": {
+      "received": {
+       "label": "007"
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "4.1.8": {
+      "received": {
+       "label": "007"
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "4.2.10": {
+      "received": {
+       "label": "007"
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "4.2.9": {
+      "received": {
+       "label": "007"
+      },
+      "sent_call": true,
+      "status": "PASS"
+     }
+    },
+    "fastmcp-ts": {
+     "1.18.2": {
+      "received": {
+       "label": "007"
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "1.19.0": {
+      "received": {
+       "label": "007"
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "1.19.1": {
+      "received": {
+       "label": "007"
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "1.20.0": {
+      "received": {
+       "label": "007"
+      },
+      "sent_call": true,
+      "status": "PASS"
+     }
+    },
+    "inspector": {
+     "1.0.9": {
+      "received": {
+       "label": "007"
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "2.19.0": {
+      "received": {
+       "label": "007"
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "2.20.0": {
+      "received": {
+       "label": "007"
+      },
+      "sent_call": true,
+      "status": "PASS"
+     }
+    },
+    "mcporter": {
+     "0.14.3": {
+      "received": {
+       "label": "007"
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "0.16.1": {
+      "received": {
+       "label": "007"
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "0.17.2": {
+      "received": {
+       "label": "007"
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "0.18.0": {
+      "received": {
+       "label": "007"
+      },
+      "sent_call": true,
+      "status": "PASS"
+     }
+    }
+   }
+  },
+  "typed-primitives/string-null-text": {
+   "expected": {
+    "label": "null"
+   },
+   "outcomes": {
+    "fastmcp": {
+     "4.0.11": {
+      "received": {
+       "label": "null"
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "4.1.8": {
+      "received": {
+       "label": "null"
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "4.2.10": {
+      "received": {
+       "label": "null"
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "4.2.9": {
+      "received": {
+       "label": "null"
+      },
+      "sent_call": true,
+      "status": "PASS"
+     }
+    },
+    "fastmcp-ts": {
+     "1.18.2": {
+      "received": {
+       "label": "null"
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "1.19.0": {
+      "received": {
+       "label": "null"
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "1.19.1": {
+      "received": {
+       "label": "null"
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "1.20.0": {
+      "received": {
+       "label": "null"
+      },
+      "sent_call": true,
+      "status": "PASS"
+     }
+    },
+    "inspector": {
+     "1.0.9": {
+      "received": {
+       "label": null
+      },
+      "sent_call": true,
+      "status": "FAIL"
+     },
+     "2.19.0": {
+      "received": {
+       "label": "null"
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "2.20.0": {
+      "received": {
+       "label": "null"
+      },
+      "sent_call": true,
+      "status": "PASS"
+     }
+    },
+    "mcporter": {
+     "0.14.3": {
+      "received": {
+       "label": null
+      },
+      "sent_call": true,
+      "status": "FAIL"
+     },
+     "0.16.1": {
+      "received": {
+       "label": null
+      },
+      "sent_call": true,
+      "status": "FAIL"
+     },
+     "0.17.2": {
+      "received": {
+       "label": "null"
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "0.18.0": {
+      "received": {
+       "label": "null"
+      },
+      "sent_call": true,
+      "status": "PASS"
+     }
+    }
+   }
+  },
+  "typed-primitives/string-numeric-text": {
+   "expected": {
+    "label": "123"
+   },
+   "outcomes": {
+    "fastmcp": {
+     "4.0.11": {
+      "received": {
+       "label": "123"
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "4.1.8": {
+      "received": {
+       "label": "123"
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "4.2.10": {
+      "received": {
+       "label": "123"
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "4.2.9": {
+      "received": {
+       "label": "123"
+      },
+      "sent_call": true,
+      "status": "PASS"
+     }
+    },
+    "fastmcp-ts": {
+     "1.18.2": {
+      "received": {
+       "label": "123"
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "1.19.0": {
+      "received": {
+       "label": "123"
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "1.19.1": {
+      "received": {
+       "label": "123"
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "1.20.0": {
+      "received": {
+       "label": "123"
+      },
+      "sent_call": true,
+      "status": "PASS"
+     }
+    },
+    "inspector": {
+     "1.0.9": {
+      "received": {
+       "label": 123
+      },
+      "sent_call": true,
+      "status": "FAIL"
+     },
+     "2.19.0": {
+      "received": {
+       "label": "123"
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "2.20.0": {
+      "received": {
+       "label": "123"
+      },
+      "sent_call": true,
+      "status": "PASS"
+     }
+    },
+    "mcporter": {
+     "0.14.3": {
+      "received": {
+       "label": "123"
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "0.16.1": {
+      "received": {
+       "label": "123"
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "0.17.2": {
+      "received": {
+       "label": "123"
+      },
+      "sent_call": true,
+      "status": "PASS"
+     },
+     "0.18.0": {
+      "received": {
+       "label": "123"
+      },
+      "sent_call": true,
+      "status": "PASS"
+     }
+    }
+   }
+  }
+ },
  "source": {
   "git_commit": "744985cac6f7d1eba9a946ca7f5d366f89d9d66d",
   "results_file": "results/latest.json",
