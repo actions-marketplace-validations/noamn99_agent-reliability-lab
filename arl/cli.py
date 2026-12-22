@@ -38,7 +38,15 @@ def load_clients(config: Path, matrix: bool, only: list[str] | None):
 
 
 def _check_server(args: argparse.Namespace) -> int:
-    from .check import evaluate, exit_code, parse_targets, render_annotations, render_markdown, render_text
+    from .check import (
+        evaluate,
+        exit_code,
+        parse_targets,
+        parse_upgrade,
+        render_annotations,
+        render_markdown,
+        render_text,
+    )
     from .evidence import load as load_evidence
     from .schema_util import normalize_tools
 
@@ -47,7 +55,8 @@ def _check_server(args: argparse.Namespace) -> int:
         return 2
     try:
         evidence = load_evidence(args.evidence)
-        targets = parse_targets(args.clients, evidence)
+        pair = parse_upgrade(args.baseline, args.clients, evidence) if args.baseline is not None else None
+        targets = pair.targets if pair else parse_targets(args.clients, evidence)
     except (OSError, ValueError, KeyError) as exc:
         print(f"arl check-server: {exc}", file=sys.stderr)
         return 2
@@ -71,7 +80,7 @@ def _check_server(args: argparse.Namespace) -> int:
         return 2
     if args.dump_tools:
         Path(args.dump_tools).write_text(json.dumps({"tools": tools}, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    report = evaluate(tools, evidence, targets, source=source)
+    report = evaluate(tools, evidence, targets, source=source, pair=pair, include_coverage=args.coverage)
     rendered = {"text": render_text, "markdown": render_markdown,
                 "json": lambda r: json.dumps(r, indent=2, ensure_ascii=False) + "\n"}[args.format](report)
     if args.output:
@@ -120,6 +129,11 @@ def main(argv: list[str] | None = None) -> int:
     src.add_argument("--cmd", metavar="COMMAND", help="start a stdio MCP server and read its tools/list")
     p_check.add_argument("--clients", action="append", metavar="SPEC",
                          help="client versions to check against: latest (default), all, fastmcp, fastmcp@all, fastmcp@4.1.8 (repeatable or comma-separated)")
+    p_check.add_argument("--baseline", metavar="CLIENT@VERSION",
+                         help="gate only regressions relative to this measured version. Select one candidate of "
+                              "the same client with --clients (default: its latest measured version)")
+    p_check.add_argument("--coverage", action="store_true",
+                         help="show measured rule and advisory example coverage without changing the failure policy")
     p_check.add_argument("--format", choices=("text", "markdown", "json"), default="text")
     p_check.add_argument("--output", metavar="FILE", help="write the formatted report to FILE instead of stdout")
     p_check.add_argument("--json-output", metavar="FILE", help="also write the JSON report to FILE")

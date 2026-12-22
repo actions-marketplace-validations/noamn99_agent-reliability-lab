@@ -95,9 +95,9 @@ of how the CLI handles the server's response.
 ## Verification performed
 
 - [The verifier](scripts/verify_results.py) reads scenario expectations, recorded arguments and invocation
-  metadata independently of the runner's comparison code. It agreed with all 1,521 statuses in the
-  16 December 2026 run using only the recorded data. A separate rerun of all 13 client versions
-  reproduced every status and captured value.
+  metadata independently of the runner's comparison code. It reproduced all 1,755 statuses in the
+  21 December 2026 snapshot from recorded data. A separate rerun of the 13 versions in the
+  16 December snapshot reproduced every status and captured value.
 - [The test suite](tests/) covers fixture behavior, strict comparison, classification, checker rules,
   evidence, report rendering, the CLI and the GitHub Action. Client integration tests require installed clients.
 - [The reproduction script](scripts/reproduce.sh) runs the clients and compares case identities, statuses
@@ -145,6 +145,8 @@ Reports and packaged evidence can be rebuilt later from the saved measurements.
 | [1,188 results](results/history/2026-12-14T235026Z.json) | `64bfcd8` | Clean runner checkout with the [12-version configuration](https://github.com/noamn99/agent-reliability-lab/blob/278d790a4ab05abe015f857ac054810d4138b8f6/clients.toml) passed via `--config`. Normalized the linked installation path in mcporter diagnostics to `<repo>`. |
 | [1,287 results](results/history/2026-12-16T092357Z.json) | `fe5204b` | Client refresh with FastMCP Python 4.2.10 and FastMCP TypeScript 1.19.1. The checkout included updated pins. |
 | [1,521 results](results/history/2026-12-16T160327Z.json) | `779a1e5` | Working tree with the new string-or-list scenario. Use the 0.5.0 files to reproduce the additional 234 measurements. |
+| [1,638 results](results/history/2026-12-18T125757Z.json) | `9344031` | Added MCP Inspector 2.20.0. |
+| [1,755 results](results/history/2026-12-21T154203Z.json) | `744985c` | Added FastMCP TypeScript 1.20.0. This is the 0.6.0 snapshot. |
 
 Between the 496- and 710-result snapshots, the eight entries labeled fixes in `arl diff` reflect a scoring
 change. Two scalar `type` array cases on four FastMCP releases moved from FAIL to DOCUMENTED_LIMITATION

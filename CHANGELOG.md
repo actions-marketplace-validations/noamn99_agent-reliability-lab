@@ -1,5 +1,15 @@
 # Release notes
 
+## 0.6.0 · 22 December 2026
+
+- [Explore 99 recorded calls](https://noamn99.github.io/agent-reliability-lab/fastmcp-7422.html) from two local FastMCP TypeScript builds. [FastMCP merged #7422](https://github.com/PrefectHQ/fastmcp/pull/7422) after the [patch preserved 14 more JSON inputs](validation/fastmcp-ts-7422.md), including the string `"007"`. These source builds are separate from the 1,755 release measurements.
+- Add optional field coverage to the CLI and Action. Show the difference between rule matches and 21 advisory examples. Include a local replay command that uses saved input schemas and an echo server.
+- Compare measured versions of one MCP client with `check-server --baseline` or the Action's `baseline` input. Existing findings remain in JSON. Only new or more severe cases count toward the failure policy.
+- Keep improvements, resolutions and missing measurements separate. Review each matched case, including two cases for a single parameter that change in opposite directions.
+- Generate an offline comparison report and a Markdown table from saved schemas. The existing matrix job produces both when it runs.
+- Check that each local replay sent the selected example value, even if the recorder echoed a different input perfectly.
+- Bundle 1,755 measurements across 15 versions. MCP Inspector 2.20.0 and FastMCP TypeScript 1.20.0 add 234 observations. All 1,521 shared results retain their status and recorded arguments.
+
 ## 0.5.0 · 16 December 2026
 
 - See when a list reaches a tool as one string. [Compare two recordings](https://noamn99.github.io/agent-reliability-lab/check.html#example=areas&client=fastmcp%404.2.10) or [replay the LitRadar filters](validation/string-or-list.md).

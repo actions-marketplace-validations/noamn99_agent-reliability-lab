@@ -83,6 +83,17 @@ jobs:
           .venv/bin/python -m arl report
           .venv/bin/python scripts/validate_corpus.py
           .venv/bin/python -m pytest -q
+      - name: Compare releases against the saved server schemas
+        run: |
+          .venv/bin/python scripts/upgrade_report.py --html "$RUNNER_TEMP/arl-upgrades.html" --summary "$RUNNER_TEMP/arl-upgrades.md"
+          cat "$RUNNER_TEMP/arl-upgrades.md" >> "$GITHUB_STEP_SUMMARY"
+      - name: Save the offline upgrade report
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: client-upgrades
+          path: ${{ runner.temp }}/arl-upgrades.html
+          if-no-files-found: error
+          retention-days: 7
       - name: Save verified observations
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:

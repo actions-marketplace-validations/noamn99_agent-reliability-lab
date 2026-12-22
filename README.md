@@ -8,6 +8,17 @@ measurements to flag compatibility risks in your tool schemas.
 
 **[Check your own FastMCP schema](https://noamn99.github.io/agent-reliability-lab/check.html#own=1&client=fastmcp%404.2.9)** · [Explore the report](https://noamn99.github.io/agent-reliability-lab/) · [Try it offline](#try-it-offline) · [GitHub Action](#github-action) · [Matrix results](#matrix-results) · [Upgrade examples](#upgrade-examples) · [Methodology](METHODOLOGY.md)
 
+### How a string lost its leading zeros
+
+A tool accepted both strings and integers. The FastMCP TypeScript CLI received `"007"` and sent `7`.
+The call succeeded, but the leading zeros disappeared. FastMCP [merged my fix](https://github.com/PrefectHQ/fastmcp/pull/7422)
+on 22 December 2026. With the patch, the tool received `"007"`.
+
+[Explore all 99 before-and-after calls](https://noamn99.github.io/agent-reliability-lab/fastmcp-7422.html)
+or [reproduce the comparison](validation/fastmcp-ts-7422.md). The number of matching calls rose from
+**79 to 93** across two local source builds. All 14 improvements involved explicit JSON. The other 85 calls
+sent identical arguments. The release matrix below still shows the published versions we measured.
+
 ### Check a client upgrade
 
 [Try the same tool on FastMCP 4.2.9 and 4.2.10](https://noamn99.github.io/agent-reliability-lab/check.html#example=count&client=fastmcp%404.2.9).
@@ -17,6 +28,9 @@ I’m looking for three FastMCP CLI users to compare releases on a tool they mai
 Open a JSON file or paste a tool's input schema, then choose **Check schema**. Your input stays in your browser.
 [Share your decision in three choices](https://github.com/noamn99/agent-reliability-lab/issues/new?template=upgrade-check.yml) or [replay the AWS Pricing example](validation/upgrade-check.md).
 The feedback form is public. Please leave out schemas, tool names and logs.
+
+Use [`--baseline`](#compare-two-measured-releases) to fail CI only when a client upgrade introduces or worsens a finding.
+[Generate an offline report](validation/client-comparisons.md#generate-the-offline-report) to compare 42 pairs of releases across 16 saved server packages.
 
 ### Send two filters as a list
 
@@ -123,6 +137,8 @@ arl check-server --schema tools.json --clients fastmcp@4.2.9 --fail-on warning
 | Option | Meaning |
 | --- | --- |
 | `--clients latest` | Newest **measured** version of each client (default). Also accepts `all`, `fastmcp@all` or a measured version. |
+| `--coverage` | Count fields with comparable recordings and show advisory examples. Does not change the failure policy. |
+| `--baseline fastmcp@4.2.9` | Compare one candidate against an explicit measured release. Only regressions count toward the threshold. |
 | `--format text\|markdown\|json` | Output format. Add `--json-output FILE` to save a JSON copy. |
 | `--fail-on error\|warning\|info\|none` | Exit 1 for findings at or above this severity. Defaults to `error`. |
 | `--github-summary`, `--github-annotations` | Write a GitHub Actions job summary and annotations. |
@@ -132,13 +148,33 @@ An **error** indicates a measured crash or rejection. A **warning** indicates an
 `--fail-on warning` exits 0 and `--fail-on info` exits 1. A clean check means “No matching compatibility findings for the
 targeted client versions.” It covers only the top-level parameter patterns in the rules below.
 
+### Compare two measured releases
+
+Run this example from the repository root with Python 3.11 or newer.
+
+```bash
+python -m arl check-server --schema validation/schemas/awslabs.aws-pricing-mcp-server.json \
+  --baseline fastmcp@4.2.9 --clients fastmcp@4.2.10 --fail-on warning --coverage --json-output upgrade.json
+```
+
+With the 21 December measurements, `get_pricing.output_options` changes from a warning to a pass.
+The pre-existing advisory on `region` stays in the candidate report. Only regressions generate annotations.
+Reverse the versions to see the warning block the step. The JSON report remains available on policy failure.
+
+The baseline must be pinned. With no candidate specified, the checker selects the newest measured
+version of that same client. Each matched case is compared separately. Missing measurements are
+inconclusive. A successful exit cannot establish compatibility for unmatched or inconclusive inputs.
+With `--coverage`, this example has recordings for 27 of 28 fields. Nine match compatibility rules.
+The remaining 18 have advisory examples only. Each field counts once, even if several values are available.
+See [comparison semantics, examples and reports](validation/client-comparisons.md).
+
 ### GitHub Action
 
 Save the workflow below as `.github/workflows/mcp-check.yml` in your project. Commit a
 `tools.json` snapshot at the repository root or generate one in an earlier step.
 The check reads the saved schemas without starting your server or installing MCP clients.
 The default `latest` uses each client's newest measurement **at the pinned commit**.
-This pin includes ARL009, FastMCP Python 4.2.10 and FastMCP TypeScript 1.19.1. Update the SHA to pick up newer evidence.
+This revision includes 15 client versions and supports both `baseline` and `coverage`. Update the SHA to pick up newer evidence.
 
 ```yaml
 name: Check MCP tool schemas
@@ -153,7 +189,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
-      - uses: noamn99/agent-reliability-lab@fb1e4206aa6c04ce9df15f71c1e95bef2f1240fd
+      - uses: noamn99/agent-reliability-lab@bea7511a26f51e76562e6e1380a3fdcd8ede4a49
         with:
           schema: tools.json
           fail-on: warning
@@ -185,11 +221,25 @@ clears this finding in the pinned version.
 | `schema` | Empty | Path to saved JSON. Takes precedence over `cmd`. |
 | `cmd` | Empty | A trusted local stdio server command. Supply either `schema` or `cmd`. |
 | `clients` | `latest` | Latest measured versions. Use `all` or a space-separated selection such as `fastmcp@4.2.9 mcporter@all`. |
+| `baseline` | Empty | Pin a release such as `fastmcp@4.2.9`. Compare it with one version of the same client. Only regressions count toward the threshold. |
+| `coverage` | `"false"` | Include coverage by field. Advisory examples do not affect the threshold. |
 | `fail-on` | `error` | Fail on `error`, `warning` or `info` and higher. Use `none` to report findings without failing. Invalid input still fails. |
 | `publish-findings` | `"true"` | Write annotations and a job summary. Set to `"false"` to suppress both. |
 | `json-report` | `arl-check-server.json` | Write the JSON report to this file in an existing directory. |
 | `upload-artifact` | `"false"` | Set to `"true"` to retain the JSON as a workflow artifact. |
 | `python-version` | `"3.12"` | Python runtime for the checker. Use Python 3.11 or newer. |
+
+To compare two releases, add these inputs to the Action's `with` block.
+
+```yaml
+baseline: fastmcp@4.2.9
+clients: fastmcp@4.2.10
+coverage: "true"
+```
+
+[Comparison outputs](validation/client-comparisons.md#use-the-local-action) include
+`regressions`, `resolved`, `inconclusive` and `matched`.
+Set `coverage: "true"` to also receive `measured-fields` and `example-fields`.
 
 The [action](action.yml) exposes `errors` and `warnings` as counts and `report` as the JSON file path.
 For pull requests from forks, prefer a saved schema. The `cmd` option executes the supplied program
@@ -209,7 +259,7 @@ and private data. The checker is available under the [MIT license](LICENSE).
 
 ## Matrix results
 
-The [16 December 2026 snapshot](results/history/2026-12-16T160327Z.json) covers **13 client versions × 117 cases
+The [21 December 2026 snapshot](results/history/2026-12-21T154203Z.json) covers **15 client versions × 117 cases
 in 11 scenarios**. Each row represents one release. Cases include deliberately difficult inputs, so these
 counts describe the suite and do not estimate how often a client fails in production.
 
@@ -219,6 +269,7 @@ counts describe the suite and do not estimate how often a client fails in produc
 | FastMCP Python 4.2.9 | 100 | 10 | 7 | 0 | 0 |
 | FastMCP Python 4.1.8 | 96 | 14 | 7 | 0 | 0 |
 | FastMCP Python 4.0.11 | 89 | 21 | 7 | 0 | 0 |
+| FastMCP TypeScript 1.20.0 | 97 | 20 | 0 | 0 | 0 |
 | FastMCP TypeScript 1.19.1 | 97 | 20 | 0 | 0 | 0 |
 | FastMCP TypeScript 1.19.0 | 97 | 20 | 0 | 0 | 0 |
 | FastMCP TypeScript 1.18.2 | 97 | 20 | 0 | 0 | 0 |
@@ -226,17 +277,18 @@ counts describe the suite and do not estimate how often a client fails in produc
 | mcporter 0.17.2 | 115 | 2 | 0 | 0 | 0 |
 | mcporter 0.16.1 | 109 | 8 | 0 | 0 | 0 |
 | mcporter 0.14.3 | 109 | 8 | 0 | 0 | 0 |
+| MCP Inspector CLI 2.20.0 | 115 | 0 | 2 | 0 | 0 |
 | MCP Inspector CLI 2.19.0 | 115 | 0 | 2 | 0 | 0 |
 | MCP Inspector CLI 1.0.9 | 63 | 12 | 0 | 42 | 0 |
-| **1,521 results** | **1,308** | **139** | **32** | **42** | **0** |
+| **1,755 results** | **1,520** | **159** | **34** | **42** | **0** |
 
 A **fail** means the observed behavior differed from the case expectation. It does not imply upstream
 confirmation. **Documented** counts specific limitations pinned to client documentation or source.
 Inspector 1.0.9 lacks a raw JSON argument mode, accounting for all 42 **unsupported** cases.
-The [earlier run](results/history/2026-12-16T092357Z.json) had 99 cases. All 1,287 shared
-results retained their status and wire arguments. The 18 [new cases](scenarios/string-or-list.json) compare
-nine pairs of inputs. In 36 of the new measurements the client chose an allowed string interpretation
-for `key=value`. Those are passes in the matrix and informational findings in the checker.
+All 1,521 results shared with [the 0.5.0 snapshot](results/history/2026-12-16T160327Z.json) retained
+their status and recorded arguments. MCP Inspector 2.20.0 and FastMCP TypeScript 1.20.0 added 234 results.
+The [string-or-list cases](scenarios/string-or-list.json) allow a string interpretation for `key=value`.
+Those choices are passes in the matrix and informational findings in the checker.
 
 Open the [interactive report](https://noamn99.github.io/agent-reliability-lab/#cases) or view `report/index.html` offline.
 Choose a client and select **Different outcomes** to compare statuses across that client’s releases.
@@ -246,19 +298,18 @@ Select a status badge to inspect the command, expected arguments and captured ar
 
 ### When a valid JSON value changes
 
-FastMCP TypeScript 1.18.2, 1.19.0 and 1.19.1 sent `"007"` as `7` for `["string","integer"]` and `{"k":1}` as
+FastMCP TypeScript 1.18.2, 1.19.0, 1.19.1 and 1.20.0 sent `"007"` as `7` for `["string","integer"]` and `{"k":1}` as
 `"[object Object]"` for `["object","string"]`. In each case the new value still satisfies the
 schema. The CLI changed 14 of the [28 explicit JSON inputs](scenarios/json-string-unions.json).
-FastMCP Python 4.2.9, mcporter 0.18.0 and MCP Inspector CLI 2.19.0 preserved all 28.
+FastMCP Python 4.2.10, mcporter 0.18.0 and MCP Inspector CLI 2.20.0 preserved all 28.
 
 With the [Sequential Thinking input schema](validation/CONFIRMATIONS.md#explicit-json-booleans-in-sequential-thinking),
 three boolean flags arrived as `"false"` through the TypeScript CLI. All four clients preserved
 the booleans after changing those type lists to equivalent `anyOf` branches. The recording server
-checked the inputs only. [FastMCP #7386](https://github.com/PrefectHQ/fastmcp/issues/7386) tracks the CLI behavior.
-
-[Compare the proposed fix in FastMCP #7422](validation/fastmcp-ts-7422.md). On two local source builds,
-matching calls rose from 79 to 93 on the original 99 cases. All 14 changes preserved explicit JSON values that the
-original CLI converted. The published matrix still measures released versions.
+checked the inputs only. [FastMCP #7422](https://github.com/PrefectHQ/fastmcp/pull/7422)
+closed [the original issue](https://github.com/PrefectHQ/fastmcp/issues/7386).
+On the [patched source build](validation/fastmcp-ts-7422.md), all 28 explicit JSON cases matched.
+The fix preserves values that already satisfy the allowed types. Integer-only fields can still convert `"42"` to `42`.
 
 ```bash
 python -m arl check-server --schema validation/controls/json-string-union.json --clients fastmcp-ts@1.19.0
@@ -329,14 +380,14 @@ targeted clients may handle your schema. The matrix runs the actual clients agai
 | ARL008 | Raw JSON for a string and one other type | FastMCP TypeScript 1.18.2 and 1.19.0 sent `"007"` as `7` in a string/integer union. |
 | ARL009 | String or list of strings, including a nullable local reference | FastMCP Python sent the list as a single string for key=value. Explicit JSON preserved both entries. |
 
-For a **plain object reference**, adding `"type":"object"` alongside `$ref` passed on all thirteen versions
+For a **plain object reference**, adding `"type":"object"` alongside `$ref` passed on all fifteen versions
 in [`ref-with-type-sibling`](scenarios/schema-refs.json). The nullable AWS Pricing example has a different
 schema. The [input replay](validation/upgrade-check.md) covers both client versions.
 
 ### Validation and scope
 
 The [schema corpus](validation/RESULTS.md) covers 16 server packages, 205 tools and 655 top-level parameters.
-On 16 December, the newest measured versions flagged three boolean parameters in Sequential Thinking.
+On 21 December, the newest measured versions flagged three boolean parameters in Sequential Thinking.
 The AWS Pricing warning on `output_options` cleared on FastMCP 4.2.10. Both 4.2.9 and 4.2.10
 also produced an informational finding on `get_pricing.region` when the example intended two regions.
 The [latest generated validation table](validation/RESULTS.md) tracks later refreshes.
