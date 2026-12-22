@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-BzbNMyA7dslEHI4HMvt9a1hN429kmToNZLlVfKLPTQI='; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Where did the zeros go? · Agent Reliability Lab</title>
+<meta name="description" content="Compare 99 recorded calls from two FastMCP TypeScript builds. See which JSON values changed when FastMCP merged #7422.">
+<style>
+:root{color:#142f3a;background:#f6f9f8;font:16px/1.5 system-ui,sans-serif;--teal:#086654;--rule:#d2dfdb;--dim:#506471}
+*{box-sizing:border-box}
+body,h1,h2,p,pre{margin:0}
+main,nav{width:min(94%,900px);margin:auto}
+header{background:white;border-bottom:1px solid var(--rule)}
+nav,footer,.row,.steps,.filters{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+nav,footer{justify-content:space-between;font-size:.88rem;padding:17px 0}
+a{color:var(--teal);font-weight:650;text-underline-offset:3px}
+nav a{text-decoration:none}
+nav a:first-child{color:#142f3a;font-size:1rem;font-weight:750}
+nav a:first-child:before{content:"";display:inline-block;width:11px;height:11px;background:var(--teal);border-radius:3px;margin-right:8px}
+a:hover{text-decoration:underline}
+h1{font-size:clamp(2rem,5vw,3rem);line-height:1.12;letter-spacing:-.04em;margin:9px 0 14px}
+h2{font-size:1.25rem;letter-spacing:-.025em}
+.intro{padding:34px 0 24px}
+.intro p{max-width:76ch}
+.label{font-size:.76rem;letter-spacing:.09em;text-transform:uppercase;font-weight:750;color:var(--teal)}
+p,footer{color:var(--dim)}
+code,pre{font: .97em/1.5 ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywhere;white-space:pre-wrap}
+p code{color:#142f3a;font-weight:600}
+.panel{padding:clamp(14px,3vw,26px);background:white;border:1px solid var(--rule);border-radius:15px;box-shadow:0 6px 16px #173f3606}
+.row{justify-content:space-between}
+.filters{gap:6px}
+button,select{font:inherit;font-weight:600;color:#304e59;background:white;border:1px solid #becfcc;cursor:pointer;border-radius:8px;padding:8px 11px;font-size:.89rem;min-height:40px}
+button:hover,select:hover{border-color:var(--teal);color:var(--teal)}
+button[aria-pressed=true]{color:white;background:var(--teal);border-color:var(--teal)}
+:focus-visible{outline:3px solid #2676bd;outline-offset:3px}
+.steps{flex-wrap:nowrap;gap:7px;margin:17px 0 12px}
+.steps button{font-size:1.15rem;line-height:1.1;min-width:42px}
+select{min-width:0;flex:1;text-overflow:ellipsis}
+#case{font-size:.87rem;color:var(--dim);margin-bottom:16px;overflow-wrap:anywhere}
+.block{padding:15px 17px;border-radius:10px;background:#edf3f4;min-width:0}
+.block .label{display:block;color:inherit;margin-bottom:8px}
+#input{color:white;background:#193943}
+#input .label{color:#afd8d1}
+.split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:10px 0 14px}
+.split pre{font-weight:650;font-size:1.1rem}
+.good{background:#e2f5ee;color:#075b49}
+.bad{background:#fff1df;color:#87420d}
+#explain{font-size:.94rem;color:#203d46}
+.results{padding:25px 0 16px}
+.results p{margin:8px 0 14px}
+.bar{height:13px;border-radius:3px;background:linear-gradient(to right,#087363 0 79.79798%,#63b5a6 79.79798% 93.93939%,#d1dada 93.93939% 100%)}
+.legend{display:flex;gap:8px 20px;flex-wrap:wrap;margin:10px 0 16px;font-size:.87rem}
+.legend span:before{content:"";display:inline-block;width:10px;height:10px;border-radius:2px;background:#087363;margin-right:6px}
+.legend span:nth-child(2):before{background:#63b5a6}
+.legend span:last-child:before{background:#d1dada}
+.small{font-size:.88rem}
+footer{border-top:1px solid var(--rule);padding-bottom:32px}
+@media(max-width:600px){main,nav{width:92%}.intro{padding:23px 0 18px}.filters{width:100%}.filters button{flex:auto;font-size:.81rem;padding:6px}.split{grid-template-columns:1fr}.block{padding:12px}.legend{gap:7px 12px}nav{gap:5px}}
+</style>
+</head>
+<body>
+<header><nav><a href="./">Agent Reliability Lab</a><a href="check.html#example=codes">Check a schema ↗</a></nav></header>
+<main>
+<section class="intro">
+<div class="label">FastMCP TypeScript · CLI recordings</div>
+<h1>Where did the zeros go?</h1>
+<p>A tool accepted strings and integers. The user sent <code>"007"</code>. The tool received <code>7</code>.
+Both values passed validation. FastMCP <a href="https://github.com/PrefectHQ/fastmcp/pull/7422">merged #7422</a> on 22 December 2026 to preserve the caller’s JSON type.</p>
+</section>
+<section class="panel" aria-labelledby="compare">
+<div class="row"><h2 id="compare">Compare the calls</h2>
+<div class="filters" role="group" aria-label="Filter recordings">
+<button data-show="fixed" aria-pressed="true">Fixed · 14</button>
+<button data-show="miss" aria-pressed="false">Still different · 6</button>
+<button data-show="all" aria-pressed="false">All · 99</button>
+</div></div>
+<div class="steps">
+<button id="prev" aria-label="Previous case">←</button>
+<select id="pick" aria-label="Recorded case"></select>
+<button id="next" aria-label="Next case">→</button>
+</div>
+<div aria-live="polite" aria-atomic="true">
+<p id="case"></p>
+<div class="block" id="input"><span class="label">CLI arguments</span><pre id="sent"></pre></div>
+<div class="split">
+<div class="block" id="left"><span class="label">Before · tool received</span><pre id="before"></pre></div>
+<div class="block" id="right"><span class="label">With patch · tool received</span><pre id="after"></pre></div>
+<p id="explain"></p>
+</div>
+<noscript>Enable JavaScript to browse the calls or use the recordings linked below.</noscript>
+</section>
+<section class="results">
+<h2>79 of 99 calls matched before the patch. 93 matched after.</h2>
+<p>All 14 improvements came from <code>--input-json</code>. In the 28 cases that test JSON values alongside strings, matches rose from 14 to 28. The other 71 cases stayed the same.</p>
+<div aria-hidden="true" class="bar"></div>
+<div class="legend"><span>79 matched both times</span><span>14 fixed</span><span>6 still different</span></div>
+<p class="small">Each call ran once per local source build, <a href="https://github.com/PrefectHQ/fastmcp/tree/e8edbccad826440c4b25731bef9c9fd43b840a8f">e8edbcc</a> and <a href="https://github.com/noamn99/fastmcp/tree/e898f27b52757d6d1adf7fb5f74609ea50864eb0">e898f27</a>. A match means the recorded arguments meet the test’s expectation. These selected cases measure behavior on the two builds. The <a href="./">release matrix</a> tracks published clients separately.</p>
+</section>
+<footer><a href="https://github.com/noamn99/agent-reliability-lab/blob/main/validation/fastmcp-ts-7422.md">Reproduce the comparison</a><a href="https://github.com/noamn99/agent-reliability-lab/blob/main/validation/fastmcp-ts-7422.json">Inspect raw recordings ↗</a></footer>
+</main>
+<script type="application/json" id="records">
+[
+{"key":"json-string-unions/integer-text-first","title":"\"007\" with {\"type\":[\"string\",\"integer\"]}","status":"fixed","sent":"--input-json '{\"v\":\"007\"}'","before":"{\"v\":7}","after":"{\"v\":\"007\"}","expected":"{\"v\":\"007\"}"},
+{"key":"arrays/string-array","title":"array of strings","status":"same","sent":"'tags=[\"a\",\"b\"]'","before":"{\"tags\":[\"a\",\"b\"]}","after":"{\"tags\":[\"a\",\"b\"]}","expected":"{\"tags\":[\"a\",\"b\"]}"},
+{"key":"arrays/number-array","title":"array of numbers","status":"same","sent":"'nums=[1,2.5,-3]'","before":"{\"nums\":[1,2.5,-3]}","after":"{\"nums\":[1,2.5,-3]}","expected":"{\"nums\":[1,2.5,-3]}"},
+{"key":"arrays/object-array","title":"array of objects","status":"same","sent":"'items=[{\"id\":1},{\"id\":2}]'","before":"{\"items\":[{\"id\":1},{\"id\":2}]}","after":"{\"items\":[{\"id\":1},{\"id\":2}]}","expected":"{\"items\":[{\"id\":1},{\"id\":2}]}"},
+{"key":"arrays/empty-array","title":"empty array","status":"same","sent":"'tags=[]'","before":"{\"tags\":[]}","after":"{\"tags\":[]}","expected":"{\"tags\":[]}"},
+{"key":"arrays/json-looking-members","title":"string members that look like other types","status":"same","sent":"'tags=[\"1\",\"true\",\"null\"]'","before":"{\"tags\":[\"1\",\"true\",\"null\"]}","after":"{\"tags\":[\"1\",\"true\",\"null\"]}","expected":"{\"tags\":[\"1\",\"true\",\"null\"]}"},
+{"key":"arrays/unconstrained-items","title":"items: true (boolean subschema)","status":"same","sent":"'anything=[1,\"ok\",true,null]'","before":"{\"anything\":[1,\"ok\",true,null]}","after":"{\"anything\":[1,\"ok\",true,null]}","expected":"{\"anything\":[1,\"ok\",true,null]}"},
+{"key":"arrays/json-payload","title":"full JSON payload","status":"same","sent":"--input-json '{\"tags\":[],\"nums\":[0,-0.5],\"items\":[{\"id\":1}],\"anything\":[{},[],\"x\"]}'","before":"{\"tags\":[],\"nums\":[0,-0.5],\"items\":[{\"id\":1}],\"anything\":[{},[],\"x\"]}","after":"{\"tags\":[],\"nums\":[0,-0.5],\"items\":[{\"id\":1}],\"anything\":[{},[],\"x\"]}","expected":"{\"tags\":[],\"nums\":[0,-0.5],\"items\":[{\"id\":1}],\"anything\":[{},[],\"x\"]}"},
+{"key":"boolean-subschemas/true-schema-text","title":"property: true ← hello","status":"same","sent":"value=hello","before":"{\"value\":\"hello\"}","after":"{\"value\":\"hello\"}","expected":"{\"value\":\"hello\"}"},
+{"key":"boolean-subschemas/empty-schema-text","title":"property: {} ← hello (control)","status":"same","sent":"anything=hello","before":"{\"anything\":\"hello\"}","after":"{\"anything\":\"hello\"}","expected":"{\"anything\":\"hello\"}"},
+{"key":"boolean-subschemas/true-schema-payload","title":"property: true, full JSON payload","status":"same","sent":"--input-json '{\"value\":{\"nested\":[1,2]}}'","before":"{\"value\":{\"nested\":[1,2]}}","after":"{\"value\":{\"nested\":[1,2]}}","expected":"{\"value\":{\"nested\":[1,2]}}"},
+{"key":"empty-subschemas/empty-schema-text","title":"property: {} ← hello (isolated)","status":"same","sent":"anything=hello","before":"{\"anything\":\"hello\"}","after":"{\"anything\":\"hello\"}","expected":"{\"anything\":\"hello\"}"},
+{"key":"json-string-unions/null-first","title":"null with {\"type\":[\"string\",\"null\"]}","status":"fixed","sent":"--input-json '{\"v\":null}'","before":"{\"v\":\"null\"}","after":"{\"v\":null}","expected":"{\"v\":null}"},
+{"key":"json-string-unions/null-last","title":"null with {\"type\":[\"null\",\"string\"]}","status":"fixed","sent":"--input-json '{\"v\":null}'","before":"{\"v\":\"null\"}","after":"{\"v\":null}","expected":"{\"v\":null}"},
+{"key":"json-string-unions/null-anyof","title":"null with {\"anyOf\":[{\"type\":\"string\"},{\"type\":\"null\"}]}","status":"same","sent":"--input-json '{\"v\":null}'","before":"{\"v\":null}","after":"{\"v\":null}","expected":"{\"v\":null}"},
+{"key":"json-string-unions/null-single","title":"null with {\"type\":\"null\"}","status":"same","sent":"--input-json '{\"v\":null}'","before":"{\"v\":null}","after":"{\"v\":null}","expected":"{\"v\":null}"},
+{"key":"json-string-unions/object-first","title":"{\"k\":1} with {\"type\":[\"string\",\"object\"]}","status":"fixed","sent":"--input-json '{\"v\":{\"k\":1}}'","before":"{\"v\":\"[object Object]\"}","after":"{\"v\":{\"k\":1}}","expected":"{\"v\":{\"k\":1}}"},
+{"key":"json-string-unions/object-last","title":"{\"k\":1} with {\"type\":[\"object\",\"string\"]}","status":"fixed","sent":"--input-json '{\"v\":{\"k\":1}}'","before":"{\"v\":\"[object Object]\"}","after":"{\"v\":{\"k\":1}}","expected":"{\"v\":{\"k\":1}}"},
+{"key":"json-string-unions/object-anyof","title":"{\"k\":1} with {\"anyOf\":[{\"type\":\"string\"},{\"type\":\"object\"}]}","status":"same","sent":"--input-json '{\"v\":{\"k\":1}}'","before":"{\"v\":{\"k\":1}}","after":"{\"v\":{\"k\":1}}","expected":"{\"v\":{\"k\":1}}"},
+{"key":"json-string-unions/object-single","title":"{\"k\":1} with {\"type\":\"object\"}","status":"same","sent":"--input-json '{\"v\":{\"k\":1}}'","before":"{\"v\":{\"k\":1}}","after":"{\"v\":{\"k\":1}}","expected":"{\"v\":{\"k\":1}}"},
+{"key":"json-string-unions/array-first","title":"[1,2] with {\"type\":[\"string\",\"array\"]}","status":"fixed","sent":"--input-json '{\"v\":[1,2]}'","before":"{\"v\":\"1,2\"}","after":"{\"v\":[1,2]}","expected":"{\"v\":[1,2]}"},
+{"key":"json-string-unions/array-last","title":"[1,2] with {\"type\":[\"array\",\"string\"]}","status":"fixed","sent":"--input-json '{\"v\":[1,2]}'","before":"{\"v\":\"1,2\"}","after":"{\"v\":[1,2]}","expected":"{\"v\":[1,2]}"},
+{"key":"json-string-unions/array-anyof","title":"[1,2] with {\"anyOf\":[{\"type\":\"string\"},{\"type\":\"array\"}]}","status":"same","sent":"--input-json '{\"v\":[1,2]}'","before":"{\"v\":[1,2]}","after":"{\"v\":[1,2]}","expected":"{\"v\":[1,2]}"},
+{"key":"json-string-unions/array-single","title":"[1,2] with {\"type\":\"array\"}","status":"same","sent":"--input-json '{\"v\":[1,2]}'","before":"{\"v\":[1,2]}","after":"{\"v\":[1,2]}","expected":"{\"v\":[1,2]}"},
+{"key":"json-string-unions/integer-first","title":"42 with {\"type\":[\"string\",\"integer\"]}","status":"fixed","sent":"--input-json '{\"v\":42}'","before":"{\"v\":\"42\"}","after":"{\"v\":42}","expected":"{\"v\":42}"},
+{"key":"json-string-unions/integer-last","title":"42 with {\"type\":[\"integer\",\"string\"]}","status":"fixed","sent":"--input-json '{\"v\":42}'","before":"{\"v\":\"42\"}","after":"{\"v\":42}","expected":"{\"v\":42}"},
+{"key":"json-string-unions/integer-anyof","title":"42 with {\"anyOf\":[{\"type\":\"string\"},{\"type\":\"integer\"}]}","status":"same","sent":"--input-json '{\"v\":42}'","before":"{\"v\":42}","after":"{\"v\":42}","expected":"{\"v\":42}"},
+{"key":"json-string-unions/integer-single","title":"42 with {\"type\":\"integer\"}","status":"same","sent":"--input-json '{\"v\":42}'","before":"{\"v\":42}","after":"{\"v\":42}","expected":"{\"v\":42}"},
+{"key":"json-string-unions/boolean-first","title":"false with {\"type\":[\"string\",\"boolean\"]}","status":"fixed","sent":"--input-json '{\"v\":false}'","before":"{\"v\":\"false\"}","after":"{\"v\":false}","expected":"{\"v\":false}"},
+{"key":"json-string-unions/boolean-last","title":"false with {\"type\":[\"boolean\",\"string\"]}","status":"fixed","sent":"--input-json '{\"v\":false}'","before":"{\"v\":\"false\"}","after":"{\"v\":false}","expected":"{\"v\":false}"},
+{"key":"json-string-unions/boolean-anyof","title":"false with {\"anyOf\":[{\"type\":\"string\"},{\"type\":\"boolean\"}]}","status":"same","sent":"--input-json '{\"v\":false}'","before":"{\"v\":false}","after":"{\"v\":false}","expected":"{\"v\":false}"},
+{"key":"json-string-unions/boolean-single","title":"false with {\"type\":\"boolean\"}","status":"same","sent":"--input-json '{\"v\":false}'","before":"{\"v\":false}","after":"{\"v\":false}","expected":"{\"v\":false}"},
+{"key":"json-string-unions/number-first","title":"1.5 with {\"type\":[\"string\",\"number\"]}","status":"fixed","sent":"--input-json '{\"v\":1.5}'","before":"{\"v\":\"1.5\"}","after":"{\"v\":1.5}","expected":"{\"v\":1.5}"},
+{"key":"json-string-unions/number-last","title":"1.5 with {\"type\":[\"number\",\"string\"]}","status":"fixed","sent":"--input-json '{\"v\":1.5}'","before":"{\"v\":\"1.5\"}","after":"{\"v\":1.5}","expected":"{\"v\":1.5}"},
+{"key":"json-string-unions/number-anyof","title":"1.5 with {\"anyOf\":[{\"type\":\"string\"},{\"type\":\"number\"}]}","status":"same","sent":"--input-json '{\"v\":1.5}'","before":"{\"v\":1.5}","after":"{\"v\":1.5}","expected":"{\"v\":1.5}"},
+{"key":"json-string-unions/number-single","title":"1.5 with {\"type\":\"number\"}","status":"same","sent":"--input-json '{\"v\":1.5}'","before":"{\"v\":1.5}","after":"{\"v\":1.5}","expected":"{\"v\":1.5}"},
+{"key":"json-string-unions/integer-text-anyof","title":"\"007\" with {\"anyOf\":[{\"type\":\"string\"},{\"type\":\"integer\"}]}","status":"same","sent":"--input-json '{\"v\":\"007\"}'","before":"{\"v\":\"007\"}","after":"{\"v\":\"007\"}","expected":"{\"v\":\"007\"}"},
+{"key":"json-string-unions/number-text-first","title":"\"1.50\" with {\"type\":[\"string\",\"number\"]}","status":"fixed","sent":"--input-json '{\"v\":\"1.50\"}'","before":"{\"v\":1.5}","after":"{\"v\":\"1.50\"}","expected":"{\"v\":\"1.50\"}"},
+{"key":"json-string-unions/number-text-anyof","title":"\"1.50\" with {\"anyOf\":[{\"type\":\"string\"},{\"type\":\"number\"}]}","status":"same","sent":"--input-json '{\"v\":\"1.50\"}'","before":"{\"v\":\"1.50\"}","after":"{\"v\":\"1.50\"}","expected":"{\"v\":\"1.50\"}"},
+{"key":"large-numbers/unsafe-integer-kv","title":"integer ← 9007199254740993 (key=value)","status":"miss","sent":"big=9007199254740993","before":"{\"big\":9007199254740992}","after":"{\"big\":9007199254740992}","expected":"{\"big\":9007199254740993}"},
+{"key":"large-numbers/unsafe-integer-json","title":"integer ← 9007199254740993 (JSON payload)","status":"miss","sent":"--input-json '{\"big\":9007199254740993}'","before":"{\"big\":9007199254740992}","after":"{\"big\":9007199254740992}","expected":"{\"big\":9007199254740993}"},
+{"key":"nested-objects/deep-object","title":"three-level object","status":"same","sent":"'options={\"a\":{\"b\":{\"c\":1}}}'","before":"{\"options\":{\"a\":{\"b\":{\"c\":1}}}}","after":"{\"options\":{\"a\":{\"b\":{\"c\":1}}}}","expected":"{\"options\":{\"a\":{\"b\":{\"c\":1}}}}"},
+{"key":"nested-objects/empty-object","title":"empty object","status":"same","sent":"'options={}'","before":"{\"options\":{}}","after":"{\"options\":{}}","expected":"{\"options\":{}}"},
+{"key":"nested-objects/special-keys","title":"__proto__, constructor, dotted, empty and non-ASCII keys","status":"same","sent":"'options={\"__proto__\":{\"polluted\":true},\"constructor\":\"x\",\"a.b\":1,\"\":\"empty\",\"ünï\":\"ok\"}'","before":"{\"options\":{\"__proto__\":{\"polluted\":true},\"constructor\":\"x\",\"a.b\":1,\"\":\"empty\",\"ünï\":\"ok\"}}","after":"{\"options\":{\"__proto__\":{\"polluted\":true},\"constructor\":\"x\",\"a.b\":1,\"\":\"empty\",\"ünï\":\"ok\"}}","expected":"{\"options\":{\"__proto__\":{\"polluted\":true},\"constructor\":\"x\",\"a.b\":1,\"\":\"empty\",\"ünï\":\"ok\"}}"},
+{"key":"nested-objects/typed-nested","title":"object with declared nested integer","status":"same","sent":"'settings={\"retry\":{\"max\":3}}'","before":"{\"settings\":{\"retry\":{\"max\":3}}}","after":"{\"settings\":{\"retry\":{\"max\":3}}}","expected":"{\"settings\":{\"retry\":{\"max\":3}}}"},
+{"key":"nested-objects/json-payload","title":"full JSON payload","status":"same","sent":"--input-json '{\"options\":{\"a\":[1,{\"b\":null}],\"__proto__\":{\"x\":1}},\"settings\":{\"retry\":{\"max\":0}}}'","before":"{\"options\":{\"a\":[1,{\"b\":null}],\"__proto__\":{\"x\":1}},\"settings\":{\"retry\":{\"max\":0}}}","after":"{\"options\":{\"a\":[1,{\"b\":null}],\"__proto__\":{\"x\":1}},\"settings\":{\"retry\":{\"max\":0}}}","expected":"{\"options\":{\"a\":[1,{\"b\":null}],\"__proto__\":{\"x\":1}},\"settings\":{\"retry\":{\"max\":0}}}"},
+{"key":"schema-refs/ref-object","title":"$ref → recursive object","status":"same","sent":"'tree={\"name\":\"a\",\"children\":[{\"name\":\"b\"}]}'","before":"{\"tree\":{\"name\":\"a\",\"children\":[{\"name\":\"b\"}]}}","after":"{\"tree\":{\"name\":\"a\",\"children\":[{\"name\":\"b\"}]}}","expected":"{\"tree\":{\"name\":\"a\",\"children\":[{\"name\":\"b\"}]}}"},
+{"key":"schema-refs/ref-nullable-object","title":"anyOf[$ref, null] → object","status":"same","sent":"'maybe_tree={\"name\":\"x\"}'","before":"{\"maybe_tree\":{\"name\":\"x\"}}","after":"{\"maybe_tree\":{\"name\":\"x\"}}","expected":"{\"maybe_tree\":{\"name\":\"x\"}}"},
+{"key":"schema-refs/ref-integer","title":"$ref → integer","status":"same","sent":"count=5","before":"{\"count\":5}","after":"{\"count\":5}","expected":"{\"count\":5}"},
+{"key":"schema-refs/ref-array","title":"$ref → array","status":"same","sent":"'tags=[\"a\",\"b\"]'","before":"{\"tags\":[\"a\",\"b\"]}","after":"{\"tags\":[\"a\",\"b\"]}","expected":"{\"tags\":[\"a\",\"b\"]}"},
+{"key":"schema-refs/ref-number","title":"$ref → number","status":"same","sent":"ratio=2.5","before":"{\"ratio\":2.5}","after":"{\"ratio\":2.5}","expected":"{\"ratio\":2.5}"},
+{"key":"schema-refs/ref-boolean","title":"$ref → boolean","status":"same","sent":"flag=true","before":"{\"flag\":true}","after":"{\"flag\":true}","expected":"{\"flag\":true}"},
+{"key":"schema-refs/ref-enum","title":"$ref → string enum","status":"same","sent":"mode=fast","before":"{\"mode\":\"fast\"}","after":"{\"mode\":\"fast\"}","expected":"{\"mode\":\"fast\"}"},
+{"key":"schema-refs/ref-with-type-sibling","title":"$ref with sibling type: object → object","status":"same","sent":"'typed_tree={\"name\":\"a\",\"children\":[{\"name\":\"b\"}]}'","before":"{\"typed_tree\":{\"name\":\"a\",\"children\":[{\"name\":\"b\"}]}}","after":"{\"typed_tree\":{\"name\":\"a\",\"children\":[{\"name\":\"b\"}]}}","expected":"{\"typed_tree\":{\"name\":\"a\",\"children\":[{\"name\":\"b\"}]}}"},
+{"key":"schema-refs/json-payload","title":"full JSON payload","status":"same","sent":"--input-json '{\"tree\":{\"name\":\"root\",\"children\":[{\"name\":\"leaf\",\"children\":[]}]},\"maybe_tree\":null,\"count\":0,\"mode\":\"safe\"}'","before":"{\"tree\":{\"name\":\"root\",\"children\":[{\"name\":\"leaf\",\"children\":[]}]},\"maybe_tree\":null,\"count\":0,\"mode\":\"safe\"}","after":"{\"tree\":{\"name\":\"root\",\"children\":[{\"name\":\"leaf\",\"children\":[]}]},\"maybe_tree\":null,\"count\":0,\"mode\":\"safe\"}","expected":"{\"tree\":{\"name\":\"root\",\"children\":[{\"name\":\"leaf\",\"children\":[]}]},\"maybe_tree\":null,\"count\":0,\"mode\":\"safe\"}"},
+{"key":"string-edge-cases/empty-object-text","title":"string ← {}","status":"miss","sent":"'text={}'","before":"{\"text\":\"[object Object]\"}","after":"{\"text\":\"[object Object]\"}","expected":"{\"text\":\"{}\"}"},
+{"key":"string-edge-cases/array-text","title":"string ← [1,2]","status":"miss","sent":"'text=[1,2]'","before":"{\"text\":\"1,2\"}","after":"{\"text\":\"1,2\"}","expected":"{\"text\":\"[1,2]\"}"},
+{"key":"string-edge-cases/object-text","title":"string ← {\"a\":1}","status":"miss","sent":"'text={\"a\":1}'","before":"{\"text\":\"[object Object]\"}","after":"{\"text\":\"[object Object]\"}","expected":"{\"text\":\"{\\\"a\\\":1}\"}"},
+{"key":"string-edge-cases/padded","title":"string ← '  padded  '","status":"same","sent":"'text=  padded  '","before":"{\"text\":\"  padded  \"}","after":"{\"text\":\"  padded  \"}","expected":"{\"text\":\"  padded  \"}"},
+{"key":"string-edge-cases/empty","title":"string ← '' (empty)","status":"same","sent":"text=","before":"{\"text\":\"\"}","after":"{\"text\":\"\"}","expected":"{\"text\":\"\"}"},
+{"key":"string-edge-cases/separators","title":"string ← a=b:c","status":"same","sent":"text=a=b:c","before":"{\"text\":\"a=b:c\"}","after":"{\"text\":\"a=b:c\"}","expected":"{\"text\":\"a=b:c\"}"},
+{"key":"string-edge-cases/url","title":"string ← URL with query","status":"same","sent":"'text=https://example.com/?a=b&c=d'","before":"{\"text\":\"https://example.com/?a=b&c=d\"}","after":"{\"text\":\"https://example.com/?a=b&c=d\"}","expected":"{\"text\":\"https://example.com/?a=b&c=d\"}"},
+{"key":"string-edge-cases/long-numeric-id","title":"string ← 20-digit number","status":"miss","sent":"id=12345678901234567890","before":"{\"id\":\"12345678901234567000\"}","after":"{\"id\":\"12345678901234567000\"}","expected":"{\"id\":\"12345678901234567890\"}"},
+{"key":"string-edge-cases/nullable-text","title":"string|null ← hello","status":"same","sent":"note=hello","before":"{\"note\":\"hello\"}","after":"{\"note\":\"hello\"}","expected":"{\"note\":\"hello\"}"},
+{"key":"string-edge-cases/nullable-null","title":"string|null ← null (ambiguous)","status":"same","sent":"note=null","before":"{\"note\":null}","after":"{\"note\":null}","expected":"null"},
+{"key":"typed-primitives/boolean-true","title":"boolean ← true","status":"same","sent":"flag=true","before":"{\"flag\":true}","after":"{\"flag\":true}","expected":"{\"flag\":true}"},
+{"key":"typed-primitives/boolean-false","title":"boolean ← false","status":"same","sent":"flag=false","before":"{\"flag\":false}","after":"{\"flag\":false}","expected":"{\"flag\":false}"},
+{"key":"typed-primitives/integer","title":"integer ← 42","status":"same","sent":"count=42","before":"{\"count\":42}","after":"{\"count\":42}","expected":"{\"count\":42}"},
+{"key":"typed-primitives/integer-negative","title":"integer ← -7","status":"same","sent":"count=-7","before":"{\"count\":-7}","after":"{\"count\":-7}","expected":"{\"count\":-7}"},
+{"key":"typed-primitives/number-decimal","title":"number ← 3.25","status":"same","sent":"ratio=3.25","before":"{\"ratio\":3.25}","after":"{\"ratio\":3.25}","expected":"{\"ratio\":3.25}"},
+{"key":"typed-primitives/number-integral","title":"number ← 10","status":"same","sent":"ratio=10","before":"{\"ratio\":10}","after":"{\"ratio\":10}","expected":"{\"ratio\":10}"},
+{"key":"typed-primitives/string-numeric-text","title":"string ← 123","status":"same","sent":"label=123","before":"{\"label\":\"123\"}","after":"{\"label\":\"123\"}","expected":"{\"label\":\"123\"}"},
+{"key":"typed-primitives/string-boolean-text","title":"string ← true","status":"same","sent":"label=true","before":"{\"label\":\"true\"}","after":"{\"label\":\"true\"}","expected":"{\"label\":\"true\"}"},
+{"key":"typed-primitives/string-null-text","title":"string ← null","status":"same","sent":"label=null","before":"{\"label\":\"null\"}","after":"{\"label\":\"null\"}","expected":"{\"label\":\"null\"}"},
+{"key":"typed-primitives/string-leading-zero","title":"string ← 007","status":"same","sent":"label=007","before":"{\"label\":\"007\"}","after":"{\"label\":\"007\"}","expected":"{\"label\":\"007\"}"},
+{"key":"typed-primitives/string-decimal-id","title":"string ← 1234567890.123456","status":"same","sent":"label=1234567890.123456","before":"{\"label\":\"1234567890.123456\"}","after":"{\"label\":\"1234567890.123456\"}","expected":"{\"label\":\"1234567890.123456\"}"},
+{"key":"typed-primitives/mixed","title":"all four types in one call","status":"same","sent":"flag=true count=3 ratio=0.5 label=hello","before":"{\"flag\":true,\"count\":3,\"ratio\":0.5,\"label\":\"hello\"}","after":"{\"flag\":true,\"count\":3,\"ratio\":0.5,\"label\":\"hello\"}","expected":"{\"flag\":true,\"count\":3,\"ratio\":0.5,\"label\":\"hello\"}"},
+{"key":"unions-and-nullables/nullable-int-value","title":"[integer, null] ← 5","status":"same","sent":"maybe_int=5","before":"{\"maybe_int\":5}","after":"{\"maybe_int\":5}","expected":"{\"maybe_int\":5}"},
+{"key":"unions-and-nullables/nullable-int-null","title":"[integer, null] ← null","status":"same","sent":"maybe_int=null","before":"{\"maybe_int\":null}","after":"{\"maybe_int\":null}","expected":"{\"maybe_int\":null}"},
+{"key":"unions-and-nullables/object-or-null-object","title":"anyOf[object, null] ← {\"a\":1}","status":"same","sent":"'obj_or_null={\"a\":1}'","before":"{\"obj_or_null\":{\"a\":1}}","after":"{\"obj_or_null\":{\"a\":1}}","expected":"{\"obj_or_null\":{\"a\":1}}"},
+{"key":"unions-and-nullables/object-or-null-null","title":"anyOf[object, null] ← null","status":"same","sent":"obj_or_null=null","before":"{\"obj_or_null\":null}","after":"{\"obj_or_null\":null}","expected":"{\"obj_or_null\":null}"},
+{"key":"unions-and-nullables/number-or-boolean-true","title":"anyOf[number, boolean] ← true","status":"same","sent":"num_or_bool=true","before":"{\"num_or_bool\":true}","after":"{\"num_or_bool\":true}","expected":"{\"num_or_bool\":true}"},
+{"key":"unions-and-nullables/number-or-boolean-number","title":"anyOf[number, boolean] ← 2.5","status":"same","sent":"num_or_bool=2.5","before":"{\"num_or_bool\":2.5}","after":"{\"num_or_bool\":2.5}","expected":"{\"num_or_bool\":2.5}"},
+{"key":"unions-and-nullables/int-or-string","title":"anyOf[integer, string] ← 42 (ambiguous)","status":"same","sent":"int_or_str=42","before":"{\"int_or_str\":42}","after":"{\"int_or_str\":42}","expected":"null"},
+{"key":"unions-and-nullables/type-array-number-boolean","title":"type [number, boolean] ← true","status":"same","sent":"num_or_bool_list=true","before":"{\"num_or_bool_list\":true}","after":"{\"num_or_bool_list\":true}","expected":"{\"num_or_bool_list\":true}"},
+{"key":"unions-and-nullables/array-or-null-array","title":"array | null ← JSON array","status":"same","sent":"'arr_or_null=[\"a\",\"b\"]'","before":"{\"arr_or_null\":[\"a\",\"b\"]}","after":"{\"arr_or_null\":[\"a\",\"b\"]}","expected":"{\"arr_or_null\":[\"a\",\"b\"]}"},
+{"key":"unions-and-nullables/array-or-null-null","title":"array | null ← null","status":"same","sent":"arr_or_null=null","before":"{\"arr_or_null\":null}","after":"{\"arr_or_null\":null}","expected":"{\"arr_or_null\":null}"},
+{"key":"unions-and-nullables/nullable-number-value","title":"[number, null] ← 2.5","status":"same","sent":"maybe_num=2.5","before":"{\"maybe_num\":2.5}","after":"{\"maybe_num\":2.5}","expected":"{\"maybe_num\":2.5}"},
+{"key":"unions-and-nullables/nullable-boolean-value","title":"boolean | null ← true","status":"same","sent":"maybe_bool=true","before":"{\"maybe_bool\":true}","after":"{\"maybe_bool\":true}","expected":"{\"maybe_bool\":true}"},
+{"key":"unions-and-nullables/integer-or-boolean-int","title":"integer | boolean ← 7","status":"same","sent":"int_or_bool=7","before":"{\"int_or_bool\":7}","after":"{\"int_or_bool\":7}","expected":"{\"int_or_bool\":7}"},
+{"key":"unions-and-nullables/type-array-integer-boolean","title":"type [integer, boolean] ← 7","status":"same","sent":"int_or_bool_list=7","before":"{\"int_or_bool_list\":7}","after":"{\"int_or_bool_list\":7}","expected":"{\"int_or_bool_list\":7}"},
+{"key":"unions-and-nullables/type-array-array-object-array","title":"type [array, object] ← [1]","status":"same","sent":"'arr_or_obj_list=[1]'","before":"{\"arr_or_obj_list\":[1]}","after":"{\"arr_or_obj_list\":[1]}","expected":"{\"arr_or_obj_list\":[1]}"},
+{"key":"unions-and-nullables/type-array-array-object-object","title":"type [array, object] ← {\"a\":1}","status":"same","sent":"'arr_or_obj_list={\"a\":1}'","before":"{\"arr_or_obj_list\":{\"a\":1}}","after":"{\"arr_or_obj_list\":{\"a\":1}}","expected":"{\"arr_or_obj_list\":{\"a\":1}}"},
+{"key":"unions-and-nullables/anyof-array-object-array","title":"anyOf [array, object] ← [1]","status":"same","sent":"'arr_or_obj_any=[1]'","before":"{\"arr_or_obj_any\":[1]}","after":"{\"arr_or_obj_any\":[1]}","expected":"{\"arr_or_obj_any\":[1]}"},
+{"key":"unions-and-nullables/anyof-array-object-object","title":"anyOf [array, object] ← {\"a\":1}","status":"same","sent":"'arr_or_obj_any={\"a\":1}'","before":"{\"arr_or_obj_any\":{\"a\":1}}","after":"{\"arr_or_obj_any\":{\"a\":1}}","expected":"{\"arr_or_obj_any\":{\"a\":1}}"},
+{"key":"unions-and-nullables/type-array-integer-array-array","title":"type [integer, array] ← [1]","status":"same","sent":"'int_or_arr_list=[1]'","before":"{\"int_or_arr_list\":[1]}","after":"{\"int_or_arr_list\":[1]}","expected":"{\"int_or_arr_list\":[1]}"},
+{"key":"unions-and-nullables/type-array-integer-array-integer","title":"type [integer, array] ← 42","status":"same","sent":"int_or_arr_list=42","before":"{\"int_or_arr_list\":42}","after":"{\"int_or_arr_list\":42}","expected":"{\"int_or_arr_list\":42}"},
+{"key":"unions-and-nullables/anyof-integer-array-array","title":"anyOf [integer, array] ← [1]","status":"same","sent":"'int_or_arr_any=[1]'","before":"{\"int_or_arr_any\":[1]}","after":"{\"int_or_arr_any\":[1]}","expected":"{\"int_or_arr_any\":[1]}"},
+{"key":"unions-and-nullables/anyof-integer-array-integer","title":"anyOf [integer, array] ← 42","status":"same","sent":"int_or_arr_any=42","before":"{\"int_or_arr_any\":42}","after":"{\"int_or_arr_any\":42}","expected":"{\"int_or_arr_any\":42}"}
+]
+</script>
+<script>
+"use strict";
+const get = id => document.getElementById(id);
+const records = JSON.parse(get("records").textContent);
+const pick = get("pick");
+const filters = document.querySelectorAll("[data-show]");
+let shown;
+function render() {
+  const row = shown[pick.selectedIndex];
+  get("case").textContent = row.key;
+  for (const name of ["sent", "before", "after"]) get(name).textContent = row[name];
+  get("left").className = "block " + (row.status === "same" ? "good" : "bad");
+  get("right").className = "block " + (row.status === "miss" ? "bad" : "good");
+  get("explain").textContent = {
+    fixed: "The patched CLI preserved the explicit JSON value.",
+    same: "Both builds sent the same accepted arguments.",
+    miss: "Both builds differed from the expected arguments. Expected " + row.expected
+  }[row.status];
+}
+function filter(mode) {
+  shown = records.filter(r => mode === "all" || r.status === mode);
+  for (const b of filters) b.setAttribute("aria-pressed", String(mode === b.dataset.show));
+  pick.replaceChildren(...shown.map((r,i) => new Option((i+1) + " / " + shown.length + "   ·   " + r.title, r.key)));
+  render();
+}
+for (const b of filters) b.addEventListener("click", () => filter(b.dataset.show));
+pick.addEventListener("change", render);
+for (const [id, delta] of [["prev",-1],["next",1]]) {
+  get(id).addEventListener("click", () => {
+    pick.selectedIndex = (pick.selectedIndex + delta + shown.length) % shown.length;
+    render();
+  });
+}
+filter("fixed");
+</script>
+</body>
+</html>

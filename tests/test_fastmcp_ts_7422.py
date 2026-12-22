@@ -33,3 +33,16 @@ def test_replay_checks_one_successful_call(exit_code, count, tool, argument, ok)
     _, case = cases()["json-string-unions/boolean-first"]
     wire = {"tools_call_count": count, "tools_call": {"params": {"name": tool}}, "arguments": {"v": argument}}
     assert check({"exit_code": exit_code, "wire": wire}, case, {"v": False}) is ok
+
+
+def test_published_comparison_matches_the_recordings():
+    from validation.fastmcp_demo import PAGE, recordings, refresh
+
+    page = PAGE.read_text(encoding="utf-8")
+    assert refresh(page) == page
+    rows = recordings()
+    assert Counter(row["status"] for row in rows) == {"same": 79, "fixed": 14, "miss": 6}
+    assert rows[0]["before"] == '{"v":7}'
+    assert rows[0]["after"] == '{"v":"007"}'
+    assert all(row["sent"].startswith("--input-json ") for row in rows if row["status"] == "fixed")
+    assert any("9007199254740993" in row["expected"] for row in rows)

@@ -8,6 +8,17 @@ measurements to flag compatibility risks in your tool schemas.
 
 **[Check your own FastMCP schema](https://noamn99.github.io/agent-reliability-lab/check.html#own=1&client=fastmcp%404.2.9)** · [Explore the report](https://noamn99.github.io/agent-reliability-lab/) · [Try it offline](#try-it-offline) · [GitHub Action](#github-action) · [Matrix results](#matrix-results) · [Upgrade examples](#upgrade-examples) · [Methodology](METHODOLOGY.md)
 
+### How a string lost its leading zeros
+
+A tool accepted both strings and integers. The FastMCP TypeScript CLI received `"007"` and sent `7`.
+The call succeeded, but the leading zeros disappeared. FastMCP [merged my fix](https://github.com/PrefectHQ/fastmcp/pull/7422)
+on 22 December 2026. With the patch, the tool received `"007"`.
+
+[Explore all 99 before-and-after calls](https://noamn99.github.io/agent-reliability-lab/fastmcp-7422.html)
+or [reproduce the comparison](validation/fastmcp-ts-7422.md). The number of matching calls rose from
+**79 to 93** across two local source builds. All 14 improvements involved explicit JSON. The other 85 calls
+sent identical arguments. The release matrix below still shows the published versions we measured.
+
 ### Check a client upgrade
 
 [Try the same tool on FastMCP 4.2.9 and 4.2.10](https://noamn99.github.io/agent-reliability-lab/check.html#example=count&client=fastmcp%404.2.9).
@@ -178,7 +189,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
-      - uses: noamn99/agent-reliability-lab@5a63528be7ce12b152fa7fdb48910636a25d8da8
+      - uses: noamn99/agent-reliability-lab@bea7511a26f51e76562e6e1380a3fdcd8ede4a49
         with:
           schema: tools.json
           fail-on: warning
@@ -295,11 +306,10 @@ FastMCP Python 4.2.10, mcporter 0.18.0 and MCP Inspector CLI 2.20.0 preserved al
 With the [Sequential Thinking input schema](validation/CONFIRMATIONS.md#explicit-json-booleans-in-sequential-thinking),
 three boolean flags arrived as `"false"` through the TypeScript CLI. All four clients preserved
 the booleans after changing those type lists to equivalent `anyOf` branches. The recording server
-checked the inputs only. [FastMCP #7386](https://github.com/PrefectHQ/fastmcp/issues/7386) tracks the CLI behavior.
-
-[Compare the proposed fix in FastMCP #7422](validation/fastmcp-ts-7422.md). On two local source builds,
-matching calls rose from 79 to 93 on the original 99 cases. All 14 changes preserved explicit JSON values that the
-original CLI converted. The published matrix still measures released versions.
+checked the inputs only. [FastMCP #7422](https://github.com/PrefectHQ/fastmcp/pull/7422)
+closed [the original issue](https://github.com/PrefectHQ/fastmcp/issues/7386).
+On the [patched source build](validation/fastmcp-ts-7422.md), all 28 explicit JSON cases matched.
+The fix preserves values that already satisfy the allowed types. Integer-only fields can still convert `"42"` to `42`.
 
 ```bash
 python -m arl check-server --schema validation/controls/json-string-union.json --clients fastmcp-ts@1.19.0

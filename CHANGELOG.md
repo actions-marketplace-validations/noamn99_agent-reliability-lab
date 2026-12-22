@@ -1,7 +1,8 @@
 # Release notes
 
-## 0.6.0
+## 0.6.0 · 22 December 2026
 
+- [Explore 99 recorded calls](https://noamn99.github.io/agent-reliability-lab/fastmcp-7422.html) from two local FastMCP TypeScript builds. [FastMCP merged #7422](https://github.com/PrefectHQ/fastmcp/pull/7422) after the [patch preserved 14 more JSON inputs](validation/fastmcp-ts-7422.md), including the string `"007"`. These source builds are separate from the 1,755 release measurements.
 - Add optional field coverage to the CLI and Action. Show the difference between rule matches and 21 advisory examples. Include a local replay command that uses saved input schemas and an echo server.
 - Compare measured versions of one MCP client with `check-server --baseline` or the Action's `baseline` input. Existing findings remain in JSON. Only new or more severe cases count toward the failure policy.
 - Keep improvements, resolutions and missing measurements separate. Review each matched case, including two cases for a single parameter that change in opposite directions.
