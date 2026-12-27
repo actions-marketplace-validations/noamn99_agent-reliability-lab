@@ -48,6 +48,7 @@ EXPECTED_CONTROLS = {
 CONTROL_PROBES = {
     ("ARL009", "area"): ("string-or-list/nullable-ref-string-first",),
     ("ARL001", "tree"): ("schema-refs/ref-object",),
+    ("ARL002", "anything"): ("boolean-subschemas/true-schema-text",),
     ("ARL004", "maybe"): ("unions-and-nullables/nullable-int-value", "unions-and-nullables/nullable-int-null"),
     ("ARL007", "ao"): ("unions-and-nullables/type-array-array-object-array",
                        "unions-and-nullables/type-array-array-object-object"),
@@ -79,11 +80,16 @@ def expected_triples(ev: dict, selection: str, baseline: list) -> list:
     targets = check.parse_targets([selection], ev)
     for rule, parameter, severity in baseline:
         probes = CONTROL_PROBES.get((rule, parameter), ())
-        # Inspect the full set even after a failure, so incomplete data still blocks publication.
-        passed = [probe_passed(ev, cid, name, version)
-                  for cid in probes for name, versions in targets.items() for version in versions]
-        if not passed or not all(passed):
+        if not probes:
             expected.append([rule, parameter, severity])
+            continue
+        # Inspect every probe even after a failure. A documented limitation or
+        # accepted alternative still needs an advisory after the last failure clears.
+        remaining = {ev["cases"][cid]["outcomes"][name][version]["status"]
+                     for cid in probes for name, versions in targets.items() for version in versions
+                     if not probe_passed(ev, cid, name, version)}
+        if remaining:
+            expected.append([rule, parameter, severity if "FAIL" in remaining else "info"])
     return sorted(expected)
 
 

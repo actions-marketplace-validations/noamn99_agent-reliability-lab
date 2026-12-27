@@ -1,4 +1,4 @@
-"""Reproduce the FastMCP 4.2.10 control transition without installing any clients."""
+"""Exercise control transitions on frozen evidence without installing any clients."""
 from copy import deepcopy
 
 import pytest
@@ -11,6 +11,9 @@ from tests.conftest import ROOT
 RISKY = "controls/risky.json"
 REF = ["ARL001", "tree", "warning"]
 ORIGINAL = evidence.load(ROOT / "results/history/2026-12-14T235026Z.json")
+TRUE_SCHEMA = "boolean-subschemas/true-schema-text"
+ARRAY = "unions-and-nullables/type-array-integer-array-array"
+INTEGER = "unions-and-nullables/type-array-integer-array-integer"
 
 
 @pytest.fixture
@@ -41,6 +44,47 @@ def test_refresh_keeps_the_older_warning_and_other_controls(upgrade):
     assert REF in old
     assert validate(upgrade, "latest") == [item for item in old if item != REF]
     assert validate(upgrade, "all") == validate(ORIGINAL, "all")
+
+
+@pytest.fixture
+def refreshed():
+    # Model 4.2.11 on the last pre-fix snapshot. The integer branch still sends "42".
+    ev = evidence.load(ROOT / "results/history/2026-12-21T154203Z.json")
+    ev["clients"]["fastmcp"].append("4.2.11")
+    for cid, case in ev["cases"].items():
+        versions = case["outcomes"]["fastmcp"]
+        row = versions["4.2.11"] = dict(versions["4.2.10"])
+        if cid in {TRUE_SCHEMA, ARRAY, "unions-and-nullables/type-array-array-object-array",
+                   "unions-and-nullables/type-array-array-object-object"}:
+            row.update(status="PASS", sent_call=True, received=case["expected"])
+    return ev
+
+
+def test_refresh_distinguishes_resolved_failures_from_documented_limits(refreshed):
+    latest = validate(refreshed, "latest")
+    assert ["ARL007", "ia", "info"] in latest
+    assert not any(param in {"anything", "ao"} for _, param, _ in latest)
+    historical = validate(refreshed, "all")
+    assert ["ARL002", "anything", "error"] in historical
+    assert ["ARL007", "ia", "warning"] in historical
+    assert ["ARL007", "ao", "warning"] in historical
+
+    case = refreshed["cases"][INTEGER]
+    case["outcomes"]["fastmcp"]["4.2.11"].update(status="PASS", received=case["expected"])
+    assert not any(param == "ia" for _, param, _ in validate(refreshed, "latest"))
+
+
+@pytest.mark.parametrize("cid", [TRUE_SCHEMA, ARRAY, INTEGER])
+def test_refresh_checks_every_probe_even_after_an_older_failure(refreshed, cid):
+    del refreshed["cases"][cid]["outcomes"]["fastmcp"]["4.2.11"]
+    with pytest.raises(ValueError, match=cid):
+        validate(refreshed, "all")
+
+
+def test_refresh_cannot_clear_a_crash_on_a_false_pass(refreshed):
+    refreshed["cases"][TRUE_SCHEMA]["outcomes"]["fastmcp"]["4.2.11"]["sent_call"] = False
+    with pytest.raises(ValueError, match="Inconsistent passing probe"):
+        validate(refreshed, "latest")
 
 
 def test_missing_finding_still_fails_the_control(monkeypatch, capsys):
