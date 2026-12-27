@@ -1,5 +1,5 @@
 {
-  "evidence_measured_at": "2026-12-21T15:42:03+00:00",
+  "evidence_measured_at": "2026-12-27T17:29:12+00:00",
   "controls": {
     "controls/clean.json@latest": {
       "expected": [],
@@ -46,50 +46,13 @@
       "match": true
     },
     "controls/json-string-union.json@latest": {
-      "expected": [
-        [
-          "ARL008",
-          "code",
-          "warning"
-        ],
-        [
-          "ARL008",
-          "cursor",
-          "warning"
-        ],
-        [
-          "ARL008",
-          "options",
-          "warning"
-        ]
-      ],
-      "got": [
-        [
-          "ARL008",
-          "code",
-          "warning"
-        ],
-        [
-          "ARL008",
-          "cursor",
-          "warning"
-        ],
-        [
-          "ARL008",
-          "options",
-          "warning"
-        ]
-      ],
+      "expected": [],
+      "got": [],
       "match": true
     },
     "controls/risky.json@latest": {
       "expected": [
         [
-          "ARL002",
-          "anything",
-          "error"
-        ],
-        [
           "ARL003",
           "nb",
           "info"
@@ -106,22 +69,12 @@
         ],
         [
           "ARL007",
-          "ao",
-          "warning"
-        ],
-        [
-          "ARL007",
           "ia",
-          "warning"
+          "info"
         ]
       ],
       "got": [
         [
-          "ARL002",
-          "anything",
-          "error"
-        ],
-        [
           "ARL003",
           "nb",
           "info"
@@ -138,13 +91,8 @@
         ],
         [
           "ARL007",
-          "ao",
-          "warning"
-        ],
-        [
-          "ARL007",
           "ia",
-          "warning"
+          "info"
         ]
       ],
       "match": true
@@ -299,7 +247,7 @@
       "parameters": 9,
       "latest": {
         "error": 0,
-        "warning": 3,
+        "warning": 0,
         "info": 0
       },
       "all": {
@@ -307,11 +255,7 @@
         "warning": 3,
         "info": 0
       },
-      "latest_findings": [
-        "ARL008 (warning) sequentialthinking.isRevision",
-        "ARL008 (warning) sequentialthinking.needsMoreThoughts",
-        "ARL008 (warning) sequentialthinking.nextThoughtNeeded"
-      ],
+      "latest_findings": [],
       "all_rules": [
         "ARL008"
       ]
@@ -454,13 +398,11 @@
       },
       "all": {
         "error": 0,
-        "warning": 2,
+        "warning": 0,
         "info": 0
       },
       "latest_findings": [],
-      "all_rules": [
-        "ARL004"
-      ]
+      "all_rules": []
     },
     {
       "package": "awslabs.cloudwatch-mcp-server",
@@ -474,7 +416,7 @@
       },
       "all": {
         "error": 6,
-        "warning": 8,
+        "warning": 0,
         "info": 0
       },
       "latest_findings": [],
@@ -494,7 +436,7 @@
       },
       "all": {
         "error": 0,
-        "warning": 8,
+        "warning": 1,
         "info": 1
       },
       "latest_findings": [
@@ -502,7 +444,6 @@
       ],
       "all_rules": [
         "ARL001",
-        "ARL004",
         "ARL009"
       ]
     },
@@ -518,7 +459,7 @@
       },
       "all": {
         "error": 1,
-        "warning": 1,
+        "warning": 0,
         "info": 0
       },
       "latest_findings": [],
